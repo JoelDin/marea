@@ -1,0 +1,181 @@
+import { type LatLon, bearing } from '@marea/shared';
+import { useEffect, useRef } from 'react';
+import { accessNotes, spotName } from '../app/spotName.ts';
+import { useApp } from '../app/store.ts';
+import { type I18n, type PlaceSheetComponent } from '../contracts.ts';
+import { compassKey, useFormat, useI18n } from '../i18n/index.ts';
+import { bandKey } from '../score/text.ts';
+import { ErrorNote, Icon, Loading, ScoreBadge, SheetHead, Skeleton, announce } from '../ui/index.tsx';
+import { Actions, StarButton } from './Actions.tsx';
+import { Factors, Readings, Records, RulesPart, Sky, Sources, Tide, Windows, useHour } from './Parts.tsx';
+import { IndexBlock, Notices } from './Top.tsx';
+import { type Verdict, hourAt, namedNear, onlyVetoed, shownResult, spotAt, verdictOf } from './model.ts';
+import { usePlace, useRecords, useSpots, useTideAlone } from './usePlace.ts';
+import './sheet.css';
+
+/** One line for the header: it is all that is read when the sheet is low. */
+function stateLine(verdict: Verdict | null, { t, ref }: I18n): string {
+  switch (verdict?.kind) {
+    case undefined:
+      return t('ui.loading');
+    case 'expired':
+      return t('safety.blocked.forecastExpired');
+    case 'noSpecies':
+      return t('sheet.index.none');
+    case 'danger': {
+      const cause = verdict.safety.reasons[0];
+      return cause ? `${t('sheet.danger.title')}. ${ref(cause.message)}` : t('sheet.danger.title');
+    }
+    case 'vetoed':
+      return t(`sheet.veto.${verdict.veto}`);
+    case 'blocked':
+      return t(`safety.blocked.${verdict.blocked[0] ?? 'lowConfidence'}`);
+    case 'open':
+      return t(bandKey(verdict.scored.confidence.band));
+  }
+}
+
+function Waiting() {
+  return (
+    <Loading>
+      <div className="sheet-waiting">
+        <Skeleton width="38%" height="84px" />
+        <Skeleton width="55%" height="20px" />
+        <Skeleton height="20px" />
+        <Skeleton height="176px" />
+      </div>
+    </Loading>
+  );
+}
+
+/** The age of the forecast and the official warnings are said by the connection note, above this in the sheet. */
+export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
+  const i18n = useI18n();
+  const { t } = i18n;
+  const f = useFormat();
+  const time = useHour();
+  const now = useApp((s) => s.now);
+  const species = useApp((s) => s.settings.species);
+  const { state, current, retry } = usePlace(point);
+  const spots = useSpots();
+  const records = useRecords();
+  const aloneTide = useTideAlone(point, state.status === 'error');
+
+  const forecast = state.status === 'ready' ? state.value : null;
+  // An answer that ran out while the next one is on its way is not "expired" yet, and not to be trusted either.
+  const renewing = state.status === 'ready' && !current && state.refreshing;
+  const hour = forecast && hourAt(forecast.hours, time);
+  const verdict = forecast && !renewing ? verdictOf(hour, current) : null;
+  const danger = verdict?.kind === 'danger';
+  const scored = verdict && shownResult(verdict);
+
+  const place: LatLon = forecast?.point ?? point;
+  const spot = spots && spotAt(spots, point);
+  const near = spots && !spot ? namedNear(spots, place, 1, 25)[0] : undefined;
+  const title = name ?? (spot ? spotName(spot.spot, i18n) : t('app.place.unnamed'));
+  const ruleSpecies = species !== 'any' ? species : (hour?.verdicts[0]?.result.species ?? null);
+
+  // Said once when the chosen hour turns dangerous: the eye sees it, the ear would not.
+  const before = useRef(danger);
+  useEffect(() => {
+    if (danger && !before.current) announce(t('sheet.danger.title'));
+    before.current = danger;
+  }, [danger, t]);
+
+  return (
+    <div className="sheet">
+      <SheetHead
+        lead={
+          danger || scored ? (
+            <ScoreBadge
+              blocked={danger}
+              score={scored?.score ?? null}
+              band={scored?.confidence.band ?? null}
+            />
+          ) : (
+            <Icon name="map" />
+          )
+        }
+        title={title}
+        detail={state.status === 'error' ? t(`error.${state.error.code}.title`) : stateLine(verdict, i18n)}
+        actions={<StarButton point={place} name={title} />}
+      />
+      <div className="sheet-intro">
+        {verdict && (
+          <p className="ui-hidden">{t('sheet.place.hour', { day: f.day(time), time: f.clock(time) })}</p>
+        )}
+        {forecast && forecast.movedKm > 0 && (
+          <p className="sheet-note">
+            <Icon name="info" size={20} />
+            {t('sheet.place.moved', { distance: f.distance(forecast.movedKm) })}
+          </p>
+        )}
+      </div>
+
+      {state.status === 'loading' || renewing ? (
+        <Waiting />
+      ) : state.status === 'error' ? (
+        <ErrorNote
+          code={state.error.code}
+          {...(state.error.retryAfter === undefined ? {} : { retryAfter: state.error.retryAfter })}
+          {...(state.error.retryable ? { onRetry: retry } : {})}
+        />
+      ) : (
+        verdict && (
+          <div className="sheet-top">
+            <Notices verdict={verdict} point={place} shoreDistanceM={forecast?.ground.shoreDistanceM ?? 0} />
+            <IndexBlock verdict={verdict} hour={hour} />
+          </div>
+        )
+      )}
+      {state.status !== 'loading' && (
+        <>
+          <Actions point={place} name={title} forecast={forecast} time={time} danger={danger} spots={spots} />
+          <div className="sheet-columns">
+            {forecast && (
+              <div>
+                {/* A place that never has an index has no good times either: the notice above says why. */}
+                {verdict?.kind !== 'vetoed' || !onlyVetoed(forecast.windows) ? (
+                  <Windows search={forecast.windows} now={now} current={current} danger={danger} />
+                ) : null}
+                {verdict && <Factors verdict={verdict} />}
+              </div>
+            )}
+            <div className="sheet-side">
+              <Tide series={forecast ? forecast.tides : aloneTide} point={place} />
+              {forecast && hour && verdict?.kind !== 'expired' && (
+                <Readings hour={hour} forecast={forecast} />
+              )}
+              <Sky point={place} />
+            </div>
+            <div>
+              <RulesPart point={place} species={ruleSpecies} />
+              <Records point={place} records={records} />
+              {forecast && (
+                <Sources
+                  forecast={forecast}
+                  saved={state.status === 'ready' && state.freshness.via === 'device'}
+                />
+              )}
+              <div className="sheet-where">
+                {near && (
+                  <p>
+                    {t('sheet.place.near', {
+                      distance: f.distance(near.km),
+                      bearing: t(compassKey(bearing(near.spot, place), 'long')),
+                      name: near.name,
+                    })}
+                  </p>
+                )}
+                {spot && accessNotes(spot.spot).map((m) => <p key={m.key}>{i18n.ref(m)}</p>)}
+                <p>
+                  {t('sheet.place.coordinates', { lat: f.number(place.lat, 4), lon: f.number(place.lon, 4) })}
+                </p>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
