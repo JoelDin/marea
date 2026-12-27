@@ -272,7 +272,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
     let bestReason = R.vetoed;
     for (const s of judged) {
       const g = s.ground;
-      const veto = first || (now <= 0 ? DRY : g.tooDeep[i] ? TOO_DEEP : cells.lastVeto[i]!);
+      const veto = first || g.closed[i] || (now <= 0 ? DRY : g.tooDeep[i] ? TOO_DEEP : cells.lastVeto[i]!);
       let score = 0;
       let confidence = 0;
       let unknown = 0;

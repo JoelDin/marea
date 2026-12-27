@@ -33,6 +33,8 @@ export type LightPhase = 'dawn' | 'day' | 'dusk' | 'night';
 export interface GroundInput {
   readonly state: 'land' | 'sea' | 'drying';
   readonly zone: 'none' | 'margin' | 'closed';
+  /** Zones closed for some species only. */
+  readonly speciesZone?: Readonly<Partial<Record<SpeciesId, 'margin' | 'closed'>>>;
   readonly depth: DepthBelowLat | null;
   readonly slopeDeg: number | null;
   readonly reliefNearM: number | null;

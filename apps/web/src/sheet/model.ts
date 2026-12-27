@@ -13,6 +13,7 @@ import {
   type UtcMs,
   type VetoReason,
   type WindowSearch,
+  type SpeciesChoice,
   type ZoneProperties,
   type ZonesConfig,
   BLOCK_REASONS,
@@ -218,10 +219,16 @@ const inRing = ([x, y]: readonly [number, number], ring: Ring): boolean => {
   return inside;
 };
 /** The closed zone that vetoes a point: the one around it, or the nearest whose margin reaches it. */
-export function zoneAt(zones: ZonesConfig, p: LatLon, mode: FishingMode): ZoneProperties | null {
+export function zoneAt(
+  zones: ZonesConfig,
+  p: LatLon,
+  mode: FishingMode,
+  species: SpeciesChoice = 'any',
+): ZoneProperties | null {
   let best: { readonly zone: ZoneProperties; readonly km: number } | null = null;
   for (const { properties: zone, geometry } of zones.features) {
     if (!zone.closedModes.includes(mode)) continue;
+    if (zone.onlySpecies && !zone.onlySpecies.some((id) => id === species)) continue;
     for (const [outer = []] of geometry.coordinates) {
       const km = inRing([p.lon, p.lat], outer)
         ? 0

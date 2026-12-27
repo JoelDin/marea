@@ -362,15 +362,18 @@ export class MapEngine {
     const { t } = this.i18n;
     this.setData(
       'zones',
-      zones().features.map((f) => ({
-        type: 'Feature',
-        geometry: f.geometry,
-        properties: {
-          effect: f.properties.effect,
-          marginM: f.properties.marginM,
-          label: t(f.properties.effect === 'closed' ? 'map.zone.closed' : 'map.zone.restricted'),
-        },
-      })),
+      // Those of one species cover whole rías; the score and the sheet tell them, not the chart.
+      zones()
+        .features.filter((f) => !f.properties.onlySpecies)
+        .map((f) => ({
+          type: 'Feature',
+          geometry: f.geometry,
+          properties: {
+            effect: f.properties.effect,
+            marginM: f.properties.marginM,
+            label: t(f.properties.effect === 'closed' ? 'map.zone.closed' : 'map.zone.restricted'),
+          },
+        })),
     );
   }
 

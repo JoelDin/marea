@@ -8,6 +8,7 @@ import {
   type ScoreResult,
   type ScoringApi,
   type ScoringConfig,
+  type SpeciesId,
   type SpeciesProfile,
   type VetoReason,
   FACTOR_IDS,
@@ -56,6 +57,11 @@ export const firstVeto = (g: GroundInput): VetoReason | null =>
       : g.zone === 'margin'
         ? 'closedZoneMargin'
         : null;
+/** Zones closed for this species only, such as octopus inside the rías. */
+export const speciesVeto = (g: GroundInput, id: SpeciesId): VetoReason | null => {
+  const zone = g.speciesZone?.[id];
+  return zone === 'closed' ? 'closedZone' : zone === 'margin' ? 'closedZoneMargin' : null;
+};
 export const lastVeto = (g: GroundInput, hasNodes: boolean, config: ScoringConfig): VetoReason | null =>
   g.shoreDistanceM > config.maxOffshoreKm * 1000
     ? 'tooFarOffshore'
@@ -111,6 +117,7 @@ export const scorePlace: ScoringApi['scorePlace'] = (place, species, mode): Scor
 
   const veto =
     firstVeto(ground) ??
+    speciesVeto(ground, species) ??
     (depthNow !== null && depthNow <= 0 ? 'dryNow' : null) ??
     (isTooDeep(ground, profile) ? 'tooDeep' : null) ??
     lastVeto(ground, nodes.length > 0, config);
