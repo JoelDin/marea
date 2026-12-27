@@ -34,6 +34,8 @@ export interface SpeciesCells {
   readonly total: Float64Array;
   /** Logarithm of the seabed over the threshold when it limits, else 0. */
   readonly limit: Float64Array;
+  /** Code of the veto of a zone closed for this species only; 0 = none. */
+  readonly closed: Uint8Array;
   readonly tooDeep: Uint8Array;
   /** 1 where the seabed is unknown and could rule this species out. */
   readonly unknown: Uint8Array;
@@ -68,6 +70,7 @@ export interface Cells {
   readonly confidence: Float64Array;
   readonly strengths: (ReturnType<typeof structureGrade> | null)[];
   readonly seabed: GroundInput['seabed'][];
+  readonly speciesZone: readonly GroundInput['speciesZone'][];
   readonly species: Map<SpeciesId, SpeciesCells>;
   readonly warned: Map<string, Uint8Array>;
   /** Some tile of the view had not arrived. */
@@ -96,6 +99,7 @@ function prepare(
   }; // prettier-ignore
   const strengths: Cells['strengths'] = new Array<Cells['strengths'][number]>(count).fill(null);
   const seabed = new Array<GroundInput['seabed']>(count).fill('unknown');
+  const speciesZone = new Array<GroundInput['speciesZone']>(count).fill(undefined);
   for (let i = 0; i < count; i++) {
     const place = at(i);
     if (!place) {
@@ -138,6 +142,7 @@ function prepare(
     c.confidence[i] = confidence;
     strengths[i] = structureGrade(g);
     seabed[i] = g.seabed;
+    speciesZone[i] = g.speciesZone;
   }
   return {
     ...c,
@@ -148,6 +153,7 @@ function prepare(
     depth: depths,
     strengths,
     seabed,
+    speciesZone,
     species: new Map(),
     warned: new Map(),
     partial: groundMissing() || nodes.some((n) => n.tile === null),
@@ -246,6 +252,7 @@ export function speciesCells(cells: Cells, id: SpeciesId): SpeciesCells {
     weight: new Float64Array(n),
     total: new Float64Array(n),
     limit: new Float64Array(n),
+    closed: new Uint8Array(n),
     tooDeep: new Uint8Array(n),
     unknown: new Uint8Array(n),
   };
@@ -276,6 +283,8 @@ export function speciesCells(cells: Cells, id: SpeciesId): SpeciesCells {
       out.weight[i]! += weights.seabed;
       if (seabedLimits) out.limit[i] = Math.min(0, Math.log(floor(bed) / threshold));
     }
+    const zone = cells.speciesZone[i]?.[id];
+    if (zone) out.closed[i] = vetoCode(zone === 'closed' ? 'closedZone' : 'closedZoneMargin');
     // As isTooDeep; an unknown depth (NaN) is never deeper.
     out.tooDeep[i] = cells.depth[i]! > deepest ? 1 : 0;
   }

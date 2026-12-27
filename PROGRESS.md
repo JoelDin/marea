@@ -62,7 +62,8 @@ If a report below is missing from disk, relaunch only that agent.
 - #11 Detail sheet and spot comparison: merged
 - #12 True model cell of currents and temperature: merged
 - #13 Strict limits on exposed coast, and the scoring review: merged
-- #14 Data review: landing
+- #14 Data review: merged
+- #15 Octopus closed inside the rías: landing
 
 ## Review scores
 
@@ -70,7 +71,7 @@ If a report below is missing from disk, relaunch only that agent.
 |---|---|---|---|---|---|---|---|
 | 1 | | | 6 | 4 | | | |
 
-Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m4 to m8. The octopus lines inside the rías have no coordinates.
+Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m4 to m8.
 
 ## Integration to-do
 

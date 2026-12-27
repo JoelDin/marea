@@ -190,9 +190,10 @@ function Veto({
 }) {
   const { t } = useI18n();
   const mode = useApp((s) => s.settings.mode ?? 'shore');
+  const species = useApp((s) => s.settings.species);
   if (veto !== 'closedZone' && veto !== 'closedZoneMargin')
     return <Notice title={t(`sheet.veto.${veto}`)}>{t('sheet.veto.body')}</Notice>;
-  const zone = zoneAt(zones(), point, mode);
+  const zone = zoneAt(zones(), point, mode, species);
   return (
     <Notice
       tone="caution"

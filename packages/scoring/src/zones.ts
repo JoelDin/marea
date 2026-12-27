@@ -1,11 +1,12 @@
 import { zones } from '@marea/config';
 import { insidePolygon } from '@marea/safety';
-import { type FishingMode, type GroundInput, type LatLon } from '@marea/shared';
+import { type FishingMode, type GroundInput, type LatLon, type SpeciesId } from '@marea/shared';
 
 type Ring = readonly (readonly [number, number])[];
 interface ZoneShape {
   readonly polygons: readonly (readonly Ring[])[];
   readonly closedFor: readonly FishingMode[];
+  readonly onlySpecies: readonly SpeciesId[] | null;
   readonly marginM: number;
   readonly west: number;
   readonly east: number;
@@ -18,7 +19,7 @@ const RAD = Math.PI / 180;
 let shapes: readonly ZoneShape[] | undefined;
 const closures = (): readonly ZoneShape[] =>
   (shapes ??= zones().features.flatMap((f) => {
-    const { effect, closedModes, marginM } = f.properties;
+    const { effect, closedModes, marginM, onlySpecies = null } = f.properties;
     const closedFor: readonly FishingMode[] = effect === 'closed' ? ['shore', 'boat'] : closedModes;
     if (closedFor.length === 0) return [];
     const points = f.geometry.coordinates.flat(2);
@@ -30,6 +31,7 @@ const closures = (): readonly ZoneShape[] =>
     return {
       polygons: f.geometry.coordinates,
       closedFor,
+      onlySpecies,
       marginM,
       west: Math.min(...lons) - padLon,
       east: Math.max(...lons) + padLon,
@@ -61,8 +63,12 @@ function edgeDistanceM(p: LatLon, rings: readonly Ring[]): number {
  * per cell of 115 or 460 m and without the mode; the stricter of the two answers wins.
  */
 export function zoneAt(p: LatLon, mode: FishingMode): GroundInput['zone'] {
+  return strictest(p, mode, (z) => z.onlySpecies === null);
+}
+function strictest(p: LatLon, mode: FishingMode, wanted: (z: ZoneShape) => boolean): GroundInput['zone'] {
   let out: GroundInput['zone'] = 'none';
   for (const z of closures()) {
+    if (!wanted(z)) continue;
     if (p.lat < z.south || p.lat > z.north || p.lon < z.west || p.lon > z.east) continue;
     if (!z.closedFor.includes(mode)) continue;
     for (const rings of z.polygons) {
@@ -74,5 +80,16 @@ export function zoneAt(p: LatLon, mode: FishingMode): GroundInput['zone'] {
 }
 export function withZone(ground: GroundInput, p: LatLon, mode: FishingMode): GroundInput {
   const zone = zoneAt(p, mode);
-  return zone === 'none' || zone === ground.zone || ground.zone === 'closed' ? ground : { ...ground, zone };
+  const out =
+    zone === 'none' || zone === ground.zone || ground.zone === 'closed' ? ground : { ...ground, zone };
+  const speciesZone = speciesZonesAt(p, mode);
+  return speciesZone ? { ...out, speciesZone } : out;
+}
+function speciesZonesAt(p: LatLon, mode: FishingMode): GroundInput['speciesZone'] {
+  let out: Partial<Record<SpeciesId, 'margin' | 'closed'>> | undefined;
+  for (const id of new Set(closures().flatMap((z) => z.onlySpecies ?? []))) {
+    const zone = strictest(p, mode, (z) => z.onlySpecies?.includes(id) === true);
+    if (zone !== 'none') (out ??= {})[id] = zone;
+  }
+  return out;
 }

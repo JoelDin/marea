@@ -1,4 +1,4 @@
-import { FISHING_MODES } from './species.ts';
+import { FISHING_MODES, SPECIES_IDS } from './species.ts';
 import { z, zCivilDate, zHttpsUrl, zLat, zLon } from './zod.ts';
 
 const position = z.tuple([zLon, zLat]);
@@ -13,6 +13,8 @@ export const zZoneProperties = z.object({
   name: z.string(),
   effect: z.enum(['closed', 'restricted', 'information']),
   closedModes: z.array(z.enum(FISHING_MODES)),
+  /** The rule is only about these species; without it, about all. */
+  onlySpecies: z.optional(z.array(z.enum(SPECIES_IDS)).check(z.minLength(1))),
   marginM: z.number().check(z.minimum(0), z.maximum(2000)),
   /** Zones drawn along the OpenStreetMap shore are ODbL. */
   derivedFromOsm: z.boolean(),

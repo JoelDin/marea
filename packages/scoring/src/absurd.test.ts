@@ -63,7 +63,8 @@ describe('land and closed zones', () => {
     const random = rng(3);
     let tried = 0;
     for (const zone of zones().features) {
-      const { effect, closedModes } = zone.properties;
+      const { effect, closedModes, onlySpecies } = zone.properties;
+      const species = onlySpecies?.[0] ?? 'lubina';
       for (const rings of zone.geometry.coordinates) {
         const [lons, lats] = [rings[0]!.map((p) => p[0]), rings[0]!.map((p) => p[1])];
         const box = { west: Math.min(...lons), east: Math.max(...lons), south: Math.min(...lats), north: Math.max(...lats) }; // prettier-ignore
@@ -75,7 +76,7 @@ describe('land and closed zones', () => {
             // Even if the tile says the zone is open and everything else is perfect.
             const ground = { ...perfectGround, zone: 'none' as const };
             const place = placeAt(sea, point, ground, mode);
-            const v = verdictAt(sea, place, T0, 'lubina', safetyAt(sea, place, T0));
+            const v = verdictAt(sea, place, T0, species, safetyAt(sea, place, T0));
             expect(v.result).toMatchObject({ kind: 'vetoed', score: 0, veto: 'closedZone' });
             expect(v.recommendation.allowed).toBe(false);
             tried++;
@@ -86,7 +87,7 @@ describe('land and closed zones', () => {
           if (effect !== 'closed' && !closedModes.includes(mode)) continue;
           const cells = gridCells(sea, mode, grid, 0);
           const out = arrays(cells.count);
-          computeHour(cells, T0, SPECIES_IDS, out);
+          computeHour(cells, T0, onlySpecies ?? SPECIES_IDS, out);
           for (let i = 0; i < cells.count; i++) {
             const inside = insidePolygon({ lat: cells.lat[i]!, lon: cells.lon[i]! }, rings);
             if (!inside && cells.firstVeto[i] !== 1) continue;
@@ -97,6 +98,20 @@ describe('land and closed zones', () => {
       }
     }
     expect(tried).toBeGreaterThan(100);
+  });
+  it('octopus alone is closed inside the rías: Decreto 15/2011, annex III', async () => {
+    const sea = new Sea(await world(CALM, around), NOW);
+    const at = (lat: number, lon: number, species: 'pulpo' | 'lubina') => {
+      const place = placeAt(sea, { lat, lon }, { ...perfectGround, zone: 'none' }, 'shore');
+      const { result } = verdictAt(sea, place, T0, species, safetyAt(sea, place, T0));
+      return result.kind === 'vetoed' ? result.veto : null;
+    };
+    const inside = [[43.69, -7.6], [43.36, -8.39], [42.6, -8.85], [42.43, -8.705], [42.345, -8.6], [42.79, -8.95]] as const; // prettier-ignore
+    for (const [lat, lon] of inside) {
+      expect(at(lat, lon, 'pulpo'), `${lat} ${lon}`).toBe('closedZone');
+      expect(at(lat, lon, 'lubina'), `${lat} ${lon}`).not.toBe('closedZone');
+    }
+    expect(at(43.74, -7.48, 'pulpo')).not.toBe('closedZone');
   });
   it('a tap on land moves to the nearest water and says how far', async () => {
     const a = await answerPoint(new Sea(calm, NOW), query('any'), { lat: 43.7, lon: -7.48 }, [T0], go);
