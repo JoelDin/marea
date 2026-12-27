@@ -34,11 +34,11 @@ If a report below is missing from disk, relaunch only that agent.
 | Designer C, Atlantic light | `design/prototypes/c/` | done |
 | Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | done |
 | B1 Data and cache | see `docs/ARCHITECTURE.md` 1.3 | wave 1, running |
-| B2 Bathymetry | same | wave 1, running |
+| B2 Bathymetry | same | done, merged in #4 |
 | B3 Scoring | same | wave 1, running |
 | B4 Map | same | wave 1, running |
 | B5 Detail sheet | same | wave 2 |
-| B6 Catch log and offline | same | wave 1, running |
+| B6 Catch log and offline | same | done; land it after B7, whose controls it uses |
 | B7 Shell and translations | same | wave 1, running |
 | B8 First answer and ranking | same | wave 2 |
 
@@ -47,10 +47,18 @@ If a report below is missing from disk, relaunch only that agent.
 - #1 Research: merged
 - #2 Design system and prototypes: merged
 - #3 Architecture and contracts: merged
+- #4 Seafloor, spots and place names: merged
 
 ## Review scores
 
 None yet.
+
+## Integration to-do
+
+- Mount `ConnectionNote` in the shell, the home answer and the sheet, so the expired notice and known warnings show.
+- Make the map style files available offline from the first visit (`PRECACHE` in `apps/web/vite-plugins/service-worker.ts` omits json and pbf).
+- End-to-end: log export, erase and import; offline map in a saved area; expired forecast with tides; warning kept offline; no alert in danger; update with a form open; privacy with the real client.
+- Landing helper: `.git/marea-land.sh <branch> <title> <body-file> <paths>` (local, untracked).
 
 ## Known bugs
 
