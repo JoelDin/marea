@@ -1,10 +1,17 @@
-import { type WorkerRequest, type WorkerResponse, appError } from '@marea/shared';
+import { createEngine } from '@marea/scoring';
+import { type WorkerRequest } from '@marea/shared';
 
 declare const self: DedicatedWorkerGlobalScope;
 
-// Shell only: the scoring builder writes the job queue. See docs/ARCHITECTURE.md, section 2.
-self.addEventListener('message', (event: MessageEvent<WorkerRequest>) => {
-  const request = event.data;
-  const id = request.type === 'point' || request.type === 'rank' ? request.id : null;
-  self.postMessage({ type: 'failed', id, error: appError('internal') } satisfies WorkerResponse);
-});
+/** Back to the message queue at once: `setTimeout` would wait 4 ms after each hour. */
+const { port1, port2 } = new MessageChannel();
+const waiting: (() => void)[] = [];
+port1.onmessage = () => waiting.shift()?.();
+const nextTurn = () =>
+  new Promise<void>((resolve) => {
+    waiting.push(resolve);
+    port2.postMessage(null);
+  });
+
+const engine = createEngine((response, transfer) => self.postMessage(response, transfer), nextTurn);
+self.addEventListener('message', (event: MessageEvent<WorkerRequest>) => engine.handle(event.data));
