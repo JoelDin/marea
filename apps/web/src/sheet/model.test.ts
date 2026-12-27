@@ -152,5 +152,8 @@ describe('small helpers', () => {
   it('finds the closed zone around a point, and none in open water', () => {
     expect(zoneAt(zones(), { lat: 43.6385, lon: -8.0625 }, 'shore')?.id).toBe('cedeira-esteiro');
     expect(zoneAt(zones(), { lat: 44.2, lon: -7.5 }, 'shore')).toBeNull();
+    // The Pantín inlet is closed to boats and, around low tide, to rods; the Magdalena beach beside it is not.
+    expect(zoneAt(zones(), { lat: 43.6378, lon: -8.0826 }, 'boat')?.id).toBe('cedeira-interior');
+    expect(zoneAt(zones(), { lat: 43.6494, lon: -8.063 }, 'boat')?.id).not.toBe('cedeira-interior');
   });
 });

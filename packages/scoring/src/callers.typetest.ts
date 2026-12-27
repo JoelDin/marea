@@ -124,6 +124,7 @@ export function pointCaller(l: Loaded, query: ScoreQuery, species: readonly Spec
     point: l.at,
     movedKm: 0,
     ground: l.ground,
+    satellite: { chlorophyllDate: null, frontDate: null },
     provenance: {
       ocean: null,
       weather: null,

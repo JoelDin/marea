@@ -1,6 +1,6 @@
 import { useFormat, useI18n } from '../i18n/index.ts';
 import { ExternalLink, Icon, Notice } from '../ui/index.tsx';
-import { useConnection } from './useConnection.ts';
+import { useConnection, useWarningTitle } from './useConnection.ts';
 import './offline.css';
 
 /** One line, always there: how old the forecast is and whether there is a signal. */
@@ -28,11 +28,12 @@ export function ConnectionNote() {
   const { t } = useI18n();
   const f = useFormat();
   const { status, nextTurn, warnings } = useConnection();
+  const titleOf = useWarningTitle();
   return (
     <div className="offline-note">
       <Line status={status} />
       {warnings.map((w) => (
-        <Notice key={w.id} tone="danger" title={t('offline.warning.title', { until: f.dateTime(w.expires) })}>
+        <Notice key={w.id} tone="danger" title={titleOf(w)}>
           <p>
             <q>{w.headline}</q>
           </p>
