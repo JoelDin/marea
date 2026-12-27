@@ -220,14 +220,14 @@ No type forces `any`, and no path has two owners.
 | Demo mode | B1 | Yes; nobody is named for the banner (B7) |
 | Tide match at 3 ports | B1 | Yes |
 | **Lighthouse** | **Nobody** | No dependency, script or named owner |
-| **README** | Orchestrator | File does not exist yet |
+| **README** | Maintainer | File does not exist yet |
 | **Bundle size limits** | **Nobody named** | No script |
 
-*Change:* the orchestrator adds `npm run check:size` and `npm run check:lighthouse`, and names an owner for each row in bold.
+*Change:* the maintainer adds `npm run check:size` and `npm run check:lighthouse`, and names an owner for each row in bold.
 
 ## Clean clone
 
-In a copy without `node_modules`, SPEC or CLAUDE files, `npm ci`, type check, lint, 72 tests and build all passed, and the server started. Nothing beyond npm packages was downloaded; the npm cache on this machine was warm. Still missing: `README.md` and all of `data/`. Neither is ignored by git. End-to-end tests will need a browser download, which the README must say.
+In a copy without `node_modules` or untracked files, `npm ci`, type check, lint, 72 tests and build all passed, and the server started. Nothing beyond npm packages was downloaded; the npm cache on this machine was warm. Still missing: `README.md` and all of `data/`. Neither is ignored by git. End-to-end tests will need a browser download, which the README must say.
 
 ## Sound, no change needed
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **frozen 2026-12-27**, after the review in `docs/reviews/architecture.md`. A change to a frozen type needs the orchestrator, who tells every builder that uses it. The types in `packages/shared/src` and `apps/web/src/contracts.ts` are the contract; this file explains them. If they disagree, the types win and this file is wrong. Two files that never run, `packages/scoring/src/callers.typetest.ts` and `apps/web/src/callers.typetest.tsx`, use every contract the way its builders will; `npm run typecheck` checks them.
+Status: **frozen 2026-12-27**, after the review in `docs/reviews/architecture.md`. A change to a frozen type needs the maintainer, who tells every builder that uses it. The types in `packages/shared/src` and `apps/web/src/contracts.ts` are the contract; this file explains them. If they disagree, the types win and this file is wrong. Two files that never run, `packages/scoring/src/callers.typetest.ts` and `apps/web/src/callers.typetest.tsx`, use every contract the way its builders will; `npm run typecheck` checks them.
 
 Terms used throughout:
 
@@ -54,7 +54,7 @@ Pinned versions: TypeScript 6.0 (typescript-eslint supports below 6.1; npm's lat
 
 ### 1.3 Owners
 
-Eight builders. **A path has exactly one owner.** Need a change elsewhere? Ask the orchestrator; do not edit.
+Eight builders. **A path has exactly one owner.** Need a change elsewhere? Ask the maintainer; do not edit.
 
 | # | Builder | Owns |
 |---|---|---|
@@ -66,23 +66,23 @@ Eight builders. **A path has exactly one owner.** Need a change elsewhere? Ask t
 | B6 | Catch log and offline | `apps/web/src/log/**` (log, form, insights), `apps/web/src/offline/**` (IndexedDB, settings and favourites storage, saved areas, alerts), `apps/web/src/sw/**` |
 | B7 | Shell and translations | `apps/web/src/app/**` (shell, router, store, settings, about and sources, demo banner), `apps/web/src/ui/**`, `apps/web/src/i18n/**`, `apps/web/src/styles/**`, `apps/web/src/main.tsx`, `apps/web/index.html`, `apps/web/public/**` except `public/map/`. Reviews the Galician and English of every part |
 | B8 | First answer and ranking | `apps/web/src/home/**` (every `HomeAnswer` screen, no safe window, species question on first use, ranking list) |
-| Orch. | Orchestrator | Root files, `packages/shared/**`, `packages/config/src/**`, `apps/web/src/contracts.ts`, `apps/web/vite.config.ts`, `apps/web/vite-plugins/**`, every `package.json` and `tsconfig.json`, `e2e/**`, `docs/**`, `README.md`, `tools/{dev,check-size,check-lighthouse}.ts`, `tools/fonts/**` |
+| Maint. | Maintainer | Root files, `packages/shared/**`, `packages/config/src/**`, `apps/web/src/contracts.ts`, `apps/web/vite.config.ts`, `apps/web/vite-plugins/**`, every `package.json` and `tsconfig.json`, `e2e/**`, `docs/**`, `README.md`, `tools/{dev,check-size,check-lighthouse}.ts`, `tools/fonts/**` |
 
-- **App shell, routing, state store, shared controls:** B7. **Config files of the toolchain:** orchestrator.
+- **App shell, routing, state store, shared controls:** B7. **Config files of the toolchain:** maintainer.
 - `store.ts`, `services.ts`, `ui/index.tsx` and `i18n/index.ts` already work in a plain form, and every other part exports a stub with its frozen name. So nobody is blocked by a missing import.
-- A new dependency needs the orchestrator, who edits `package.json`.
+- A new dependency needs the maintainer, who edits `package.json`.
 - **Who answers for the shared limits:**
 
 | Limit | Runs it | Fixes it |
 |---|---|---|
-| `npm run check:size` | Orchestrator, at the end of each wave | B7 for scripts before the first answer, styles and fonts; B4 for the map; whoever added the rest |
+| `npm run check:size` | Maintainer, at the end of each wave | B7 for scripts before the first answer, styles and fonts; B4 for the map; whoever added the rest |
 | `npm run check:lighthouse` (mobile, mock mode, middle of three runs: performance >= 85, accessibility >= 95) | Same | Performance B7; accessibility the owner of the screen named in the report |
-| `README.md` | Orchestrator writes it before wave 2 ends | Must say: `npx playwright install chromium` before the end-to-end tests; and set `TRUSTED_PROXIES` behind a proxy, or all users share one rate limit |
+| `README.md` | Maintainer writes it before wave 2 ends | Must say: `npx playwright install chromium` before the end-to-end tests; and set `TRUSTED_PROXIES` behind a proxy, or all users share one rate limit |
 
 - `design/tokens.css` is the only source of colours, type, space and motion. `apps/web/src/styles/index.css` imports it, so a build always has the current values. It is not copied, and components use its variables only. The map reads them once per theme change with `getComputedStyle`.
 - Fonts: `apps/web/public/fonts` holds two subset files (Sofia Sans 500 to 700 and Extra Condensed 700 to 850, 45 KB together) and their licence. `tools/fonts/subset.sh` rebuilds them.
 - `public/theme.js` sets `data-theme` and `data-motion` before the first paint. It is a file, not an inline script, because the security policy forbids those.
-- Builders send end-to-end scenarios to the orchestrator as text; one owner for `e2e/` avoids collisions.
+- Builders send end-to-end scenarios to the maintainer as text; one owner for `e2e/` avoids collisions.
 
 ### 1.4 Two waves
 
@@ -97,12 +97,12 @@ At most six builders run at once. A builder goes in wave 2 when its screens are 
 
 Order inside wave 1:
 
-1. **B4's first task is a gate**, before any other layer: the real style with 38 layers and `ScoreLayer` fed with made-up frames, on a phone or a visible browser window with a graphics card. Pass: p95 of 16.7 ms per frame while dragging. If it fails, tell the orchestrator before going on (section 12.2).
+1. **B4's first task is a gate**, before any other layer: the real style with 38 layers and `ScoreLayer` fed with made-up frames, on a phone or a visible browser window with a graphics card. Pass: p95 of 16.7 ms per frame while dragging. If it fails, tell the maintainer before going on (section 12.2).
 2. B1: mock mode, then routes, then `DataClient`. B2: `nodes.json` and the two level-1 tiles around Xove, then all Galicia, then spots. B3: the factors with `combine.ts`, then the first four functions above, then the kernel. B7: `ui/` first.
 3. B6 leaves alerts and "save an area" for last, because both use `ScoreClient` and `DataClient`.
 4. B4 connects to real frames when B3's worker lands. Until then: plain controls, `readFileSync` on fixtures, made-up tiles.
 
-The orchestrator integrates after each wave. Each step leaves `npm run typecheck`, `lint`, `test` and `build` green.
+The maintainer integrates after each wave. Each step leaves `npm run typecheck`, `lint`, `test` and `build` green.
 
 ### 1.5 Rules for everybody
 

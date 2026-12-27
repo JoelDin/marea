@@ -3,11 +3,10 @@
 **Current phase:** 4 · Build, end of wave 1 and wave 2
 **Exact next step:** every module is on `main`. Finish review round 1 (one report per reviewer in `docs/reviews/round-1/`), land the end-to-end tests, fix critical and major defects, then start round 2.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
-If a report below is missing from disk, relaunch only that agent.
+If a report below is missing from disk, repeat only that task.
 
-**Memory:** at most two agents at once and one heavy command at a time, with a memory cap. Running six agents in parallel exhausted the 13 GB of the laptop.
+**Memory:** at most two tasks at once and one heavy command at a time, with a memory cap. Running six tasks in parallel exhausted the 13 GB of the laptop.
 
-**Resuming:** an hourly in-session check restarts interrupted work. It disappears if the session is closed; then reopen the session in this folder and ask to continue.
 
 ## Checklist
 
@@ -20,9 +19,9 @@ If a report below is missing from disk, relaunch only that agent.
 - [ ] 6 Review rounds (minimum 3)
 - [ ] 7 Definition of done verified, final report
 
-## Subagent ownership
+## Ownership
 
-| Agent | Owns | Status |
+| Task | Owns | Status |
 |---|---|---|
 | Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | done |
 | Bathymetry and seabed | `docs/research/{bathymetry.md,prototypes/}`, `fixtures/{emodnet,gebco}/` | done |
@@ -69,6 +68,7 @@ If a report below is missing from disk, relaunch only that agent.
 - #14 Data review: merged
 - #15 Octopus closed inside the rías: merged
 - #16 Browser tests and the fixes of the security review: merged
+- #17 Reports of the visual and angler reviews, documents tidied: landing
 
 ## Review scores
 
@@ -76,7 +76,7 @@ If a report below is missing from disk, relaunch only that agent.
 |---|---|---|---|---|---|---|---|
 | 1 | 7 | 5 | 6 | 4 | | | 7 |
 
-**In the working tree, not merged yet (next: #17):** fixes of the visual and angler reviews, the land/boat selector asked for by the owner, and rebuilt spots (`data/v1/spots*.json`). A map builder is still working in `apps/web/src/map/**` (V3 to V9, minors 5 to 7, harbour and beach symbols).
+**In the working tree, not merged yet (next: #18):** fixes of the visual and angler reviews, the land/boat selector asked for by the owner, and rebuilt spots (`data/v1/spots*.json`). A map builder is still working in `apps/web/src/map/**` (V3 to V9, minors 5 to 7, harbour and beach symbols).
 **Next step:** when it ends, run typecheck, lint, unit and browser tests through `.git/lim`, land with `.git/marea-land.sh`, then launch QA, and accessibility with performance.
 
 Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m3 (which weather models to credit), m6 and m8; data m4, m5 and m7 are fixed in the working tree and go with the next pull request.

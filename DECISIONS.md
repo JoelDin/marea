@@ -4,9 +4,9 @@ One line each: decision, then reason. Newest last.
 
 - 2026-12-27 · Each phase is built on its own branch and merged through a pull request on GitHub (`JoelDin/marea`). Reason: the owner asked for this on 2026-12-27; it replaces the original "do not push" rule for this repository only. Publishing elsewhere, deploying and spending money are still off limits.
 - 2026-12-27 · The GitHub repository starts private. Reason: making it public is the owner's decision.
-- 2026-12-27 · The full spec and the agent rules file stay on the owner's machine, untracked. Reason: the owner's global rule about what is uploaded to GitHub.
-- 2026-12-27 · Only the orchestrator runs git commands; subagents just write the files they own. Reason: parallel agents would collide on the git index.
-- 2026-12-27 · Research agents write to separate files in `docs/research/`; the orchestrator merges the source findings into `docs/DATA_SOURCES.md`. Reason: two agents must never edit the same file.
+- 2026-12-27 · The full spec and the working notes stay on the owner's machine, untracked. Reason: the owner's global rule about what is uploaded to GitHub.
+- 2026-12-27 · Only the maintainer runs git commands. Reason: parallel work would collide on the git index.
+- 2026-12-27 · Research notes go to separate files in `docs/research/`; the maintainer merges the source findings into `docs/DATA_SOURCES.md`. Reason: two tasks must never edit the same file.
 - 2026-12-27 · The owner is the only author of commits and pull requests, using the GitHub noreply address. Reason: the owner's rule, and it keeps the email private.
 - 2026-12-27 · Closed-zone edges get a warning margin around the polygon, not a hard line. Reason: some polygons come out smaller than the official area, so a spot just outside may really be closed.
 - 2026-12-27 · Every regulation has a start and end date; past its end date the app shows "not confirmed" with the official link. Reason: several rules expire on 2026-12-31.
@@ -34,13 +34,13 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · A missing input that could rule a spot out blocks the recommendation. Reason: in tests, hiding an unsuitable seabed raised the index from 3 to 79.
 - 2026-12-27 · An official warning applies until its own end time, however old the download is. Reason: losing signal must not clear a warning.
 - 2026-12-27 · The app asks for a species on first use, with "any" as one option. Reason: in "any" mode most shore spots tie, so the ranking says little.
-- 2026-12-27 · Contracts are frozen after the architecture review; only the orchestrator changes them. Reason: parallel builders depend on them.
+- 2026-12-27 · Contracts are frozen after the architecture review; only the maintainer changes them. Reason: parallel builders depend on them.
 - 2026-12-27 · Caution limits: exposed shore 1.2 m and 9 kW/m, boat 0.9 m and 5 kW/m; missing safety data blocks a recommendation. Reason: hiding a thunderstorm code must never turn danger into allowed.
 - 2026-12-27 · A model cell across more than 1 km of land lowers confidence (x0.6). Reason: inner Vigo can receive the waves of the Pontevedra ría.
 - 2026-12-27 · Saving an area includes ground, the current forecast and 60 days of tides. Reason: tides stay useful offline long after the forecast expires.
 - 2026-12-27 · Days without a catch are log entries, and personal insights need at least 10 entries. Reason: insights from successes alone would mislead.
 - 2026-12-27 · Each builder's module lands through its own branch and pull request. Reason: reviewable units, and the owner's request.
-- 2026-12-27 · At most two agents at once, and heavy commands one at a time under a memory cap. Reason: parallel checks exhausted the laptop's memory and closed the owner's programs.
+- 2026-12-27 · at most two tasks at once, and heavy commands one at a time under a memory cap. Reason: parallel checks exhausted the laptop's memory and closed the owner's programs.
 - 2026-12-27 · Currents, sea temperature and sea level are requested from `meteofrance_currents` by name. Reason: without it Open-Meteo reports the cell of the waves, so the distance shown was wrong; 14,400 values at 10 points were identical.
 - 2026-12-27 · In danger the sheet titles later windows "Más adelante, aquí", and its actions come after the index. Reason: a good hour must not read as permission for now.
 - 2026-12-27 · Exposure is the open sea a place faces (22 km rays, full at 90 degrees), and the strict shore limits apply above 0.35, that is, everywhere except enclosed water. Reason: as a share of the whole circle, only 3 of 333 shore spots counted as exposed, and capes were allowed at 2.4 m.
@@ -59,3 +59,12 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · The centre of the map is that of the part the panels leave free. Reason: with the sheet open, the coast was hidden under it and only open sea was seen.
 - 2026-12-27 · Outside Galicia: at most 12 forecast tiles per view, half of each daily ceiling and half of each minute. One address may cause 400 upstream calls a day. Reason: one far-out view could spend everybody's allowance.
 - 2026-12-27 · The log accepts dates from 1950, in the form and in the import. Reason: an older one was saved, and then the whole backup was refused.
+- 2026-12-27 · A shore spot needs land that is reached on foot, measured on the coastline itself: the mainland, or an island with a town. Reason: the 115 m grid closed narrow channels, and the first proposal off Xove was an islet 390 m from the shore.
+- 2026-12-27 · In sheltered water (exposure up to 0.1) an open-sea wave over the limit means "unknown", not "danger". It still blocks the recommendation, as do wind, thunder and official warnings. Reason: nobody measures the wave behind a breakwater, and the same "no" for a cape and a quay teaches people to ignore it.
+- 2026-12-27 · Harbours are listed even when sheltered, with the note on port rules. Quays known as commercial are left out by name; no port plan was checked one by one.
+- 2026-12-27 · Night on exposed shore is always at least "caution". Exposed shore also carries fixed advice (never alone, life jacket, way out, 112).
+- 2026-12-27 · Season weighs at least 0.16 for every species, and 0.24 for wrasse and gilthead bream. Reason: wrasse led in late December. The weights are our judgement, not measured.
+- 2026-12-27 · A day is "without a better hour" only if at least 90 % of its allowed hours are usable. Reason: conger, good all night and poor at noon, was called flat.
+- 2026-12-27 · Beside a danger, the official warning is one more line of the plate with its end, not a second band. The catch log opens in the side panel on a desktop, like the settings.
+- 2026-12-27 · At the owner's request, "Desde tierra / En barco" is a selector in sight on the map, and the button beside it names only the species. With very large text, or when the panels leave almost no map, it stays in the species panel. From land the map marks harbours, beaches and rocks; by boat, harbours are only a reference, because nobody checked where one can launch.
+- 2026-12-27 · The repository is public, at the owner's request. It has no licence yet, so others may read it but not reuse it: choosing one is the owner's decision.
