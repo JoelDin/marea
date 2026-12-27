@@ -1,6 +1,7 @@
 import { type ReactNode, useId, useLayoutEffect, useRef } from 'react';
 import { useI18n } from '../i18n/index.ts';
 import { Button, IconButton } from './buttons.tsx';
+import { ToastHost } from './toast.tsx';
 
 /**
  * Modal panel: from the bottom on phones, centred above. The browser keeps the focus inside and gives it back;
@@ -68,6 +69,7 @@ export function Dialog({
           <IconButton icon="close" look="bare" label={t('ui.close')} onClick={onClose} />
         </header>
         <div className="ui-dialog-body">{children}</div>
+        <ToastHost />
         {footer && <footer className="ui-dialog-foot">{footer}</footer>}
       </div>
     </dialog>

@@ -28,6 +28,8 @@ describe('the hour in the form', () => {
     expect(check(base, NOW)).toEqual({});
     expect(check({ ...base, when: '' }, NOW)).toEqual({ when: 'log.form.error.whenEmpty' });
     expect(check({ ...base, when: '2026-12-27T12:30' }, NOW)).toEqual({ when: 'log.form.error.whenFuture' });
+    // What the import would refuse, the form must not accept.
+    expect(check({ ...base, when: '1926-12-27T10:00' }, NOW)).toEqual({ when: 'log.form.error.whenTooOld' });
     expect(fromField('0000-13-45T99:99')).toBeNull();
   });
   it('starts now when the sheet was showing an hour to come, without its conditions', () => {

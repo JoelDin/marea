@@ -2,7 +2,7 @@
 import {
   type AppError, type ForecastTileId, type Freshness, type LatLon, type PointAnswer, type Ranking, type Result, type ScoreGrid, type ScoreQuery, type UtcMs, type WorkerRequest, type WorkerResponse,
   FRESHNESS_LEVELS, HORIZON_HOURS, addHours, appError, distanceKm, err, floorHour, forecastTileAt, frameTransfers,
-  groundCellAt, groundLevelFor, nodeAt, ok, scoreGridBounds, scoreGridFor, utcMs,
+  groundCellAt, groundLevelFor, nodeAt, ok, scoreGridBounds, scoreGridFor, utcMs, type SpotWithGround,
 } from '@marea/shared'; // prettier-ignore
 import { type DataClient, type Loaded, type PointForecast, type ScoreClient } from '../contracts.ts';
 import {
@@ -111,6 +111,7 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
     let askedAt = performance.now();
     const clock = () => query.now + Math.round(performance.now() - askedAt);
     let stopped = false;
+    let spots: readonly SpotWithGround[] = [];
     let settled = false;
     /** Whether the frames now being computed had everything. */
     let complete = false;
@@ -137,7 +138,7 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       lastPost = performance.now();
       ends = Infinity;
       epoch++;
-      gridSide.post({ type: 'grid', epoch, query, grid, hours: wanted() });
+      gridSide.post({ type: 'grid', epoch, query, grid, spots, hours: wanted() });
     };
     /** Something arrived: draw at once when all is here, else now and then with what there is. */
     const arrived = () => {
@@ -177,7 +178,16 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       // Tiles that are already here give a first picture at once.
       if (main.some((n) => store.get(n)?.payload)) arrived();
       const extras = Promise.all(needs.filter(isExtra).map(watch));
-      void Promise.all([...main.map(watch), Promise.race([extras, wait(EXTRAS_WAIT_MS)])]).then(() => {
+      const known = data.spots().then((r) => {
+        const { north, south, east, west } = scoreGridBounds(grid);
+        const inside = ({ spot: s }: SpotWithGround) =>
+          s.mode === query.mode && s.lat <= north && s.lat >= south && s.lon <= east && s.lon >= west;
+        if (r.ok) spots = r.value.filter(inside);
+      });
+      void Promise.all([
+        ...main.map(watch),
+        Promise.race([Promise.all([extras, known]), wait(EXTRAS_WAIT_MS)]),
+      ]).then(() => {
         if (stopped) return;
         settled = true;
         const error = failureOf(needs, store);
@@ -218,7 +228,7 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       job = null;
       // An empty job stops the one that is running.
       epoch++;
-      if (lastPost > -Infinity) gridSide.post({ type: 'grid', epoch, query, grid, hours: [] });
+      if (lastPost > -Infinity) gridSide.post({ type: 'grid', epoch, query, grid, spots: [], hours: [] });
     };
   };
 

@@ -48,7 +48,9 @@ export class RevalidatingCache {
   async get(request: CachedRequest): Promise<Cached> {
     const { kind, key, soft, hard, keep = 7 * DAY } = request;
     const old = await this.peek(kind, key, request.schema);
-    const age = old ? this.#now() - old.fetchedAt : Infinity;
+    const since = old ? this.#now() - old.fetchedAt : Infinity;
+    // Dated in the future: the clock was corrected backwards, and its real age is not known.
+    const age = since < -5 * MINUTE ? soft + 1 : since;
     if (old && age <= soft) return { ...old, outcome: 'hit' };
     if (old && age <= hard) {
       if (!this.#resting(request)) this.#load(request, old, 'background').catch(() => undefined);
@@ -97,7 +99,8 @@ export class RevalidatingCache {
         return entry;
       } catch (e) {
         const error = toServiceError(e);
-        this.#log(`${id}: ${error.code}: ${error.message}`);
+        // What somebody typed in the search does not belong in a log.
+        this.#log(`${request.kind === 'geocode' ? 'geocode' : id}: ${error.code}: ${error.message}`);
         this.#rest(id, error);
         throw error;
       } finally {

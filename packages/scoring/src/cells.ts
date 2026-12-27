@@ -10,6 +10,9 @@ import {
   type SpeciesId,
   type VetoReason,
   VETO_REASONS,
+  mercatorX,
+  mercatorY,
+  type SpotWithGround,
   inverseMercatorY,
 } from '@marea/shared';
 import { couldLimit } from './combine.ts';
@@ -184,9 +187,15 @@ const SINGLE_SAMPLE_K = 18;
 /**
  * One real ground cell stands for each square of the map. In order: a closed zone, its margin, water within
  * casting range (shore mode), the centre, or else the sample of middle depth. An average of unlike cells would
- * describe a place that does not exist, and could hide a closed zone.
+ * describe a place that does not exist, and could hide a closed zone. The cell of a known spot is that spot.
  */
-export function gridCells(sea: Sea, mode: FishingMode, grid: ScoreGrid, level: 0 | 1): Cells {
+export function gridCells(
+  sea: Sea,
+  mode: FishingMode,
+  grid: ScoreGrid,
+  level: 0 | 1,
+  spots: readonly SpotWithGround[] = [],
+): Cells {
   const reader = new GroundReader(sea.data, level);
   const reachM = scoringConfig().shoreReachM;
   const n = 2 ** grid.k;
@@ -200,7 +209,23 @@ export function gridCells(sea: Sea, mode: FishingMode, grid: ScoreGrid, level: 0
   // Centre first, then the four inner points.
   const samples: readonly (readonly [number, number])[] =
     offsets.length === 1 ? [[0, 0]] : [[0, 0], [1, 1], [1, 2], [2, 1], [2, 2]]; // prettier-ignore
+  const known = new Map<number, SpotWithGround>();
+  for (const s of spots) {
+    const col = Math.floor(mercatorX(s.spot.lon) * n) - grid.x0;
+    const row = Math.floor(mercatorY(s.spot.lat) * n) - grid.y0;
+    if (col < 0 || row < 0 || col >= grid.cols || row >= grid.rows) continue;
+    const i = row * grid.cols + col;
+    if (!known.has(i)) known.set(i, s);
+  }
   const at = (i: number) => {
+    const sampled = sample(i);
+    const own = known.get(i);
+    // Never over a closed zone in the same cell.
+    if (!own || (sampled && sampled.ground.zone !== 'none')) return sampled;
+    const point = { lat: own.spot.lat, lon: own.spot.lon };
+    return { ...point, ground: withZone(own.ground, point, mode) };
+  };
+  const sample = (i: number) => {
     const row = Math.floor(i / grid.cols);
     const col = i - row * grid.cols;
     const water: { lat: number; lon: number; ground: GroundInput; centre: boolean }[] = [];

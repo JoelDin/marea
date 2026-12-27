@@ -140,7 +140,11 @@ function useAsked<T>(
   const now = useApp((s) => s.now);
   const online = useApp((s) => s.online);
   const question = `${period} ${useApp(questionOf)}`;
-  const moment = `${floorHour(now)} ${online} ${attempt}`;
+  const mine = kept?.question === question && kept.result.ok ? kept.result.value.value : null;
+  // An answer that has run out is asked again. If the new one is over from the start, the forecast has expired,
+  // and the engine that gave it already knew: it recommends nothing and may be shown.
+  const over = mine !== null && !isCurrent(validUntil(mine), now);
+  const moment = `${floorHour(now)} ${online} ${attempt} ${over}`;
   const retry = useCallback(() => {
     retryNow();
     setAttempt((n) => n + 1);
@@ -172,7 +176,7 @@ function useAsked<T>(
     if (!result.ok) return refreshing ? { status: 'loading' } : { status: 'error', error: result.error };
     const { value, freshness: f } = result.value;
     // A verdict that has ended is never shown as allowed: the new one is on its way.
-    if (!isCurrent(validUntil(value), now)) return { status: 'loading' };
+    if (over && refreshing) return { status: 'loading' };
     const freshness = { ...f, ageMs: Math.max(f.ageMs, now - f.fetchedAt) };
     return { status: 'ready', value, freshness, refreshing };
   };

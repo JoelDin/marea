@@ -11,6 +11,7 @@ import {
   civilToUtc,
   floorHour,
   toCivil,
+  EARLIEST_CATCH,
 } from '@marea/shared';
 
 export interface FormPhoto {
@@ -122,6 +123,7 @@ export function check(v: FormValues, now: UtcMs, before?: UtcMs): FormErrors {
   const errors: FormErrors = {};
   const t = fromField(v.when, before);
   if (t === null) errors.when = v.when === '' ? 'log.form.error.whenEmpty' : 'log.form.error.whenInvalid';
+  else if (t < EARLIEST_CATCH) errors.when = 'log.form.error.whenTooOld';
   else if (t > now + 60_000) errors.when = 'log.form.error.whenFuture';
   if (v.outcome === 'catch') {
     if (!inRange(toNumber(v.length), 1, 400)) errors.length = 'log.form.error.length';

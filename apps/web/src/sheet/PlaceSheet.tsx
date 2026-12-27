@@ -9,6 +9,7 @@ import { ErrorNote, Icon, Loading, ScoreBadge, SheetHead, Skeleton, announce } f
 import { Actions, StarButton } from './Actions.tsx';
 import { Factors, Readings, Records, RulesPart, Sky, Sources, Tide, Windows, useHour } from './Parts.tsx';
 import { IndexBlock, Notices } from './Top.tsx';
+import { useOpenPlace } from '../score/openPlace.ts';
 import { type Verdict, hourAt, namedNear, onlyVetoed, shownResult, spotAt, verdictOf } from './model.ts';
 import { usePlace, useRecords, useSpots, useTideAlone } from './usePlace.ts';
 import './sheet.css';
@@ -74,6 +75,13 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
   const near = spots && !spot ? namedNear(spots, place, 1, 25)[0] : undefined;
   const title = name ?? (spot ? spotName(spot.spot, i18n) : t('app.place.unnamed'));
   const ruleSpecies = species !== 'any' ? species : (hour?.verdicts[0]?.result.species ?? null);
+
+  // Only what the sheet itself shows as today's.
+  const told = current ? forecast : null;
+  useEffect(() => {
+    useOpenPlace.setState({ point, forecast: told });
+    return () => useOpenPlace.setState({ point: null, forecast: null });
+  }, [point, told]);
 
   // Said once when the chosen hour turns dangerous: the eye sees it, the ear would not.
   const before = useRef(danger);

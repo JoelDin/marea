@@ -533,7 +533,7 @@ label.ui-row:active {
 .ui-dialog-foot > .ui-button {
   flex: 1 1 auto;
 }
-.ui-dialog-body:has(+ .ui-dialog-foot) {
+.ui-dialog-body:has(~ .ui-dialog-foot) {
   padding-bottom: var(--s-4);
 }
 .ui-dialog[data-size='full'] {

@@ -58,7 +58,11 @@ export interface RequestOptions {
   readonly sleep: (ms: number) => Promise<void>;
 }
 
-/** One GET with a time limit, retries with growing waits, and every failure as a typed error. Never throws. */
+/**
+ * Without signal it still asks once: the service worker keeps the ground, the spots and the names, and answers.
+ *
+ * One GET with a time limit, retries with growing waits, and every failure as a typed error. Never throws.
+ */
 export async function request(
   o: RequestOptions,
   url: string,
@@ -67,7 +71,6 @@ export async function request(
 ): Promise<Result<Answer>> {
   for (let attempt = 0; ; attempt++) {
     if (signal.aborted) return ABORTED;
-    if (!o.online()) return err(appError('offline'));
     const r = await once(o, url, signal, timeoutMs);
     if (r.ok || !WORTH_RETRYING.includes(r.error.code) || r.gaveUp) return r.ok ? r : err(r.error);
     const planned = RETRY_AFTER_MS[attempt];

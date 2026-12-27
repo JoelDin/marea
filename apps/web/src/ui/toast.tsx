@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 export interface Toast {
   readonly message: string;
@@ -27,9 +27,24 @@ const subscribe = (l: () => void) => {
   return () => listeners.delete(l);
 };
 
-/** Mounted once by the shell. */
+/** Places that can show it, the last one on top. */
+let hosts: readonly symbol[] = [];
+const setHosts = (next: readonly symbol[]): void => {
+  hosts = next;
+  for (const l of listeners) l();
+};
+/**
+ * One in the shell and one in each dialog: behind an open dialog nothing can be pressed, so the message shows in
+ * the one on top.
+ */
 export function ToastHost() {
-  const toast = useSyncExternalStore(subscribe, () => shown);
+  const [me] = useState(() => Symbol('toasts'));
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    setHosts([...hosts, me]);
+    return () => setHosts(hosts.filter((h) => h !== me));
+  }, [me]);
+  const toast = useSyncExternalStore(subscribe, () => (hosts.at(-1) === me ? shown : null));
   useEffect(() => {
     if (!toast) return;
     const wait = toast.action ? 8000 : 5000;
@@ -40,7 +55,7 @@ export function ToastHost() {
       clearTimeout(timer);
       timer = setTimeout(hideToast, wait);
     };
-    const el = document.querySelector('.ui-toasts');
+    const el = box.current;
     el?.addEventListener('pointerenter', hold);
     el?.addEventListener('focusin', hold);
     el?.addEventListener('pointerleave', release);
@@ -54,7 +69,7 @@ export function ToastHost() {
     };
   }, [toast]);
   return (
-    <div className="ui-toasts" role="status">
+    <div className="ui-toasts" role="status" ref={box}>
       {toast && (
         <div className="ui-toast" key={toast.id}>
           <span>{toast.message}</span>

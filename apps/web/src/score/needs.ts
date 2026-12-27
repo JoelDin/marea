@@ -2,7 +2,7 @@
 import { nearestTidePort } from '@marea/tides';
 import {
   type Bounds, type ForecastTileId, type GroundLevel, type GroundTileId, type LatLon, type ModelNode,
-  FORECAST_TILE_NODES, NODES_PER_DEGREE, distanceKm, forecastTileBounds, forecastTileOfNode, forecastTilesFor,
+  FORECAST_TILE_NODES, GALICIA_BOUNDS, NODES_PER_DEGREE, distanceKm, forecastTileBounds, forecastTileOfNode, forecastTilesFor,
   groundTileBounds, groundTilesFor, isForecastTileId, isGroundTileId, nodeCentre, surroundingNodes,
 } from '@marea/shared'; // prettier-ignore
 
@@ -16,6 +16,8 @@ export const needKey = (n: Pick<Need, 'kind' | 'id'>): string => `${n.kind} ${n.
 
 /** A far view would ask for hundreds of tiles, each one a request to a free service. The centre comes first. */
 export const MAX_FORECAST_TILES = 48;
+/** Of those, the ones outside Galicia: they share a small daily allowance among all visitors. */
+export const MAX_TILES_ELSEWHERE = 12;
 export const MAX_GROUND_TILES = 40;
 /** A tap on land looks for water this far. The worker uses the same distance. */
 const TAP_REACH_KM = 5;
@@ -80,9 +82,25 @@ const weather = (ids: readonly ForecastTileId[]): Need[] =>
 const ground = (ids: readonly GroundTileId[]): Need[] =>
   ids.flatMap((id): Need[] => [{ kind: 'seafloor', id }, { kind: 'coast', id }]); // prettier-ignore
 
+const inGalicia = (id: ForecastTileId): boolean => {
+  const b = forecastTileBounds(id)!;
+  const g = GALICIA_BOUNDS;
+  return b.north > g.south && b.south < g.north && b.east > g.west && b.west < g.east;
+};
 export function needsOfView(view: Bounds, level: GroundLevel): Need[] {
   const centre = middle(view);
-  const tiles = nearestTiles(forecastTilesFor(view).filter(isForecastTileId), centre, forecastTileBounds, MAX_FORECAST_TILES); // prettier-ignore
+  const all = forecastTilesFor(view).filter(isForecastTileId);
+  const near = (ids: ForecastTileId[], max: number) => nearestTiles(ids, centre, forecastTileBounds, max);
+  const tiles = [
+    ...near(
+      all.filter((id) => inGalicia(id)),
+      MAX_FORECAST_TILES,
+    ),
+    ...near(
+      all.filter((id) => !inGalicia(id)),
+      MAX_TILES_ELSEWHERE,
+    ),
+  ];
   const cells = nearestTiles(groundTilesFor(view, level).filter(isGroundTileId), centre, groundTileBounds, MAX_GROUND_TILES); // prettier-ignore
   return [...weather(tiles), ...ground(cells), ...tideNeeds(nodesOfTiles(tiles, view)), WARNINGS];
 }

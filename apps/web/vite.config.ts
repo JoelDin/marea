@@ -5,7 +5,7 @@ import { serviceWorker } from './vite-plugins/service-worker.ts';
 export default defineConfig({
   plugins: [react(), serviceWorker({ entry: 'src/sw/sw.ts' })],
   worker: { format: 'es' },
-  build: { target: 'es2023', sourcemap: true },
+  build: { target: 'es2023', sourcemap: 'hidden' },
   server: {
     port: 5173,
     strictPort: true,

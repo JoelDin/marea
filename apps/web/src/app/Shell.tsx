@@ -296,7 +296,7 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
           <Part>
             <Controls />
           </Part>
-          <ToastHost />
+          {!hidden && <ToastHost />}
         </div>
         <div className="app-sheet">
           <PanelSheet onHeight={onHeight} />
@@ -318,6 +318,11 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
             {view === 'about' && <AboutView />}
           </Part>
         </View>
+      )}
+      {hidden && (
+        <div className="app-view-toasts">
+          <ToastHost />
+        </div>
       )}
       <OpenDialog />
       {ready && (

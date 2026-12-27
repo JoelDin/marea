@@ -127,7 +127,7 @@ export class SatelliteService {
 
   async #build(id: ForecastTileId, old: SatelliteTile | null): Promise<Saved> {
     const { upstream, now, log, origin } = this.#o;
-    const { nodes } = await this.#o.nodes.of(id);
+    const { nodes, elsewhere } = await this.#o.nodes.of(id);
     const b = forecastTileBounds(id)!;
     const box = {
       south: b.south - PAD_DEGREES,
@@ -140,9 +140,9 @@ export class SatelliteService {
       nodes.length === 0
         ? []
         : await Promise.allSettled([
-            fetchChlorophyllWeek(upstream, box, t),
-            fetchChlorophyllDays(upstream, box, t),
-            fetchSeaSurface(upstream, box, t),
+            fetchChlorophyllWeek(upstream, box, t, elsewhere),
+            fetchChlorophyllDays(upstream, box, t, elsewhere),
+            fetchSeaSurface(upstream, box, t, elsewhere),
           ]);
     const failed = settled.flatMap((r) => (r.status === 'rejected' ? [r] : []));
     for (const f of failed) log(`satellite ${id}: ${String(f.reason)}`);

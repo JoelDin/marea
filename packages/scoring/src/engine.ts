@@ -100,7 +100,7 @@ export function createEngine(
     let cells: Cells | null = null;
     for (const t of hours) {
       const now = seaAt(query.now);
-      if (!cells || cells.sea !== now) cells = gridCells(now, query.mode, grid, groundLevelFor(grid.k));
+      if (!cells || cells.sea !== now) cells = gridCells(now, query.mode, grid, groundLevelFor(grid.k), request.spots);
       const n = cells.count;
       const frame: ScoreFrame = {
         epoch: request.epoch,

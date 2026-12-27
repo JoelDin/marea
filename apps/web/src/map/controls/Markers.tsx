@@ -6,7 +6,8 @@ import { useServices } from '../../app/services.ts';
 import { spotName } from '../../app/spotName.ts';
 import { useApp } from '../../app/store.ts';
 import { useI18n } from '../../i18n/index.ts';
-import { Icon, useLayout } from '../../ui/index.tsx';
+import { openReading, useOpenPlace } from '../../score/openPlace.ts';
+import { Icon, shownScore, useLayout } from '../../ui/index.tsx';
 import { type MapEngine } from '../engine/engine.ts';
 import { useMap } from '../engine/state.ts';
 import { useHand } from '../dock/hand.ts';
@@ -182,6 +183,7 @@ export function Markers({
   }, [engine, places]);
 
   const covered = useCovered(engine, bottomInset);
+  const open = useOpenPlace();
   const placed = useMemo((): readonly Placed[] => {
     // New frames and a new view say when to look again.
     void frames;
@@ -192,6 +194,10 @@ export function Markers({
       centre,
       ranking: isNow ? ranking : null,
       chosen: panelPoint,
+      exact:
+        open.forecast && panelPoint && open.point && samePlace(open.point, panelPoint)
+          ? openReading(open.forecast, time)
+          : null,
       lowConfidence: scoringConfig().confidence.bands.medium,
     });
     const { clientWidth: w, clientHeight: h } = engine.map.getContainer();
@@ -201,7 +207,21 @@ export function Markers({
       { x0: 0, y0: 0, x1: w, y1: h - bottomInset },
       { max: phone ? 7 : 12, names: zoom >= 11, covered },
     );
-  }, [engine, places, time, frames, zoom, centre, isNow, ranking, panelPoint, bottomInset, phone, covered]);
+  }, [
+    engine,
+    places,
+    time,
+    frames,
+    zoom,
+    centre,
+    isNow,
+    ranking,
+    panelPoint,
+    bottomInset,
+    phone,
+    covered,
+    open,
+  ]);
   useEffect(() => {
     // The names of the map are placed again in its worker: once the marks are still, not while the hand moves.
     const settled = setTimeout(() => {
@@ -272,24 +292,19 @@ export function Markers({
           data-low={mark.low || undefined}
           data-chosen={mark.chosen || undefined}
           aria-current={mark.chosen || undefined}
-          aria-label={nameOf(mark, i18n)}
           onClick={() => useApp.getState().openPanel({ kind: 'place', point: mark.point, name: mark.name })}
         >
+          <span className="ui-hidden">{nameOf(mark, i18n)}</span>
           {mark.safety === 'danger' ? (
             <Icon name="danger" size={32} />
           ) : (
-            <i>{mark.safety === 'unknown' ? '?' : mark.rank}</i>
+            <i aria-hidden="true">{mark.safety === 'unknown' ? '?' : mark.rank}</i>
           )}
           {mark.favourite && <Icon name="favouriteOn" size={14} />}
           {mark.safety === 'caution' && <Icon name="warning" size={14} />}
           {label && (
-            <span className="map-mark-label" data-side={label}>
-              {mark.score !== null && (
-                <b>
-                  {mark.low ? '≈' : ''}
-                  {mark.score}
-                </b>
-              )}
+            <span className="map-mark-label" data-side={label} aria-hidden="true">
+              {mark.score !== null && <b>{shownScore(mark.score, mark.low ? 'low' : 'high')}</b>}
               {(zoom >= 11 || mark.chosen) && <span>{mark.name}</span>}
             </span>
           )}
@@ -304,7 +319,7 @@ function nameOf(m: Mark, { t }: Pick<ReturnType<typeof useI18n>, 't'>): string {
   if (m.safety === 'unknown' || m.score === null) return t('map.mark.unknown', { name: m.name });
   const params = {
     name: m.name,
-    index: m.score,
+    index: shownScore(m.score, m.low ? 'low' : 'high').replace('≈', ''),
     rank: m.rank ?? 0,
     confidence: t(m.low ? 'map.confidence.low' : 'map.confidence.enough'),
   };

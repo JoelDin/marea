@@ -16,7 +16,7 @@ import {
 import { type Backend } from '../backend.ts';
 import { ServiceError, toServiceError, withDeadline } from '../upstream/errors.ts';
 import { type RateClass, type RateLimiter, clientAddress } from './rateLimit.ts';
-import { dataHeaders, send, sendError, sendJson } from './respond.ts';
+import { dataHeaders, send, sendError, sendJson, SECURITY_HEADERS } from './respond.ts';
 import { StaticFiles } from './static.ts';
 
 export interface AppOptions {
@@ -106,7 +106,7 @@ export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResp
       const start = /^\d{4}-\d{2}-\d{2}$/.test(from) ? Date.parse(`${from}T00:00:00Z`) : NaN;
       // Date.parse turns 2026-02-30 into March.
       if (!Number.isFinite(start) || new Date(start).toISOString().slice(0, 10) !== from) throw bad('day');
-      if (Math.abs(start - backend.now()) > 400 * DAY) throw bad('day too far');
+      if (Math.abs(start - backend.now()) > 62 * DAY) throw bad('day too far');
       const n = numberIn(days, /^\d{1,2}$/, 1, 31);
       const { series, outcome } = await withDeadline(
         backend.tides.port(port, utcMs(start), n, fresh),
@@ -183,7 +183,11 @@ export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResp
       if (tile.kind === 'nothing') {
         // Known to be empty. Not a 404: browsers write those to the console, and nothing is wrong here.
         res
-          .writeHead(204, { ...dataHeaders(0, label('hit')), 'cache-control': 'public, max-age=3600' })
+          .writeHead(204, {
+            ...SECURITY_HEADERS,
+            ...dataHeaders(0, label('hit')),
+            'cache-control': 'public, max-age=3600',
+          })
           .end();
         return;
       }

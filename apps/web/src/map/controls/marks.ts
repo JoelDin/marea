@@ -49,12 +49,16 @@ export interface Choice {
   readonly ranking: readonly RankedSpot[] | null;
   readonly chosen: LatLon | null;
   readonly lowConfidence: number;
+  /** What the open sheet says of the chosen spot. */
+  readonly exact?: SpotReading | null;
 }
 /** Marks in order of importance: the chosen one, then by rank, then dangerous places. */
 export function chooseMarks(c: Choice): Mark[] {
   const read = c.spots.flatMap((s) => {
-    const r = readingAt(c.index, s.id, c.time);
     const chosen = c.chosen !== null && samePlace(c.chosen, s.point);
+    const cell = readingAt(c.index, s.id, c.time);
+    const r =
+      chosen && c.exact ? { ...c.exact, safety: worstSafety([c.exact.safety, cell?.safety ?? 'ok']) } : cell;
     return r || chosen ? [{ s, r, chosen }] : [];
   });
   const listed = new Map(c.ranking?.map((r) => [r.spot.id, r]));

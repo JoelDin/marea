@@ -42,8 +42,6 @@ Todos están en `.env.example` y pueden quedarse vacíos.
 | `OPEN_METEO_DAILY_BUDGET` | Máximo de llamadas diarias a Open-Meteo | `5000` |
 | `TRUSTED_PROXIES` | Número de proxies de confianza delante del servidor | `0` |
 
-`METEOSIX_API_KEY` está reservada para más adelante y ahora no hace nada.
-
 ## Desarrollo
 
 | Orden | Qué hace |
@@ -71,6 +69,8 @@ Todos están en `.env.example` y pueden quedarse vacíos.
 ## Privacidad
 
 No hay cuentas, anuncios ni seguimiento. Las capturas, las fotos y su posición exacta se quedan en el dispositivo. Para guardar las condiciones de una captura, la app pide la previsión de la zona, no del punto exacto. Fuera de Galicia, la petición de marea usa la celda del modelo más cercana.
+
+El mapa de fondo se pide a OpenFreeMap, y la foto aérea al Instituto Geográfico Nacional. Al mirar una zona, esos servicios reciben tu dirección IP y saben qué zona ves, también si centras el mapa en tu posición.
 
 ## Datos
 

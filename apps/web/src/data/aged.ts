@@ -79,10 +79,13 @@ export class AgedLoader {
       return r;
     }
     const waited = this.#o.sleep(COPY_AFTER_MS).then(() => null);
-    const stopped = new Promise<null>((done) =>
-      signal?.addEventListener('abort', () => done(null), { once: true }),
-    );
+    let stop = (): void => undefined;
+    const stopped = new Promise<null>((done) => {
+      stop = () => done(null);
+      signal?.addEventListener('abort', stop, { once: true });
+    });
     const r = await Promise.race([network, waited, stopped]);
+    signal?.removeEventListener('abort', stop);
     if (signal?.aborted) return ABORTED;
     return r?.ok ? r : ok(shown()!);
   }

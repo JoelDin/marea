@@ -34,7 +34,11 @@ export type ConditionsSnapshot = z.infer<typeof zConditionsSnapshot>;
 
 export const PHOTO_TYPES = ['image/jpeg', 'image/webp', 'image/png'] as const;
 export const MAX_PHOTO_BYTES = 1_500_000;
-export const MAX_IMPORT_BYTES = 200_000_000;
+/** Larger logs are exported in several files. More than this at once is too much memory for a phone. */
+export const MAX_IMPORT_BYTES = 50_000_000;
+/** Dates that a log may hold: what the form accepts, a backup must be able to bring back. */
+export const EARLIEST_CATCH = Date.UTC(1950, 0, 1);
+export const LATEST_CATCH = Date.UTC(2100, 0, 1);
 
 /** Insights need at least this many entries; below it the screen says how many are missing. */
 export const MIN_ENTRIES_FOR_INSIGHTS = 10;

@@ -457,7 +457,7 @@ describe('the built app', () => {
       expect(csp).not.toMatch(/unsafe-eval|script-src[^;]*unsafe/);
       expect(headers.get('x-content-type-options')).toBe('nosniff');
       expect(headers.get('referrer-policy')).toBe('no-referrer');
-      expect(headers.get('permissions-policy')).toBe('geolocation=(self), camera=(self)');
+      expect(headers.get('permissions-policy')).toBe('geolocation=(self), camera=(), microphone=()');
     }
   });
   it('gives the app for its own addresses, and 404 for missing files', async () => {
