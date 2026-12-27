@@ -40,3 +40,4 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Saving an area includes ground, the current forecast and 60 days of tides. Reason: tides stay useful offline long after the forecast expires.
 - 2026-12-27 · Days without a catch are log entries, and personal insights need at least 10 entries. Reason: insights from successes alone would mislead.
 - 2026-12-27 · Each builder's module lands through its own branch and pull request. Reason: reviewable units, and the owner's request.
+- 2026-12-27 · At most two agents at once, and heavy commands one at a time under a memory cap. Reason: parallel checks exhausted the laptop's memory and closed the owner's programs.

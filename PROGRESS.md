@@ -5,6 +5,8 @@
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
+**Memory:** at most two agents at once and one heavy command at a time, with a memory cap. Running six agents in parallel exhausted the 13 GB of the laptop.
+
 **Resuming:** an hourly in-session check restarts interrupted work. It disappears if the session is closed; then reopen the session in this folder and ask to continue.
 
 ## Checklist
@@ -36,11 +38,11 @@ If a report below is missing from disk, relaunch only that agent.
 | B1 Data and cache | same | server and tides merged in #5; `apps/web/src/data` lands with B7 |
 | B2 Bathymetry | same | done, merged in #4 |
 | B3 Scoring | same | done, merged in #6 and #7 |
-| B4 Map | same | resumed 15:44 after a session restart |
-| B5 Detail sheet | same | wave 2, resumed 15:44; only the stub existed |
+| B4 Map | same | resumed 16:12 after a memory crash; nearly done |
+| B5 Detail sheet | same | paused, about 3,000 lines written; resume when B4 or B8 ends |
 | B6 Catch log and offline | same | done, merged in #7 |
 | B7 Shell and translations | same | done, merged in #7 with the data client, B6 and the map worker |
-| B8 First answer and ranking | same | wave 2, resumed 15:44; only the stub existed |
+| B8 First answer and ranking | same | resumed 16:12; about 2,900 lines written |
 
 ## Pull requests
 
