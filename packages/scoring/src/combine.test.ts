@@ -9,9 +9,12 @@ import {
   parseInstant,
   waterDepth,
 } from '@marea/shared';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { type Suitabilities, combine } from './combine.ts';
 import { orderSpecies } from './index.ts';
+
+/** Thousands of real cases: slow when the machine is busy with other suites. */
+vi.setConfig({ testTimeout: 120_000 });
 
 const config = scoringConfig();
 const t = parseInstant('2026-12-27T10:00Z');

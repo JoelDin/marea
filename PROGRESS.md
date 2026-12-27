@@ -33,7 +33,7 @@ If a report below is missing from disk, relaunch only that agent.
 | Designer B, bridge instrument | `design/prototypes/b/` | done |
 | Designer C, Atlantic light | `design/prototypes/c/` | done |
 | Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | done |
-| B1 Data and cache | same | done, landing |
+| B1 Data and cache | same | server and tides merged in #5; `apps/web/src/data` lands with B7 |
 | B2 Bathymetry | same | done, merged in #4 |
 | B3 Scoring | same | done, landing |
 | B4 Map | same | resumed 15:44 after a session restart |
@@ -48,6 +48,8 @@ If a report below is missing from disk, relaunch only that agent.
 - #2 Design system and prototypes: merged
 - #3 Architecture and contracts: merged
 - #4 Seafloor, spots and place names: merged
+- #5 Server and tides: merged
+- #6 Conditions index, safety and ranking: landing
 
 ## Review scores
 

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "species": [
     {
       "id": "lubina",
@@ -77,13 +77,13 @@
       "light": {
         "value": {
           "dawn": 1,
-          "day": 0.6,
+          "day": 0.5,
           "dusk": 1,
-          "night": 0.8
+          "night": 0.7
         },
         "grade": "J",
         "sources": ["pita11", "bsf-day"],
-        "note": "Detected by day and night in A Coruña (pita11). The dusk peak is angling knowledge."
+        "note": "Detected by day and night in A Coruña (pita11). The dusk peak is angling knowledge. Version 2 deepens the differences by expert judgement: the direction is from the sources, the size is not."
       },
       "tide": {
         "value": {
@@ -119,22 +119,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.08,
-          "tide": 0.12,
-          "current": 0.08,
-          "depth": 0.1,
+          "temperature": 0.04,
+          "tide": 0.16,
+          "current": 0.04,
+          "depth": 0.06,
           "structure": 0.12,
           "seabed": 0.06,
-          "swell": 0.14,
+          "swell": 0.19,
           "wind": 0.06,
-          "light": 0.12,
+          "light": 0.18,
           "pressureMoon": 0.02,
           "chlorophyllFronts": 0.03,
-          "season": 0.07
+          "season": 0.04
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "medium"
     },
@@ -256,22 +256,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.16,
-          "tide": 0.11,
-          "current": 0.06,
-          "depth": 0.1,
+          "temperature": 0.09,
+          "tide": 0.15,
+          "current": 0.03,
+          "depth": 0.06,
           "structure": 0.05,
           "seabed": 0.13,
-          "swell": 0.08,
+          "swell": 0.12,
           "wind": 0.04,
-          "light": 0.08,
+          "light": 0.14,
           "pressureMoon": 0.02,
           "chlorophyllFronts": 0.03,
           "season": 0.14
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "medium"
     },
@@ -351,13 +351,13 @@
       "light": {
         "value": {
           "dawn": 1,
-          "day": 0.8,
+          "day": 0.7,
           "dusk": 0.85,
-          "night": 0.6
+          "night": 0.45
         },
         "grade": "J",
         "sources": ["giacalone22", "fb-ds", "sargoSicily"],
-        "note": "Review: diurnal with a few exceptions. FishBase: surf zone mainly at dawn. Four Sicilian fish were nocturnal."
+        "note": "Review: diurnal with a few exceptions. FishBase: surf zone mainly at dawn. Four Sicilian fish were nocturnal. Version 2 deepens the differences by expert judgement: the direction is from the sources, the size is not."
       },
       "tide": {
         "value": {
@@ -393,22 +393,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.04,
-          "tide": 0.12,
-          "current": 0.06,
-          "depth": 0.12,
+          "temperature": 0.02,
+          "tide": 0.15,
+          "current": 0.03,
+          "depth": 0.07,
           "structure": 0.14,
           "seabed": 0.13,
-          "swell": 0.16,
+          "swell": 0.2,
           "wind": 0.05,
-          "light": 0.09,
+          "light": 0.14,
           "pressureMoon": 0.02,
           "chlorophyllFronts": 0.02,
-          "season": 0.05
+          "season": 0.03
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "medium"
     },
@@ -487,14 +487,14 @@
       },
       "light": {
         "value": {
-          "dawn": 0.8,
+          "dawn": 0.75,
           "day": 1,
-          "dusk": 0.7,
+          "dusk": 0.65,
           "night": 0.1
         },
         "grade": "J",
         "sources": ["villegasHR"],
-        "note": "92% of 25 Galician fish were detected more, and moved further, by day."
+        "note": "92% of 25 Galician fish were detected more, and moved further, by day. Version 2 deepens the differences by expert judgement: the direction is from the sources, the size is not."
       },
       "tide": {
         "value": {
@@ -530,22 +530,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.08,
-          "tide": 0.06,
-          "current": 0.04,
-          "depth": 0.12,
+          "temperature": 0.04,
+          "tide": 0.1,
+          "current": 0.02,
+          "depth": 0.07,
           "structure": 0.16,
           "seabed": 0.2,
-          "swell": 0.09,
+          "swell": 0.13,
           "wind": 0.03,
-          "light": 0.13,
+          "light": 0.19,
           "pressureMoon": 0.01,
           "chlorophyllFronts": 0.01,
-          "season": 0.07
+          "season": 0.04
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "high"
     },
@@ -668,22 +668,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.13,
-          "tide": 0.05,
-          "current": 0.06,
-          "depth": 0.1,
+          "temperature": 0.07,
+          "tide": 0.08,
+          "current": 0.03,
+          "depth": 0.06,
           "structure": 0.04,
           "seabed": 0.01,
-          "swell": 0.06,
+          "swell": 0.1,
           "wind": 0.07,
-          "light": 0.12,
+          "light": 0.18,
           "pressureMoon": 0.02,
           "chlorophyllFronts": 0.1,
           "season": 0.24
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "medium"
     },
@@ -805,22 +805,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.08,
-          "tide": 0.06,
-          "current": 0.06,
-          "depth": 0.09,
+          "temperature": 0.04,
+          "tide": 0.09,
+          "current": 0.03,
+          "depth": 0.05,
           "structure": 0.04,
           "seabed": 0.02,
-          "swell": 0.07,
+          "swell": 0.1,
           "wind": 0.07,
-          "light": 0.19,
+          "light": 0.24,
           "pressureMoon": 0.03,
           "chlorophyllFronts": 0.09,
           "season": 0.2
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "low"
     },
@@ -942,22 +942,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.15,
-          "tide": 0.06,
-          "current": 0.07,
-          "depth": 0.14,
+          "temperature": 0.08,
+          "tide": 0.11,
+          "current": 0.04,
+          "depth": 0.08,
           "structure": 0.15,
           "seabed": 0.12,
-          "swell": 0.06,
+          "swell": 0.12,
           "wind": 0.04,
-          "light": 0.12,
+          "light": 0.2,
           "pressureMoon": 0.01,
           "chlorophyllFronts": 0.02,
-          "season": 0.06
+          "season": 0.03
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "high"
     },
@@ -1078,22 +1078,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.03,
-          "tide": 0.05,
-          "current": 0.07,
-          "depth": 0.09,
+          "temperature": 0.02,
+          "tide": 0.08,
+          "current": 0.04,
+          "depth": 0.05,
           "structure": 0.17,
           "seabed": 0.16,
-          "swell": 0.05,
+          "swell": 0.08,
           "wind": 0.03,
-          "light": 0.25,
+          "light": 0.3,
           "pressureMoon": 0.02,
           "chlorophyllFronts": 0.01,
-          "season": 0.07
+          "season": 0.04
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "medium"
     },
@@ -1216,22 +1216,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.1,
-          "tide": 0.05,
-          "current": 0.06,
-          "depth": 0.11,
+          "temperature": 0.06,
+          "tide": 0.09,
+          "current": 0.03,
+          "depth": 0.06,
           "structure": 0.03,
           "seabed": 0.04,
-          "swell": 0.12,
+          "swell": 0.17,
           "wind": 0.12,
-          "light": 0.22,
+          "light": 0.29,
           "pressureMoon": 0.04,
           "chlorophyllFronts": 0.03,
-          "season": 0.08
+          "season": 0.04
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "medium"
     },
@@ -1354,22 +1354,22 @@
       },
       "weights": {
         "value": {
-          "temperature": 0.07,
-          "tide": 0.05,
-          "current": 0.07,
-          "depth": 0.13,
+          "temperature": 0.04,
+          "tide": 0.09,
+          "current": 0.04,
+          "depth": 0.07,
           "structure": 0.12,
           "seabed": 0.16,
-          "swell": 0.11,
+          "swell": 0.16,
           "wind": 0.05,
-          "light": 0.11,
+          "light": 0.18,
           "pressureMoon": 0.01,
           "chlorophyllFronts": 0.04,
-          "season": 0.08
+          "season": 0.04
         },
         "grade": "J",
         "sources": [],
-        "note": "Expert judgement. No catch data calibrates these."
+        "note": "Expert judgement. No catch data calibrates these. Version 2 moves 45 % of the weight of temperature, current and depth, and of season, to light, tide and swell: the first hardly change within a week on this coast, so the index was flat. Bad temperature or depth still limits the whole index."
       },
       "profileConfidence": "high"
     }

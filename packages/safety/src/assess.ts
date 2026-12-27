@@ -5,6 +5,7 @@ import {
   SAFETY_LEVELS,
   type LatLon,
   type OfficialWarning,
+  type Quantity,
   type SafetyApi,
   type SafetyCause,
   type SafetyConfig,
@@ -27,6 +28,16 @@ export const limitsFor = (config: SafetyConfig, mode: SafetyInput['mode'], expos
       ? config.shoreExposed
       : config.shore;
 
+/** With its unit, so that the text follows the settings. Wave power and storm energy are plain numbers. */
+const shown = (cause: SafetyCause, value: number): Quantity =>
+  cause === 'waveHeight'
+    ? { kind: 'height', value }
+    : cause === 'wind' || cause === 'gust'
+      ? { kind: 'speed', value }
+      : cause === 'visibility'
+        ? { kind: 'distance', value: value / 1000 }
+        : { kind: 'number', value: Math.round(value) };
+
 /**
  * Reasons of one hour. A missing value that could mean danger gives `unknown`, never `caution`: caution may be
  * recommended, so hiding a thunderstorm code would otherwise turn "danger" into "allowed".
@@ -40,7 +51,7 @@ function judgeHour(h: Hour, input: SafetyInput, config: SafetyConfig): SafetyRea
     out.push({
       cause,
       level,
-      message: msg(`safety.cause.${cause}`, { value, limit }),
+      message: msg(`safety.cause.${cause}`, { value: shown(cause, value), limit: shown(cause, limit) }),
       decidedBy: { value, limit, t: h.t, cell: input.cell },
     });
   const above = (cause: SafetyCause, value: number, l: { caution: number; danger: number }) => {
@@ -76,9 +87,12 @@ function judgeHour(h: Hour, input: SafetyInput, config: SafetyConfig): SafetyRea
 }
 
 const HARD_TYPES: readonly OfficialWarning['type'][] = ['coastal', 'wind', 'thunderstorm'];
+/** Any coastal, wind or thunderstorm warning is danger; of the other types, yellow is only caution. */
+export const warningLevel = (warning: OfficialWarning): 'danger' | 'caution' =>
+  HARD_TYPES.includes(warning.type) || warning.level !== 'yellow' ? 'danger' : 'caution';
 const warningReason = (warning: OfficialWarning): SafetyReason => ({
   cause: 'officialWarning',
-  level: HARD_TYPES.includes(warning.type) || warning.level !== 'yellow' ? 'danger' : 'caution',
+  level: warningLevel(warning),
   message: msg('safety.cause.officialWarning'),
   decidedBy: null,
   warning,
@@ -140,7 +154,10 @@ export const worstOfNodes: SafetyApi['worstOfNodes'] = (results) => {
 };
 
 /** Even-odd rule over all rings, so holes work. */
-function insidePolygon(p: LatLon, rings: readonly (readonly (readonly [number, number])[])[]): boolean {
+export function insidePolygon(
+  p: LatLon,
+  rings: readonly (readonly (readonly [number, number])[])[],
+): boolean {
   let inside = false;
   for (const ring of rings) {
     for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
