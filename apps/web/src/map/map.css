@@ -1,0 +1,735 @@
+/* The few rules the map library needs: its own sheet is mostly controls, popups and markers, unused here. */
+.maplibregl-map {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+.maplibregl-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.maplibregl-canvas-container.maplibregl-interactive {
+  cursor: grab;
+  user-select: none;
+}
+.maplibregl-canvas-container.maplibregl-interactive:active {
+  cursor: grabbing;
+}
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas {
+  touch-action: none;
+}
+
+/* The map and what floats on it. Tokens: design/tokens.css. */
+.map {
+  position: absolute;
+  inset: 0;
+  /* The canvas is transparent where there is no water: this is the land. */
+  background: var(--map-land);
+}
+/* Stronger than the library's own `position: relative`. */
+.map > .map-canvas {
+  position: absolute;
+  inset: 0;
+}
+.map .maplibregl-canvas:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: -4px;
+}
+.map-none {
+  position: absolute;
+  inset: 0 0 var(--covered) var(--staff-w);
+  display: grid;
+  align-content: center;
+  padding: var(--gutter);
+  background: var(--c-face-2);
+}
+
+/* Spots */
+.map-marks {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.map-marks > * {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.map-mark {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--map-label);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: pan-x pan-y;
+}
+.map-mark > i {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 2px solid var(--c-face);
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-face);
+  font: 800 1.25rem/1 var(--font-figure);
+}
+.map-mark[data-state='caution'] > i {
+  border-color: var(--c-caution-edge);
+  background: var(--c-caution);
+  color: var(--c-on-caution);
+}
+.map-mark[data-best] > i {
+  width: 38px;
+  height: 46px;
+  margin-top: -44px;
+  padding-bottom: 14px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font-size: 1.625rem;
+}
+.map-mark[data-low] > i {
+  border: 2.5px dashed var(--c-ink);
+  background: var(--c-face);
+  color: var(--c-ink);
+}
+.map-mark[data-chosen] > i {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+.map-mark[data-chosen]:not([data-best]) > i {
+  box-shadow: 0 0 0 2px var(--c-ink);
+}
+.map-mark[data-state='danger'] {
+  color: var(--map-danger);
+}
+.map-mark[data-state='danger'] > .ui-icon {
+  /* The octagon is drawn in outline: sea behind it would show through. */
+  fill: var(--map-halo);
+  paint-order: stroke;
+}
+.map-mark[data-state='danger'][data-chosen] > .ui-icon {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 2px;
+}
+.map-mark > .ui-icon + .ui-icon,
+.map-mark > i ~ .ui-icon {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--c-face);
+  color: var(--c-ink);
+}
+.map-mark-label {
+  position: absolute;
+  top: 50%;
+  width: max-content;
+  max-width: 190px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transform: translateY(-50%);
+  text-align: left;
+  font: var(--t-label);
+  line-height: 1.05;
+  color: var(--map-label);
+  /* Sea, tint and lines pass under the words. */
+  paint-order: stroke;
+  -webkit-text-stroke: 4px var(--map-halo);
+  pointer-events: none;
+}
+.map-mark-label[data-side='right'] {
+  left: 42px;
+}
+.map-mark-label[data-side='left'] {
+  right: 42px;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.map-mark-label > b {
+  font: var(--t-row-figure);
+}
+.map-mark-label > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  /* The outline of the letters must not be cut by the clamp. */
+  padding: 2px;
+}
+.map-mark:focus-visible {
+  outline-offset: -2px;
+  z-index: 1;
+}
+.map-tapped {
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 3px solid var(--c-accent);
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-accent) 2.5px, transparent 3px);
+  box-shadow: 0 0 0 2px var(--c-face);
+}
+.map-tapped::before,
+.map-tapped::after {
+  content: '';
+  position: absolute;
+  background: var(--c-accent);
+}
+.map-tapped::before {
+  left: calc(50% - 1px);
+  top: -11px;
+  width: 2px;
+  height: calc(100% + 22px);
+  mask: linear-gradient(#000 8px, transparent 8px calc(100% - 8px), #000 calc(100% - 8px));
+}
+.map-tapped::after {
+  top: calc(50% - 1px);
+  left: -11px;
+  height: 2px;
+  width: calc(100% + 22px);
+  mask: linear-gradient(90deg, #000 8px, transparent 8px calc(100% - 8px), #000 calc(100% - 8px));
+}
+.map-me {
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  box-shadow: 0 0 0 2px var(--c-face);
+}
+.map-me::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--ring, 0px));
+  top: calc(50% - var(--ring, 0px));
+  width: calc(var(--ring, 0px) * 2);
+  height: calc(var(--ring, 0px) * 2);
+  box-sizing: border-box;
+  border: 1.5px solid var(--c-ink);
+  border-radius: 50%;
+}
+
+/* Tide staff */
+.map-staff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: var(--covered);
+  width: var(--staff-w);
+  pointer-events: none;
+}
+.map-staff[data-off='true'] {
+  visibility: hidden;
+}
+.map-staff canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map-staff-flag {
+  position: absolute;
+  left: 100%;
+  top: -16px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 12px;
+  background: var(--c-ink);
+  color: var(--c-face);
+  clip-path: polygon(0 50%, 9px 0, 100% 0, 100% 100%, 9px 100%);
+  font: var(--t-row-figure);
+  white-space: nowrap;
+}
+.map-staff-flag[data-rising='true'] .ui-icon:last-child,
+.map-staff-flag[data-rising='false'] .ui-icon:nth-child(2) {
+  display: none;
+}
+
+/* Foot of the map: legend, scale, credits, buttons. Above the controls of the shell. */
+.map-foot {
+  position: absolute;
+  /* The flag of the staff runs along the edge: nothing goes under it. */
+  left: calc(var(--staff-w) + max(88px, 5.5rem));
+  container-type: inline-size;
+  right: var(--s-2);
+  bottom: calc(var(--covered) + var(--target) + var(--s-4));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-2);
+  pointer-events: none;
+}
+/* Very large text on a phone: there is no room for the key, and the marks say the same in numbers. */
+@container (max-width: 9.4rem) {
+  .map-foot .map-legend {
+    display: none;
+  }
+  /* The controls of the shell take two rows then. */
+  .map-foot > .map-foot-end {
+    margin-bottom: calc(var(--target) + var(--s-2));
+  }
+}
+/* A small phone: the key would go above the credits, out of the map. */
+@media (max-height: 700px) {
+  @container (max-width: 13rem) {
+    .map-foot .map-legend {
+      display: none;
+    }
+  }
+}
+.map-foot-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-2) var(--s-4);
+}
+.map-foot-end {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
+  gap: var(--s-1);
+}
+.app[data-layout='desktop'] .map-foot {
+  right: var(--s-4);
+  bottom: calc(var(--target) + var(--s-5));
+}
+.app[data-layout='landscape'] .map-foot {
+  left: var(--s-2);
+}
+.app[data-layout='landscape'] .map-foot-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.app[data-sheet='half'] .map-legend,
+.app[data-sheet='full'] .map-foot {
+  display: none;
+}
+.map-buttons {
+  display: grid;
+  gap: var(--s-2);
+}
+.map-buttons button {
+  pointer-events: auto;
+}
+.map-locate[data-busy] svg {
+  animation: map-locate 1s linear infinite;
+}
+@keyframes map-locate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+[data-motion='reduce'] .map-locate[data-busy] svg {
+  animation: none;
+}
+.map-credits {
+  flex: none;
+  position: relative;
+  min-height: var(--target-min);
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: var(--t-small);
+  color: var(--map-label);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.map-credits > span:first-child {
+  white-space: nowrap;
+  padding: 1px 5px;
+  background: var(--c-face);
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.map-legend {
+  display: grid;
+  gap: 2px;
+  padding: 4px 6px;
+  background: var(--c-face);
+  color: var(--c-ink);
+  font: var(--t-small);
+  line-height: 1.15;
+}
+.map-legend canvas {
+  display: block;
+  flex: none;
+}
+.map-legend > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* 100 is centred on the end of the bar, or it would touch 75. */
+.map-legend-scale[data-kind='score'] {
+  margin-right: 12px;
+}
+.map-legend-seabed {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 1px var(--s-3);
+  white-space: nowrap;
+}
+.app[data-layout='phone'] .map-legend-seabed {
+  grid-template-columns: auto;
+}
+.map-legend-seabed > li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.map-legend-scale {
+  position: relative;
+  width: 7.5rem;
+  height: 1rem;
+}
+.map-legend-scale[data-kind='temperature'] {
+  display: flex;
+  justify-content: space-between;
+}
+.map-legend-scale[data-kind='score'] > span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.map-legend-scale[data-kind='score'] > span:first-child {
+  transform: none;
+}
+.map-scale {
+  box-sizing: border-box;
+  padding: 0 4px 1px;
+  border: 2px solid var(--c-ink);
+  border-top: 0;
+  font: var(--t-small);
+  background: var(--c-face);
+  color: var(--c-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* What the map cannot show */
+.map-notes {
+  position: absolute;
+  left: calc(var(--staff-w) + var(--s-2));
+  right: var(--s-2);
+  top: var(--s-2);
+  display: grid;
+  justify-items: start;
+  gap: var(--s-1);
+  pointer-events: none;
+}
+.map-notes > p {
+  max-width: 30em;
+  padding: 3px 8px;
+  background: var(--c-face);
+  color: var(--c-ink);
+  border-left: 3px solid var(--c-ink);
+  font: var(--t-small);
+}
+.app[data-layout='desktop'] .map-notes {
+  left: calc(var(--staff-w) + var(--plate-w) + var(--s-4));
+}
+/* The offline label of the shell is in that corner. */
+.app:has(.app-offline) .map-notes {
+  top: calc(var(--s-2) + 40px);
+}
+.map-problem {
+  position: absolute;
+  left: calc(var(--staff-w) + var(--s-2));
+  right: var(--s-2);
+  bottom: calc(var(--covered) + var(--target) * 2 + var(--s-5));
+  max-width: 420px;
+  display: flex;
+  align-items: flex-start;
+  padding: var(--s-3);
+  border: 2px solid var(--c-rule);
+  background: var(--c-face);
+}
+.map-problem > :first-child {
+  flex: 1;
+}
+
+/* Dock */
+.map-dock {
+  container-type: inline-size;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.map-reading {
+  flex: none;
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: 0 var(--s-2) 0 var(--gutter);
+}
+.map-reading-clock {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.map-reading-clock > b {
+  min-width: 2.05em;
+  font: var(--t-clock);
+}
+.map-reading-clock > span {
+  font: var(--t-label);
+}
+.map-reading-tide {
+  display: grid;
+  line-height: 1.2;
+}
+.map-reading-tide > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.map-reading-tide > b {
+  font: var(--t-label);
+  font-weight: 700;
+}
+.map-reading-tide > span {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.map-now {
+  min-width: 64px;
+  text-align: center;
+  font: var(--t-label);
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.map-now-button {
+  min-width: 64px;
+  height: var(--target-min);
+  padding: 0 14px;
+  border: 2px solid var(--c-rule);
+  border-radius: var(--r-round);
+  background: var(--c-face);
+  font: var(--t-label);
+  font-weight: 700;
+  cursor: pointer;
+}
+.map-now-button:active {
+  background: var(--c-ink);
+  color: var(--c-face);
+}
+.map-rule {
+  flex: 1 0 72px;
+  position: relative;
+  min-height: 72px;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.map-rule canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map-rule:focus-visible {
+  outline-offset: -4px;
+}
+.map-days {
+  flex: none;
+  height: max(49px, 3.0625rem);
+  display: grid;
+  /* Equal days; with large text they keep their width and the row slides. */
+  grid-template-columns: repeat(7, minmax(max-content, 1fr));
+  overflow: auto hidden;
+  scrollbar-width: none;
+  border-top: 1px solid var(--c-rule-2);
+}
+.map-days > button {
+  min-width: 0;
+  padding: 3px 1px 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  border: 0;
+  border-top: 3px solid transparent;
+  border-left: 1px solid var(--c-rule-2);
+  background: none;
+  font: var(--t-small);
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.map-days > button:first-child {
+  border-left: 0;
+}
+.map-days > button > span {
+  color: var(--c-ink-2);
+}
+.map-days > button > b > svg {
+  flex: none;
+}
+.map-days > button > b {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font: 800 1.125rem/1.05 var(--font-figure);
+}
+/* The word and the octagon must fit in a seventh of a phone. */
+.map-days > button[data-kind='danger'] > b {
+  font-size: 1rem;
+}
+.map-days > button[data-kind='danger'] > b {
+  color: var(--c-danger-text);
+}
+.map-days > button:is([data-kind='flat'], [data-kind='none'], [data-kind='noData']) > b {
+  color: var(--c-ink-2);
+}
+.map-days > button[aria-pressed='true'] {
+  border-top-color: var(--c-accent);
+  background: var(--c-face-2);
+}
+.map-days > button[aria-pressed='true'] > span {
+  color: var(--c-ink);
+}
+.map-days > button:focus-visible {
+  outline-offset: -4px;
+}
+.app[data-dock='compact'] .map-days {
+  display: none;
+}
+@media (min-width: 700px) {
+  .map-reading {
+    min-height: 56px;
+    gap: var(--s-4);
+  }
+  .map-reading-tide > b {
+    font-size: 1.125rem;
+  }
+  .map-days > button > b,
+  .map-days > button[data-kind='danger'] > b {
+    font-size: 1.25rem;
+  }
+}
+/* Large text: the tide goes under the clock, whole. */
+@container (max-width: 18rem) {
+  .map-dock > .map-reading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+    padding-bottom: var(--s-1);
+  }
+  .map-reading > .map-reading-tide {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .map-reading > .map-reading-tide > * {
+    white-space: normal;
+  }
+}
+/* Very large text, or a very narrow phone: the button keeps its size and the words shrink first. */
+@media (max-width: 359px) {
+  .map-reading {
+    gap: var(--s-2);
+    padding-left: var(--s-2);
+  }
+  .map-days > button > b {
+    font-size: 1rem;
+  }
+}
+
+/* Search */
+.map-search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.map-search-field {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 48px;
+  padding-left: var(--s-3);
+  border: 2px solid var(--c-rule);
+  background: var(--c-face);
+}
+.map-search-field:focus-within {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.map-search-field > input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: var(--t-body);
+}
+.map-search-title {
+  padding: var(--s-3) 0 var(--s-1);
+  font: var(--t-label);
+  color: var(--c-ink-2);
+}
+.map-search-row {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-1) var(--s-2);
+  border-top: 1px solid var(--c-rule-2);
+  cursor: pointer;
+}
+.map-search-row > span {
+  min-width: 0;
+  display: grid;
+}
+.map-search-row b {
+  font: var(--t-lead);
+}
+.map-search-row span > span {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.map-search-row[aria-selected='true'] {
+  background: var(--c-ink);
+  color: var(--c-face);
+}
+.map-search-row[aria-selected='true'] span > span {
+  color: inherit;
+}
+@media (hover: hover) {
+  .map-search-row:not([aria-selected='true']):hover {
+    background: var(--c-face-2);
+  }
+}
+.map-search-state {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.map-search-state:empty {
+  display: none;
+}

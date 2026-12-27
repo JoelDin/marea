@@ -1,4 +1,3 @@
-import { type MapViewComponent, type SearchComponent } from '../contracts.ts';
-
-export const MapView: MapViewComponent = () => null;
-export const Search: SearchComponent = () => null;
+/** The map with its layers, the dock and the search. Loaded after the first answer is on screen. */
+export { MapView } from './MapView.tsx';
+export { Search } from './search/Search.tsx';
