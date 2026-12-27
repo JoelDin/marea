@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es" data-mode="claro" data-estado="normal" data-sheet="bajo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marea · Carta grabada (prototipo A)</title>
+<meta name="theme-color" content="#fcfdfc">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="iconos"></defs></svg>
+
+<div id="mapa" role="application" tabindex="0" aria-label="Carta de A Mariña. Flechas para mover, más y menos para ampliar. Las zonas también están en la lista.">
+  <canvas id="lienzo"></canvas>
+  <div id="marcas"></div>
+</div>
+
+<main id="panel">
+  <section id="resumen" aria-label="Resumen" aria-live="polite"></section>
+  <section id="orden" class="solo-ancho" aria-label="Zonas ordenadas"></section>
+  <section id="menu" aria-label="Modo de pantalla y estados de demostración"></section>
+</main>
+
+<div id="mandos">
+  <button type="button" id="mas" aria-label="Ampliar"><svg class="i"><use href="#i-mas"/></svg></button>
+  <button type="button" id="menos" aria-label="Alejar"><svg class="i"><use href="#i-menos"/></svg></button>
+</div>
+<div id="leyenda"></div>
+<div id="aviso" role="status"></div>
+
+<section id="ficha" aria-label="Ficha de la zona">
+  <div id="tirador">
+    <button type="button" id="asa" aria-label="Cambiar altura de la ficha"><span></span></button>
+    <div id="cabecera"></div>
+  </div>
+  <div id="cuerpo" tabindex="-1"></div>
+</section>
+
+<section id="tiempo" aria-label="Hora de la previsión">
+  <div id="lectura"></div>
+  <div id="cinta" role="slider" tabindex="0" aria-label="Hora" aria-describedby="ayuda-cinta"><canvas id="tira"></canvas></div>
+  <p id="ayuda-cinta" class="oculto">Flechas: 10 minutos. Mayúsculas y flecha: una hora. Página arriba o abajo: un día. Inicio: ahora.</p>
+  <div id="dias" role="group" aria-label="Días"></div>
+</section>
+<script src="data.js"></script>
+<script src="modelo.js"></script>
+<script src="carta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
