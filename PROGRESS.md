@@ -26,7 +26,7 @@ If a report below is missing from disk, relaunch only that agent.
 | Bathymetry and seabed | `docs/research/bathymetry.md`, `fixtures/{emodnet,gebco}/` | running |
 | Species biology and records | `docs/research/species.md`, `fixtures/{obis,gbif}/` | running |
 | Regulations, zones, basemap | `docs/research/regulations.md`, `fixtures/{zones,basemap}/` | running |
-| Competing apps | `docs/research/competitors.md` | running |
+| Competing apps | `docs/research/competitors.md` | done |
 
 ## Pull requests
 
