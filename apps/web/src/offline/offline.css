@@ -1,0 +1,69 @@
+/* Age of the data, saved areas and alerts. Shared controls come from styles/ui.css. */
+.offline-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.offline-line[data-strong] {
+  color: var(--c-ink);
+}
+.offline-note,
+.offline-areas,
+.offline-new,
+.offline-progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+}
+/* Lines of text and controls stay readable on a wide settings screen. */
+.offline-areas {
+  max-width: 560px;
+}
+.offline-detail {
+  display: block;
+}
+.offline-progress progress {
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border: 2px solid var(--c-rule);
+  background: var(--c-face);
+}
+.offline-progress progress::-webkit-progress-bar {
+  background: var(--c-face);
+}
+.offline-progress progress::-webkit-progress-value {
+  background: var(--c-ink);
+}
+.offline-progress progress::-moz-progress-bar {
+  background: var(--c-ink);
+}
+.offline-progress .ui-button {
+  justify-self: start;
+}
+
+/* Above the dock and the low sheet, where toasts also are. */
+.offline-alert {
+  position: fixed;
+  z-index: var(--z-toast);
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--dock-h) + var(--peek-h) + var(--safe-b) + var(--s-2));
+  max-width: 420px;
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-1) var(--s-3) var(--s-3);
+  background: var(--c-face);
+  color: var(--c-ink);
+  border: 2px solid var(--c-rule);
+}
+.offline-alert > div {
+  flex: 1;
+  min-width: 0;
+}
+.offline-alert-title {
+  font: var(--t-heading);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,57 @@
+/* Development only: it is loaded with the gallery. */
+.app-gallery {
+  height: 100dvh;
+  overflow: auto;
+  padding: var(--s-4) var(--gutter) 120px;
+}
+.app-gallery h1 {
+  font: var(--t-title);
+  margin-bottom: var(--s-4);
+}
+.app-gallery-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+.app-gallery-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: var(--s-4);
+  align-items: start;
+}
+.app-gallery-plate {
+  min-height: var(--plate-h);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 2px solid var(--c-rule);
+}
+.app-gallery-stage {
+  position: relative;
+  height: 640px;
+  max-width: 420px;
+  overflow: hidden;
+  background: var(--map-sea);
+}
+.app-gallery-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s-2);
+}
+.app-gallery-icons li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: var(--t-small);
+}
+.app-gallery-toasts {
+  position: fixed;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: var(--s-4);
+  max-width: 420px;
+}
+.app-gallery-columns > * {
+  min-width: 0;
+}

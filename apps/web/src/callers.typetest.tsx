@@ -32,7 +32,8 @@ import { CatchFormHost, LogView, openCatchForm } from './log/index.ts';
 import { MapView, Search } from './map/index.ts';
 import { AlertsHost, createDeviceStore, createOfflineAreas } from './offline/index.ts';
 import { createDataClient } from './data/index.ts';
-import { createScoreClient, snapshotOf } from './score/index.ts';
+import { createScoreClient } from './score/index.ts';
+import { snapshotOf } from './score/snapshot.ts';
 import { CompareSheet, PlaceSheet, TideCurve } from './sheet/index.ts';
 import { Icon, Sheet } from './ui/index.tsx';
 

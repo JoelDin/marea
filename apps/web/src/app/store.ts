@@ -62,7 +62,9 @@ export const useApp = create<AppStore>()(
     tick: (t) =>
       set((s) => {
         const now = s.meta?.fixedNow ?? t;
-        return { now, time: withinHorizon(s.time, now) };
+        // Whoever looks at the present stays in it, also when the device corrects its clock backwards.
+        const time = s.time === floorHour(s.now) ? floorHour(now) : withinHorizon(s.time, now);
+        return { now, time };
       }),
     setTime: (time, scrubbing) =>
       set((s) => ({ time: withinHorizon(time, s.now), scrubbing, linkTime: null })),

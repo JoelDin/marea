@@ -27,6 +27,17 @@ describe('app store', () => {
     expect(useApp.getState().time).toBe(parseInstant('2026-12-27T10:00Z'));
   });
 
+  it('stays in the present when the device corrects its clock, and keeps an hour that was chosen', () => {
+    useApp.setState({ meta: null });
+    useApp.getState().tick(addHours(now, 4));
+    useApp.getState().tick(now);
+    expect(useApp.getState().time).toBe(parseInstant('2026-12-27T10:00Z'));
+    useApp.getState().setTime(addHours(now, 6), false);
+    const chosen = useApp.getState().time;
+    useApp.getState().tick(addHours(now, 1));
+    expect(useApp.getState().time).toBe(chosen);
+  });
+
   it('never shows a time outside the 168 hours', () => {
     useApp.getState().setTime(addHours(now, 400), true);
     expect(useApp.getState().time).toBe(parseInstant('2026-12-27T10:00Z') + 167 * HOUR);

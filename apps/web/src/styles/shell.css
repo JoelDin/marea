@@ -1,0 +1,424 @@
+/* The screen: answer on top, map behind, time below, detail over or beside the map. */
+.app {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template: 'demo' auto 'main' minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 0 var(--safe-r) 0 var(--safe-l);
+  background: var(--c-face);
+  --covered: 0px;
+}
+.app-main {
+  grid-area: main;
+  position: relative;
+  min-height: 0;
+  display: grid;
+  /* With large text the page scrolls before the map and its buttons lose their place. */
+  grid-template: 'top' auto 'stage' minmax(17rem, 1fr) 'dock' auto / minmax(0, 1fr);
+  overflow: hidden auto;
+}
+.app-top {
+  grid-area: top;
+  z-index: var(--z-plate);
+  min-width: 0;
+  border-bottom: 2px solid var(--c-rule);
+  background: var(--c-face);
+}
+.app-plate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(var(--plate-h) - 2px);
+}
+.app-plate:has(.ui-plate[data-tone='danger']) {
+  min-height: var(--plate-h-alert);
+}
+.app-top:has(.ui-plate[data-tone='danger']) {
+  border-bottom-color: var(--c-danger);
+}
+/* The first thing under the edge of the screen gives room to the notch. */
+.app-demo,
+.app-plate {
+  padding-top: var(--safe-t);
+}
+.app:has(.app-demo) :is(.app-main, .app-view) {
+  --safe-t: 0px;
+}
+.app-plate:has(.ui-plate[data-tone='danger']) {
+  background: var(--c-danger);
+}
+.app-map {
+  grid-area: stage;
+  position: relative;
+  z-index: var(--z-map);
+  overflow: hidden;
+  background: var(--map-sea);
+}
+.app-dock {
+  grid-area: dock;
+  position: relative;
+  z-index: var(--z-dock);
+  min-height: calc(var(--dock-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  border-top: 2px solid var(--c-rule);
+  background: var(--c-face);
+}
+.app[data-dock='compact'] .app-dock {
+  min-height: calc(var(--dock-h-compact) + var(--safe-b));
+}
+.app-sheet {
+  grid-area: stage;
+  position: relative;
+  z-index: var(--z-sheet);
+  overflow: hidden;
+  pointer-events: none;
+}
+.app-sheet > * {
+  pointer-events: auto;
+}
+
+/* What floats over the map */
+.app-float {
+  container-type: inline-size;
+  grid-area: stage;
+  position: relative;
+  z-index: var(--z-control);
+  overflow: hidden;
+  pointer-events: none;
+}
+.app-float > * {
+  pointer-events: auto;
+}
+.app-offline {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s-1) var(--s-2);
+  border: 2px solid var(--c-rule);
+  background: var(--c-face);
+  font: var(--t-small);
+}
+.app-controls {
+  position: absolute;
+  left: calc(var(--staff-w) + var(--s-2));
+  right: var(--s-2);
+  bottom: calc(var(--covered) + var(--s-2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  pointer-events: none;
+}
+.app-controls > .ui-chip,
+.app-controls-round > * {
+  pointer-events: auto;
+}
+.app-controls :focus-visible {
+  box-shadow: 0 0 0 2px var(--c-face);
+}
+.app-controls-round {
+  flex: none;
+  display: flex;
+  gap: var(--s-2);
+}
+.app[data-sheet='full'] .app-controls {
+  visibility: hidden;
+}
+.app .ui-toasts {
+  position: absolute;
+  left: calc(var(--staff-w) + var(--s-2));
+  right: var(--s-2);
+  bottom: calc(var(--covered) + var(--target) + var(--s-4));
+  pointer-events: none;
+}
+/* With large text the species takes its own row. */
+@container (max-width: 17rem) {
+  .app-controls {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .app-controls > .ui-chip {
+    flex: 1 0 100%;
+  }
+}
+
+/* Demo strip: no way to miss it, no way to close it */
+.app-demo {
+  grid-area: demo;
+  z-index: var(--z-plate);
+  padding-inline: var(--gutter);
+  background: var(--c-ink);
+  color: var(--c-face);
+  font: var(--t-small);
+  text-align: center;
+  /* In the red theme the danger plate has the same colour. */
+  border-bottom: 2px solid var(--c-face);
+}
+.app-demo b {
+  font-weight: 700;
+}
+
+/* Notices under the plate */
+.app-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-3);
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--gutter);
+  border-top: 1px solid var(--c-rule-2);
+  background: var(--c-face-2);
+  font: var(--t-label);
+}
+.app-bar > p {
+  flex: 1 1 11em;
+  padding: var(--s-1) 0;
+}
+.app-bar > div {
+  display: flex;
+  gap: var(--s-2);
+}
+.app-bar .ui-button {
+  min-height: var(--target-min);
+  padding-inline: var(--s-4);
+}
+.app-bar[data-kind='connection'] {
+  background: var(--c-caution);
+  color: var(--c-on-caution);
+}
+/* One request at a time: a new version can wait for a warning. */
+.app-top:has([data-kind='connection']) :is([data-kind='update'], [data-kind='install']) {
+  display: none;
+}
+.app-connection:not(:empty) {
+  margin-bottom: var(--s-4);
+}
+/* Nobody is asked to install anything beside a danger. */
+.app-top:has(.ui-plate[data-tone='danger']) .app-bar[data-kind='install'] {
+  display: none;
+}
+
+.app-skip {
+  position: absolute;
+  left: var(--s-2);
+  top: var(--s-2);
+  z-index: var(--z-toast);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-face);
+  border: 2px solid var(--c-rule);
+  color: var(--c-ink);
+  font: var(--t-label);
+}
+.app-skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+/* Plate when the detail needs the room */
+.app[data-plate='compact'] .app-plate {
+  min-height: calc(var(--plate-h-compact) - 2px);
+}
+.app[data-plate='compact'] .ui-safety {
+  min-height: 24px;
+  padding-block: 2px;
+}
+.app[data-plate='compact'] .ui-plate-answer {
+  padding-bottom: var(--s-1);
+}
+.app[data-plate='compact'] .ui-plate-line,
+.app[data-plate='compact'] .ui-plate-cause,
+.app[data-plate='compact'] .ui-plate[data-tone='danger'] .ui-safety {
+  display: none;
+}
+.app[data-plate='compact'] .ui-plate-main > strong {
+  font: var(--t-reading);
+}
+.app[data-plate='compact'] .ui-plate-main > span {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+.app[data-plate='compact'] .ui-plate-main b {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app[data-plate='compact'] .ui-plate-main > span > span {
+  white-space: nowrap;
+}
+.app[data-plate='compact'] .ui-plate-danger strong {
+  font: var(--t-row-figure);
+}
+.app[data-plate='compact'] .ui-plate-danger .ui-icon {
+  width: 32px;
+  height: 32px;
+}
+
+/* Side panel: desktop, and phones on their side */
+.app[data-layout='desktop'] .app-main,
+.app[data-layout='landscape'] .app-main {
+  grid-template: 'stage sheet' minmax(180px, 1fr) 'dock sheet' auto / minmax(0, 1fr) var(--panel-w);
+}
+.app[data-layout='desktop'] .app-sheet,
+.app[data-layout='landscape'] .app-sheet {
+  grid-area: sheet;
+  border-left: 2px solid var(--c-rule);
+}
+.app[data-layout='desktop'] .app-top {
+  grid-area: stage;
+  align-self: start;
+  width: var(--plate-w);
+  max-width: 100%;
+  margin-left: var(--staff-w);
+  border-right: 2px solid var(--c-rule);
+}
+.app[data-layout='desktop'] .app-top:has(.ui-plate[data-tone='danger']) {
+  border-right-color: var(--c-danger);
+}
+.app[data-layout='desktop'] .app-controls,
+.app[data-layout='desktop'] .ui-toasts {
+  left: calc(var(--staff-w) + var(--s-4));
+  right: var(--s-4);
+}
+.app[data-layout='desktop'] .app-controls {
+  bottom: var(--s-4);
+}
+.app[data-layout='desktop'] .ui-toasts {
+  max-width: 420px;
+}
+.app[data-layout='landscape'] {
+  --panel-w: 360px;
+  --plate-h: 64px;
+  --plate-h-alert: 64px;
+  --dock-h: 124px;
+  --staff-w: 0px;
+  --gutter: 16px;
+}
+.app[data-layout='landscape'] .app-main {
+  grid-template: 'top sheet' auto 'stage sheet' minmax(96px, 1fr) 'dock sheet' auto / minmax(0, 1fr) var(
+      --panel-w
+    );
+}
+
+/* The other screens */
+.app-view {
+  grid-area: main;
+  z-index: var(--z-toast);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-face);
+}
+.app-view > header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 60px;
+  padding: calc(var(--s-1) + var(--safe-t)) var(--gutter) var(--s-1) var(--s-1);
+  border-bottom: 2px solid var(--c-rule);
+}
+.app-view-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  padding: var(--s-3) var(--gutter) calc(var(--s-6) + var(--safe-b));
+}
+.app-view-body > div {
+  max-width: 640px;
+  margin-inline: auto;
+}
+/* On a desktop the map and its buttons move aside, as for any other panel. */
+.app[data-layout='desktop'] .app-view:not([data-wide]) {
+  justify-self: end;
+  width: var(--panel-w);
+  border-left: 2px solid var(--c-rule);
+}
+.app[data-layout='desktop']:has(.app-view:not([data-wide])) {
+  --panel-w: 560px;
+}
+
+/* Blocks of the panels of the shell */
+.app-stack {
+  display: grid;
+  gap: var(--s-2);
+}
+.app-stack[data-loose] {
+  gap: var(--s-5);
+}
+.app-help {
+  font: var(--t-small);
+  font-weight: 500;
+  color: var(--c-ink-2);
+  max-width: 40em;
+}
+.app-legend {
+  font: var(--t-label);
+  color: var(--c-ink-2);
+  padding-bottom: var(--s-2);
+}
+.app-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.app-chips + .app-help {
+  margin-top: var(--s-2);
+}
+.app-first {
+  margin-bottom: var(--s-4);
+}
+.app-prose {
+  display: grid;
+  gap: var(--s-4);
+}
+.app-prose .ui-section {
+  padding-bottom: 0;
+}
+.app-prose p + p,
+.app-prose .ui-section > p + *,
+.app-prose .ui-section > * + p {
+  margin-top: var(--s-3);
+}
+.app-lead {
+  font: var(--t-lead);
+}
+.app-points > li {
+  position: relative;
+  padding: var(--s-1) 0 var(--s-1) var(--s-4);
+}
+.app-points > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 8px;
+  height: 2px;
+  background: var(--c-ink);
+}
+.app-table {
+  width: 100%;
+  margin-top: var(--s-3);
+  border-collapse: collapse;
+}
+.app-table caption {
+  font: var(--t-label);
+  text-align: left;
+  padding-bottom: var(--s-1);
+}
+.app-table :is(th, td) {
+  height: 44px;
+  border-top: 1px solid var(--c-rule-2);
+  text-align: left;
+  font: var(--t-body);
+}
+.app-table td {
+  text-align: right;
+  font: var(--t-row-figure);
+}
