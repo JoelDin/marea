@@ -1,0 +1,391 @@
+/* Marea. Design tokens. Source of truth for values; DESIGN.md explains their use.
+   Themes match THEMES in packages/shared: set data-theme="light|dark|night" on <html> before first paint.
+   "system" resolves to light or dark in script; the media query below only covers the time before it runs.
+   The map cannot read CSS variables: read them with getComputedStyle once per theme change. */
+
+@font-face {
+  font-family: 'Sofia Sans';
+  src: url('/fonts/sofia-sans.woff2') format('woff2');
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  src: url('/fonts/sofia-sans-extra-condensed.woff2') format('woff2');
+  font-weight: 700 850;
+  font-display: swap;
+}
+
+:root {
+  /* Type */
+  --font-text: 'Sofia Sans', system-ui, sans-serif;
+  --font-figure: 'Sofia Sans Extra Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --t-index: 850 5.25rem/0.86 var(--font-figure); /* 84 */
+  --t-window: 850 3.5rem/0.9 var(--font-figure); /* 56 */
+  --t-alert: 800 2rem/1 var(--font-figure); /* 32 */
+  --t-clock: 850 2.25rem/0.9 var(--font-figure); /* 36 */
+  --t-reading: 800 1.75rem/1 var(--font-figure); /* 28 */
+  --t-row-figure: 800 1.5rem/1 var(--font-figure); /* 24 */
+  --t-title: 700 1.375rem/1.15 var(--font-text); /* 22 */
+  --t-heading: 700 1.125rem/1.2 var(--font-text); /* 18 */
+  --t-lead: 600 1.0625rem/1.35 var(--font-text); /* 17 */
+  --t-body: 500 1rem/1.4 var(--font-text); /* 16 */
+  --t-label: 600 0.9375rem/1.25 var(--font-text); /* 15 */
+  --t-small: 600 0.875rem/1.3 var(--font-text); /* 14, the minimum */
+
+  /* Space: 4 px base */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --gutter: 16px;
+
+  /* Lines and corners */
+  --line-1: 1px;
+  --line-2: 2px;
+  --r-0: 0;
+  --r-round: 999px;
+
+  /* Targets */
+  --target: 48px;
+  --target-min: 44px;
+
+  /* Phone layout, safe areas not included */
+  --plate-h: 120px;
+  --plate-h-alert: 136px;
+  --plate-h-compact: 64px;
+  --peek-h: 56px;
+  --sheet-half: 41dvh;
+  --dock-h: 172px;
+  --dock-h-compact: 124px;
+  --staff-w: 22px;
+  --panel-w: 0px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+
+  /* Motion */
+  --d-press: 80ms;
+  --d-sheet: 240ms;
+  --d-camera: 280ms;
+  --d-travel: 420ms;
+  --d-toast: 160ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Stacking */
+  --z-map: 0;
+  --z-marker: 1;
+  --z-control: 2;
+  --z-sheet: 3;
+  --z-dock: 4;
+  --z-plate: 5;
+  --z-toast: 6;
+  --z-dialog: 7;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  /* Superficies y texto */
+  --c-face: #ffffff;
+  --c-face-2: #e9eef0;
+  --c-ink: #07161f;
+  --c-ink-2: #40525d;
+  --c-rule: #07161f;
+  --c-rule-2: #b9c5ca;
+  --c-edge: #6c7d87;
+  --c-scrim: rgb(7 22 31 / .45);
+  --c-focus: #0b57d0;
+  /* Acento: la aguja, "ahora" y lo elegido. Nada más */
+  --c-accent: #c43a00;
+  --c-on-accent: #ffffff;
+  /* Estado */
+  --c-danger: #a80f1c;
+  --c-on-danger: #ffffff;
+  --c-danger-text: #a80f1c;
+  --c-caution: #ffe08a;
+  --c-on-caution: #07161f;
+  --c-caution-edge: #8a6100;
+  /* Marea y gráficos */
+  --c-tide: #0a5573;
+  --c-on-tide: #ffffff;
+  --c-tide-past: #c4d5dc;
+  --c-night-band: #dbe3e6;
+  --c-factor: #0a5573;
+  /* Mapa */
+  --map-sea: #eef3f4;
+  --map-land: #c9cfd1;
+  --map-coast: #07161f;
+  --map-contour: #4f7384;
+  --map-contour-index: #335a6d;
+  --map-label: #07161f;
+  --map-label-sea: #335a6d;
+  --map-halo: #ffffff;
+  --map-road: #aeb8bc;
+  --map-zone: #8a1f7a;
+  --map-flow: #0a4a66;
+  --map-danger: #a80f1c;
+  /* Índice de condiciones: 11 paradas, interpolar en OKLab a 256 colores */
+  --score-0: #efeabc;
+  --score-10: #dad99b;
+  --score-20: #c4c97e;
+  --score-30: #aab966;
+  --score-40: #90a853;
+  --score-50: #759845;
+  --score-60: #5a883c;
+  --score-70: #407737;
+  --score-80: #276634;
+  --score-90: #0f5531;
+  --score-100: #00442c;
+  --score-dot: #ffffff;
+  /* Temperatura del agua: 10, 12, 14, 16, 18, 20, 22 grados */
+  --temp-10: #392f78;
+  --temp-12: #6f3a8a;
+  --temp-14: #a44888;
+  --temp-16: #d15e79;
+  --temp-18: #f17f64;
+  --temp-20: #ffaa5a;
+  --temp-22: #ffd972;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  /* Superficies y texto */
+  --c-face: #070d11;
+  --c-face-2: #16222a;
+  --c-ink: #f1f6f7;
+  --c-ink-2: #a7b8c0;
+  --c-rule: #d7e1e5;
+  --c-rule-2: #2c3d47;
+  --c-edge: #6d828d;
+  --c-scrim: rgb(0 0 0 / .6);
+  --c-focus: #9fd0ff;
+  /* Acento: la aguja, "ahora" y lo elegido. Nada más */
+  --c-accent: #ff7a3d;
+  --c-on-accent: #1a0700;
+  /* Estado */
+  --c-danger: #c4141f;
+  --c-on-danger: #ffffff;
+  --c-danger-text: #ff8f80;
+  --c-caution: #4a3800;
+  --c-on-caution: #ffe08a;
+  --c-caution-edge: #d9a520;
+  /* Marea y gráficos */
+  --c-tide: #176f92;
+  --c-on-tide: #ffffff;
+  --c-tide-past: #1d3a47;
+  --c-night-band: #121c23;
+  --c-factor: #6cc5e6;
+  /* Mapa */
+  --map-sea: #0b151b;
+  --map-land: #27343c;
+  --map-coast: #a3b5be;
+  --map-contour: #5f8393;
+  --map-contour-index: #7fa3b3;
+  --map-label: #f1f6f7;
+  --map-label-sea: #9fc0ce;
+  --map-halo: #070d11;
+  --map-road: #3a4a53;
+  --map-zone: #e79ad9;
+  --map-flow: #a8dcf0;
+  --map-danger: #ff8f80;
+  /* Índice de condiciones: 11 paradas, interpolar en OKLab a 256 colores */
+  --score-0: #0f2c2a;
+  --score-10: #024138;
+  --score-20: #005643;
+  --score-30: #0b6b4a;
+  --score-40: #2b7f4e;
+  --score-50: #4b9452;
+  --score-60: #6ba755;
+  --score-70: #8dba5b;
+  --score-80: #b0cd64;
+  --score-90: #d2df73;
+  --score-100: #f3f287;
+  --score-dot: #07161f;
+  /* Temperatura del agua: 10, 12, 14, 16, 18, 20, 22 grados */
+  --temp-10: #392f78;
+  --temp-12: #703b8a;
+  --temp-14: #a54a89;
+  --temp-16: #d2617b;
+  --temp-18: #f38469;
+  --temp-20: #ffb065;
+  --temp-22: #ffe083;
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+  /* Superficies y texto */
+  --c-face: #000000;
+  --c-face-2: #210000;
+  --c-ink: #ff4a3a;
+  --c-ink-2: #f53626;
+  --c-rule: #e01e10;
+  --c-rule-2: #4d0000;
+  --c-edge: #c8180c;
+  --c-scrim: rgb(0 0 0 / .7);
+  --c-focus: #ff7a6c;
+  /* Acento: la aguja, "ahora" y lo elegido. Nada más */
+  --c-accent: #ff4a3a;
+  --c-on-accent: #000000;
+  /* Estado */
+  --c-danger: #ff4a3a;
+  --c-on-danger: #000000;
+  --c-danger-text: #ff4a3a;
+  --c-caution: #210000;
+  --c-on-caution: #ff4a3a;
+  --c-caution-edge: #ff4a3a;
+  /* Marea y gráficos */
+  --c-tide: #4a0000;
+  --c-on-tide: #ff4a3a;
+  --c-tide-past: #240000;
+  --c-night-band: #1a0000;
+  --c-factor: #f53626;
+  /* Mapa */
+  --map-sea: #000000;
+  --map-land: #1f0000;
+  --map-coast: #d0190c;
+  --map-contour: #bd1509;
+  --map-contour-index: #e02a1a;
+  --map-label: #ff4a3a;
+  --map-label-sea: #f53626;
+  --map-halo: #000000;
+  --map-road: #4d0000;
+  --map-zone: #ff4a3a;
+  --map-flow: #ff4a3a;
+  --map-danger: #ff4a3a;
+  /* Índice de condiciones: 11 paradas, interpolar en OKLab a 256 colores */
+  --score-0: #360304;
+  --score-10: #480506;
+  --score-20: #5b0909;
+  --score-30: #6f0d0d;
+  --score-40: #831312;
+  --score-50: #981916;
+  --score-60: #ad201c;
+  --score-70: #c22822;
+  --score-80: #d73229;
+  --score-90: #ec3d31;
+  --score-100: #ff493a;
+  --score-dot: #000000;
+  /* Temperatura del agua: 10, 12, 14, 16, 18, 20, 22 grados */
+  --temp-10: #370404;
+  --temp-12: #560a09;
+  --temp-14: #761211;
+  --temp-16: #981d19;
+  --temp-18: #ba2922;
+  --temp-20: #dd382e;
+  --temp-22: #ff493a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    /* Superficies y texto */
+    --c-face: #070d11;
+    --c-face-2: #16222a;
+    --c-ink: #f1f6f7;
+    --c-ink-2: #a7b8c0;
+    --c-rule: #d7e1e5;
+    --c-rule-2: #2c3d47;
+    --c-edge: #6d828d;
+    --c-scrim: rgb(0 0 0 / .6);
+    --c-focus: #9fd0ff;
+    /* Acento: la aguja, "ahora" y lo elegido. Nada más */
+    --c-accent: #ff7a3d;
+    --c-on-accent: #1a0700;
+    /* Estado */
+    --c-danger: #c4141f;
+    --c-on-danger: #ffffff;
+    --c-danger-text: #ff8f80;
+    --c-caution: #4a3800;
+    --c-on-caution: #ffe08a;
+    --c-caution-edge: #d9a520;
+    /* Marea y gráficos */
+    --c-tide: #176f92;
+    --c-on-tide: #ffffff;
+    --c-tide-past: #1d3a47;
+    --c-night-band: #121c23;
+    --c-factor: #6cc5e6;
+    /* Mapa */
+    --map-sea: #0b151b;
+    --map-land: #27343c;
+    --map-coast: #a3b5be;
+    --map-contour: #5f8393;
+    --map-contour-index: #7fa3b3;
+    --map-label: #f1f6f7;
+    --map-label-sea: #9fc0ce;
+    --map-halo: #070d11;
+    --map-road: #3a4a53;
+    --map-zone: #e79ad9;
+    --map-flow: #a8dcf0;
+    --map-danger: #ff8f80;
+    /* Índice de condiciones: 11 paradas, interpolar en OKLab a 256 colores */
+    --score-0: #0f2c2a;
+    --score-10: #024138;
+    --score-20: #005643;
+    --score-30: #0b6b4a;
+    --score-40: #2b7f4e;
+    --score-50: #4b9452;
+    --score-60: #6ba755;
+    --score-70: #8dba5b;
+    --score-80: #b0cd64;
+    --score-90: #d2df73;
+    --score-100: #f3f287;
+    --score-dot: #07161f;
+    /* Temperatura del agua: 10, 12, 14, 16, 18, 20, 22 grados */
+    --temp-10: #392f78;
+    --temp-12: #703b8a;
+    --temp-14: #a54a89;
+    --temp-16: #d2617b;
+    --temp-18: #f38469;
+    --temp-20: #ffb065;
+    --temp-22: #ffe083;
+  }
+}
+
+@media (min-width: 700px) {
+  :root {
+    --t-window: 850 4.25rem/0.9 var(--font-figure); /* 68 */
+    --t-alert: 800 2.75rem/1 var(--font-figure); /* 44 */
+    --t-clock: 850 2.75rem/0.9 var(--font-figure); /* 44 */
+    --gutter: 24px;
+    --plate-h: 120px;
+    --plate-h-alert: 132px;
+    --peek-h: 64px;
+    --dock-h: 196px;
+    --dock-h-compact: 148px;
+    --staff-w: 44px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --t-alert: 800 2.25rem/1 var(--font-figure); /* 36 */
+    --panel-w: 416px;
+    --plate-w: 480px;
+    --plate-h: 152px;
+    --plate-h-alert: 176px;
+    --peek-h: 0px;
+    --staff-w: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-press: 0ms;
+    --d-sheet: 0ms;
+    --d-camera: 0ms;
+    --d-travel: 0ms;
+    --d-toast: 0ms;
+  }
+}
+:root[data-motion='reduce'] {
+  --d-press: 0ms;
+  --d-sheet: 0ms;
+  --d-camera: 0ms;
+  --d-travel: 0ms;
+  --d-toast: 0ms;
+}
