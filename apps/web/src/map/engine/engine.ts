@@ -160,7 +160,9 @@ export class MapEngine {
     this.map.on('moveend', this.onMoved);
     this.map.on('movestart', (e: { readonly originalEvent?: unknown }) => {
       clearTimeout(this.baseTimer);
-      if (e.originalEvent) this.moved = true;
+      if (!e.originalEvent) return;
+      this.moved = true;
+      this.byHand = true;
     });
     this.map.on('idle', () => this.checkBase(true));
     this.map.on('webglcontextlost', this.onLost);
@@ -280,7 +282,6 @@ export class MapEngine {
     this.score.configure({
       boat: mode === 'boat',
       tint: on('score'),
-      lowConfidence: scoringConfig().confidence.bands.medium,
     });
     const show = (id: string, visible: boolean) => {
       if (this.map.getLayer(id)) this.map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none');
@@ -433,6 +434,8 @@ export class MapEngine {
     const b = this.map.getBounds();
     return { west: b.getWest(), east: b.getEast(), south: b.getSouth(), north: b.getNorth() };
   }
+  /** The user dragged or pinched the map since the app last took it somewhere. */
+  private byHand = false;
   private readonly onMoved = (): void => {
     if (!this.ready || this.gone) return;
     const zoom = this.map.getZoom();
@@ -446,6 +449,8 @@ export class MapEngine {
     this.look();
     this.watchBase();
     clearTimeout(this.saveTimer);
+    // Looking at the place of a link or of a search does not move one's own coast: only going there by hand does.
+    if (!this.byHand || useApp.getState().panel.kind === 'place') return;
     this.saveTimer = setTimeout(() => {
       const lastPoint = { lat: Number(centre.lat.toFixed(4)), lon: Number(centre.lon.toFixed(4)) };
       useApp.getState().updateSettings({ lastPoint, lastZoom: clamp(Number(zoom.toFixed(2)), 5, 17) });
@@ -515,6 +520,7 @@ export class MapEngine {
   }
   goTo(p: LatLon, zoom?: number): void {
     this.moved = true;
+    this.byHand = false;
     this.map.easeTo({
       center: [p.lon, p.lat],
       zoom: zoom ?? Math.max(this.map.getZoom(), 12),

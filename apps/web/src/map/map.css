@@ -397,6 +397,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--s-2);
+  /* Over the marks, which come later in the page. */
+  z-index: 1;
   pointer-events: none;
 }
 /* Very large text on a phone: there is no room for the key, and the marks say the same in numbers. */
@@ -449,7 +451,22 @@
 }
 .map-buttons {
   display: grid;
+  justify-items: end;
   gap: var(--s-2);
+}
+.map-zoom {
+  display: flex;
+  gap: var(--s-2);
+}
+.app:is([data-layout='tablet'], [data-layout='desktop']) .map-zoom {
+  flex-direction: column;
+}
+.app[data-layout='landscape'] .map-buttons {
+  display: flex;
+}
+.app[data-layout='phone'][data-sheet='half'] .map-zoom,
+.app[data-tight] .map-zoom {
+  display: none;
 }
 .map-buttons button {
   pointer-events: auto;
@@ -919,4 +936,25 @@
 }
 .map-search-state:empty {
   display: none;
+}
+
+/* High contrast of the system: an outline round the letters would swallow them. */
+@media (forced-colors: active) {
+  .map-mark-label,
+  .map-mark * {
+    -webkit-text-stroke: 0;
+  }
+  .map-mark-label {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .map-days > button[aria-pressed='true'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .map-days > button[aria-pressed='true'] > * {
+    color: HighlightText;
+  }
 }

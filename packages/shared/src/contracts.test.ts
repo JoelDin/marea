@@ -165,6 +165,7 @@ describe('worker messages', () => {
       confidence: a(),
       flags: a(),
       species: null,
+      drawn: null,
       partial: false,
       validUntil: utcMs(1),
     };

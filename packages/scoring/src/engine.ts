@@ -32,10 +32,17 @@ export interface Engine {
   readonly idle: () => Promise<void>;
 }
 
+/** Prepares a finished frame for the screen, in buffers from `take` that come back with the frame. */
+export type DrawFrame = (
+  frame: ScoreFrame,
+  take: (bytes: number) => Uint8Array<ArrayBuffer>,
+) => ScoreFrame['drawn'];
+
 /** `nextTurn` must let the message queue run: a MessageChannel in the browser, setImmediate in Node. */
 export function createEngine(
   post: (response: WorkerResponse, transfer: ArrayBuffer[]) => void,
   nextTurn: () => Promise<void>,
+  draw: DrawFrame = () => null,
 ): Engine {
   const data = new ScoreData();
   const cancelled = new Set<number>();
@@ -110,11 +117,13 @@ export function createEngine(
         confidence: take(n),
         flags: take(n),
         species: query.species === 'any' ? take(n).fill(NO_SPECIES) : null,
+        drawn: null,
         partial: cells.partial,
         validUntil: verdictEnd(query.now, cells.nodes),
       };
       computeHour(cells, t, speciesFor(query, t), frame);
-      post({ type: 'frame', frame }, frameTransfers(frame));
+      const ready = { ...frame, drawn: draw(frame, take) };
+      post({ type: 'frame', frame: ready }, frameTransfers(ready));
       await nextTurn();
       if (!current()) return;
     }

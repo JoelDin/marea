@@ -49,6 +49,13 @@ test.describe('a week with good hours', () => {
     await expectSeen(page.getByText('Datos de ejemplo, 27 dic 2026.'));
   });
 
+  test('a window that begins in the dark says so in the weekly list', async ({ page }) => {
+    await open(page, '/zonas/semana');
+    const rows = spotRows(panel(page, 'Mejor momento de la semana')).filter({ hasText: /\s6–\d+\sh/ });
+    await expect(rows.first()).toBeVisible();
+    for (const row of await rows.all()) await expect(row).toContainText('Con precaución');
+  });
+
   test('the plate, the lists and the map propose the same spot and hours', async ({ page }) => {
     await open(page);
     const best = await proposal(page);

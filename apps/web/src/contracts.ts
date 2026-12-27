@@ -101,6 +101,8 @@ export type AppStore = AppState & AppActions;
 export interface Loaded<T> {
   readonly value: T;
   readonly freshness: Freshness;
+  /** Part of what it needed failed and may come later: worth asking again. */
+  readonly incomplete?: boolean;
 }
 /** One request at a time per key; retries with backoff; never throws. Falls back to the saved copy offline. */
 export interface DataClient {
@@ -129,6 +131,8 @@ export interface DataClient {
 
 export interface PointForecast extends PointAnswer {
   readonly tides: TideSeries | null;
+  /** There are tides for this place, but they could not be read now. */
+  readonly tidesFailed: boolean;
 }
 /** Built from an hour already loaded: the sheet and "guardar captura" use the same values the user saw. */
 export type SnapshotOf = (hour: PointHour, forecast: PointForecast) => ConditionsSnapshot;
@@ -306,7 +310,13 @@ export interface IconButtonProps {
 export interface SegmentedProps<T extends string> {
   readonly label: string;
   readonly value: T;
-  readonly options: readonly { readonly value: T; readonly label: string; readonly icon?: IconName }[];
+  readonly options: readonly {
+    readonly value: T;
+    readonly label: string;
+    readonly icon?: IconName;
+    /** When the label is in another language than the page. */
+    readonly lang?: string;
+  }[];
   readonly onChange: (value: T) => void;
 }
 /** Resting heights on a phone. On wide screens the sheet is a side panel and ignores them. */

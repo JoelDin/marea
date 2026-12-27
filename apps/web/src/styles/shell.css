@@ -93,7 +93,9 @@
   position: absolute;
   left: calc(var(--staff-w) + var(--s-2));
   right: var(--s-2);
-  bottom: calc(var(--covered) + var(--s-2));
+  bottom: var(--s-2);
+  /* Not with `bottom`: the browser would lay the page out again while the sheet moves. */
+  transform: translateY(calc(-1 * var(--covered)));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -189,6 +191,10 @@
   }
 }
 
+/* Only a landmark: its strip takes part in the grid of the page. */
+.app-banner {
+  display: contents;
+}
 /* Demo strip: no way to miss it, no way to close it */
 .app-demo {
   grid-area: demo;
@@ -302,9 +308,8 @@
   display: block;
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 .app[data-plate='compact'] .ui-plate-main > span > span {
   white-space: nowrap;

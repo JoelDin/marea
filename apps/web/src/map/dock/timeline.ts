@@ -15,7 +15,7 @@ import {
   toCivilDate,
   utcMs,
 } from '@marea/shared';
-import { sunMoonDay } from '@marea/astro';
+import { sunDay } from '@marea/astro';
 import { findWindows } from '@marea/scoring';
 import { type PointForecast } from '../../contracts.ts';
 
@@ -88,17 +88,21 @@ export interface DayOnRule {
   readonly sunrise: UtcMs | null;
   readonly sunset: UtcMs | null;
 }
-/** Civil days that touch the span. The eighth is only the rest of the last one. */
-export function daysIn(span: Span, point: LatLon): DayOnRule[] {
+let last: { readonly key: string; readonly days: readonly DayOnRule[] } | null = null;
+/** Civil days that touch the span. The rule and the row of days ask for the same ones: kept once. The eighth is only the rest of the last one. */
+export function daysIn(span: Span, point: LatLon): readonly DayOnRule[] {
+  const key = `${span.start} ${span.end} ${point.lat} ${point.lon}`;
+  if (last?.key === key) return last.days;
   const days: DayOnRule[] = [];
   let t: UtcMs = span.start;
   while (t <= span.end) {
     const date = toCivilDate(t);
     const { start, end } = civilDayBounds(date);
-    const { sunrise, sunset } = sunMoonDay(point, date);
+    const { sunrise, sunset } = sunDay(point, date);
     days.push({ date, start, end, sunrise, sunset });
     t = end;
   }
+  last = { key, days };
   return days;
 }
 /** From each sunset to the next sunrise, and the ends of the rule. */

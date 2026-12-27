@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { type RefObject, Suspense, lazy, useEffect, useRef } from 'react';
 import { HomeSheet } from '../app/HomeSheet.tsx';
 import { useShell } from '../app/shell.ts';
 import { useApp } from '../app/store.ts';
@@ -15,6 +15,7 @@ import {
   PlateDanger,
   SafetyLine,
   Skeleton,
+  announce,
 } from '../ui/index.tsx';
 import { LoadingPlate } from './HomePanel.tsx';
 import { plateMessages } from './messages-plate.ts';
@@ -26,6 +27,24 @@ import { useProposal } from '../score/proposal.ts';
 register(plateMessages);
 const Details = lazy(async () => (await Promise.all([import('./Details.tsx'), loadMessages()]))[0]);
 
+/** Tells a screen reader that the advice is another one. The first is read with the page, unless it is a danger. */
+function Told({
+  text,
+  danger,
+  lastRef,
+}: {
+  readonly text: string;
+  readonly danger: boolean;
+  readonly lastRef: RefObject<string | null>;
+}) {
+  useEffect(() => {
+    if (lastRef.current === text) return;
+    if (danger || lastRef.current !== null) announce(text, danger);
+    lastRef.current = text;
+  }, [text, danger, lastRef]);
+  return null;
+}
+
 /** The answer, always on screen, and the sheet that explains it. */
 export default function Answer() {
   const i18n = useI18n();
@@ -36,6 +55,7 @@ export default function Answer() {
   const online = useApp((s) => s.online);
   const settings = useApp((s) => s.settings);
   const isHome = useApp((s) => s.panel.kind === 'home');
+  const lastRef = useRef<string | null>(null);
   const sheet = (
     <HomeSheet>
       <Boundary fallback={() => null}>
@@ -113,9 +133,11 @@ export default function Answer() {
     useApp.getState().openPanel({ kind: 'home' });
     useShell.getState().setSheet('half');
   };
+  const told = <Told text={view.spoken} danger={view.tone === 'danger'} lastRef={lastRef} />;
   if (view.tone === 'danger')
     return (
       <>
+        {told}
         <Plate
           tone="danger"
           spoken={view.spoken}
@@ -140,6 +162,7 @@ export default function Answer() {
   const opens = place && answer.kind !== 'noSpots' ? 'home.see.spot' : 'home.see.more';
   return (
     <>
+      {told}
       <Plate
         spoken={view.spoken}
         safety={

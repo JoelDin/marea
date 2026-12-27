@@ -1,6 +1,6 @@
 import { type LatLon } from '@marea/shared';
 import { useI18n } from '../../i18n/index.ts';
-import { ErrorNote, IconButton, useLayout } from '../../ui/index.tsx';
+import { ErrorNote, IconButton } from '../../ui/index.tsx';
 import { locate, useLocate } from './locate.ts';
 
 export function MapControls({
@@ -11,17 +11,14 @@ export function MapControls({
   readonly onLocate: (p: LatLon) => void;
 }) {
   const { t } = useI18n();
-  const layout = useLayout();
-  const zoom = layout === 'tablet' || layout === 'desktop';
   const status = useLocate((s) => s.status);
   return (
     <div className="map-buttons">
-      {zoom && (
-        <>
-          <IconButton icon="plus" label={t('map.control.zoomIn')} onClick={() => onZoom(1)} />
-          <IconButton icon="minus" label={t('map.control.zoomOut')} onClick={() => onZoom(-1)} />
-        </>
-      )}
+      {/* On phones too: not everybody can pinch, and nobody can with one hand on the rod. */}
+      <span className="map-zoom">
+        <IconButton icon="plus" label={t('map.control.zoomIn')} onClick={() => onZoom(1)} />
+        <IconButton icon="minus" label={t('map.control.zoomOut')} onClick={() => onZoom(-1)} />
+      </span>
       <span className="map-locate" data-busy={status === 'asking' || undefined}>
         <IconButton
           icon="locate"

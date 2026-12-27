@@ -5,6 +5,7 @@ import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import { Button, Icon, IconButton } from '../ui/index.tsx';
+import { shortCause } from '../home/answer.ts';
 import { alertFor, alertId } from './alerts.ts';
 import './offline.css';
 
@@ -26,7 +27,8 @@ function readSeen(): readonly string[] {
 
 /** Mounted once by the shell. Works only while the app is open; it never asks for notification permission. */
 export function AlertsHost() {
-  const { t } = useI18n();
+  const i18n = useI18n();
+  const { t } = i18n;
   const f = useFormat();
   const { device, score } = useServices();
   const enabled = useApp((s) => s.settings.alertsEnabled);
@@ -118,9 +120,9 @@ export function AlertsHost() {
                   : t('offline.alert.day', { day: f.day(next.window.start), hours })}
           </p>
           <p>
-            {t(
-              next.window.safety.level === 'caution' ? 'offline.alert.caution' : 'offline.alert.withinLimit',
-            )}
+            {next.window.safety.level === 'caution' && next.window.safety.reasons[0]
+              ? t('offline.alert.caution', { cause: shortCause(next.window.safety.reasons[0], i18n) })
+              : t('offline.alert.withinLimit')}
           </p>
           <div className="ui-actions">
             <Button

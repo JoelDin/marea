@@ -198,6 +198,7 @@ export function frameCaller(request: Extract<WorkerRequest, { type: 'grid' }>): 
     confidence: new Uint8Array(cells),
     flags: new Uint8Array(cells).fill(packFlags(null, 'danger', true, true)),
     species: request.query.species === 'any' ? new Uint8Array(cells) : null,
+    drawn: null,
     partial: false,
     validUntil: validUntil(request.query.now, []),
   };

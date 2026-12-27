@@ -16,5 +16,6 @@
     "@marea/astro": "*",
     "@marea/tides": "*",
     "@marea/safety": "*"
-  }
+  },
+  "sideEffects": false
 }

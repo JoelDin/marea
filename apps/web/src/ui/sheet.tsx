@@ -23,6 +23,8 @@ const step = (from: SheetPosition, by: 1 | -1): SheetPosition => ORDER[ORDER.ind
 /** Faster than this, in px per ms, a release goes to the next position instead of the nearest. */
 const FLICK = 0.5;
 const MAP_LEFT_PX = 160;
+/** Set while a sheet closes by its button or Escape: the focus then goes back to what opened it. */
+let closing = false;
 /** Where a drag ends: the nearest height, or the next one in the direction of a fast release. */
 export function settle(
   height: number,
@@ -114,10 +116,13 @@ export function Sheet({ title, children, onClose, position, onPosition, onHeight
   // From the keyboard, the focus goes to the title of what opened, and back when it closes.
   useLayoutEffect(() => {
     if (!usingKeyboard()) return;
+    const returned = closing && document.activeElement !== document.body;
+    closing = false;
     const before = document.activeElement;
-    heading.current?.focus();
+    // The sheet that takes the place of a closed one leaves the focus where that one put it.
+    if (!returned) heading.current?.focus();
     return () => {
-      if (usingKeyboard() && before instanceof HTMLElement && before.isConnected) before.focus();
+      if (closing && before instanceof HTMLElement && before.isConnected) before.focus();
     };
   }, []);
 
@@ -187,7 +192,11 @@ export function Sheet({ title, children, onClose, position, onPosition, onHeight
     if (next === position) onHeight?.(covered);
     else onPosition(next);
   };
-  const close = onClose && <IconButton icon="close" look="bare" label={t('ui.close')} onClick={onClose} />;
+  const leave = () => {
+    closing = usingKeyboard();
+    onClose?.();
+  };
+  const close = onClose && <IconButton icon="close" look="bare" label={t('ui.close')} onClick={leave} />;
   const move = (by: 1 | -1) => {
     byButton.current = buttons.current?.contains(document.activeElement) ?? false;
     onPosition(step(position, by));
@@ -216,7 +225,7 @@ export function Sheet({ title, children, onClose, position, onPosition, onHeight
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || e.defaultPrevented) return;
         if (!panel && position !== 'low') move(-1);
-        else if (onClose) onClose();
+        else if (onClose) leave();
         else return;
         e.preventDefault();
       }}

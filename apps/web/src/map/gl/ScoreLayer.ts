@@ -7,7 +7,7 @@ import { type ScoreFrame, type ScoreGrid, type UtcMs } from '@marea/shared';
 import { type ScoreLayer } from '../../contracts.ts';
 import { type Rgb, parseColour } from '../style/palette.ts';
 import { type MapTokens } from '../style/tokens.ts';
-import { gridCovers, gridEdges, maskFrame, packFrame } from './frame.ts';
+import { drawFrame, gridCovers, gridEdges } from './frame.ts';
 import { SCORE_FRAGMENT, SCORE_VERTEX } from './scoreShader.ts';
 import {
   type Program,
@@ -45,14 +45,10 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
   private readonly frames = new Map<UtcMs, GpuFrame>();
   private readonly pool = new Map<string, { values: WebGLTexture; masks: WebGLTexture }[]>();
   private bytes = 0;
-  private values = new Uint8Array(0);
-  private flags = new Uint8Array(0);
-  private masks = new Uint8Array(0);
   private from: GpuFrame | null = null;
   private to: GpuFrame | null = null;
   private mix = 0;
   private boat = false;
-  private lowConfidence = 45;
   private tint = true;
   private colours: { dot: Rgb; danger: Rgb; unknown: Rgb } = {
     dot: [1, 1, 1],
@@ -117,10 +113,9 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     this.setPalette(palette);
   }
   /** `tint: false` keeps only the danger hatch, under another colour layer. */
-  configure(o: { readonly boat: boolean; readonly tint: boolean; readonly lowConfidence: number }): void {
+  configure(o: { readonly boat: boolean; readonly tint: boolean }): void {
     this.boat = o.boat;
     this.tint = o.tint;
-    this.lowConfidence = o.lowConfidence;
     this.map?.triggerRepaint();
   }
 
@@ -145,21 +140,14 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
       old.validUntil >= frame.validUntil && !old.partial; // prettier-ignore
     if (keepsBetter) return;
     const { cols, rows } = frame.grid;
-    const cells = cols * rows;
-    if (this.flags.length < cells) {
-      this.values = new Uint8Array(cells * 4);
-      this.masks = new Uint8Array(cells * 4);
-      this.flags = new Uint8Array(cells);
-    }
-    packFrame(frame, this.values, this.flags);
-    maskFrame(frame, this.values, this.flags, this.masks, this.lowConfidence);
+    const { values, masks } = frame.drawn ?? drawFrame(frame, (bytes) => new Uint8Array(bytes));
     const room = this.take(gl, frame.grid);
     gl.activeTexture(gl.TEXTURE0);
     this.unpack(gl);
     gl.bindTexture(gl.TEXTURE_2D, room.values);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, this.values);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, values);
     gl.bindTexture(gl.TEXTURE_2D, room.masks);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, this.masks);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, masks);
     const fresh: GpuFrame = {
       t: frame.t,
       grid: frame.grid,

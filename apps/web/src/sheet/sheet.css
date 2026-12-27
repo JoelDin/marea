@@ -117,6 +117,13 @@
   color: var(--c-ink-2);
 }
 
+/* A heading with its help beside it, not inside its name */
+.sheet-titled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
 /* Help in place */
 .sheet-help button {
   position: relative;

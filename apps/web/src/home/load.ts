@@ -4,10 +4,11 @@ import {
   HOUR,
   type AppError,
   type Freshness,
-  type LatLon,
   type Ranking,
   type Result,
+  type LatLon,
   type SafetyResult,
+  type Spot,
   MINUTE,
   SECOND,
   appError,
@@ -28,8 +29,12 @@ export interface Home {
   readonly freshness: Freshness;
   /** Whether some spot may be recommended this hour. null = it could not be asked. */
   readonly someNow: boolean | null;
-  /** Of the proposed spot, or of the reference place when none is proposed. null = still coming, or failed. */
+  /** The sea the plate and the chart speak about: that of the reference place. null = still coming, or failed. */
   readonly forecast: PointForecast | null;
+  /** When the reference place has no sea of its own, as in a town inland: the proposed spot, which gives it. */
+  readonly seaOf: Spot | null;
+  /** Of the proposed spot, for its own hours. */
+  readonly proposed: PointForecast | null;
 }
 export type Asked<T> =
   | { readonly status: 'loading' }
@@ -58,13 +63,6 @@ const askRanking = async (
   signal: AbortSignal,
   show: (r: Result<Loaded<Ranking>>) => void,
 ): Promise<void> => show(await rank(score, s, period, signal));
-
-/** Place whose sea the plate speaks about. */
-export const seaPoint = (ranking: Ranking, reference: LatLon): LatLon => {
-  const a = ranking.answer;
-  const p = a?.kind === 'go' || a?.kind === 'flat' ? a.spot : reference;
-  return { lat: p.lat, lon: p.lon };
-};
 
 /**
  * The list and the forecast of its spot come from the same engine, but may be read from data of different minutes.
@@ -98,17 +96,25 @@ async function askHome(
   const [week, now] = await Promise.all([rank(score, s, 'week', signal), rank(score, s, 'now', signal)]);
   if (signal.aborted) return;
   if (!week.ok) return show(week);
-  const { value: ranking, freshness } = week.value;
+  const { value: ranking, freshness, incomplete = false } = week.value;
   const someNow = now.ok ? now.value.value.ranked.length > 0 : null;
-  const put = (forecast: PointForecast | null) => {
-    const sure = forecast ? agreed(ranking, forecast) : ranking;
-    show(ok({ value: { ranking: sure, freshness, someNow, forecast }, freshness }));
+  const a = ranking.answer;
+  const spot = a?.kind === 'go' || a?.kind === 'flat' ? a.spot : null;
+  const put = (here: PointForecast | null, proposed: PointForecast | null) => {
+    const sure = proposed ? agreed(ranking, proposed) : ranking;
+    const forecast = here ?? proposed;
+    const seaOf = here || !proposed ? null : spot;
+    show(
+      ok({ value: { ranking: sure, freshness, someNow, forecast, seaOf, proposed }, freshness, incomplete }),
+    );
   };
-  if (ranking.answer?.kind === 'noSpots') return put(null);
-  const timer = setTimeout(() => put(null), SEA_WAIT_MS);
-  const point = await score.point(seaPoint(ranking, distanceOrigin(s).point), scoreQuery(s), signal);
+  if (a?.kind === 'noSpots') return put(null, null);
+  const timer = setTimeout(() => put(null, null), SEA_WAIT_MS);
+  const at = (p: LatLon) => score.point({ lat: p.lat, lon: p.lon }, scoreQuery(s), signal);
+  const [here, there] = await Promise.all([at(distanceOrigin(s).point), spot && at(spot)]);
   clearTimeout(timer);
-  if (!signal.aborted) put(point.ok ? point.value.value : null);
+  const read = (r: typeof there) => (r?.ok ? r.value.value : null);
+  if (!signal.aborted) put(read(here), read(there));
 }
 
 type Ask<T> = (
@@ -167,6 +173,14 @@ function useAsked<T>(
     const timer = setTimeout(retry, Math.max(MINUTE, pause));
     return () => clearTimeout(timer);
   }, [failed, online, pause, retry]);
+
+  // Part of the coast could not be read: the answer is honest about what it saw, and looks again soon.
+  const incomplete = kept?.moment === moment && kept.result.ok && kept.result.value.incomplete === true;
+  useEffect(() => {
+    if (!incomplete || !online) return;
+    const timer = setTimeout(retry, MINUTE + 5 * SECOND);
+    return () => clearTimeout(timer);
+  }, [incomplete, online, retry]);
 
   const state = (): Asked<T> => {
     // An answer to another question is not an old answer to this one.
