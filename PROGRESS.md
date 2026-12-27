@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** 2 · Architecture
-**Exact next step:** architecture agent writes `docs/ARCHITECTURE.md` and the shared types on branch `architecture`; then an adversarial reviewer; then fix and freeze.
+**Current phase:** 2 · Architecture and 3 · Design prototypes, in parallel
+**Exact next step:** architecture agent writes `docs/ARCHITECTURE.md` and the shared types on branch `architecture`; then an adversarial reviewer; then fix and freeze. The three prototypes go on branch `design`; when all are done, a fourth agent compares them and `DESIGN.md` is written.
 Work on branch `research`; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -27,7 +27,10 @@ If a report below is missing from disk, relaunch only that agent.
 | Species biology and records | `docs/research/species{.md,-draft.json}`, `fixtures/{obis,gbif}/` | done |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
-| Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling config | running |
+| Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling, workspace shells | running |
+| Designer A, engraved chart | `design/prototypes/a/` | running |
+| Designer B, bridge instrument | `design/prototypes/b/` | running |
+| Designer C, Atlantic light | `design/prototypes/c/` | running |
 
 ## Pull requests
 
