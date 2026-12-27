@@ -1,0 +1,10 @@
+# Decisions
+
+One line each: decision, then reason. Newest last.
+
+- 2026-12-27 · Each phase is built on its own branch and merged through a pull request on GitHub (`JoelDin/marea`). Reason: the owner asked for this on 2026-12-27; it replaces the original "do not push" rule for this repository only. Publishing elsewhere, deploying and spending money are still off limits.
+- 2026-12-27 · The GitHub repository starts private. Reason: making it public is the owner's decision.
+- 2026-12-27 · The full spec and the agent rules file stay on the owner's machine, untracked. Reason: the owner's global rule about what is uploaded to GitHub.
+- 2026-12-27 · Only the orchestrator runs git commands; subagents just write the files they own. Reason: parallel agents would collide on the git index.
+- 2026-12-27 · Research agents write to separate files in `docs/research/`; the orchestrator merges the source findings into `docs/DATA_SOURCES.md`. Reason: two agents must never edit the same file.
+- 2026-12-27 · The owner is the only author of commits and pull requests, using the GitHub noreply address. Reason: the owner's rule, and it keeps the email private.

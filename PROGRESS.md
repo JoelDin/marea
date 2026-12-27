@@ -1,0 +1,43 @@
+# Progress
+
+**Current phase:** 1 · Research
+**Exact next step:** collect the five research reports, merge source findings into `docs/DATA_SOURCES.md`, commit, then launch the architecture agent (phase 2).
+Work on branch `research`; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
+If a report below is missing from disk, relaunch only that agent.
+
+## Checklist
+
+- [x] State files, spec, git repository
+- [ ] 1 Research (5 agents launched 2026-12-27)
+- [ ] 2 Architecture: plan and shared types, adversarial review, interface freeze
+- [ ] 3 Design: three prototypes, comparison, `DESIGN.md`
+- [ ] 4 Build: adapters and cache, bathymetry, scoring, map, detail sheet, catch log and offline, translations
+- [ ] 5 Integrate
+- [ ] 6 Review rounds (minimum 3)
+- [ ] 7 Definition of done verified, final report
+
+## Subagent ownership
+
+| Agent | Owns | Status |
+|---|---|---|
+| Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | running |
+| Bathymetry and seabed | `docs/research/bathymetry.md`, `fixtures/{emodnet,gebco}/` | running |
+| Species biology and records | `docs/research/species.md`, `fixtures/{obis,gbif}/` | running |
+| Regulations, zones, basemap | `docs/research/regulations.md`, `fixtures/{zones,basemap}/` | running |
+| Competing apps | `docs/research/competitors.md` | running |
+
+## Pull requests
+
+None yet.
+
+## Review scores
+
+None yet.
+
+## Known bugs
+
+None yet.
+
+## Environment
+
+Node 22.22, npm 10.9, Python 3.13, Google Chrome, Docker, Playwright browsers cached. No GDAL and no pnpm.
