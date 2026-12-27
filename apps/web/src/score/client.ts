@@ -287,15 +287,17 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
     now: UtcMs,
     make: (id: number) => WorkerRequest,
     signal?: AbortSignal,
-  ): Promise<Result<Answer>> => {
+  ): Promise<Result<Answer & { readonly missing: Missing }>> => {
     const unpin = spotsSide.holdings.pin(needs);
     try {
       await loadAll(needs, now, signal);
       if (signal?.aborted) return cancelled();
       const error = failureOf(needs.filter((n) => n.kind === 'forecast'), store); // prettier-ignore
       if (error) return err(error);
+      const missing = missingOf(needs, store);
       spotsSide.holdings.send(needs, store);
-      return await ask(make, signal);
+      const r = await ask(make, signal);
+      return r.ok ? ok({ ...r.value, missing }) : r;
     } finally {
       unpin();
     }
@@ -329,7 +331,7 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
     if (!freshness) return err(appError('outsideCoverage'));
     const tides = tide ? store.tides(tide.id) : null;
     const tidesFailed = !tides && !!tide && !!store.get(tide)?.error;
-    return ok({ value: { ...value, tides, tidesFailed }, freshness });
+    return ok({ value: { ...value, tides, tidesFailed }, freshness, ...r.value.missing });
   };
 
   const client: ScoreClient = {
@@ -367,8 +369,7 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       if (r.value.type !== 'rank') return err(appError('internal'));
       const value: Ranking = r.value.ranking;
       const freshness = oldest(needs, store);
-      const incomplete = needs.some((n) => n.kind === 'forecast' && !!store.get(n)?.error);
-      return freshness ? ok({ value, freshness, incomplete }) : err(appError('outsideCoverage'));
+      return freshness ? ok({ value, freshness, ...r.value.missing }) : err(appError('outsideCoverage'));
     },
   };
   return client;
@@ -380,6 +381,22 @@ const aborted = (signal: AbortSignal) =>
     if (signal.aborted) resolve();
     else signal.addEventListener('abort', () => resolve(), { once: true });
   });
+
+type Missing = Pick<Loaded<unknown>, 'incomplete' | 'later'>;
+/** What an answer made now has to do without, and may still come. */
+function missingOf(needs: readonly Need[], store: DataStore): Missing {
+  const loading = (kind: Need['kind']) =>
+    needs.flatMap((n) => (n.kind === kind ? (store.get(n)?.loading ?? []) : []));
+  const warnings = loading('warnings');
+  const satellite = loading('satellite');
+  // The warnings matter at once. The satellite is waited for whole: one new answer, not one for each tile.
+  const coming = [...warnings, ...(satellite.length ? [Promise.all(satellite)] : [])];
+  const incomplete = needs.some((n) => {
+    const e = store.get(n);
+    return !!e && !e.loading && (e.loadedAt === null || !!e.error?.retryable);
+  });
+  return { incomplete, ...(coming.length ? { later: Promise.race(coming) } : {}) };
+}
 
 /** An error only when nothing of some kind that the answer cannot do without could be read. */
 function failureOf(needs: readonly Need[], store: DataStore): AppError | null {

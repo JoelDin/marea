@@ -38,6 +38,8 @@ import {
   zSpotsSeafloor,
   zTideSeries,
   zWarningsReport,
+  nodeAt,
+  nodeCentre,
 } from '@marea/shared';
 import { nearestTidePort } from '@marea/tides';
 import { useApp } from '../app/store.ts';
@@ -133,6 +135,8 @@ export function createDataClient(options: DataClientOptions = {}): DataClient {
     load: async (signal) => {
       const r = await request(net, url, signal);
       if (!r.ok) return r;
+      // The satellite service did not answer in time. The server says it without an error status.
+      if (r.value.status === 204) return err(appError('upstreamDown'));
       const value = parseJson(schema, r.value.bytes);
       return value.ok ? ok({ value: value.value, answer: r.value }) : value;
     },
@@ -271,7 +275,8 @@ export function createDataClient(options: DataClientOptions = {}): DataClient {
 
     tides: (point, signal) => {
       if (!inBounds(point, EUROPE_BOUNDS)) return Promise.resolve(err(appError('outsideCoverage')));
-      const port = nearestTidePort(point);
+      // At the edge of Galicia the point may be outside and its node inside: the server has no model tide for it.
+      const port = nearestTidePort(point) ?? nearestTidePort(nodeCentre(nodeAt(point)));
       return port ? portTides(port.id, signal) : modelTides(point, signal);
     },
 

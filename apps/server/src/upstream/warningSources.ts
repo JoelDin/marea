@@ -34,12 +34,16 @@ const unescape = (s: string) =>
 /** Contents of each element. Reads the text once, also when nothing is ever closed. */
 function blocks(xml: string, tag: string): string[] {
   const out: string[] = [];
-  const open = new RegExp(`<${tag}(?:\\s[^>]*)?>`, 'g');
-  for (let m = open.exec(xml); m; m = open.exec(xml)) {
-    const end = xml.indexOf(`</${tag}>`, open.lastIndex);
+  const open = `<${tag}`;
+  for (let at = xml.indexOf(open); at >= 0; at = xml.indexOf(open, at)) {
+    at += open.length;
+    // "<areaDesc>" is not an "<area>".
+    if (!/[\s>]/.test(xml[at] ?? '')) continue;
+    const from = xml.indexOf('>', at) + 1;
+    const end = from === 0 ? -1 : xml.indexOf(`</${tag}>`, from);
     if (end < 0) break;
-    out.push(xml.slice(open.lastIndex, end));
-    open.lastIndex = end;
+    out.push(xml.slice(from, end));
+    at = end;
   }
   return out;
 }

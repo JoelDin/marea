@@ -6,7 +6,7 @@ import { type SearchComponent } from '../../contracts.ts';
 import { useFormat, useI18n } from '../../i18n/index.ts';
 import { EmptyNote, Icon, IconButton } from '../../ui/index.tsx';
 import { useMap } from '../engine/state.ts';
-import { type Hit, type PlaceIndex, indexPlaces, onlineHits, searchPlaces } from './match.ts';
+import { type Hit, type PlaceIndex, indexPlaces, nearbyPlaces, onlineHits, searchPlaces } from './match.ts';
 
 const PAUSE_MS = 300;
 const MIN_LETTERS = 3;
@@ -48,6 +48,7 @@ export const Search: SearchComponent = ({ onChoose }) => {
 
   const query = text.trim();
   const own = useMemo(() => (index && query ? searchPlaces(index, query, near) : []), [index, query, near]);
+  const around = useMemo(() => (index ? nearbyPlaces(index, near) : []), [index, near]);
   const ask = online && query.length >= MIN_LETTERS;
   useEffect(() => {
     if (!ask) return;
@@ -100,6 +101,7 @@ export const Search: SearchComponent = ({ onChoose }) => {
             km: 0,
           })),
         },
+        { title: t('search.nearby'), icon: null, hits: around },
       ];
   const flat = groups.flatMap((g) => g.hits);
   const at = active < flat.length ? active : -1;
@@ -141,7 +143,7 @@ export const Search: SearchComponent = ({ onChoose }) => {
     [
       h.kind && h.kind !== 'other' ? t(`search.kind.${h.kind}`) : null,
       h.near,
-      h.km > 0 && query ? f.distance(h.km) : null,
+      h.km > 0 ? f.distance(h.km) : null,
     ]
       .filter(Boolean)
       .join(' · ');

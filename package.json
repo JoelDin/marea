@@ -16,7 +16,7 @@
     "dev": "node tools/dev.ts",
     "build": "npm run build -w @marea/web",
     "typecheck": "npm run typecheck --workspaces --if-present && tsc -p tsconfig.json",
-    "lint": "eslint . --max-warnings 0",
+    "lint": "eslint --max-warnings 0 packages && eslint --max-warnings 0 apps/server tools e2e *.ts *.js && eslint --max-warnings 0 apps/web",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",

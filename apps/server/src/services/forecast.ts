@@ -39,6 +39,7 @@ import {
 } from '@marea/shared';
 import { type Cached, type Priority, type RevalidatingCache } from '../cache/revalidate.ts';
 import { type Entry } from '../cache/store.ts';
+import { chargeOnce } from '../http/rateLimit.ts';
 import { ServiceError, toServiceError } from '../upstream/errors.ts';
 import { type NodeHours, type OpenMeteo } from '../upstream/openMeteo.ts';
 import { type Land } from './land.ts';
@@ -212,11 +213,7 @@ export class ForecastService {
     if (nodes.length === 0) return this.#empty(id);
 
     // One visitor's request counts once, not once per group.
-    let charged = false;
-    const once = () => {
-      if (!charged) beforeLoad?.();
-      charged = true;
-    };
+    const once = chargeOnce(beforeLoad);
     const list = createHash('sha256')
       .update(nodes.map((n) => `${n.row},${n.col}`).join(' '))
       .digest('hex');
@@ -266,9 +263,10 @@ export class ForecastService {
     const others = ask.filter((n) => beyond.includes(n));
     const [ours, theirs] = await Promise.all([
       this.#o.openMeteo.nodes(group, own, { elsewhere, priority }),
-      // With the budget of the rest of Europe used up, Galicia still gets its part of the tile.
+      // With the budget of the rest of Europe used up, or its queue full, Galicia still gets its part of the tile.
       this.#o.openMeteo.nodes(group, others, { elsewhere: true, priority }).catch((e: unknown) => {
-        if (own.length > 0 && toServiceError(e).code === 'budgetExhausted') return [];
+        const { code } = toServiceError(e);
+        if (own.length > 0 && (code === 'budgetExhausted' || code === 'rateLimited')) return [];
         throw e;
       }),
     ]);

@@ -35,7 +35,7 @@ import {
 import { parseTideTable } from '@marea/tides';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { type ServerConfig, readConfig } from './config.ts';
-import { RATE_LIMITS, addressKey, clientAddress } from './http/rateLimit.ts';
+import { RATE_LIMITS, RateLimiter, addressKey, chargeOnce, clientAddress } from './http/rateLimit.ts';
 import { type ServerOptions, createMareaServer } from './server.ts';
 import { NOW, clock, fixture, quiet, tempDir } from './testing.ts';
 import { type FetchLike } from './upstream/http.ts';
@@ -106,7 +106,7 @@ describe('mock mode', () => {
     const paths = [
       API.forecast(TILE),
       API.tidePort(6, '2026-12-24', 31),
-      API.tideModel(523, -91),
+      API.tideModel(524, -78),
       API.warnings(),
       API.satellite(TILE),
       API.geocode('Xove', 43.7, -7.5),
@@ -425,6 +425,41 @@ describe('what visitors may send', () => {
     expect((await s.get(path(0))).status).toBe(200);
     for (let i = 0; i < RATE_LIMITS.api; i++) await s.get(API.meta());
     expect((await s.get(API.meta())).status).toBe(429);
+  });
+  it('does not count what it refuses, nor joins two allowances where one minute ends', () => {
+    let now = 0;
+    const limiter = new RateLimiter(() => now);
+    const allowed = (n: number) => {
+      let ok = 0;
+      for (let i = 0; i < n; i++)
+        try {
+          limiter.take('upstream', 'a');
+          ok++;
+        } catch {
+          // Refused.
+        }
+      return ok;
+    };
+    now = 59_000;
+    expect(allowed(400)).toBe(RATE_LIMITS.upstream);
+    now = 61_000;
+    expect(allowed(60)).toBeLessThan(5);
+    // Many refusals later the day is still open.
+    now = 59_000 + 120_000;
+    expect(allowed(60)).toBe(RATE_LIMITS.upstream);
+  });
+  it('charges a request of several loads once, also when it is refused', () => {
+    let calls = 0;
+    const once = chargeOnce(() => {
+      calls++;
+      throw new Error('refused');
+    });
+    for (let i = 0; i < 3; i++) expect(once).toThrow('refused');
+    expect(calls).toBe(1);
+  });
+  it('has no model tide where a port has a table', async () => {
+    const s = await start();
+    expect(await errorOf(await s.get(API.tideModel(524, -90)))).toBe('notFound');
   });
   it('believes X-Forwarded-For only as far as our own proxies', () => {
     expect(clientAddress('10.0.0.1', '1.1.1.1, 2.2.2.2', 0)).toBe('10.0.0.1');

@@ -10,6 +10,7 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
+import { useOpenPlace } from '../score/openPlace.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import { type ConnectionStatus, connectionStatus, forecastAge, nextTurn, warningsInForce } from './status.ts';
 
@@ -48,6 +49,8 @@ export function useConnection(): Connection {
   const point = useApp((s) => (s.panel.kind === 'place' ? s.panel.point : s.openingPoint));
   const [loaded, setLoaded] = useState<Loaded>({ settled: false, groups: null, tides: null, warnings: null });
   const hour = floorHour(now);
+  // The sheet got its answer after a failure: what is said of the forecast must follow.
+  const answered = useOpenPlace((s) => s.forecast !== null);
   useEffect(() => {
     const stop = new AbortController();
     const load = async () => {
@@ -67,7 +70,7 @@ export function useConnection(): Connection {
     load().catch(() => setLoaded((l) => ({ ...l, settled: true })));
     return () => stop.abort();
     // Again when the signal changes and at every full hour.
-  }, [data, point, online, hour]);
+  }, [data, point, online, hour, answered]);
   return useMemo(() => read(loaded, online, point, now), [loaded, online, point, now]);
 }
 const read = (

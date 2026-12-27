@@ -7,7 +7,7 @@ export const gl: Messages = {
   'app.demo': 'Datos de exemplo, {date}.',
   'app.demo.detail': 'Non valen para hoxe.',
   'app.offline': 'Sen conexión: ves o último gardado',
-  'app.place.unnamed': 'Punto no mar',
+  'app.place.unnamed': 'Punto do mapa',
   'app.sheet.home': 'A túa costa agora',
   'app.sheet.ranking': 'Mellores zonas',
   'app.sheet.compare': 'Comparar dúas zonas',

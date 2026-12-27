@@ -432,7 +432,7 @@ function Controls() {
       <Section title="Hoja">
         <div className="app-gallery-stage">
           <Sheet
-            title="Punto en el mar"
+            title="Punto del mapa"
             position={position}
             onPosition={setPosition}
             onClose={() => setPosition('low')}

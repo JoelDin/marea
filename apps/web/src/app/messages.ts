@@ -10,7 +10,7 @@ export const es: Messages = {
   'app.demo': 'Datos de ejemplo, {date}.',
   'app.demo.detail': 'No valen para hoy.',
   'app.offline': 'Sin conexión: ves lo último guardado',
-  'app.place.unnamed': 'Punto en el mar',
+  'app.place.unnamed': 'Punto del mapa',
   'app.sheet.home': 'Tu costa ahora',
   'app.sheet.ranking': 'Mejores zonas',
   'app.sheet.compare': 'Comparar dos zonas',

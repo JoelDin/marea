@@ -169,6 +169,29 @@ describe('point', () => {
   });
 });
 
+describe('what comes late', () => {
+  it('is announced, and a new question then has it', async () => {
+    const { score, rules } = await setUp();
+    let arrive = () => {};
+    rules.set('warnings', new Promise<void>((resolve) => (arrive = resolve)));
+    const first = await score.point(XOVE, query);
+    if (!first.ok || !first.value.later) throw new Error('nothing announced');
+    arrive();
+    await first.value.later;
+    const second = await score.point(XOVE, query);
+    if (!second.ok) throw new Error(second.error.code);
+    expect(second.value.value.hours[0]!.verdicts[0]!.recommendation.safety.warningsChecked).toBe(true);
+    expect(second.value.later).toBeUndefined();
+    expect(second.value.incomplete).toBe(false);
+  });
+  it('is worth asking again when it failed', async () => {
+    const { score, rules } = await setUp();
+    rules.set('satellite', 'timeout');
+    const r = await score.point(XOVE, query);
+    expect(r.ok && r.value.incomplete).toBe(true);
+  });
+});
+
 describe('snapshots', () => {
   it('keep the values the user saw', async () => {
     const { score } = await setUp();

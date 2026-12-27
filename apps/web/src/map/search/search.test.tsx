@@ -1,10 +1,11 @@
-import { type Place, DEFAULT_SETTINGS, err, ok, appError } from '@marea/shared';
+import { readFileSync } from 'node:fs';
+import { type Place, zGazetteer, DEFAULT_SETTINGS, err, ok, appError } from '@marea/shared';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ServicesContext } from '../../app/services.ts';
 import { useApp } from '../../app/store.ts';
 import { type Services } from '../../contracts.ts';
-import { indexPlaces, onlineHits, searchPlaces, words } from './match.ts';
+import { indexPlaces, nearbyPlaces, onlineHits, searchPlaces, words } from './match.ts';
 import { Search } from './Search.tsx';
 
 const place = (id: string, name: string, kind: Place['kind'], lat: number, lon: number): Place => ({
@@ -28,6 +29,28 @@ const gazetteer = {
   ],
 };
 const near = { lat: 43.7, lon: -7.5 };
+
+describe('before typing', () => {
+  it('offers the places around, nearest first, without villages', () => {
+    const names = nearbyPlaces(indexPlaces(gazetteer), near, 3).map((h) => h.name);
+    expect(names).toEqual(['Xove', 'Cabo de San Cibrao', 'Praia de Esteiro']);
+  });
+});
+describe('the committed list', () => {
+  const all = indexPlaces(zGazetteer.parse(JSON.parse(readFileSync('data/v1/gazetteer.json', 'utf8'))));
+  it.each([
+    ['Finisterre', 'Fisterra'], ['finist', 'Fisterra'], ['Sangenjo', 'Sanxenxo'], ['Islas Cíes', 'Illas Cíes'],
+    ['Playa de las Catedrales', 'Praia das Catedrais'], ['Riveira', 'Ribeira'], ['Vivero', 'Viveiro'],
+    ['La Guardia', 'A Guarda'], ['Puerto del Barquero', 'Porto do Barqueiro'], ['Bayona', 'Baiona'],
+  ])('finds %s', (typed, name) => {
+    expect(searchPlaces(all, typed, near)[0]?.name).toBe(name);
+  }); // prettier-ignore
+});
+describe('Spanish names', () => {
+  it('finds San Cibrao when it is written San Ciprián', () => {
+    expect(searchPlaces(indexPlaces(gazetteer), 'San Ciprián', near)[0]?.name).toBe('Cabo de San Cibrao');
+  });
+});
 const index = indexPlaces(gazetteer);
 const names = (q: string) => searchPlaces(index, q, near).map((h) => h.name);
 

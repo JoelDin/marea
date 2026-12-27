@@ -943,3 +943,8 @@ label.ui-row:active {
     background: CanvasText;
   }
 }
+
+.ui-plate-careful {
+  display: inline-flex;
+  gap: 4px;
+}

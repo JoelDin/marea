@@ -291,7 +291,8 @@
 .app[data-plate='compact'] .ui-plate-answer {
   padding-bottom: var(--s-1);
 }
-.app[data-plate='compact'] .ui-plate-line,
+.app[data-plate='compact'] .ui-plate-line:not(:has(.ui-plate-careful)),
+.app[data-plate='compact'] .ui-plate-line > :not(.ui-plate-careful),
 .app[data-plate='compact'] .ui-plate-cause,
 .app[data-plate='compact'] .ui-plate[data-tone='danger'] .ui-safety {
   display: none;

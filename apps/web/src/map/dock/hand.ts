@@ -1,10 +1,11 @@
 import { type LatLon, type ScoreQuery, type TideSeries, type UtcMs, floorHour } from '@marea/shared';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import { distanceOrigin, scoreQuery } from '../../app/selectors.ts';
 import { useServices } from '../../app/services.ts';
 import { useApp } from '../../app/store.ts';
-import { type PointForecast } from '../../contracts.ts';
+import { type Loaded, type PointForecast } from '../../contracts.ts';
+import { useAskAgain } from '../../score/again.ts';
 
 /** Place the dock and the staff speak about: the chosen one, or the best spot when none is chosen. */
 interface HandState {
@@ -30,6 +31,9 @@ export function useHandData(): void {
     const until = useHand.getState().forecast?.validUntil;
     return until !== undefined && s.now >= until;
   });
+  const [asked, setAsked] = useState(0);
+  const [answer, setAnswer] = useState<Loaded<unknown> | null>(null);
+  useAskAgain(answer, setAsked);
   useEffect(() => {
     const abort = new AbortController();
     const { signal } = abort;
@@ -56,6 +60,7 @@ export function useHandData(): void {
       });
       const r = await score.point(at, query, signal);
       if (signal.aborted) return;
+      setAnswer(r.ok ? r.value : null);
       if (r.ok) {
         const { tides } = r.value.value;
         useHand.setState({ point: at, forecast: r.value.value, ...(tides ? { series: tides } : {}) });
@@ -67,7 +72,7 @@ export function useHandData(): void {
     };
     void load();
     return () => abort.abort();
-  }, [score, data, chosen, question, origin, within, online, expired]);
+  }, [score, data, chosen, question, origin, within, online, expired, asked]);
 }
 
 /**

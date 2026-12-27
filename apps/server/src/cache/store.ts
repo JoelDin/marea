@@ -48,6 +48,9 @@ export interface StoreOptions {
  * and then the bytes; it is written under another name and renamed, so a crash never leaves half a file under
  * the real one. A file that does not match its checksum is deleted and counts as missing.
  */
+/** How a copy is called in the log. What somebody typed in the search does not belong there. */
+export const logName = (kind: string, key: string): string => (kind === 'geocode' ? kind : `${kind}/${key}`);
+
 export class CacheStore {
   readonly #dir: string | null;
   readonly #quotas: Quotas;
@@ -98,7 +101,7 @@ export class CacheStore {
       files.set(name, { size: data.length, usedAt: Date.now() });
       await this.#evict(kind, files, name);
     } catch (e) {
-      this.#log(`cache: could not write ${kind}/${key}: ${String(e)}`);
+      this.#log(`cache: could not write ${logName(kind, key)}: ${String(e)}`);
       await rm(temporary, { force: true }).catch(() => undefined);
     }
   }
@@ -141,7 +144,7 @@ export class CacheStore {
       if (head['key'] !== key || head['sha'] !== sha(body)) throw new Error('checksum does not match');
       return { fetchedAt: utcMs(head['fetchedAt'] as number), body };
     } catch (e) {
-      if (!isMissing(e)) this.#log(`cache: dropped damaged file ${kind}/${key}: ${String(e)}`);
+      if (!isMissing(e)) this.#log(`cache: dropped damaged file ${logName(kind, key)}: ${String(e)}`);
       files.delete(name);
       await rm(path, { force: true }).catch(() => undefined);
       return null;

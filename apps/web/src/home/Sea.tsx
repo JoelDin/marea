@@ -39,6 +39,11 @@ export function SeaChart({
   });
   const worstAt = share(worst.t, from, to);
   const calmAt = share(calmest.t, from, to);
+  // The name of the limit covers what is behind it: it goes to the end where the curve is further from the line.
+  const part = Math.ceil(hours.length / 4);
+  const room = (list: typeof hours) =>
+    Math.min(...list.map((h) => (h.height === null ? Infinity : Math.abs(h.height - limit))));
+  const limitSide = room(hours.slice(-part)) > room(hours.slice(0, part)) ? 'end' : 'start';
   return (
     <figure className="home-sea">
       <figcaption>{place ? t('home.sea.head', { place }) : t('home.sea.headPlain')}</figcaption>
@@ -56,9 +61,7 @@ export function SeaChart({
           <path d={seaLine(hours, top)} vectorEffect="non-scaling-stroke" />
         </svg>
         <span className="home-sea-limit" style={{ bottom: `${y(limit)}%` }}>
-          <b data-side={worstAt < 30 || calmAt < 30 ? 'end' : 'start'}>
-            {t('home.sea.limit', { limit: f.height(limit) })}
-          </b>
+          <b data-side={limitSide}>{t('home.sea.limit', { limit: f.height(limit) })}</b>
         </span>
         <span
           className="home-sea-mark"

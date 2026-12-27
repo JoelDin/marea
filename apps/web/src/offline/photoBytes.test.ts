@@ -43,6 +43,16 @@ describe('stripMetadata', () => {
     const side = '\0\0\x75\x30'; // 30000
     expect(stripMetadata(png(side + side), 'image/png')).toBeNull();
   });
+  it('refuses a WebP that announces gigabytes', () => {
+    const chunk = riff('VP8X', '\0\0\0\0' + '\xff\x3f\0' + '\xff\x3f\0'); // 16384 x 16384
+    const picture = riff('VP8 ', 'picture');
+    expect(
+      stripMetadata(
+        bytesOf('RIFF', le(4 + chunk.length + picture.length), 'WEBP', chunk, picture),
+        'image/webp',
+      ),
+    ).toBeNull();
+  });
   it.each([
     ['image/jpeg', jpegWith(SECRET)],
     ['image/png', png()],

@@ -113,7 +113,15 @@ function build(locale: Locale, windUnit: WindUnit): Format {
       return order.map((type) => p.find((x) => x.type === type)?.value.replace(/\.$/, '') ?? '').join(' ');
     };
   };
-  const clock = dates({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const plainClock = dates({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const second = { es: '2.ª', gl: '2.ª', en: '2nd' }[locale];
+  /** The last Sunday of October has two o'clock twice. */
+  const clock = (t: UtcMs): string => {
+    const shown = plainClock(t);
+    const d = new Date(t);
+    const mayRepeat = d.getUTCMonth() === 9 && d.getUTCDate() > 24 && d.getUTCHours() === 1;
+    return mayRepeat && plainClock(utcMs(t - HOUR)) === shown ? `${shown} (${second})` : shown;
+  };
   const hourOf = (t: UtcMs) => Number(clock(t).slice(0, 2));
   /** An end at midnight is "24": "22–24 h" is clearer than "22–0 h". */
   const endHour = (t: UtcMs) => hourOf(t) || 24;

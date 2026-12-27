@@ -124,10 +124,8 @@ export function frequentBlocks(hours: readonly (readonly BlockReason[])[]): Bloc
 /** One window from the full verdicts of its hours. null if any of them turns out not to be allowed. */
 export function windowOf(hours: readonly HourVerdict[]): FishingWindow | null {
   let best: { readonly v: HourVerdict; readonly score: number } | null = null;
-  let sum = 0;
   for (const v of hours) {
     if (!v.recommendation.allowed || v.result.kind !== 'scored') return null;
-    sum += v.result.score;
     if (!best || v.result.score > best.score) best = { v, score: v.result.score };
   }
   if (!best || best.v.result.kind !== 'scored') return null;
@@ -140,7 +138,8 @@ export function windowOf(hours: readonly HourVerdict[]): FishingWindow | null {
   return {
     start: hours[0]!.t,
     end: addHours(hours.at(-1)!.t, 1),
-    score: Math.round(sum / hours.length),
+    // Of the best hour, as in the lists and on the map: one window must not have two figures.
+    score: Math.round(best.score),
     peak: best.v.t,
     species: result.species,
     confidence: result.confidence,

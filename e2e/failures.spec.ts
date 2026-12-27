@@ -90,6 +90,18 @@ test.describe('official warnings cannot be read', () => {
 
 test.describe('an official warning in force', () => {
   test.use({ scenario: 'orangeWarning' });
+
+  test('changes the first screen also when it arrives late', async ({ page }) => {
+    await page.route('**/api/v1/warnings', async (route) => {
+      await new Promise((done) => setTimeout(done, 7000));
+      await route.fallback();
+    });
+    await open(page);
+    // Until then the screen does not claim that somebody looked.
+    await expect(plate(page)).toContainText('sin comprobar');
+    await expect(answer(page)).toContainText(/no recomendamos|Peligro/, { timeout: 20_000 });
+    await expect(plate(page)).not.toContainText('sin comprobar');
+  });
   test('is seen first, in the plate, with its end', async ({ page }) => {
     await open(page);
     const warning = page.getByText(/: aviso oficial en vigor hasta el .*28\/12\/2026, 17:00/).first();

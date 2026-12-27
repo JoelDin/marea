@@ -1,4 +1,4 @@
-import { type AppError, toCivilDate } from '@marea/shared';
+import { type AppError, DEFAULT_SETTINGS, toCivilDate } from '@marea/shared';
 import { type ChangeEvent, useId, useState } from 'react';
 import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
@@ -78,6 +78,8 @@ export function DataControls({ erase = false }: { readonly erase?: boolean }) {
       const r = await eraseUserData();
       setAsking(false);
       if (!r.ok) return setOutcome({ kind: 'error', error: r.error });
+      // These say where somebody goes as much as the catches do.
+      useApp.getState().updateSettings({ recentSearches: [], lastPoint: DEFAULT_SETTINGS.lastPoint });
       showToast({ message: t('log.data.erased') });
     });
 
