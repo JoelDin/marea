@@ -81,6 +81,8 @@ export class MapEngine {
   private tokens: MapTokens = readTokens();
   private i18n: I18n;
   private places: Gazetteer | null = null;
+  /** Places of the gazetteer whose name is beside a mark. */
+  private named: readonly string[] = [];
   private insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
   /** Somebody, and not the app, chose what is on screen. */
   private moved = false;
@@ -287,6 +289,7 @@ export class MapEngine {
       if (id.startsWith('contour')) show(id, on('depth'));
       if (id.startsWith('zone')) show(id, on('zones'));
     }
+    this.filterPlaces();
     this.photo(photo);
     this.model.setLayers(layers);
     // Both stand on the same points: side by side, with one label under the other.
@@ -349,6 +352,17 @@ export class MapEngine {
     this.places = r.value;
     this.placeData();
   }
+  /** Places with a mark of the page are not named twice. From a boat, harbours have a drawing of their own. */
+  private filterPlaces(): void {
+    if (!this.map.getLayer('place')) return;
+    const boat = useApp.getState().settings.mode === 'boat';
+    this.map.setFilter('place', [
+      'all',
+      ['!', ['in', ['get', 'id'], ['literal', [...this.named]]]],
+      ['any', ['!=', ['get', 'kind'], 'port'], !boat],
+    ]);
+    this.map.setLayoutProperty('harbour', 'visibility', boat ? 'visible' : 'none');
+  }
   /** The base map names towns; the gazetteer names the coast, and towns too when it is alone. */
   private placeData(): void {
     const alone = useMap.getState().ownBase;
@@ -359,7 +373,7 @@ export class MapEngine {
         .map((p) => ({
           type: 'Feature',
           geometry: { type: 'Point', coordinates: [p.lon, p.lat] },
-          properties: { name: p.name, order: ORDER[p.kind] ?? -1 },
+          properties: { id: p.id, kind: p.kind, name: p.name, order: ORDER[p.kind] ?? -1 },
         })),
     );
   }
@@ -522,16 +536,21 @@ export class MapEngine {
     this.moved = true;
     this.map.easeTo({ zoom: this.map.getZoom() + step, ...this.camera() });
   }
-  /** Room taken by the marks of the page, so that names of the map keep out of it. */
-  setMarks(
-    marks: readonly { readonly point: LatLon; readonly label: string; readonly left: boolean }[],
+  /** Room taken by the marks and the panels of the page: names of the map keep out of the square at each point. */
+  keepClear(
+    points: readonly { readonly lng: number; readonly lat: number }[],
+    named: readonly string[],
   ): void {
+    if (named.join() !== this.named.join()) {
+      this.named = named;
+      this.filterPlaces();
+    }
     this.setData(
       'marks',
-      marks.map((m) => ({
+      points.map((p) => ({
         type: 'Feature',
-        geometry: { type: 'Point', coordinates: [m.point.lon, m.point.lat] },
-        properties: { label: m.label, anchor: m.left ? 'right' : 'left' },
+        geometry: { type: 'Point', coordinates: [p.lng, p.lat] },
+        properties: {},
       })),
     );
   }

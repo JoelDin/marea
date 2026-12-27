@@ -8,7 +8,9 @@ import { prefersReducedMotion, useTheme } from '../look.ts';
 import { type RuleData, drawHand, drawRule, readRuleColours } from './draw.ts';
 import { isAtNow, useHand } from './hand.ts';
 import {
+  SIDE_PX,
   type DaySummary,
+  type Span,
   daysIn,
   marksOf,
   nightsOf,
@@ -19,6 +21,7 @@ import {
   stepTime,
   summarise,
   timeAtX,
+  wholeSpan,
   withinSpan,
 } from './timeline.ts';
 import { spoken, tideWords } from './words.ts';
@@ -75,7 +78,8 @@ function Reading({ onNow }: { readonly onNow: () => void }) {
   const clock = useRef<HTMLElement>(null);
   const day = useRef<HTMLElement>(null);
   const tide = useRef<HTMLElement>(null);
-  const next = useRef<HTMLElement>(null);
+  const turn = useRef<HTMLElement>(null);
+  const wait = useRef<HTMLElement>(null);
   const loading = useHand((s) => s.loading);
   const atNow = useApp((s) => isAtNow(s.time, s.now));
   useEffect(() => {
@@ -89,7 +93,8 @@ function Reading({ onNow }: { readonly onNow: () => void }) {
       write(clock.current, f.clock(time));
       write(day.current, toCivilDate(time) === toCivilDate(now) ? '' : f.dayShort(time));
       write(tide.current, words?.state ?? i18n.t(loading ? 'map.tide.loading' : 'map.tide.none'));
-      write(next.current, words?.next ?? '');
+      write(turn.current, words?.turn ?? '');
+      write(wait.current, words && isAtNow(time, now) ? words.next.slice(words.turn.length) : '');
     };
     update();
     const off = [useApp.subscribe((s) => s.time, update), useApp.subscribe((s) => s.now, update)];
@@ -105,7 +110,10 @@ function Reading({ onNow }: { readonly onNow: () => void }) {
       </p>
       <p className="map-reading-tide" aria-hidden="true">
         <b ref={tide} />
-        <span ref={next} />
+        <span className="map-reading-next">
+          <span ref={turn} />
+          <span ref={wait} />
+        </span>
       </p>
       {atNow ? (
         <span className="map-now">{i18n.t('map.dock.isNow')}</span>
@@ -118,7 +126,7 @@ function Reading({ onNow }: { readonly onNow: () => void }) {
   );
 }
 
-function useRuleData(): RuleData {
+function useRuleData(): Omit<RuleData, 'axis'> {
   const { series, forecast, point } = useHand();
   const start = useApp((s) => floorHour(s.now));
   const fallback = useApp((s) => s.openingPoint);
@@ -141,8 +149,14 @@ function Rule({ travel }: { readonly travel: ReturnType<typeof useTravel> }) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const data = useRuleData();
-  const scale = useMemo(() => scaleFor(size.width, phone), [size.width, phone]);
+  const week = useRuleData();
+  const { scale, data } = useMemo(() => {
+    const all = wholeSpan(week.span);
+    const whole = scaleFor(size.width, phone, (all.end - all.start) / HOUR);
+    return { scale: whole, data: { ...week, axis: whole.whole ? all : week.span } };
+  }, [week, size.width, phone]);
+  /** Limits of what the rule draws, for a hand whose limits are `span`. */
+  const axisOf = (span: Span) => (scale.whole ? wholeSpan(span) : span);
   const marks = useMemo(
     () => (now: UtcMs) => snapMarks(now, data.series?.turns ?? [], data.days, data.windows),
     [data],
@@ -190,7 +204,7 @@ function Rule({ travel }: { readonly travel: ReturnType<typeof useTravel> }) {
         g.drawImage(still.g.canvas, 0, 0);
       } else paint(g, time, now);
       g.setTransform(ratio, 0, 0, ratio, 0, 0);
-      drawHand(g, size.height, scale, time, data.span, colours);
+      drawHand(g, size.height, scale, time, data.axis, colours);
     };
     // At most once per frame, however often the pointer reports.
     const later = () => (frame ||= requestAnimationFrame(draw));
@@ -264,7 +278,7 @@ function Rule({ travel }: { readonly travel: ReturnType<typeof useTravel> }) {
     const { now, setTime } = useApp.getState();
     const span = spanFrom(now);
     const to = scale.whole
-      ? timeAtX(localX(e), 0, scale, span)
+      ? timeAtX(localX(e), 0, scale, axisOf(span))
       : d.time - ((e.clientX - d.x) / scale.pxPerHour) * HOUR;
     setTime(withinSpan(to, span), true);
   };
@@ -280,7 +294,7 @@ function Rule({ travel }: { readonly travel: ReturnType<typeof useTravel> }) {
       travel.go(s.t, ms);
     };
     if (e.type === 'pointercancel') return land(time, 0);
-    if (d.moved < TAP_PX) return land(timeAtX(localX(e), time, scale, span), TRAVEL_MS);
+    if (d.moved < TAP_PX) return land(timeAtX(localX(e), time, scale, axisOf(span)), TRAVEL_MS);
     const [first, last] = [d.trail[0]!, d.trail.at(-1)!];
     // A finger that stopped before lifting carries no speed.
     const still = scale.whole || e.timeStamp - last[0] > 60 || last[0] === first[0] || prefersReducedMotion();
@@ -341,13 +355,20 @@ function Days({ label, onPick }: { readonly label: string; readonly onPick: (t: 
   const start = useApp((s) => floorHour(s.now));
   const fallback = useApp((s) => s.openingPoint);
   const today = useApp((s) => toCivilDate(s.time));
-  const days = useMemo(
-    () =>
-      daysIn(spanFrom(start), point ?? fallback)
-        .slice(0, 7)
-        .map((d) => ({ ...d, summary: summarise(d, forecast) })),
-    [start, point, fallback, forecast],
-  );
+  const { days, rest, columns } = useMemo(() => {
+    const span = spanFrom(start);
+    const all = daysIn(span, point ?? fallback);
+    const seven = all.slice(0, 7).map((d) => ({ ...d, summary: summarise(d, forecast) }));
+    const last = all[7] ?? null;
+    // Hours of each day, so that the tabs of a wide screen have the width of their day on the rule.
+    const hours = seven.map((d) => (Math.min(d.end, span.end) - d.start) / HOUR);
+    const left = last ? (span.end - last.start) / HOUR : 0;
+    return {
+      days: seven,
+      rest: last && left >= 9 ? last : null,
+      columns: [...hours, left].map((h) => `minmax(0, ${h}fr)`).join(' '),
+    };
+  }, [start, point, fallback, forecast]);
   const says = (s: DaySummary) => {
     switch (s.kind) {
       case 'window': {
@@ -371,7 +392,12 @@ function Days({ label, onPick }: { readonly label: string; readonly onPick: (t: 
     }
   };
   return (
-    <div className="map-days" role="group" aria-label={label}>
+    <div
+      className="map-days"
+      role="group"
+      aria-label={label}
+      style={{ '--days': columns, '--side': `${SIDE_PX}px` }}
+    >
       {days.map((d, i) => {
         const text = says(d.summary);
         const at =
@@ -394,6 +420,12 @@ function Days({ label, onPick }: { readonly label: string; readonly onPick: (t: 
           </button>
         );
       })}
+      {/* The hours left over of an eighth day: seen only where the whole rule is, and too few for a tab. */}
+      {rest && (
+        <span className="map-days-rest" aria-hidden="true">
+          {f.dayShort(rest.start)}
+        </span>
+      )}
     </div>
   );
 }

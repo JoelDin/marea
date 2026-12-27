@@ -23,6 +23,8 @@ export type PlateView =
       readonly safety: string;
       readonly headline: string;
       readonly cause: string;
+      /** An official warning beside another cause. The line under the plate says it better, with its end. */
+      readonly official?: string;
       readonly after?: string;
       readonly spoken: string;
     }
@@ -143,7 +145,12 @@ export function plateOf(
   }
 
   const place = (s: Spot) => spotName(s, i18n);
-  const danger = (span: 'now' | 'today' | 'week', cause: string, after?: string): PlateView => {
+  const danger = (
+    span: 'now' | 'today' | 'week',
+    cause: string,
+    after?: string,
+    warning?: string,
+  ): PlateView => {
     const headline = t(`home.danger.${span}.${mode}`);
     const state = [t('home.safety.danger'), tideNow].filter(Boolean).join(' · ');
     return {
@@ -151,14 +158,15 @@ export function plateOf(
       safety: safety && !safety.warningsChecked ? t('home.safety.warnings', { text: state }) : state,
       headline,
       cause,
+      ...(warning ? { official: warning } : {}),
       ...(after ? { after } : {}),
-      spoken: sentence([headline, cause, after, ahead]),
+      spoken: sentence([headline, cause, warning, after, ahead]),
     };
   };
+  const warningText = official && causeText(official, i18n);
   const causesNow = () => {
     const first = safety?.reasons.find((r) => r.level === 'danger');
-    const all = [first, official === first ? undefined : official];
-    return all.flatMap((r) => (r ? [causeText(r, i18n)] : [])).join(' ');
+    return first && first !== official ? causeText(first, i18n) : '';
   };
   /** Nothing today: neither here nor in the windows of the listed spots. */
   const nothingToday = () => {
@@ -192,6 +200,7 @@ export function plateOf(
           nothingToday() ? 'today' : 'now',
           causesNow(),
           careful ? `${after}, ${t('home.careful')}` : after,
+          warningText,
         );
       }
       const when = isNow ? 'now' : days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'day';
@@ -220,7 +229,8 @@ export function plateOf(
       };
     }
     case 'flat': {
-      if (inDanger && !home.someNow) return danger(nothingToday() ? 'today' : 'now', causesNow());
+      if (inDanger && !home.someNow)
+        return danger(nothingToday() ? 'today' : 'now', causesNow(), undefined, warningText);
       const span = nothingToday() ? 'week' : 'today';
       const when = t(`home.flat.${span}`);
       const label = t(`home.flat.${span}Note`);
@@ -244,16 +254,21 @@ export function plateOf(
       const main = home.forecast?.hours
         .flatMap((h) => h.verdicts[0]?.recommendation.safety.reasons ?? [])
         .find((r) => r.cause === o.mainCause);
-      const cause = waves
+      const own = waves
         ? t('home.cause.week', { height: f.height(o.worst.waveHeightM), limit: f.height(o.waveLimitM) })
         : main
           ? causeText(main, i18n)
           : '';
-      return danger('week', [cause, official && official !== main && causeText(official, i18n)].filter(Boolean).join(' ')); // prettier-ignore
+      return danger(
+        'week',
+        o.mainCause === 'officialWarning' && warningText ? '' : own,
+        undefined,
+        warningText,
+      );
     }
     case 'nothingSuitable': {
       const why = t(blockKey(answer.blocked[0] ?? 'lowConfidence'));
-      if (inDanger) return danger(nothingToday() ? 'today' : 'now', causesNow());
+      if (inDanger) return danger(nothingToday() ? 'today' : 'now', causesNow(), undefined, warningText);
       const when = t('home.none');
       return {
         tone: 'plain', level: line.level, safety: line.text, when, line: why,

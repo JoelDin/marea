@@ -12,6 +12,7 @@ export function Notes() {
   const f = useFormat();
   const m = useMap();
   const layers = useApp((s) => s.settings.layers);
+  const online = useApp((s) => s.online);
   const model = layers.some((l) => MODEL.includes(l));
   const every = { distance: { kind: 'distance', value: NODE_KM } } as const;
   const notes: string[] = [];
@@ -24,7 +25,8 @@ export function Notes() {
   if (m.model === 'loading') notes.push(t('map.note.layerLoading'));
   if (m.enclosed) notes.push(t('map.note.enclosed', every));
   else if (model && m.zoom >= 12) notes.push(t('map.note.every', every));
-  if (m.ownBase) notes.push(t('map.note.ownBase'));
+  // Without a connection the plate already says why.
+  if (m.ownBase && online) notes.push(t('map.note.ownBase'));
   if (m.zoom < 6.5 && layers.includes('score')) notes.push(t('map.note.zoomIn'));
   else if (m.zoom >= 14 && layers.includes('score')) notes.push(t('map.note.finest'));
   return (

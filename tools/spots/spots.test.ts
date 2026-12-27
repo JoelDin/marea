@@ -75,6 +75,20 @@ describe('committed spots', () => {
       }
     }
   });
+  it('names no islet that is reached only by water', () => {
+    // As Salseiras (Xove) and Vilán de Fóra were proposed, 390 and 236 m from the mainland.
+    const islets = ['As Salseiras', 'Illa Vilán de Fóra', 'Insua da Cal', 'Illa de Xangal', 'Insuas do Lago'];
+    const named = spots.flatMap((s) =>
+      s.label.kind === 'place' && s.mode === 'shore' ? [s.label.name] : [],
+    );
+    expect(named.filter((n) => islets.includes(n))).toEqual([]);
+    expect(named).toContain('Punta de Roncadoira');
+  });
+  it('has harbours, also the sheltered ones', () => {
+    const ports = spots.filter((s) => s.access.includes('portRules'));
+    expect(ports.length).toBeGreaterThan(30);
+    expect(ports.some((s) => coast.spots[s.id]!.exposure <= safetyConfig().shelteredUpTo)).toBe(true);
+  });
   it('has no twins', () => {
     expect(new Set(spots.map((s) => s.id)).size).toBe(spots.length);
     const label = (s: (typeof spots)[number]) =>
@@ -126,10 +140,10 @@ describe('orientation of the real coast', () => {
     const { exposedAbove } = safetyConfig();
     const exposure = (id: string) => coast.spots[id]?.exposure ?? NaN;
     for (const id of [
-      'punta-da-estaca-de-bares-manon', 'cabo-ortegal-carino', 'illa-vilan-de-fora-camarinas', 'cabo-silleiro-baiona',
-      'porto-do-curro-carnota', 'praia-do-rostro-cee', 'as-salseiras-xove',
+      'punta-da-estaca-de-bares-manon', 'cabo-ortegal-carino', 'cabo-vilan-camarinas', 'cabo-silleiro-baiona',
+      'porto-do-curro-carnota', 'praia-do-rostro-cee', 'punta-de-roncadoira-xove',
     ]) expect(exposure(id), id).toBeGreaterThan(exposedAbove); // prettier-ignore
-    for (const id of ['illa-de-arousa-a-illa-de-arousa', 'enseada-do-umia-cambados', 'praia-de-cotarin-noia', 'praia-da-area-viveiro'])
+    for (const id of ['illa-de-arousa-a-illa-de-arousa', 'punta-palleiro-catoira', 'praia-de-cotarin-noia', 'praia-da-area-viveiro'])
       expect(exposure(id), id).toBeLessThanOrEqual(exposedAbove); // prettier-ignore
   });
   it('knows that Bares sticks out and the inner ría of Vigo is sheltered', () => {

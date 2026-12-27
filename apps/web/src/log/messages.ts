@@ -87,6 +87,7 @@ export const logMessages: MessagesByLocale = {
     'log.size.from.eu': 'Talla mínima en la Unión Europea: {size}.',
     'log.size.unconfirmed': 'Sin confirmar para esta fecha.',
     'log.size.checked': 'Comprobado el {date}',
+    'log.declare.title': 'Declárala en PescaREC en menos de {hours} horas',
     'log.size.unknown': 'No conocemos la talla mínima en este caso. Consulta la norma oficial.',
 
     'log.conditions.title': 'Condiciones guardadas',
@@ -255,6 +256,7 @@ export const logMessages: MessagesByLocale = {
     'log.size.from.eu': 'Talla mínima na Unión Europea: {size}.',
     'log.size.unconfirmed': 'Sen confirmar para esta data.',
     'log.size.checked': 'Comprobado o {date}',
+    'log.declare.title': 'Declárao en PescaREC en menos de {hours} horas',
     'log.size.unknown': 'Non coñecemos a talla mínima neste caso. Consulta a norma oficial.',
 
     'log.conditions.title': 'Condicións gardadas',
@@ -423,6 +425,7 @@ export const logMessages: MessagesByLocale = {
     'log.size.from.eu': 'Minimum size in the European Union: {size}.',
     'log.size.unconfirmed': 'Not confirmed for this date.',
     'log.size.checked': 'Checked on {date}',
+    'log.declare.title': 'Report it in PescaREC within {hours} hours',
     'log.size.unknown': 'We do not know the minimum size in this case. Check the official rule.',
 
     'log.conditions.title': 'Saved conditions',

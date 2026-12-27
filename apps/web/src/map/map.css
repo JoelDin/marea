@@ -60,9 +60,10 @@
   top: 0;
 }
 .map-mark {
-  width: 48px;
-  height: 48px;
-  margin: -24px 0 0 -24px;
+  --box: max(48px, 3rem);
+  width: var(--box);
+  height: var(--box);
+  margin: calc(var(--box) / -2) 0 0 calc(var(--box) / -2);
   padding: 0;
   display: grid;
   place-items: center;
@@ -73,9 +74,10 @@
   pointer-events: auto;
   touch-action: pan-x pan-y;
 }
+/* Discs and pennants grow with the text: the digits must fit in them. */
 .map-mark > i {
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   display: grid;
   place-items: center;
   box-sizing: border-box;
@@ -90,18 +92,6 @@
   background: var(--c-caution);
   color: var(--c-on-caution);
 }
-.map-mark[data-best] > i {
-  width: 38px;
-  height: 46px;
-  margin-top: -44px;
-  padding-bottom: 14px;
-  border: 0;
-  border-radius: 0;
-  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
-  background: var(--c-accent);
-  color: var(--c-on-accent);
-  font-size: 1.625rem;
-}
 .map-mark[data-low] > i {
   border: 2.5px dashed var(--c-ink);
   background: var(--c-face);
@@ -111,13 +101,67 @@
   background: var(--c-accent);
   color: var(--c-on-accent);
 }
-.map-mark[data-chosen]:not([data-best]) > i {
+.map-mark[data-chosen] > i {
   box-shadow: 0 0 0 2px var(--c-ink);
+}
+/* The spot of the plate: a pennant that stands on its point. Solid at its hours, hollow with a clock at others. */
+.map-mark[data-best]:not([data-state='danger'], [data-state='unknown']) > i {
+  --flag: var(--c-accent);
+  --edge: var(--c-face);
+  position: relative;
+  width: 2.375rem;
+  height: 2.875rem;
+  margin-top: -2.75rem;
+  padding-bottom: 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--c-on-accent);
+  font-size: 1.625rem;
+}
+.map-mark > i > svg:first-child:not(:only-child) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.map-mark > i > svg > path {
+  fill: var(--flag);
+  stroke: var(--edge);
+  stroke-width: 2.5px;
+}
+.map-mark > i > :not(svg:first-child:not(:only-child)) {
+  position: relative;
+}
+.map-mark > i > .ui-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.map-mark[data-best]:is([data-later], [data-low]):not(
+    [data-chosen],
+    [data-state='danger'],
+    [data-state='unknown']
+  )
+  > i {
+  --flag: var(--c-face);
+  --edge: var(--c-accent);
+  color: var(--c-ink);
+}
+.map-mark[data-best][data-low]:not([data-later], [data-chosen]) > i > svg > path {
+  stroke: var(--c-ink);
+  stroke-dasharray: 4 3;
+}
+.map-mark[data-best][data-chosen] > i {
+  --edge: var(--c-ink);
 }
 .map-mark[data-state='danger'] {
   color: var(--map-danger);
 }
 .map-mark[data-state='danger'] > .ui-icon {
+  width: 2rem;
+  height: 2rem;
   /* The octagon is drawn in outline: sea behind it would show through. */
   fill: var(--map-halo);
   paint-order: stroke;
@@ -126,21 +170,76 @@
   outline: 2px solid var(--c-ink);
   outline-offset: 2px;
 }
-.map-mark > .ui-icon + .ui-icon,
+.map-mark > .ui-icon ~ .ui-icon,
 .map-mark > i ~ .ui-icon {
   position: absolute;
-  top: 2px;
-  right: 2px;
+  top: calc(50% - 1.375rem);
+  right: calc(50% - 1.375rem);
+  width: 1rem;
+  height: 1rem;
   padding: 1px;
   border-radius: 50%;
   background: var(--c-face);
   color: var(--c-ink);
 }
+/* What kind of place it is, at the foot of its mark. */
+.map-kind {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.map-mark:not([data-quiet]) > .map-kind {
+  position: absolute;
+  top: calc(50% + 0.375rem);
+  left: calc(50% - 1.5rem);
+  box-sizing: border-box;
+  width: 1.125rem;
+  height: 1.125rem;
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--c-face);
+  color: var(--c-ink);
+}
+/* A harbour that is only a reference: no number, no accent, nothing that looks like advice. */
+.map-mark[data-quiet] > .map-kind {
+  box-sizing: border-box;
+  width: 1.375rem;
+  height: 1.375rem;
+  padding: 2px;
+  border: 1px solid var(--c-edge);
+  border-radius: 50%;
+  background: var(--c-face);
+  color: var(--c-ink);
+}
+.map-mark[data-quiet] > .map-mark-label {
+  font: var(--t-small);
+  line-height: 1.05;
+}
+.map-mark[data-quiet] > .map-mark-label[data-side='right'] {
+  left: calc(50% + 0.75rem);
+}
+.map-mark[data-quiet] > .map-mark-label[data-side='left'] {
+  right: calc(50% + 0.75rem);
+}
+.map-mark[data-quiet] > .ui-icon {
+  position: absolute;
+  top: calc(50% - 1rem);
+  right: calc(50% - 1rem);
+  width: 1rem;
+  height: 1rem;
+}
+/* On the pennant, not on the place it points at. */
+.map-mark[data-best] > i ~ .ui-icon {
+  top: calc(50% - 3.25rem);
+  right: calc(50% - 1.625rem);
+}
 .map-mark-label {
   position: absolute;
   top: 50%;
   width: max-content;
-  max-width: 190px;
+  max-width: 12rem;
   display: flex;
   align-items: center;
   gap: 5px;
@@ -155,23 +254,44 @@
   pointer-events: none;
 }
 .map-mark-label[data-side='right'] {
-  left: 42px;
+  left: calc(50% + 1.125rem);
 }
 .map-mark-label[data-side='left'] {
-  right: 42px;
+  right: calc(50% + 1.125rem);
   flex-direction: row-reverse;
   text-align: right;
+}
+.map-mark-label:is([data-side='below'], [data-side='above']) {
+  left: 50%;
+  top: calc(50% + 1rem);
+  transform: translateX(-50%);
+}
+.map-mark-label[data-side='above'] {
+  top: auto;
+  bottom: calc(50% + 1rem);
+}
+.map-mark[data-best] > .map-mark-label[data-side='above'] {
+  bottom: calc(50% + 2.875rem);
+}
+.map-mark-label small {
+  display: block;
+  font: var(--t-small);
+  line-height: 1.05;
+  white-space: nowrap;
 }
 .map-mark-label > b {
   font: var(--t-row-figure);
 }
-.map-mark-label > span {
+.map-mark-label > span > span {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   /* The outline of the letters must not be cut by the clamp. */
   padding: 2px;
+}
+.map-mark-label > span > small {
+  padding: 0 2px;
 }
 .map-mark:focus-visible {
   outline-offset: -2px;
@@ -376,6 +496,9 @@
   font: var(--t-small);
   line-height: 1.15;
 }
+.map-legend[data-yields] {
+  visibility: hidden;
+}
 .map-legend canvas {
   display: block;
   flex: none;
@@ -395,8 +518,20 @@
   gap: 1px var(--s-3);
   white-space: nowrap;
 }
-.app[data-layout='phone'] .map-legend-seabed {
-  grid-template-columns: auto;
+.map-legend-fold > button {
+  min-height: var(--target-min);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  font: var(--t-label);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.map-legend-fold > .map-legend-seabed {
+  padding-bottom: 4px;
 }
 .map-legend-seabed > li {
   display: flex;
@@ -510,6 +645,13 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+/* When the wait does not fit whole it goes to a second line, which is not seen: never half a figure. */
+.map-reading-tide > .map-reading-next {
+  display: flex;
+  flex-wrap: wrap;
+  height: 1.2em;
+  text-overflow: clip;
+}
 .map-reading-tide > b {
   font: var(--t-label);
   font-weight: 700;
@@ -567,6 +709,31 @@
   overflow: auto hidden;
   scrollbar-width: none;
   border-top: 1px solid var(--c-rule-2);
+}
+/* With the whole week in sight each tab stands under its day on the rule. */
+@container (min-width: 1001px) {
+  .map-dock > .map-days {
+    grid-template-columns: var(--days);
+    padding: 0 var(--side);
+  }
+  .map-days > button:first-child {
+    margin-left: calc(var(--side) * -1);
+    padding-left: var(--side);
+  }
+}
+.map-days-rest {
+  display: none;
+  padding-top: 7px;
+  border-left: 1px solid var(--c-rule-2);
+  font: var(--t-small);
+  line-height: 1.15;
+  text-align: center;
+  color: var(--c-ink-2);
+}
+@container (min-width: 1001px) {
+  .map-days > .map-days-rest {
+    display: block;
+  }
 }
 .map-days > button {
   min-width: 0;
@@ -634,6 +801,25 @@
     font-size: 1.25rem;
   }
 }
+/* A narrow phone: the day goes under the clock, so that the tide is read whole beside it. */
+@container (max-width: 380px) {
+  .map-reading > .map-reading-clock {
+    display: grid;
+    justify-items: start;
+  }
+  .map-reading-clock > span {
+    font: var(--t-small);
+    line-height: 1;
+  }
+  .map-reading-clock > span:empty {
+    display: none;
+  }
+}
+@container (max-width: 345px) {
+  .map-reading-tide > b {
+    white-space: normal;
+  }
+}
 /* Large text: the tide goes under the clock, whole. */
 @container (max-width: 18rem) {
   .map-dock > .map-reading {
@@ -646,6 +832,7 @@
     grid-column: 1 / -1;
   }
   .map-reading > .map-reading-tide > * {
+    height: auto;
     white-space: normal;
   }
 }

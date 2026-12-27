@@ -16,10 +16,9 @@ export interface MapTokens {
   readonly scoreDot: string;
   /** 0, 10 ... 100. */
   readonly score: readonly string[];
-  /** 10, 12 ... 22 degrees. */
+  /** From the coldest to the warmest water in view, evenly spaced. */
   readonly temperature: readonly string[];
 }
-export const TEMPERATURE_RANGE = [10, 22] as const;
 
 export function readTokens(root: Element = document.documentElement): MapTokens {
   const css = getComputedStyle(root);

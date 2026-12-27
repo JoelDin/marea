@@ -26,6 +26,8 @@ export const zSafetyConfig = z.object({
   shoreExposed: modeLimits,
   boat: modeLimits,
   exposedAbove: z.number().check(z.minimum(0), z.maximum(1)),
+  /** Harbours and inner rías: up to this exposure the open-sea wave says nothing about the water inside. */
+  shelteredUpTo: z.number().check(z.minimum(0), z.maximum(1)),
   thunderCodes: z.array(z.int()),
   capeCautionJkg: z.number(),
   /** An hour is judged by the worst hour within this many hours. */
@@ -89,7 +91,11 @@ export const SAFETY_CAUSES = [
   'visibility',
   'thunder',
   'stormEnergy',
+  /** Exposed shore at night: the wave that sweeps the rock cannot be seen coming. */
+  'darkness',
   'officialWarning',
+  /** The sea outside is over the limit, and nobody measures it inside. Never recommended. */
+  'shelteredWaves',
   'missingWaves',
   'missingPeriod',
   'missingWind',
@@ -153,4 +159,6 @@ export interface SafetyInput {
   readonly warnings: readonly OfficialWarning[];
   readonly warningsChecked: boolean;
   readonly forecastExpired: boolean;
+  /** Part of the hour is dark, past civil twilight. */
+  readonly dark?: boolean;
 }

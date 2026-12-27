@@ -5,7 +5,6 @@ import {
 } from 'maplibre-gl';
 import { mercatorX, mercatorY } from '@marea/shared';
 import { type NodeField, fieldBounds, spread } from '../model/cells.ts';
-import { TEMPERATURE_RANGE } from '../style/tokens.ts';
 import { mercatorBend } from './GroundLayer.ts';
 import {
   type Program,
@@ -16,6 +15,9 @@ import {
   createQuad,
   toTile,
 } from './program.ts';
+
+/** The sea is most of the map: at full strength it would outshine everything on it. */
+export const TEMPERATURE_STRENGTH = 0.45;
 
 const VERTEX = `#version 300 es
 layout(location=0) in vec2 a_pos;
@@ -37,8 +39,21 @@ void main() {
   vec2 v = texture(u_field, vec2(v_uv.x, v_uv.y + u_bend * v_uv.y * (1.0 - v_uv.y))).rg;
   if (v.y < 0.5) discard;
   float at = v.x / v.y;
-  colour = vec4(texture(u_palette, vec2(at * (255.0 / 256.0) + 0.5 / 256.0, 0.5)).rgb * 0.8, 0.8);
+  colour = vec4(texture(u_palette, vec2(at * (255.0 / 256.0) + 0.5 / 256.0, 0.5)).rgb * ${TEMPERATURE_STRENGTH}, ${TEMPERATURE_STRENGTH});
 }`;
+
+/** Whole degrees around the values, with a whole one in the middle: at least four, or nothing would look like a lot. */
+export function temperatureRange(values: Float32Array): readonly [low: number, high: number] | null {
+  let [low, high] = [Infinity, -Infinity];
+  for (const v of values) {
+    if (v < low) low = v;
+    if (v > high) high = v;
+  }
+  if (low > high) return null;
+  const middle = Math.round((low + high) / 2);
+  const reach = Math.max(2, Math.ceil(Math.max(high - middle, middle - low)));
+  return [middle - reach, middle + reach];
+}
 
 /** Sea temperature between model nodes. Smooth because the data are: one value every 9 km, never sharpened. */
 export class FieldLayer implements CustomLayerInterface {
@@ -102,7 +117,7 @@ export class FieldLayer implements CustomLayerInterface {
     this.field = field;
     if (!field) this.map?.triggerRepaint();
     if (!field || !this.gl) return;
-    const [low, high] = TEMPERATURE_RANGE;
+    const [low, high] = temperatureRange(field.values[0]!) ?? [0, 1];
     const values = spread(field.values[0]!, field.cols);
     const data = new Uint8Array(values.length * 2);
     values.forEach((v, i) => {

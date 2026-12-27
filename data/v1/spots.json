@@ -74,17 +74,6 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "a-fontina-laxe",
-      "mode": "shore",
-      "type": "inlet",
-      "lat": 43.19427,
-      "lon": -9.09531,
-      "label": { "kind": "place", "placeId": "15147", "name": "A Fontiña" },
-      "near": "Laxe",
-      "tidePortId": 9,
-      "access": ["unverified"]
-    },
-    {
       "id": "a-mesadoira-laxe",
       "mode": "shore",
       "type": "inlet",
@@ -93,17 +82,6 @@
       "label": { "kind": "place", "placeId": "15075", "name": "A Mesadoira" },
       "near": "Laxe",
       "tidePortId": 9,
-      "access": ["unverified"]
-    },
-    {
-      "id": "a-zambela-a-coruna",
-      "mode": "shore",
-      "type": "island",
-      "lat": 43.38177,
-      "lon": -8.43802,
-      "label": { "kind": "place", "placeId": "1648903", "name": "A Zambela" },
-      "near": "A Coruña",
-      "tidePortId": 1,
       "access": ["unverified"]
     },
     {
@@ -118,6 +96,17 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "area-da-prata-ponteceso",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 43.30052,
+      "lon": -8.91094,
+      "label": { "kind": "place", "placeId": "1674579", "name": "Area da Prata" },
+      "near": "Ponteceso",
+      "tidePortId": 9,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
       "id": "area-de-basadurinos-cangas-de-morrazo",
       "mode": "shore",
       "type": "inlet",
@@ -129,17 +118,6 @@
       "access": ["unverified"]
     },
     {
-      "id": "area-de-cabanas-catoira",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 42.64948,
-      "lon": -8.76198,
-      "label": { "kind": "place", "placeId": "1790800", "name": "Area de Cabanas" },
-      "near": "Catoira",
-      "tidePortId": 4,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
       "id": "area-do-bon-bueu",
       "mode": "shore",
       "type": "beach",
@@ -148,6 +126,17 @@
       "label": { "kind": "place", "placeId": "1846990", "name": "Area do Bon" },
       "near": "Bueu",
       "tidePortId": 3,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
+      "id": "area-pequena-cee",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 42.99844,
+      "lon": -9.26094,
+      "label": { "kind": "place", "placeId": "1742466", "name": "Area Pequena" },
+      "near": "Cee",
+      "tidePortId": 7,
       "access": ["unverified", "beachBathers"]
     },
     {
@@ -173,17 +162,6 @@
       "access": ["unverified"]
     },
     {
-      "id": "as-salseiras-xove",
-      "mode": "shore",
-      "type": "island",
-      "lat": 43.73073,
-      "lon": -7.48802,
-      "label": { "kind": "place", "placeId": "1637308", "name": "As Salseiras" },
-      "near": "Xove",
-      "tidePortId": 6,
-      "access": ["unverified"]
-    },
-    {
       "id": "bajo-candieira-valdovino",
       "mode": "shore",
       "type": "inlet",
@@ -204,6 +182,17 @@
       "near": "Marín",
       "tidePortId": 15,
       "access": ["unverified"]
+    },
+    {
+      "id": "cabo-corrubedo-ribeira",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.57865,
+      "lon": -9.09323,
+      "label": { "kind": "place", "placeId": "102695", "name": "Cabo Corrubedo" },
+      "near": "Ribeira",
+      "tidePortId": 11,
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "cabo-de-cee-corcubion",
@@ -243,10 +232,21 @@
       "mode": "shore",
       "type": "rockyPoint",
       "lat": 42.11198,
-      "lon": -8.9026,
+      "lon": -8.90156,
       "label": { "kind": "place", "placeId": "182073", "name": "Cabo Silleiro" },
       "near": "Baiona",
       "tidePortId": 3,
+      "access": ["unverified", "exposedRock"]
+    },
+    {
+      "id": "cabo-vilan-camarinas",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 43.16198,
+      "lon": -9.2151,
+      "label": { "kind": "place", "placeId": "33160", "name": "Cabo Vilán" },
+      "near": "Camariñas",
+      "tidePortId": 8,
       "access": ["unverified", "exposedRock"]
     },
     {
@@ -280,6 +280,17 @@
       "label": { "kind": "place", "placeId": "1814", "name": "Cala da Ronqueira" },
       "near": "Foz",
       "tidePortId": 6,
+      "access": ["unverified"]
+    },
+    {
+      "id": "cala-de-bens-a-coruna",
+      "mode": "shore",
+      "type": "inlet",
+      "lat": 43.36094,
+      "lon": -8.45885,
+      "label": { "kind": "place", "placeId": "4121", "name": "Cala de Bens" },
+      "near": "A Coruña",
+      "tidePortId": 1,
       "access": ["unverified"]
     },
     {
@@ -753,17 +764,6 @@
       "access": ["boatOnly"]
     },
     {
-      "id": "coidal-do-rio-cabalar-ribadeo",
-      "mode": "shore",
-      "type": "inlet",
-      "lat": 43.55781,
-      "lon": -7.13281,
-      "label": { "kind": "place", "placeId": "2062", "name": "Coidal do Río Cabalar" },
-      "near": "Ribadeo",
-      "tidePortId": 6,
-      "access": ["unverified"]
-    },
-    {
       "id": "coido-da-facha-cabana-de-bergantinos",
       "mode": "shore",
       "type": "inlet",
@@ -786,17 +786,6 @@
       "access": ["unverified", "beachBathers"]
     },
     {
-      "id": "coido-da-senora-laxe",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 43.18385,
-      "lon": -9.08073,
-      "label": { "kind": "place", "placeId": "1674807", "name": "Coído da Señora" },
-      "near": "Laxe",
-      "tidePortId": 9,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
       "id": "coido-das-negras-muxia",
       "mode": "shore",
       "type": "beach",
@@ -816,28 +805,6 @@
       "label": { "kind": "place", "placeId": "1742476", "name": "Coído de Cabanas" },
       "near": "Fisterra",
       "tidePortId": 7,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
-      "id": "coido-de-cal-boa-cee",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 42.99323,
-      "lon": -9.26198,
-      "label": { "kind": "place", "placeId": "1742317", "name": "Coído de Cal Boa" },
-      "near": "Cee",
-      "tidePortId": 7,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
-      "id": "coido-de-portocelo-camarinas",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 43.1224,
-      "lon": -9.18594,
-      "label": { "kind": "place", "placeId": "1713127", "name": "Coído de Portocelo" },
-      "near": "Camariñas",
-      "tidePortId": 8,
       "access": ["unverified", "beachBathers"]
     },
     {
@@ -889,7 +856,7 @@
       "mode": "shore",
       "type": "inlet",
       "lat": 42.5276,
-      "lon": -8.87969,
+      "lon": -8.88073,
       "label": { "kind": "place", "placeId": "102920", "name": "Cova do Fiel" },
       "near": "O Grove",
       "tidePortId": 11,
@@ -905,17 +872,6 @@
       "near": "Ribeira",
       "tidePortId": 11,
       "access": ["unverified", "reserveNearby"]
-    },
-    {
-      "id": "dique-de-abrigo-barrie-de-la-maza-a-coruna",
-      "mode": "shore",
-      "type": "port",
-      "lat": 43.36615,
-      "lon": -8.38594,
-      "label": { "kind": "place", "placeId": "1648915", "name": "Dique de Abrigo Barrié de la Maza" },
-      "near": "A Coruña",
-      "tidePortId": 1,
-      "access": ["unverified", "portRules"]
     },
     {
       "id": "dropoff-baixos-das-abruillas-23-wnw",
@@ -1642,17 +1598,6 @@
       "access": ["unverified"]
     },
     {
-      "id": "enseada-da-grixoa-ponteceso",
-      "mode": "shore",
-      "type": "inlet",
-      "lat": 43.29323,
-      "lon": -8.94948,
-      "label": { "kind": "place", "placeId": "14994", "name": "Enseada da Grixoa" },
-      "near": "Ponteceso",
-      "tidePortId": 9,
-      "access": ["unverified"]
-    },
-    {
       "id": "enseada-da-langosteira-fisterra",
       "mode": "shore",
       "type": "inlet",
@@ -1785,14 +1730,14 @@
       "access": ["unverified"]
     },
     {
-      "id": "enseada-de-covas-ferrol",
+      "id": "enseada-de-eiras-ponteceso",
       "mode": "shore",
       "type": "inlet",
-      "lat": 43.56198,
-      "lon": -8.28594,
-      "label": { "kind": "place", "placeId": "769", "name": "Enseada de Covas" },
-      "near": "Ferrol",
-      "tidePortId": 16,
+      "lat": 43.29427,
+      "lon": -8.95365,
+      "label": { "kind": "place", "placeId": "14993", "name": "Enseada de Eiras" },
+      "near": "Ponteceso",
+      "tidePortId": 9,
       "access": ["unverified"]
     },
     {
@@ -1826,17 +1771,6 @@
       "label": { "kind": "place", "placeId": "4315", "name": "Enseada de Fontela" },
       "near": "A Coruña",
       "tidePortId": 1,
-      "access": ["unverified"]
-    },
-    {
-      "id": "enseada-de-lourido-sada",
-      "mode": "shore",
-      "type": "inlet",
-      "lat": 43.38281,
-      "lon": -8.26198,
-      "label": { "kind": "place", "placeId": "4207", "name": "Enseada de Lourido" },
-      "near": "Sada",
-      "tidePortId": 14,
       "access": ["unverified"]
     },
     {
@@ -1906,6 +1840,17 @@
       "access": ["unverified"]
     },
     {
+      "id": "enseada-de-sabadelle-laxe",
+      "mode": "shore",
+      "type": "inlet",
+      "lat": 43.18385,
+      "lon": -9.08073,
+      "label": { "kind": "place", "placeId": "15144", "name": "Enseada de Sabadelle" },
+      "near": "Laxe",
+      "tidePortId": 9,
+      "access": ["unverified"]
+    },
+    {
       "id": "enseada-de-samil-vigo",
       "mode": "shore",
       "type": "inlet",
@@ -1972,6 +1917,17 @@
       "access": ["unverified"]
     },
     {
+      "id": "enseada-do-cadramon-barreiros",
+      "mode": "shore",
+      "type": "inlet",
+      "lat": 43.55573,
+      "lon": -7.14948,
+      "label": { "kind": "place", "placeId": "1997", "name": "Enseada do Cadramón" },
+      "near": "Barreiros",
+      "tidePortId": 6,
+      "access": ["unverified"]
+    },
+    {
       "id": "enseada-do-campelo-arteixo",
       "mode": "shore",
       "type": "inlet",
@@ -2013,17 +1969,6 @@
       "label": { "kind": "place", "placeId": "182127", "name": "Enseada do Tato" },
       "near": "Baiona",
       "tidePortId": 3,
-      "access": ["unverified"]
-    },
-    {
-      "id": "enseada-do-umia-cambados",
-      "mode": "shore",
-      "type": "inlet",
-      "lat": 42.50156,
-      "lon": -8.82031,
-      "label": { "kind": "place", "placeId": "103424", "name": "Enseada do Umia" },
-      "near": "Cambados",
-      "tidePortId": 4,
       "access": ["unverified"]
     },
     {
@@ -2137,25 +2082,14 @@
       "access": ["unverified"]
     },
     {
-      "id": "illa-de-xangal-barreiros",
+      "id": "illa-redonda-a-coruna",
       "mode": "shore",
       "type": "island",
-      "lat": 43.55469,
-      "lon": -7.15677,
-      "label": { "kind": "place", "placeId": "1643117", "name": "Illa de Xangal" },
-      "near": "Barreiros",
-      "tidePortId": 6,
-      "access": ["unverified"]
-    },
-    {
-      "id": "illa-vilan-de-fora-camarinas",
-      "mode": "shore",
-      "type": "island",
-      "lat": 43.16406,
-      "lon": -9.21198,
-      "label": { "kind": "place", "placeId": "1713178", "name": "Illa Vilán de Fóra" },
-      "near": "Camariñas",
-      "tidePortId": 8,
+      "lat": 43.37031,
+      "lon": -8.46198,
+      "label": { "kind": "place", "placeId": "1648901", "name": "Illa Redonda" },
+      "near": "A Coruña",
+      "tidePortId": 1,
       "access": ["unverified"]
     },
     {
@@ -2170,26 +2104,26 @@
       "access": ["unverified"]
     },
     {
-      "id": "insua-da-cal-xove",
+      "id": "laneiras-camarinas",
       "mode": "shore",
-      "type": "island",
-      "lat": 43.73281,
-      "lon": -7.51927,
-      "label": { "kind": "place", "placeId": "1637307", "name": "Insua da Cal" },
-      "near": "Xove",
-      "tidePortId": 6,
-      "access": ["unverified"]
+      "type": "rockyPoint",
+      "lat": 43.10365,
+      "lon": -9.17865,
+      "label": { "kind": "place", "placeId": "33598", "name": "Lañeiras" },
+      "near": "Camariñas",
+      "tidePortId": 8,
+      "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "insuas-do-lago-ponteceso",
+      "id": "laxe-da-marosa-ponteceso",
       "mode": "shore",
-      "type": "island",
-      "lat": 43.3026,
-      "lon": -8.91302,
-      "label": { "kind": "place", "placeId": "14919", "name": "Insuas do Lago" },
+      "type": "rockyPoint",
+      "lat": 43.2849,
+      "lon": -8.92969,
+      "label": { "kind": "place", "placeId": "15029", "name": "Laxe da Marosa" },
       "near": "Ponteceso",
       "tidePortId": 9,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "mar-da-eiruga-laxe",
@@ -2203,15 +2137,15 @@
       "access": ["unverified"]
     },
     {
-      "id": "mogotes-cedeira",
+      "id": "muelle-concepcion-arenal-ferrol",
       "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.71823,
-      "lon": -7.97865,
-      "label": { "kind": "place", "placeId": "271", "name": "Mogotes" },
-      "near": "Cedeira",
+      "type": "port",
+      "lat": 43.47865,
+      "lon": -8.25052,
+      "label": { "kind": "place", "placeId": "1648258", "name": "Muelle Concepción Arenal" },
+      "near": "Ferrol",
       "tidePortId": 16,
-      "access": ["unverified", "exposedRock"]
+      "access": ["unverified", "portRules"]
     },
     {
       "id": "muelle-da-insuela-ribeira",
@@ -2225,14 +2159,25 @@
       "access": ["unverified", "portRules"]
     },
     {
-      "id": "muelle-das-pereiras-redondela",
+      "id": "muelle-da-ribeira-rianxo",
       "mode": "shore",
       "type": "port",
-      "lat": 42.30781,
-      "lon": -8.62448,
-      "label": { "kind": "place", "placeId": "1847641", "name": "Muelle das Pereiras" },
-      "near": "Redondela",
-      "tidePortId": 3,
+      "lat": 42.64635,
+      "lon": -8.77344,
+      "label": { "kind": "place", "placeId": "1791074", "name": "Muelle da Ribeira" },
+      "near": "Rianxo",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-da-rua-poio",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.43281,
+      "lon": -8.7026,
+      "label": { "kind": "place", "placeId": "1817627", "name": "Muelle da Rúa" },
+      "near": "Poio",
+      "tidePortId": 15,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2247,14 +2192,36 @@
       "access": ["unverified", "portRules"]
     },
     {
-      "id": "muelle-de-campelo-poio",
+      "id": "muelle-de-area-basta-rianxo",
       "mode": "shore",
       "type": "port",
-      "lat": 42.4276,
-      "lon": -8.68698,
-      "label": { "kind": "place", "placeId": "1818685", "name": "Muelle de Campelo" },
-      "near": "Poio",
-      "tidePortId": 15,
+      "lat": 42.6599,
+      "lon": -8.84948,
+      "label": { "kind": "place", "placeId": "1791076", "name": "Muelle de Area Basta" },
+      "near": "Rianxo",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-de-besada-pontevedra",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.42344,
+      "lon": -8.66615,
+      "label": { "kind": "place", "placeId": "1818684", "name": "Muelle de Besada" },
+      "near": "Pontevedra",
+      "tidePortId": 13,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-de-cesantes-redondela",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.29427,
+      "lon": -8.61719,
+      "label": { "kind": "place", "placeId": "1847702", "name": "Muelle de Cesantes" },
+      "near": "Redondela",
+      "tidePortId": 3,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2277,6 +2244,61 @@
       "label": { "kind": "place", "placeId": "1643346", "name": "Muelle de la Punta" },
       "near": "Castropol",
       "tidePortId": 6,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-de-raxo-sanxenxo",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.40052,
+      "lon": -8.75469,
+      "label": { "kind": "place", "placeId": "1819084", "name": "Muelle de Raxó" },
+      "near": "Sanxenxo",
+      "tidePortId": 15,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-de-san-diego-a-coruna",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.36198,
+      "lon": -8.39948,
+      "label": { "kind": "place", "placeId": "1648736", "name": "Muelle de San Diego" },
+      "near": "A Coruña",
+      "tidePortId": 1,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-de-santa-cristina-vilaboa",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.32031,
+      "lon": -8.6474,
+      "label": { "kind": "place", "placeId": "1847644", "name": "Muelle de Santa Cristina" },
+      "near": "Vilaboa",
+      "tidePortId": 15,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-dos-caralletes-vilaboa",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.34219,
+      "lon": -8.63698,
+      "label": { "kind": "place", "placeId": "1819553", "name": "Muelle dos Caralletes" },
+      "near": "Vilaboa",
+      "tidePortId": 15,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "muelle-parrado-noia",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.79427,
+      "lon": -8.94323,
+      "label": { "kind": "place", "placeId": "1765871", "name": "Muelle Parrado" },
+      "near": "Noia",
+      "tidePortId": 12,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2354,7 +2376,29 @@
       "label": { "kind": "place", "placeId": "130163", "name": "O Morro" },
       "near": "O Grove",
       "tidePortId": 11,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
+    },
+    {
+      "id": "o-pedrouzo-ferrol",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 43.55885,
+      "lon": -8.28073,
+      "label": { "kind": "place", "placeId": "777", "name": "O Pedrouzo" },
+      "near": "Ferrol",
+      "tidePortId": 16,
+      "access": ["unverified", "exposedRock"]
+    },
+    {
+      "id": "o-peirao-cedeira",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 43.71302,
+      "lon": -7.98906,
+      "label": { "kind": "place", "placeId": "282", "name": "O Peirao" },
+      "near": "Cedeira",
+      "tidePortId": 16,
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "o-porto-de-meda-malpica-de-bergantinos",
@@ -2387,18 +2431,18 @@
       "label": { "kind": "place", "placeId": "76979", "name": "O Queixido" },
       "near": "Carnota",
       "tidePortId": 12,
-      "access": ["unverified", "reserveNearby"]
+      "access": ["unverified", "reserveNearby", "exposedRock"]
     },
     {
-      "id": "os-cornos-camarinas",
+      "id": "os-fornos-sanxenxo",
       "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.1474,
-      "lon": -9.21198,
-      "label": { "kind": "place", "placeId": "33188", "name": "Os Cornos" },
-      "near": "Camariñas",
-      "tidePortId": 8,
-      "access": ["unverified", "exposedRock"]
+      "type": "inlet",
+      "lat": 42.42031,
+      "lon": -8.87969,
+      "label": { "kind": "place", "placeId": "130043", "name": "Os Fornos" },
+      "near": "Sanxenxo",
+      "tidePortId": 15,
+      "access": ["unverified"]
     },
     {
       "id": "os-guilleiros-ferrol",
@@ -2412,17 +2456,6 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "pedra-do-outon-a-pobra-do-caraminal",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 42.58281,
-      "lon": -8.93698,
-      "label": { "kind": "place", "placeId": "102657", "name": "Pedra do Outón" },
-      "near": "A Pobra do Caramiñal",
-      "tidePortId": 11,
-      "access": ["unverified"]
-    },
-    {
       "id": "pedra-do-sal-a-laracha",
       "mode": "shore",
       "type": "rockyPoint",
@@ -2432,6 +2465,28 @@
       "near": "A Laracha",
       "tidePortId": 1,
       "access": ["unverified", "exposedRock"]
+    },
+    {
+      "id": "peirao-de-ferrazo-vilagarcia-de-arousa",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.60052,
+      "lon": -8.78281,
+      "label": { "kind": "place", "placeId": "1790842", "name": "Peirao de Ferrazo" },
+      "near": "Vilagarcía de Arousa",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "peirao-do-chufre-a-illa-de-arousa",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.56719,
+      "lon": -8.8724,
+      "label": { "kind": "place", "placeId": "1790737", "name": "Peirao do Chufre" },
+      "near": "A Illa de Arousa",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
     },
     {
       "id": "pena-branca-valdovino",
@@ -2511,6 +2566,17 @@
       "access": ["unverified"]
     },
     {
+      "id": "porto-de-ares-ares",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.42031,
+      "lon": -8.23802,
+      "label": { "kind": "place", "placeId": "1648665", "name": "Porto de Ares" },
+      "near": "Ares",
+      "tidePortId": 16,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-barizo-malpica-de-bergantinos",
       "mode": "shore",
       "type": "port",
@@ -2544,6 +2610,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-camarinas-camarinas",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.12656,
+      "lon": -9.18073,
+      "label": { "kind": "place", "placeId": "1713697", "name": "Porto de Camariñas" },
+      "near": "Camariñas",
+      "tidePortId": 8,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-cedeira-cedeira",
       "mode": "shore",
       "type": "port",
@@ -2569,8 +2646,8 @@
       "id": "porto-de-domaio-moana",
       "mode": "shore",
       "type": "port",
-      "lat": 42.28177,
-      "lon": -8.68281,
+      "lat": 42.2849,
+      "lon": -8.67969,
       "label": { "kind": "place", "placeId": "1847640", "name": "Porto de Domaio" },
       "near": "Moaña",
       "tidePortId": 3,
@@ -2618,6 +2695,28 @@
       "label": { "kind": "place", "placeId": "1878115", "name": "Porto de Mougás" },
       "near": "Oia",
       "tidePortId": 10,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-portocelo-xove",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.72552,
+      "lon": -7.51406,
+      "label": { "kind": "place", "placeId": "1637320", "name": "Porto de Portocelo" },
+      "near": "Xove",
+      "tidePortId": 6,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-rianxo-rianxo",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.6474,
+      "lon": -8.82344,
+      "label": { "kind": "place", "placeId": "1791075", "name": "Porto de Rianxo" },
+      "near": "Rianxo",
+      "tidePortId": 4,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2709,6 +2808,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-do-covelo-marin",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.41719,
+      "lon": -8.72552,
+      "label": { "kind": "place", "placeId": "1818784", "name": "Porto do Covelo" },
+      "near": "Marín",
+      "tidePortId": 15,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-do-curro-carnota",
       "mode": "shore",
       "type": "inlet",
@@ -2718,6 +2828,17 @@
       "near": "Carnota",
       "tidePortId": 12,
       "access": ["unverified", "reserveNearby"]
+    },
+    {
+      "id": "porto-do-grove-o-grove",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.49844,
+      "lon": -8.86198,
+      "label": { "kind": "place", "placeId": "1817561", "name": "Porto do Grove" },
+      "near": "O Grove",
+      "tidePortId": 11,
+      "access": ["unverified", "portRules"]
     },
     {
       "id": "porto-do-pindo-corcubion",
@@ -2841,6 +2962,17 @@
       "access": ["unverified", "beachBathers"]
     },
     {
+      "id": "praia-cabeceira-poio",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 42.42031,
+      "lon": -8.68073,
+      "label": { "kind": "place", "placeId": "1818232", "name": "Praia Cabeceira" },
+      "near": "Poio",
+      "tidePortId": 15,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
       "id": "praia-da-alameda-mino",
       "mode": "shore",
       "type": "beach",
@@ -2860,6 +2992,17 @@
       "label": { "kind": "place", "placeId": "1637067", "name": "Praia da Area" },
       "near": "Viveiro",
       "tidePortId": 6,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
+      "id": "praia-da-barca-a-pobra-do-caraminal",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 42.5849,
+      "lon": -8.92656,
+      "label": { "kind": "place", "placeId": "1790304", "name": "Praia da Barca" },
+      "near": "A Pobra do Caramiñal",
+      "tidePortId": 11,
       "access": ["unverified", "beachBathers"]
     },
     {
@@ -2954,8 +3097,8 @@
       "id": "praia-da-illa-das-ratas-cangas-de-morrazo",
       "mode": "shore",
       "type": "beach",
-      "lat": 42.25677,
-      "lon": -8.7651,
+      "lat": 42.25781,
+      "lon": -8.76615,
       "label": { "kind": "place", "placeId": "1847031", "name": "Praia da Illa das Ratas" },
       "near": "Cangas de Morrazo",
       "tidePortId": 3,
@@ -2984,14 +3127,25 @@
       "access": ["unverified", "beachBathers"]
     },
     {
-      "id": "praia-da-nosa-senora-sanxenxo",
+      "id": "praia-da-lapa-sanxenxo",
       "mode": "shore",
       "type": "beach",
-      "lat": 42.42969,
-      "lon": -8.87969,
-      "label": { "kind": "place", "placeId": "1817365", "name": "Praia da Nosa Señora" },
+      "lat": 42.43385,
+      "lon": -8.87552,
+      "label": { "kind": "place", "placeId": "1817441", "name": "Praia da Lapa" },
       "near": "Sanxenxo",
       "tidePortId": 15,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
+      "id": "praia-da-mouta-cambados",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 42.50573,
+      "lon": -8.81719,
+      "label": { "kind": "place", "placeId": "1791686", "name": "Praia da Mouta" },
+      "near": "Cambados",
+      "tidePortId": 4,
       "access": ["unverified", "beachBathers"]
     },
     {
@@ -3171,17 +3325,6 @@
       "access": ["unverified", "beachBathers"]
     },
     {
-      "id": "praia-de-cabio-a-pobra-do-caraminal",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 42.5849,
-      "lon": -8.91823,
-      "label": { "kind": "place", "placeId": "1789988", "name": "Praia de Cabío" },
-      "near": "A Pobra do Caramiñal",
-      "tidePortId": 11,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
       "id": "praia-de-campelo-valdovino",
       "mode": "shore",
       "type": "beach",
@@ -3237,12 +3380,12 @@
       "access": ["unverified", "beachBathers"]
     },
     {
-      "id": "praia-de-castanal-redondela",
+      "id": "praia-de-cesantes-redondela",
       "mode": "shore",
       "type": "beach",
-      "lat": 42.30052,
-      "lon": -8.6151,
-      "label": { "kind": "place", "placeId": "1847701", "name": "Praia de Castañal" },
+      "lat": 42.30573,
+      "lon": -8.61927,
+      "label": { "kind": "place", "placeId": "1847635", "name": "Praia de Cesantes" },
       "near": "Redondela",
       "tidePortId": 3,
       "access": ["unverified", "beachBathers"]
@@ -3402,17 +3545,6 @@
       "access": ["unverified", "beachBathers"]
     },
     {
-      "id": "praia-de-pampaido-sanxenxo",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 42.39427,
-      "lon": -8.75885,
-      "label": { "kind": "place", "placeId": "1818888", "name": "Praia de Pampaido" },
-      "near": "Sanxenxo",
-      "tidePortId": 15,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
       "id": "praia-de-panxon-nigran",
       "mode": "shore",
       "type": "beach",
@@ -3542,17 +3674,6 @@
       "label": { "kind": "place", "placeId": "1675208", "name": "Praia de Soesto" },
       "near": "Laxe",
       "tidePortId": 9,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
-      "id": "praia-de-sucastro-xove",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 43.7224,
-      "lon": -7.50365,
-      "label": { "kind": "place", "placeId": "1637301", "name": "Praia de Sucastro" },
-      "near": "Xove",
-      "tidePortId": 6,
       "access": ["unverified", "beachBathers"]
     },
     {
@@ -3732,6 +3853,17 @@
       "access": ["unverified", "beachBathers"]
     },
     {
+      "id": "praia-do-lago-camarinas",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 43.10885,
+      "lon": -9.16615,
+      "label": { "kind": "place", "placeId": "1713399", "name": "Praia do Lago" },
+      "near": "Camariñas",
+      "tidePortId": 8,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
       "id": "praia-do-matadeiro-vigo",
       "mode": "shore",
       "type": "beach",
@@ -3751,28 +3883,6 @@
       "label": { "kind": "place", "placeId": "1674923", "name": "Praia do Medio" },
       "near": "Cabana de Bergantiños",
       "tidePortId": 9,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
-      "id": "praia-do-morro-ponteceso",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 43.29427,
-      "lon": -8.90781,
-      "label": { "kind": "place", "placeId": "1674609", "name": "Praia do Morro" },
-      "near": "Ponteceso",
-      "tidePortId": 9,
-      "access": ["unverified", "beachBathers"]
-    },
-    {
-      "id": "praia-do-polvorin-pontevedra",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 42.42031,
-      "lon": -8.67865,
-      "label": { "kind": "place", "placeId": "1818231", "name": "Praia do Polvorín" },
-      "near": "Pontevedra",
-      "tidePortId": 15,
       "access": ["unverified", "beachBathers"]
     },
     {
@@ -3824,7 +3934,7 @@
       "mode": "shore",
       "type": "beach",
       "lat": 42.35156,
-      "lon": -8.75365,
+      "lon": -8.75156,
       "label": { "kind": "place", "placeId": "1818801", "name": "Praia do Santo" },
       "near": "Bueu",
       "tidePortId": 15,
@@ -3897,6 +4007,17 @@
       "access": ["unverified", "beachBathers"]
     },
     {
+      "id": "praia-dos-xuncos-ribadeo",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 43.55781,
+      "lon": -7.13073,
+      "label": { "kind": "place", "placeId": "1643133", "name": "Praia dos Xuncos" },
+      "near": "Ribadeo",
+      "tidePortId": 6,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
       "id": "praia-gaiosa-cervo",
       "mode": "shore",
       "type": "beach",
@@ -3937,6 +4058,17 @@
       "lon": -8.86406,
       "label": { "kind": "place", "placeId": "1789979", "name": "Praia Piquita" },
       "near": "A Illa de Arousa",
+      "tidePortId": 4,
+      "access": ["unverified", "beachBathers"]
+    },
+    {
+      "id": "praia-porqueira-cambados",
+      "mode": "shore",
+      "type": "beach",
+      "lat": 42.52969,
+      "lon": -8.82865,
+      "label": { "kind": "place", "placeId": "1791680", "name": "Praia Porqueira" },
+      "near": "Cambados",
       "tidePortId": 4,
       "access": ["unverified", "beachBathers"]
     },
@@ -3999,12 +4131,23 @@
       "id": "puerto-de-testal-noia",
       "mode": "shore",
       "type": "port",
-      "lat": 42.79323,
-      "lon": -8.91094,
+      "lat": 42.79219,
+      "lon": -8.9099,
       "label": { "kind": "place", "placeId": "1765872", "name": "Puerto de Testal" },
       "near": "Noia",
       "tidePortId": 12,
       "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "punta-aburrida-cedeira",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 43.66198,
+      "lon": -8.09531,
+      "label": { "kind": "place", "placeId": "817", "name": "Punta Aburrida" },
+      "near": "Cedeira",
+      "tidePortId": 16,
+      "access": ["unverified", "reserveNearby", "exposedRock"]
     },
     {
       "id": "punta-arlina-muxia",
@@ -4051,17 +4194,6 @@
       "access": ["unverified"]
     },
     {
-      "id": "punta-branca-ferrol",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.54531,
-      "lon": -8.30469,
-      "label": { "kind": "place", "placeId": "768", "name": "Punta Branca" },
-      "near": "Ferrol",
-      "tidePortId": 16,
-      "access": ["unverified", "exposedRock"]
-    },
-    {
       "id": "punta-cabalo-baixo-noia",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4092,7 +4224,7 @@
       "label": { "kind": "place", "placeId": "77402", "name": "Punta Caveiro" },
       "near": "O Porto do Son",
       "tidePortId": 12,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-centinela-baiona",
@@ -4106,17 +4238,6 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-chirlateira-cedeira",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.66823,
-      "lon": -8.09323,
-      "label": { "kind": "place", "placeId": "818", "name": "Punta Chirlateira" },
-      "near": "Cedeira",
-      "tidePortId": 16,
-      "access": ["unverified", "reserveNearby", "exposedRock"]
-    },
-    {
       "id": "punta-coitelada-mugardos",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4125,17 +4246,6 @@
       "label": { "kind": "place", "placeId": "4001", "name": "Punta Coitelada" },
       "near": "Mugardos",
       "tidePortId": 14,
-      "access": ["unverified", "exposedRock"]
-    },
-    {
-      "id": "punta-colmado-o-grove",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 42.43802,
-      "lon": -8.8724,
-      "label": { "kind": "place", "placeId": "130048", "name": "Punta Colmado" },
-      "near": "O Grove",
-      "tidePortId": 15,
       "access": ["unverified", "exposedRock"]
     },
     {
@@ -4172,17 +4282,6 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-corveiro-laxe",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.18594,
-      "lon": -9.05885,
-      "label": { "kind": "place", "placeId": "15115", "name": "Punta Corveiro" },
-      "near": "Laxe",
-      "tidePortId": 9,
-      "access": ["unverified", "exposedRock"]
-    },
-    {
       "id": "punta-creixina-cangas-de-morrazo",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4216,6 +4315,17 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "punta-da-cancelada-o-porto-do-son",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.77656,
+      "lon": -8.98177,
+      "label": { "kind": "place", "placeId": "77263", "name": "Punta da Cancelada" },
+      "near": "O Porto do Son",
+      "tidePortId": 12,
+      "access": ["unverified", "exposedRock"]
+    },
+    {
       "id": "punta-da-concheira-redondela",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4227,15 +4337,15 @@
       "access": ["unverified"]
     },
     {
-      "id": "punta-da-cruz-ares",
+      "id": "punta-da-cruz-de-rosa-laxe",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 43.41823,
-      "lon": -8.23906,
-      "label": { "kind": "place", "placeId": "4069", "name": "Punta da Cruz" },
-      "near": "Ares",
-      "tidePortId": 16,
-      "access": ["unverified"]
+      "lat": 43.18594,
+      "lon": -9.06198,
+      "label": { "kind": "place", "placeId": "15133", "name": "Punta da Cruz de Rosa" },
+      "near": "Laxe",
+      "tidePortId": 9,
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-da-estaca-de-bares-manon",
@@ -4301,7 +4411,7 @@
       "label": { "kind": "place", "placeId": "506", "name": "Punta da Insua" },
       "near": "Viveiro",
       "tidePortId": 6,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-da-moa-marin",
@@ -4326,17 +4436,6 @@
       "access": ["unverified"]
     },
     {
-      "id": "punta-das-tres-cruces-catoira",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 42.64948,
-      "lon": -8.74948,
-      "label": { "kind": "place", "placeId": "103059", "name": "Punta das Tres Cruces" },
-      "near": "Catoira",
-      "tidePortId": 4,
-      "access": ["unverified"]
-    },
-    {
       "id": "punta-de-caldebarcos-carnota",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4348,26 +4447,15 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-de-cantodorxo-o-grove",
+      "id": "punta-de-cela-ferrol",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 42.50156,
-      "lon": -8.87135,
-      "label": { "kind": "place", "placeId": "102847", "name": "Punta de Cantodorxo" },
-      "near": "O Grove",
-      "tidePortId": 11,
-      "access": ["unverified"]
-    },
-    {
-      "id": "punta-de-carreiro-noia",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 42.7776,
-      "lon": -8.96719,
-      "label": { "kind": "place", "placeId": "77083", "name": "Punta de Carreiro" },
-      "near": "Noia",
-      "tidePortId": 12,
-      "access": ["unverified"]
+      "lat": 43.54531,
+      "lon": -8.30573,
+      "label": { "kind": "place", "placeId": "671", "name": "Punta de Cela" },
+      "near": "Ferrol",
+      "tidePortId": 16,
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-de-fazouro-foz",
@@ -4381,14 +4469,14 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-de-langano-o-porto-do-son",
+      "id": "punta-de-lourido-sada",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 42.74844,
-      "lon": -8.95781,
-      "label": { "kind": "place", "placeId": "77612", "name": "Punta de Langaño" },
-      "near": "O Porto do Son",
-      "tidePortId": 12,
+      "lat": 43.38281,
+      "lon": -8.26406,
+      "label": { "kind": "place", "placeId": "4206", "name": "Punta de Lourido" },
+      "near": "Sada",
+      "tidePortId": 14,
       "access": ["unverified"]
     },
     {
@@ -4425,14 +4513,14 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-de-raias-sanxenxo",
+      "id": "punta-de-roncadoira-xove",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 42.41406,
-      "lon": -8.87969,
-      "label": { "kind": "place", "placeId": "130042", "name": "Punta de Raias" },
-      "near": "Sanxenxo",
-      "tidePortId": 15,
+      "lat": 43.73802,
+      "lon": -7.52865,
+      "label": { "kind": "place", "placeId": "525", "name": "Punta de Roncadoira" },
+      "near": "Xove",
+      "tidePortId": 6,
       "access": ["unverified", "exposedRock"]
     },
     {
@@ -4444,7 +4532,7 @@
       "label": { "kind": "place", "placeId": "4005", "name": "Punta do Boi" },
       "near": "Ares",
       "tidePortId": 14,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-do-boi-malpica-de-bergantinos",
@@ -4466,7 +4554,7 @@
       "label": { "kind": "place", "placeId": "76819", "name": "Punta do Cabo" },
       "near": "Muros",
       "tidePortId": 12,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-do-castelo-fisterra",
@@ -4499,7 +4587,7 @@
       "label": { "kind": "place", "placeId": "293", "name": "Punta do Castro" },
       "near": "Mañón",
       "tidePortId": 6,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-do-cercado-muxia",
@@ -4543,18 +4631,7 @@
       "label": { "kind": "place", "placeId": "4320", "name": "Punta do Corvo" },
       "near": "Oleiros",
       "tidePortId": 1,
-      "access": ["unverified"]
-    },
-    {
-      "id": "punta-do-lago-camarinas",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.10885,
-      "lon": -9.16615,
-      "label": { "kind": "place", "placeId": "33520", "name": "Punta do Lago" },
-      "near": "Camariñas",
-      "tidePortId": 8,
-      "access": ["unverified"]
+      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-do-limo-carino",
@@ -4566,17 +4643,6 @@
       "near": "Cariño",
       "tidePortId": 16,
       "access": ["unverified", "exposedRock"]
-    },
-    {
-      "id": "punta-do-marco-cambados",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 42.52969,
-      "lon": -8.82865,
-      "label": { "kind": "place", "placeId": "103304", "name": "Punta do Marco" },
-      "near": "Cambados",
-      "tidePortId": 4,
-      "access": ["unverified"]
     },
     {
       "id": "punta-do-pombal-o-porto-do-son",
@@ -4593,8 +4659,8 @@
       "id": "punta-do-rostro-fisterra",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 42.96302,
-      "lon": -9.27448,
+      "lat": 42.96198,
+      "lon": -9.27656,
       "label": { "kind": "place", "placeId": "54025", "name": "Punta do Rostro" },
       "near": "Fisterra",
       "tidePortId": 7,
@@ -4623,6 +4689,17 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "punta-dos-bois-sanxenxo",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.39219,
+      "lon": -8.76094,
+      "label": { "kind": "place", "placeId": "130848", "name": "Punta dos Bois" },
+      "near": "Sanxenxo",
+      "tidePortId": 15,
+      "access": ["unverified"]
+    },
+    {
       "id": "punta-dos-castros-burela",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4645,6 +4722,17 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "punta-estofallas-sanxenxo",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.41302,
+      "lon": -8.8724,
+      "label": { "kind": "place", "placeId": "130211", "name": "Punta Estofallas" },
+      "near": "Sanxenxo",
+      "tidePortId": 15,
+      "access": ["unverified", "exposedRock"]
+    },
+    {
       "id": "punta-felpiura-valdovino",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4652,17 +4740,6 @@
       "lon": -8.14635,
       "label": { "kind": "place", "placeId": "805", "name": "Punta Felpiura" },
       "near": "Valdoviño",
-      "tidePortId": 16,
-      "access": ["unverified", "exposedRock"]
-    },
-    {
-      "id": "punta-ferruxeda-naron",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.56198,
-      "lon": -8.2599,
-      "label": { "kind": "place", "placeId": "761", "name": "Punta Ferruxeda" },
-      "near": "Narón",
       "tidePortId": 16,
       "access": ["unverified", "exposedRock"]
     },
@@ -4744,6 +4821,17 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "punta-ladina-a-pobra-do-caraminal",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.59219,
+      "lon": -8.91823,
+      "label": { "kind": "place", "placeId": "102652", "name": "Punta Ladiña" },
+      "near": "A Pobra do Caramiñal",
+      "tidePortId": 11,
+      "access": ["unverified"]
+    },
+    {
       "id": "punta-langosteiro-oia",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4788,14 +4876,14 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-mexillosa-a-coruna",
+      "id": "punta-nariga-malpica-de-bergantinos",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 43.37865,
-      "lon": -8.42552,
-      "label": { "kind": "place", "placeId": "4125", "name": "Punta Mexillosa" },
-      "near": "A Coruña",
-      "tidePortId": 1,
+      "lat": 43.32344,
+      "lon": -8.90781,
+      "label": { "kind": "place", "placeId": "15002", "name": "Punta Nariga" },
+      "near": "Malpica de Bergantiños",
+      "tidePortId": 9,
       "access": ["unverified", "exposedRock"]
     },
     {
@@ -4821,6 +4909,17 @@
       "access": ["unverified"]
     },
     {
+      "id": "punta-palleiro-catoira",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.6474,
+      "lon": -8.75469,
+      "label": { "kind": "place", "placeId": "102948", "name": "Punta Palleiro" },
+      "near": "Catoira",
+      "tidePortId": 4,
+      "access": ["unverified"]
+    },
+    {
       "id": "punta-pedra-de-areas-malpica-de-bergantinos",
       "mode": "shore",
       "type": "rockyPoint",
@@ -4832,14 +4931,14 @@
       "access": ["unverified", "exposedRock"]
     },
     {
-      "id": "punta-pelouro-a-coruna",
+      "id": "punta-percebeira-laxe",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 43.36823,
-      "lon": -8.46094,
-      "label": { "kind": "place", "placeId": "4172", "name": "Punta Pelouro" },
-      "near": "A Coruña",
-      "tidePortId": 1,
+      "lat": 43.19323,
+      "lon": -9.09844,
+      "label": { "kind": "place", "placeId": "15070", "name": "Punta Percebeira" },
+      "near": "Laxe",
+      "tidePortId": 9,
       "access": ["unverified", "exposedRock"]
     },
     {
@@ -4865,11 +4964,22 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "punta-pixin-a-coruna",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 43.38177,
+      "lon": -8.43802,
+      "label": { "kind": "place", "placeId": "4161", "name": "Punta Pixín" },
+      "near": "A Coruña",
+      "tidePortId": 1,
+      "access": ["unverified", "exposedRock"]
+    },
+    {
       "id": "punta-quilma-a-illa-de-arousa",
       "mode": "shore",
       "type": "rockyPoint",
-      "lat": 42.53802,
-      "lon": -8.87969,
+      "lat": 42.53906,
+      "lon": -8.88073,
       "label": { "kind": "place", "placeId": "102834", "name": "Punta Quilma" },
       "near": "A Illa de Arousa",
       "tidePortId": 11,
@@ -4895,6 +5005,17 @@
       "label": { "kind": "place", "placeId": "4198", "name": "Punta Redonda" },
       "near": "Ares",
       "tidePortId": 14,
+      "access": ["unverified"]
+    },
+    {
+      "id": "punta-refis-do-con-o-porto-do-son",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 42.7599,
+      "lon": -8.95365,
+      "label": { "kind": "place", "placeId": "77311", "name": "Punta Refis do Con" },
+      "near": "O Porto do Son",
+      "tidePortId": 12,
       "access": ["unverified"]
     },
     {
@@ -4929,17 +5050,6 @@
       "near": "Bueu",
       "tidePortId": 15,
       "access": ["unverified"]
-    },
-    {
-      "id": "punta-santa-marina-ponteceso",
-      "mode": "shore",
-      "type": "rockyPoint",
-      "lat": 43.29531,
-      "lon": -8.92031,
-      "label": { "kind": "place", "placeId": "14921", "name": "Punta Santa Mariña" },
-      "near": "Ponteceso",
-      "tidePortId": 9,
-      "access": ["unverified", "exposedRock"]
     },
     {
       "id": "punta-subrido-cangas-de-morrazo",
@@ -5008,6 +5118,17 @@
       "access": ["unverified", "exposedRock"]
     },
     {
+      "id": "punta-villoeira-camarinas",
+      "mode": "shore",
+      "type": "rockyPoint",
+      "lat": 43.12344,
+      "lon": -9.19427,
+      "label": { "kind": "place", "placeId": "33166", "name": "Punta Villoeira" },
+      "near": "Camariñas",
+      "tidePortId": 8,
+      "access": ["unverified", "exposedRock"]
+    },
+    {
       "id": "punta-vixia-cangas-de-morrazo",
       "mode": "shore",
       "type": "rockyPoint",
@@ -5028,6 +5149,17 @@
       "near": "Laxe",
       "tidePortId": 9,
       "access": ["unverified", "exposedRock"]
+    },
+    {
+      "id": "rampla-do-seixo-mugardos",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.46094,
+      "lon": -8.22031,
+      "label": { "kind": "place", "placeId": "1648401", "name": "Rampla do Seixo" },
+      "near": "Mugardos",
+      "tidePortId": 16,
+      "access": ["unverified", "portRules"]
     },
     {
       "id": "reef-a-insua-18-wsw",
@@ -6565,17 +6697,6 @@
       "access": ["unverified"]
     },
     {
-      "id": "rego-do-barco-ponteceso",
-      "mode": "shore",
-      "type": "island",
-      "lat": 43.2901,
-      "lon": -8.96302,
-      "label": { "kind": "place", "placeId": "14992", "name": "Rego do Barco" },
-      "near": "Ponteceso",
-      "tidePortId": 9,
-      "access": ["unverified"]
-    },
-    {
       "id": "ria-de-baiona-baiona",
       "mode": "shore",
       "type": "inlet",
@@ -6662,17 +6783,6 @@
       "near": "Fisterra",
       "tidePortId": 7,
       "access": ["unverified", "exposedRock"]
-    },
-    {
-      "id": "xunquinos-gordos-malpica-de-bergantinos",
-      "mode": "shore",
-      "type": "beach",
-      "lat": 43.3224,
-      "lon": -8.90781,
-      "label": { "kind": "place", "placeId": "1674582", "name": "Xunquiños Gordos" },
-      "near": "Malpica de Bergantiños",
-      "tidePortId": 9,
-      "access": ["unverified", "beachBathers"]
     }
   ]
 }

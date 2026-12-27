@@ -52,11 +52,14 @@ export const gl: Messages = {
   'app.pill.filters': '{pill} · {count}',
   'app.pill.any': 'Calquera',
   'app.species.any': 'Calquera especie',
+  'app.where': 'Desde onde pescas',
+  'app.where.shore': 'Desde terra',
+  'app.where.boat': 'En barco',
   'app.mode.shore': 'Costa',
   'app.mode.boat': 'Barco',
 
-  'app.spot.reef': 'Relevo a {distance} ao {bearing} de {name}',
-  'app.spot.dropOff': 'Chanzo a {distance} ao {bearing} de {name}',
+  'app.spot.reef': 'Baixo a {distance} ao {bearing} de {name}',
+  'app.spot.dropOff': 'Veril a {distance} ao {bearing} de {name}',
   'app.spot.channel': 'Canle a {distance} ao {bearing} de {name}',
 
   'ui.close': 'Pechar',

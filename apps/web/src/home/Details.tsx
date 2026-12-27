@@ -86,7 +86,13 @@ function Proposal({
           )
         }
         title={spotName(spot, i18n)}
-        detail={ties || (row ? [f.distance(row.distanceKm), spot.near].filter(Boolean).join(' · ') : '')}
+        // The figure is that of the proposed hour, while the mark on the map has the one of the clock.
+        detail={[
+          level === null && row && hour !== now && `${f.dayShort(hour)}, ${f.clock(hour)}`,
+          ties || (row && [f.distance(row.distanceKm), spot.near].filter(Boolean).join(' · ')),
+        ]
+          .filter(Boolean)
+          .join(' · ')}
       />
       {row && <p className="home-lead">{explanationText(i18n, row.result.explanation)}</p>}
       {score !== null && (
@@ -110,7 +116,7 @@ function Proposal({
       <section className="home-part">
         <h3>{t('home.spot.access')}</h3>
         <ul className="home-points">
-          {accessNotes(spot).map((m) => (
+          {accessNotes(spot, hour).map((m) => (
             <li key={m.key}>{i18n.ref(m)}</li>
           ))}
           <li>{t('home.limit')}</li>

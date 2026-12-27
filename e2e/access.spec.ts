@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { type Page } from '@playwright/test';
-import { answer, DETAIL, dialog, expect, markNames, marks, open, panel, SPOT, test } from './support/app.ts';
+import { answer, DETAIL, dialog, expect, firstMark, marks, open, panel, SPOT, test } from './support/app.ts';
 
 /** The faults of a screen, short enough to read in the report. */
 async function faults(page: Page, screen: string): Promise<string[]> {
@@ -33,7 +33,7 @@ for (const theme of ['light', 'dark', 'night'] as const) {
       test.slow();
       const found: string[] = [];
       for (const [button, name] of [
-        ['Lubina · costa', 'Qué pescas'],
+        ['Lubina', 'Qué pescas'],
         ['Capas del mapa', 'Capas del mapa'],
         ['Buscar un lugar de la costa', 'Buscar un lugar de la costa'],
         ['Más opciones', 'Marea'],
@@ -77,16 +77,16 @@ test('all with the keyboard: skip to the hour, a spot, and back', async ({ page 
   await expect(marks(page).first()).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Ir a la hora' })).toBeFocused();
-  const name = /º, (.+), índice/.exec((await markNames(page))[0]!)![1]!;
+  const name = await firstMark(page);
   await marks(page).first().focus();
   await page.keyboard.press('Enter');
   await expect(panel(page, name)).toContainText('Condiciones del domingo 27');
-  await page.getByRole('button', { name: 'Lubina · costa' }).focus();
+  await page.getByRole('button', { name: 'Lubina', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(dialog(page, 'Qué pescas')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(dialog(page, 'Qué pescas')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Lubina · costa' })).toBeFocused();
+  await expect(page.getByRole('button', { name: 'Lubina', exact: true })).toBeFocused();
 });
 
 test('nothing wider than the screen, and buttons as large as a finger @layout', async ({ page }) => {

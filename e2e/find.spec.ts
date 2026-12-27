@@ -22,26 +22,38 @@ test.describe('filters', () => {
     await open(page);
     await expect(marks(page).first()).toBeVisible();
     const before = await textOf(plate(page));
-    await page.getByRole('button', { name: 'Lubina · costa' }).click();
+    await page.getByRole('button', { name: 'Lubina', exact: true }).click();
     await choose(dialog(page, 'Qué pescas'), 'Calamar');
     await dialog(page, 'Qué pescas').getByRole('button', { name: 'Cerrar' }).click();
-    await expect(page.getByRole('button', { name: 'Calamar · costa' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Calamar', exact: true })).toBeVisible();
     await expect.poll(() => textOf(plate(page))).not.toBe(before);
     await openFromMenu(page, 'Mejores zonas');
     await expect(page.getByRole('button', { name: /^Calamar · costa · 30\skm/ })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Calamar · costa', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Calamar', exact: true })).toBeVisible();
+  });
+
+  test('from land or by boat is chosen on the map, in one tap', async ({ page }) => {
+    await open(page);
+    const before = await textOf(plate(page));
+    const where = page.getByRole('group', { name: 'Desde dónde pescas' });
+    await expect(where.getByRole('radio', { name: 'Desde tierra' })).toBeChecked();
+    await where.getByRole('radio', { name: 'En barco' }).click();
+    await expect(where.getByRole('radio', { name: 'En barco' })).toBeChecked();
+    await expect.poll(() => textOf(plate(page))).not.toBe(before);
+    await page.reload();
+    await expect(where.getByRole('radio', { name: 'En barco' })).toBeChecked();
   });
 
   test('shore or boat changes the limits and is kept in the address', async ({ page }) => {
     await open(page);
-    await page.getByRole('button', { name: 'Lubina · costa' }).click();
+    await page.getByRole('button', { name: 'Lubina', exact: true }).click();
     const species = dialog(page, 'Qué pescas');
     await expect(species).toContainText('Cambia los límites de seguridad.');
     await choose(species, 'Barco');
     await species.getByRole('button', { name: 'Cerrar' }).click();
-    await expect(page.getByRole('button', { name: 'Lubina · barco' })).toBeVisible();
-    await marks(page).first().click();
+    await expect(page.getByRole('radio', { name: 'En barco' }).first()).toBeChecked();
+    await marks(page).first().press('Enter');
     await expect(page).toHaveURL(/m=boat/);
   });
 
@@ -65,15 +77,15 @@ test.describe('filters', () => {
 
   test('a method can be chosen, shows on the button and is kept', async ({ page }) => {
     await open(page);
-    await page.getByRole('button', { name: 'Lubina · costa' }).click();
+    await page.getByRole('button', { name: 'Lubina', exact: true }).click();
     const species = dialog(page, 'Qué pescas');
     const method = species.getByRole('button', { name: 'Spinning' });
     await method.click();
     await expect(method).toHaveAttribute('aria-pressed', 'true');
     await species.getByRole('button', { name: 'Cerrar' }).click();
-    await expect(page.getByRole('button', { name: 'Lubina · costa · 1' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Lubina · 1', exact: true })).toBeVisible();
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Lubina · costa · 1' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Lubina · 1', exact: true })).toBeVisible();
   });
 
   test('equal spots are said to be equal, not put in a false order', async ({ page }) => {

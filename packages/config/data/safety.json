@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "basis": "appPrecaution",
   "shore": {
     "waveHeightM": {
@@ -68,6 +68,7 @@
     }
   },
   "exposedAbove": 0.35,
+  "shelteredUpTo": 0.1,
   "thunderCodes": [95, 96, 97, 99],
   "capeCautionJkg": 800,
   "neighbourHours": 1

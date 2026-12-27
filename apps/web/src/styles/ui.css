@@ -424,7 +424,6 @@ label.ui-row:active {
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-.ui-sheet[data-position='full'] .ui-sheet-title h2,
 .ui-sheet[data-panel] .ui-sheet-title h2 {
   font: var(--t-title);
 }
@@ -473,6 +472,27 @@ label.ui-row:active {
 .ui-sheet[data-panel] .ui-sheet-body {
   flex: 1;
   height: auto;
+}
+
+/* With large text the buttons take their own row and the name is whole. */
+.ui-sheet {
+  container-type: inline-size;
+}
+@container (max-width: 17rem) {
+  .ui-sheet-head {
+    flex-wrap: wrap;
+    padding-top: var(--s-4);
+  }
+  .ui-sheet-title {
+    flex: 1 1 100%;
+    order: -1;
+  }
+  .ui-sheet-title h2,
+  .ui-sheet-detail {
+    display: block;
+    overflow: visible;
+    overflow-wrap: break-word;
+  }
 }
 
 /* Dialog */
@@ -730,6 +750,11 @@ label.ui-row:active {
 .ui-age[data-strong] {
   color: var(--c-ink);
 }
+/* An age that matters is a sentence: its own line, or it squeezes the one about safety. */
+.ui-safety > .ui-age[data-strong] {
+  flex: 1 0 100%;
+  margin-left: 0;
+}
 .ui-skeleton {
   display: block;
   max-width: 100%;
@@ -831,6 +856,9 @@ label.ui-row:active {
   align-items: center;
   font: var(--t-label);
 }
+.ui-plate-action {
+  padding: 0 var(--gutter) var(--s-3);
+}
 .ui-plate-open {
   position: absolute;
   inset: 0;
@@ -885,4 +913,11 @@ label.ui-row:active {
   flex-wrap: wrap;
   gap: 0 var(--s-3);
   font: var(--t-label);
+}
+
+/* At night the danger is a frame, an octagon and red words: a solid plate would light up the whole deck. */
+:root[data-theme='night'] .ui-plate[data-tone='danger'] {
+  background: var(--c-face);
+  color: var(--c-ink);
+  border: 4px solid var(--c-danger);
 }

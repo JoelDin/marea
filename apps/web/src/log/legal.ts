@@ -9,6 +9,9 @@ import {
 } from '@marea/shared';
 
 type SizeRule = Regulation & { readonly rule: Extract<Regulation['rule'], { kind: 'minimumSize' }> };
+export type DeclareRule = Regulation & {
+  readonly rule: Extract<Regulation['rule'], { kind: 'declareCatch' }>;
+};
 export interface SizeCheck {
   readonly rule: SizeRule;
   /** The text read has ended: shown as a precaution. */
@@ -22,6 +25,23 @@ export type SizeAdvice =
   /** Another species or another coast. "We do not know" is not "there is none". */
   | { readonly kind: 'unknown' }
   | { readonly kind: 'none' };
+
+/** The rule that asks to report this fish, when it applies to a catch that was kept. */
+export function declareRule(
+  entry: Pick<CatchEntry, 'outcome' | 'species' | 'released' | 'mode' | 'point'>,
+  caughtAt: UtcMs,
+  rulesFor: (id: SpeciesId) => readonly Regulation[],
+): DeclareRule | null {
+  if (entry.outcome === 'blank' || !entry.species || entry.released) return null;
+  if (entry.point && !inBounds(entry.point, GALICIA_BOUNDS)) return null;
+  const rule = rulesFor(entry.species).find(
+    (r): r is DeclareRule =>
+      r.rule.kind === 'declareCatch' &&
+      (r.mode === 'both' || r.mode === entry.mode) &&
+      regulationStatus(r, caughtAt) !== 'upcoming',
+  );
+  return rule ?? null;
+}
 
 const isSizeRule = (r: Regulation): r is SizeRule => r.rule.kind === 'minimumSize';
 

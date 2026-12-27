@@ -227,13 +227,15 @@ Screen-space patterns in the score shader. Sizes in CSS px; they do not scale wi
 | 60 to 74, "buenas" | Dots of radius 1.2, on a 10 px staggered grid, colour `--score-dot` |
 | 75 and over, "muy buenas" | Same grid, radius 2.2 |
 | Confidence high or medium | Continuous tint |
-| **Confidence low** (band `low`, including enclosed rías) | Horizontal gaps: 5 px of tint, 5 px of bare sea. Dots only on the tinted part |
+| **Confidence low** (band `low`, including enclosed rías) | Fine horizontal gaps in the tint, which fade at the edge of the area. The legend shows the same gaps. Dots only on the tinted part |
 | Out of casting reach, from shore | Tint at 25 %, no dots |
 | **Danger** | No tint and no dots. Hatch at 45°, 2.5 px lines every 8 px, colour `--map-danger`. From shore, only within casting reach; from a boat, over the area at 50 % opacity with 14 px spacing |
 | Safety unknown | No tint. Same hatch, broken into 6 px dashes, colour `--map-label-sea` |
 | No data | Nothing drawn, and a map note says why |
 
 Dots contrast with the tint by at least 3.0:1 from 60 up, in every theme.
+
+The edges of the tint and of the hatch are smooth, but only in the drawing: a dangerous or closed cell is always covered whole, and nothing is painted on land.
 
 Medium confidence is not marked on the map, because it is the usual case. The plate and sheet always name it.
 
@@ -284,9 +286,12 @@ Medium confidence is not marked on the map, because it is the usual case. The pl
 - In danger the hatch shows with **every** layer combination.
 - Restricted zones use chart magenta `--map-zone`. Closed: 2 px outline with short inward ticks, sparse hatch at 135° (1 px every 12 px), label "Vedado". Warning margin: dashed outline only. Restricted: dashed outline and "Con normas". The hatch leans opposite to danger, so night mode can tell them apart.
 
-### 4.3 Legend
+### 4.3 Legend and land or boat
 
-120 x 34 px, above the species control. Shows the live tint with its dots, "Índice" and 0, 60, 75, 100. With low confidence it adds a gapped sample and "poca confianza". In danger: a hatch sample and "No recomendado". Hidden with the sheet at half on phones, and repeated in the layers panel.
+"Desde tierra / En barco" is a two-way selector over the species button. It leaves its drawings out where it does not fit, and stays in the species panel with very large text or almost no map.
+
+
+120 x 34 px, above the species control. Shows the live tint with its dots, "Índice" and 0, 60, 75, 100. With low confidence it adds a gapped sample and "poca confianza". In danger: a hatch sample and "No recomendado". The index scale is hidden when no index is drawn. The key of the seabed folds into a button on phones. Hidden with the sheet at half on phones, and repeated in the layers panel.
 
 ---
 
@@ -418,6 +423,8 @@ Painted gauge at the left edge of the map: alternating blocks of 0.1 m on deskto
 ### 9.4 Dock: reading, rule and days (scrubber)
 
 - **Reading.** Clock, day when it is not today, tide in words, next turn. "Ahora" button; when already now, it is replaced by the word "ahora" in accent.
+- Away from the present hour, the reading gives the next turn without the countdown.
+- When the whole week fits, each day tab stands under its day on the rule.
 - **Rule.** Top to bottom: tide curve 44 px with night bands and times of the turns; index strip 10 px; hour labels 18 px. One hour is 20 px on phones and 24 above.
 - **Index strip.** Tint and dots, as on the map, for the chosen spot, or for the best spot if none is chosen. Gaps when confidence is low. Danger hatch where the hour is blocked. The day's best window has a 3 px ink bracket.
 - **The past** is `--c-tide-past`. Now is a dashed accent line. Beyond 72 h the curve edge stays solid, since tide tables are reliable, but the index strip shows its real confidence.
@@ -428,7 +435,8 @@ Painted gauge at the left edge of the map: alternating blocks of 0.1 m on deskto
 ### 9.5 Spot marker
 
 - **Ranked:** 30 px ink disc with its rank in face colour, 2 px face ring. The index stands beside it, 24 px with halo. Name from zoom 11.
-- **Best:** pennant, 38 px, pointing at the place, accent fill.
+- **Proposed by the plate:** pennant, 38 px, pointing at the place, always with its name. With a clock and its hours when it is proposed for another time.
+- **Kind of place, from land:** a small drawing under the mark for harbour, beach, cape, inlet or island, also in its spoken name. Harbours outside the ranking are quiet anchors that open their detail. By boat, harbours are a plain reference and do not say that one can launch there.
 - **Ties:** equal rank for spots within 3 points. The list says "equivalentes".
 - **Chosen:** accent fill, plus a 2 px ink outer ring.
 - **Low confidence:** hollow disc, dashed edge, "≈75".

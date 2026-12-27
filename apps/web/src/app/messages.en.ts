@@ -52,6 +52,9 @@ export const en: Messages = {
   'app.pill.filters': '{pill} · {count}',
   'app.pill.any': 'Any',
   'app.species.any': 'Any species',
+  'app.where': 'Where you fish from',
+  'app.where.shore': 'From land',
+  'app.where.boat': 'By boat',
   'app.mode.shore': 'Shore',
   'app.mode.boat': 'Boat',
 

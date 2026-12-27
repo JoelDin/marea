@@ -9,6 +9,7 @@ import {
   dock,
   expect,
   expectSeen,
+  controls,
   hand,
   markNames,
   marks,
@@ -71,7 +72,11 @@ test.describe('a week with good hours', () => {
     await week.getByRole('button', { name: 'Cerrar' }).click();
     await plate(page).getByRole('button').click();
     await expect(panel(page, best.spot)).toBeVisible();
-    await expect.poll(() => spoken(page)).toContain(`${best.day}, ${best.from.padStart(2, '0')}:00.`);
+    // It goes to the best hour of the window, which is not always its first.
+    const hourShown = async () =>
+      Number(new RegExp(`${best.day}, (\\d\\d):00\\.`).exec(await spoken(page))?.[1]);
+    await expect.poll(hourShown).toBeGreaterThanOrEqual(Number(best.from));
+    expect(await hourShown()).toBeLessThan(Number(best.to));
     await expect.poll(async () => (await markNames(page)).join('\n')).toContain(`1.º, ${best.spot},`);
   });
 
@@ -178,7 +183,9 @@ test.describe('a storm', () => {
     await expect(panel(page, 'El mar, día a día')).toContainText('Lo que sigue valiendo');
     await page.getByText('Zonas menos expuestas al oleaje').click();
     await expect(page.getByText(/^Esto no es una recomendación\./)).toBeVisible();
-    await expect(page.getByRole('main')).not.toContainText(/barco|embarcaci/i);
+    // The only mention is the choice itself, on the map.
+    for (const part of [plate(page), panel(page, 'El mar, día a día'), dock(page)])
+      await expect(part).not.toContainText(/barco|embarcaci/i);
   });
 
   // DESIGN 1.3: "coast hatched, danger mark on each spot" in the part of the map the sheet leaves free.
@@ -217,17 +224,17 @@ test.describe('the first visit', () => {
     await open(page);
     const question = page.getByRole('region', { name: '¿Qué quieres pescar?' });
     await expect(question).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Cualquiera · costa' })).toBeVisible();
+    await expect(controls(page).getByRole('button', { name: 'Cualquiera', exact: true })).toBeVisible();
     await expect(
       page.getByText(/^Marea estima condiciones, no capturas\. No sirve para navegar\./),
     ).toBeVisible();
     await page.getByRole('button', { name: 'Entendido' }).click();
     await question.getByRole('button', { name: 'Sargo' }).click();
     await expect(question).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Sargo · costa' })).toBeVisible();
+    await expect(controls(page).getByRole('button', { name: 'Sargo', exact: true })).toBeVisible();
 
     await page.reload();
-    await expect(page.getByRole('button', { name: 'Sargo · costa' })).toBeVisible();
+    await expect(controls(page).getByRole('button', { name: 'Sargo', exact: true })).toBeVisible();
     await expect(answer(page)).toHaveText(/ en .+\. Confianza/);
     await expect(question).toHaveCount(0);
     await expect(page.getByText('Antes de empezar')).toHaveCount(0);
@@ -239,7 +246,7 @@ test.describe('the first visit', () => {
     await page.getByRole('button', { name: 'Reducir el detalle' }).click();
     await hand(page).press('Shift+ArrowRight');
     await expect.poll(() => minutes(page)).toBe(60);
-    await page.getByRole('button', { name: 'Cualquiera · costa' }).click();
+    await controls(page).getByRole('button', { name: 'Cualquiera', exact: true }).click();
     await expect(dialog(page, 'Qué pescas').getByRole('radio', { name: /Lubina/ })).not.toBeChecked();
   });
 });

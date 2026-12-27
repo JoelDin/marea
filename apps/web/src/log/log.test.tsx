@@ -167,7 +167,8 @@ describe('the log', () => {
     type('Longitud', '30');
     expect(await screen.findByText('Por debajo de la talla mínima')).toBeTruthy();
     expect(screen.getByRole('link', { name: /RD 347\/2011/ }).getAttribute('href')).toMatch(/boe\.es/);
-    expect(screen.getByText(/Comprobado el 27 dic 2026/)).toBeTruthy();
+    expect(screen.getAllByText(/Comprobado el 27 dic 2026/).length).toBeGreaterThan(0);
+    expect(screen.getByText('Declárala en PescaREC en menos de 24 horas')).toBeTruthy();
   });
   it('puts the error under its field, moves the focus there and saves nothing', async () => {
     show();

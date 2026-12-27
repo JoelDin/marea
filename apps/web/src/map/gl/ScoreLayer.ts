@@ -7,7 +7,7 @@ import { type ScoreFrame, type ScoreGrid, type UtcMs } from '@marea/shared';
 import { type ScoreLayer } from '../../contracts.ts';
 import { type Rgb, parseColour } from '../style/palette.ts';
 import { type MapTokens } from '../style/tokens.ts';
-import { gridCovers, gridEdges, packFrame } from './frame.ts';
+import { gridCovers, gridEdges, maskFrame, packFrame } from './frame.ts';
 import { SCORE_FRAGMENT, SCORE_VERTEX } from './scoreShader.ts';
 import {
   type Program,
@@ -25,11 +25,11 @@ interface GpuFrame {
   readonly validUntil: UtcMs;
   readonly partial: boolean;
   readonly values: WebGLTexture;
-  readonly flags: WebGLTexture;
+  readonly masks: WebGLTexture;
 }
-/** Bytes on the graphics card: a week of draft hours is 6.7 MB, 24 full desktop hours 7.2 MB. */
-const MAX_BYTES = 16_000_000;
-const bytesOf = (g: ScoreGrid) => g.cols * g.rows * 5;
+/** Bytes on the graphics card: a week of draft hours is 11 MB, 24 full desktop hours 12 MB. */
+const MAX_BYTES = 26_000_000;
+const bytesOf = (g: ScoreGrid) => g.cols * g.rows * 8;
 const sizeKey = (g: ScoreGrid) => `${g.cols}x${g.rows}`;
 
 /** See `ScoreLayer` in contracts.ts and docs/ARCHITECTURE.md 2.5. */
@@ -43,15 +43,16 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
   private palette: WebGLTexture | null = null;
   private paletteBytes: Uint8Array | null = null;
   private readonly frames = new Map<UtcMs, GpuFrame>();
-  private readonly pool = new Map<string, { values: WebGLTexture; flags: WebGLTexture }[]>();
+  private readonly pool = new Map<string, { values: WebGLTexture; masks: WebGLTexture }[]>();
   private bytes = 0;
   private values = new Uint8Array(0);
   private flags = new Uint8Array(0);
+  private masks = new Uint8Array(0);
   private from: GpuFrame | null = null;
   private to: GpuFrame | null = null;
   private mix = 0;
   private boat = false;
-  private lowConfidence = 0.45;
+  private lowConfidence = 45;
   private tint = true;
   private colours: { dot: Rgb; danger: Rgb; unknown: Rgb } = {
     dot: [1, 1, 1],
@@ -74,7 +75,7 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     for (const list of this.pool.values())
       for (const t of list) {
         gl.deleteTexture(t.values);
-        gl.deleteTexture(t.flags);
+        gl.deleteTexture(t.masks);
       }
     gl.deleteTexture(this.palette);
     if (this.program) gl.deleteProgram(this.program.handle);
@@ -104,7 +105,7 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     gl.bindTexture(gl.TEXTURE_2D, this.palette);
     this.unpack(gl);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, rgba.length / 4, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
-    this.sampling(gl, gl.LINEAR);
+    this.sampling(gl);
     this.map?.triggerRepaint();
   }
   setTheme(t: MapTokens, palette: Uint8Array): void {
@@ -119,7 +120,7 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
   configure(o: { readonly boat: boolean; readonly tint: boolean; readonly lowConfidence: number }): void {
     this.boat = o.boat;
     this.tint = o.tint;
-    this.lowConfidence = o.lowConfidence / 100;
+    this.lowConfidence = o.lowConfidence;
     this.map?.triggerRepaint();
   }
 
@@ -147,16 +148,18 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     const cells = cols * rows;
     if (this.flags.length < cells) {
       this.values = new Uint8Array(cells * 4);
+      this.masks = new Uint8Array(cells * 4);
       this.flags = new Uint8Array(cells);
     }
     packFrame(frame, this.values, this.flags);
+    maskFrame(frame, this.values, this.flags, this.masks, this.lowConfidence);
     const room = this.take(gl, frame.grid);
     gl.activeTexture(gl.TEXTURE0);
     this.unpack(gl);
     gl.bindTexture(gl.TEXTURE_2D, room.values);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, this.values);
-    gl.bindTexture(gl.TEXTURE_2D, room.flags);
-    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RED_INTEGER, gl.UNSIGNED_BYTE, this.flags);
+    gl.bindTexture(gl.TEXTURE_2D, room.masks);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, cols, rows, gl.RGBA, gl.UNSIGNED_BYTE, this.masks);
     const fresh: GpuFrame = {
       t: frame.t,
       grid: frame.grid,
@@ -234,8 +237,8 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     };
     bind(0, 'u_valuesA', a.values);
     bind(1, 'u_valuesB', b.values);
-    bind(2, 'u_flagsA', a.flags);
-    bind(3, 'u_flagsB', b.flags);
+    bind(2, 'u_masksA', a.masks);
+    bind(3, 'u_masksB', b.masks);
     bind(4, 'u_palette', this.palette);
     const ratio = gl.drawingBufferWidth / this.map.getContainer().clientWidth;
     const zoom = this.map.getZoom();
@@ -248,7 +251,6 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     gl.uniform1f(p.at('u_mix'), a === b ? 0 : this.mix);
     // From zoom 14 a cell is wider than a finger: fade, and a note says why.
     gl.uniform1f(p.at('u_tint'), this.tint ? 1 - 0.6 * Math.min(1, Math.max(0, zoom - 13.5) * 2) : 0);
-    gl.uniform1f(p.at('u_low'), this.lowConfidence);
     gl.uniform1i(p.at('u_boat'), this.boat ? 1 : 0);
     gl.uniform3f(p.at('u_dot'), ...this.colours.dot);
     gl.uniform3f(p.at('u_danger'), ...this.colours.danger);
@@ -264,9 +266,9 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
   }
-  private sampling(gl: WebGL2RenderingContext, filter: number): void {
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+  private sampling(gl: WebGL2RenderingContext): void {
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
@@ -275,14 +277,14 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     const free = this.pool.get(sizeKey(g))?.pop();
     if (free) return free;
     gl.activeTexture(gl.TEXTURE0);
-    const make = (format: number, filter: number) => {
+    const make = () => {
       const t = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texStorage2D(gl.TEXTURE_2D, 1, format, g.cols, g.rows);
-      this.sampling(gl, filter);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, g.cols, g.rows);
+      this.sampling(gl);
       return t;
     };
-    return { values: make(gl.RGBA8, gl.LINEAR), flags: make(gl.R8UI, gl.NEAREST) };
+    return { values: make(), masks: make() };
   }
   private release(f: GpuFrame): void {
     this.bytes -= bytesOf(f.grid);
@@ -290,16 +292,16 @@ export class ScoreGlLayer implements CustomLayerInterface, ScoreLayer {
     const list = this.pool.get(key) ?? [];
     this.pool.set(key, list);
     // Sizes change with the zoom: keep a few of the current ones, delete the rest.
-    if (list.length < 4) list.push({ values: f.values, flags: f.flags });
+    if (list.length < 4) list.push({ values: f.values, masks: f.masks });
     else {
       this.gl?.deleteTexture(f.values);
-      this.gl?.deleteTexture(f.flags);
+      this.gl?.deleteTexture(f.masks);
     }
     if (this.pool.size > 4) {
       const [oldest, textures] = this.pool.entries().next().value!;
       for (const t of textures) {
         this.gl?.deleteTexture(t.values);
-        this.gl?.deleteTexture(t.flags);
+        this.gl?.deleteTexture(t.masks);
       }
       this.pool.delete(oldest);
     }

@@ -134,6 +134,8 @@ async function remember(context: BrowserContext, settings: SavedSettings): Promi
 export const plate = (page: Page): Locator => page.getByRole('region', { name: 'Respuesta' });
 /** The whole answer in one sentence, as a screen reader says it. */
 export const answer = (page: Page): Locator => plate(page).getByRole('heading', { level: 1 });
+/** Buttons over the map. */
+export const controls = (page: Page): Locator => page.getByRole('group', { name: 'Controles del mapa' });
 export const hand = (page: Page): Locator => page.getByRole('slider', { name: 'Hora de la previsión' });
 export const dock = (page: Page): Locator => page.getByRole('region', { name: 'Hora y marea' });
 export const days = (page: Page): Locator => page.getByRole('group', { name: 'Días' }).getByRole('button');
@@ -142,6 +144,12 @@ export const marks = (page: Page): Locator =>
 /** What each mark says, read in one go: the map replaces them while it moves. */
 export const markNames = (page: Page): Promise<string[]> =>
   marks(page).evaluateAll((all) => all.map((m) => m.querySelector('.ui-hidden')?.textContent ?? ''));
+/** Name of the first mark, once its index is in. The proposed spot may have no rank at the present hour. */
+export async function firstMark(page: Page): Promise<string> {
+  const read = async () => /(?:^|º, |\. )([^,]+), índice/.exec((await markNames(page))[0] ?? '')?.[1];
+  await expect.poll(read).toBeTruthy();
+  return (await read())!;
+}
 /** Panel over the map, with the heading it has now. */
 export const panel = (page: Page, name: string | RegExp): Locator => page.getByRole('region', { name });
 export const dialog = (page: Page, name: string | RegExp): Locator => page.getByRole('dialog', { name });

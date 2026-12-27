@@ -41,20 +41,31 @@ export function median(values: readonly number[]): number {
 
 const isUsable = (h: LightHour, w: ScoringConfig['windows']) => h.allowed && h.score >= w.minimumScore;
 
+/** With fewer usable hours than this, when to go is the answer. */
+const USABLE_SHARE_OF_FLAT_DAY = 0.9;
 /**
  * True when no day has an hour clearly better than its others. A day with so few usable hours that they fit in
  * one window is never flat: those hours are already the answer.
  */
 function isFlat(hours: readonly LightHour[], w: ScoringConfig['windows']): boolean {
-  const days = new Map<CivilDate, number[]>();
+  const days = new Map<CivilDate, { readonly scores: number[]; allowed: number }>();
   for (const h of hours) {
-    if (!isUsable(h, w)) continue;
-    const day = toCivilDate(h.t);
-    days.set(day, [...(days.get(day) ?? []), h.score]);
+    if (!h.allowed) continue;
+    const date = toCivilDate(h.t);
+    const day = days.get(date) ?? { scores: [], allowed: 0 };
+    days.set(date, day);
+    day.allowed++;
+    if (isUsable(h, w)) day.scores.push(h.score);
   }
-  return [...days.values()].every(
-    (scores) => scores.length > w.maxHours && Math.max(...scores) - median(scores) < w.flatDayPoints,
-  );
+  return [...days.values()]
+    .filter((d) => d.scores.length > 0)
+    .every(
+      ({ scores, allowed }) =>
+        scores.length > w.maxHours &&
+        // Conger bites all night and not at noon: its good hours are alike, and the day is not.
+        scores.length >= USABLE_SHARE_OF_FLAT_DAY * allowed &&
+        Math.max(...scores) - median(scores) < w.flatDayPoints,
+    );
 }
 
 /** The best runs, best first, or the median of the usable hours when they are all alike, or null for none. */

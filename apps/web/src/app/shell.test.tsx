@@ -1,5 +1,5 @@
 import { DEFAULT_SETTINGS, appError, err, ok, utcMs } from '@marea/shared';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type Services } from '../contracts.ts';
 import { hideToast } from '../ui/index.tsx';
@@ -57,7 +57,9 @@ describe('Shell', () => {
     };
     show(<Broken />);
     expect(screen.getByRole('region', { name: 'Respuesta' }).textContent).toMatch(/Seguridad sin comprobar/);
-    expect(screen.getByRole('button', { name: /No recomendamos ninguna zona/ })).toBeTruthy();
+    const plate = screen.getByRole('region', { name: 'Respuesta' });
+    expect(plate.textContent).toMatch(/No recomendamos ninguna zona/);
+    expect(within(plate).getByRole('button', { name: 'Reintentar' })).toBeTruthy();
   });
   it('says that the data are samples on every screen', () => {
     const now = utcMs(Date.parse('2026-12-27T10:00Z'));

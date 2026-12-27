@@ -41,13 +41,20 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  useApp.setState({ panel: { kind: 'home' } });
   vi.unstubAllGlobals();
 });
 
 describe('ConnectionBar', () => {
-  it('says that the forecast has expired', async () => {
+  it('says over the detail of a place that its forecast has expired', async () => {
+    useApp.setState({ panel: { kind: 'place', point: { lat: 43.7, lon: -7.4 }, name: null } });
     show(74);
     expect((await screen.findByText(/Previsión caducada/)).textContent).toMatch(/hace 3\sdías/);
+  });
+  it('leaves it to the plate on the first screen', async () => {
+    const { container } = show(74);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(container.textContent).toBe('');
   });
   it('is empty while the forecast helps', async () => {
     const { container } = show(1);

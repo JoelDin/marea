@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import {
   type ScoreFrame, type ScoreQuery, type UtcMs, HORIZON_HOURS, addHours, floorHour, isCurrent, unpackFlags,
   zConditionsSnapshot,
@@ -205,11 +206,13 @@ describe('rank', () => {
     expect(ranked.length).toBeGreaterThan(3);
     expect(ranked.every((s) => s.distanceKm <= 15 && s.recommendation.allowed)).toBe(true);
     expect(answer?.kind).toBe('go');
+    const file = JSON.parse(readFileSync('data/v1/spots.json', 'utf8')) as { spots: { mode: string }[] };
+    const shoreSpots = file.spots.filter((s) => s.mode === 'shore').length;
     const all = await ask(null);
     if (!all.ok) throw new Error(all.error.code);
     const { groupSizes, excluded } = all.value.value;
     const total = [...groupSizes, ...Object.values(excluded)].reduce((a, b) => a + b, 0);
-    expect(total).toBe(365);
+    expect(total).toBe(shoreSpots);
   }, 30_000);
   it('says there are no spots when none is near enough', async () => {
     const { score } = await setUp();

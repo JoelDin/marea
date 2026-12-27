@@ -3,6 +3,7 @@
  * `put`, the time comes with each question.
  */
 import { moonPhaseAt, sunAt } from '@marea/astro';
+import { safetyConfig } from '@marea/config';
 import { assessSafety } from '@marea/safety';
 import {
   type CoastTile,
@@ -89,7 +90,17 @@ export class ScoreData {
 }
 
 /** Which limits apply; the exposure itself only chooses between the two shore columns. */
-export type SafetyClass = 'shore' | 'shoreExposed' | 'boat';
+/** Under it the horizon and the water can no longer be told apart. */
+const CIVIL_TWILIGHT_DEG = -6;
+/** Each stands for a range of exposure with the same limits. */
+export type SafetyClass = keyof typeof EXPOSURE_OF;
+/** An exposure inside the range of each class. */
+const EXPOSURE_OF = {
+  shoreSheltered: 0,
+  shore: safetyConfig().exposedAbove,
+  shoreExposed: 1,
+  boat: 1,
+} as const;
 
 /** One model node at one moment of the app clock, with what it has computed so far. */
 export class SeaNode {
@@ -202,9 +213,7 @@ export class SeaNode {
     const key = `${t} ${kind}`;
     const known = this.#safety.get(key);
     if (known) return known;
-    const result = assessSafety(
-      this.safetyInput(t, kind === 'boat' ? 'boat' : 'shore', kind === 'shore' ? 0 : 1),
-    );
+    const result = assessSafety(this.safetyInput(t, kind === 'boat' ? 'boat' : 'shore', EXPOSURE_OF[kind]));
     this.#safety.set(key, result);
     return result;
   }
@@ -238,6 +247,7 @@ export class SeaNode {
       warnings: [],
       warningsChecked: true,
       forecastExpired: this.expired,
+      dark: [t, addHours(t, 1)].some((x) => sunAt(this.centre, x).altitudeDeg < CIVIL_TWILIGHT_DEG),
     };
   }
 

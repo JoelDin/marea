@@ -11,7 +11,7 @@ import {
   ok,
   utcMs,
 } from '@marea/shared';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ServicesContext } from '../app/services.ts';
 import { useShell } from '../app/shell.ts';
@@ -237,10 +237,9 @@ describe('on screen, with the real engine', () => {
     const rank = vi.fn(() => Promise.resolve(err(appError('upstreamDown'))));
     useApp.setState({ settings: { ...DEFAULT_SETTINGS, speciesChosen: true } });
     show(await services({ rank, point: rank } as unknown as Services['score']));
-    const retry = await screen.findByRole('button', { name: /no responde.*Reintentar/i }, { timeout: 5000 });
-    expect(screen.getByRole('region', { name: 'Respuesta' }).textContent).toMatch(
-      /Seguridad sin comprobar.*No recomendamos ninguna zona/,
-    );
+    const plate = screen.getByRole('region', { name: 'Respuesta' });
+    const retry = await within(plate).findByRole('button', { name: 'Reintentar' }, { timeout: 5000 });
+    expect(plate.textContent).toMatch(/Seguridad sin comprobar.*No recomendamos ninguna zona/);
     const before = rank.mock.calls.length;
     act(() => fireEvent.click(retry));
     await waitFor(() => expect(rank.mock.calls.length).toBeGreaterThan(before));

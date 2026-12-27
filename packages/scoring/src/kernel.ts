@@ -142,9 +142,11 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
   const wind = { u: new Float64Array(n), v: new Float64Array(n), has: new Uint8Array(n) };
   const tide = { h: new Float64Array(n), has: new Uint8Array(n) };
   const sunUp = new Uint8Array(n);
-  /** Safety level for sheltered shore (or boats) and for exposed shore. */
-  const danger = [new Uint8Array(n), new Uint8Array(n)] as const;
-  const classes: readonly [SafetyClass, SafetyClass] = boat ? ['boat', 'boat'] : ['shore', 'shoreExposed'];
+  /** Safety level by class of shore. Boats have one. */
+  const danger = [new Uint8Array(n), new Uint8Array(n), new Uint8Array(n)] as const;
+  const classes: readonly SafetyClass[] = boat
+    ? ['boat', 'boat', 'boat']
+    : ['shoreSheltered', 'shore', 'shoreExposed'];
   nodes.forEach((node, k) => {
     const h = node.hour(t);
     if (h.windMs !== null && h.windFrom !== null) {
@@ -204,7 +206,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
       continue;
     }
     const at = i * 4;
-    const byNode = danger[cells.exposed[i] ? 1 : 0];
+    const byNode = danger[cells.exposed[i]!]!;
     let u = 0;
     let v = 0;
     let windShare = 0;
