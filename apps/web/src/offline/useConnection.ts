@@ -10,7 +10,21 @@ import {
 import { useEffect, useMemo, useState } from 'react';
 import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
+import { useFormat, useI18n } from '../i18n/index.ts';
 import { type ConnectionStatus, connectionStatus, forecastAge, nextTurn, warningsInForce } from './status.ts';
+
+/** Says "in force" only once it has begun, and always for which area. */
+export function useWarningTitle(): (w: OfficialWarning) => string {
+  const { t } = useI18n();
+  const f = useFormat();
+  const now = useApp((s) => s.now);
+  return (w) => {
+    const params = { area: w.areaName, until: f.dateTime(w.expires) };
+    return w.onset <= now
+      ? t('offline.warning.title', params)
+      : t('offline.warning.coming', { ...params, from: f.dateTime(w.onset) });
+  };
+}
 
 export interface Connection {
   readonly status: ConnectionStatus;
@@ -24,14 +38,14 @@ interface Loaded {
   readonly warnings: WarningsReport | null;
 }
 /**
- * Age of the forecast around the place where the app opened, and what stays true without a signal. The age is
+ * Age of the forecast around the place on screen, or else where the app opened, and what stays true without a signal. The age is
  * worked out again every minute, so an app left open does not keep saying "hace 5 min".
  */
 export function useConnection(): Connection {
   const { data } = useServices();
   const online = useApp((s) => s.online);
   const now = useApp((s) => s.now);
-  const point = useApp((s) => s.openingPoint);
+  const point = useApp((s) => (s.panel.kind === 'place' ? s.panel.point : s.openingPoint));
   const [loaded, setLoaded] = useState<Loaded>({ settled: false, groups: null, tides: null, warnings: null });
   const hour = floorHour(now);
   useEffect(() => {

@@ -156,6 +156,8 @@ export interface PointAnswer {
   readonly ground: GroundInput;
   /** Nearest node of each group; null = that group has no data here. */
   readonly provenance: Readonly<Record<ForecastGroup, ModelProvenance | null>>;
+  /** Days of the satellite values in use, the oldest of the nodes. null = none. They are averages of past days. */
+  readonly satellite: { readonly chlorophyllDate: UtcMs | null; readonly frontDate: UtcMs | null };
   readonly hours: readonly PointHour[];
   readonly windows: WindowSearch;
   /** Always present, so the week of waves can be drawn on any screen. */

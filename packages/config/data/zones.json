@@ -1438,6 +1438,38 @@
           ]
         ]
       }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "cedeira-interior",
+        "name": "Ría de Cedeira, Vilarrube y ensenadas de Esteiro y Pantín: prohibido pescar desde embarcación; con caña, prohibido desde 2 horas antes hasta 2 horas después de cada bajamar",
+        "effect": "restricted",
+        "closedModes": ["shore", "boat"],
+        "marginM": 0,
+        "derivedFromOsm": false,
+        "legalUrl": "https://www.pescadegalicia.gal/reservas/2024/P.%20X.%20I.%20Ria%20de%20Cedeira.pdf",
+        "planUrl": "https://www.pescadegalicia.gal/reservas/2024/P.%20X.%20I.%20Ria%20de%20Cedeira.pdf",
+        "planValidUntil": "2026-12-31",
+        "dateChecked": "2026-12-27"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [-8.082133, 43.652083],
+              [-8.070383, 43.65095],
+              [-8.066, 43.645],
+              [-8.05, 43.6425],
+              [-8.048, 43.628],
+              [-8.095, 43.628],
+              [-8.093, 43.645],
+              [-8.082133, 43.652083]
+            ]
+          ]
+        ]
+      }
     }
   ]
 }

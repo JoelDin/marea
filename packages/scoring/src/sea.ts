@@ -187,6 +187,16 @@ export class SeaNode {
     return hour;
   }
 
+  /** Dates of the satellite values that `hour` uses. */
+  get satelliteDates(): { readonly chlorophyll: UtcMs | null; readonly front: UtcMs | null } {
+    const s = this.#satellite;
+    const used = (value: number | null | undefined, date: UtcMs | null | undefined) =>
+      value === undefined || value === null || !date || this.#now - date > AGE_LIMITS.satellite.hard
+        ? null
+        : date;
+    return { chlorophyll: used(s?.chlorophyll, s?.chlorophyllDate), front: used(s?.front, s?.frontDate) };
+  }
+
   /** Without official warnings, which depend on the place and not on the node. */
   safety(t: UtcMs, kind: SafetyClass): SafetyResult {
     const key = `${t} ${kind}`;
@@ -332,8 +342,8 @@ export function cellKm(node: SeaNode, lat: number, lon: number, cosLat: number):
 }
 
 /** Values of the nearest node that has each group, exactly as received. */
-export function shownAt(nodes: readonly NodeUse[], t: UtcMs): ShownValues {
-  const near = nearestPerGroup(nodes);
+export function shownAt(nodes: readonly NodeUse[], point: LatLon, t: UtcMs): ShownValues {
+  const near = nearestPerGroup(nodes, point);
   const get = (g: ForecastGroup, v: ForecastVariable) => near[g]?.read(v, t) ?? null;
   const from = (g: ForecastGroup, v: ForecastVariable) => {
     const d = get(g, v);
@@ -361,10 +371,24 @@ export function shownAt(nodes: readonly NodeUse[], t: UtcMs): ShownValues {
     weatherCode: get('weather', 'weatherCode'),
   };
 }
-/** The heaviest node is the nearest one: weights fall with distance on both axes. */
-export function nearestPerGroup(nodes: readonly NodeUse[]): Readonly<Record<ForecastGroup, SeaNode | null>> {
-  const byWeight = [...nodes].sort((a, b) => b.weight - a.weight);
-  const first = (g: ForecastGroup) => byWeight.find((n) => n.node.sources[g] !== null)?.node ?? null;
+/**
+ * The node whose real cell is nearest to the point, by group; one across land only when there is no other. Not
+ * the nearest node: near the coast a node may take its values from a cell in another ría.
+ */
+export function nearestPerGroup(
+  nodes: readonly NodeUse[],
+  point: LatLon,
+): Readonly<Record<ForecastGroup, SeaNode | null>> {
+  const first = (g: ForecastGroup) => {
+    let best: { readonly node: SeaNode; readonly cost: number } | null = null;
+    for (const { node } of nodes) {
+      const cell = node.sources[g];
+      if (!cell) continue;
+      const cost = distanceKm(point, cell) + (cell.acrossLand ? 1000 : 0);
+      if (!best || cost < best.cost) best = { node, cost };
+    }
+    return best?.node ?? null;
+  };
   return { ocean: first('ocean'), waves: first('waves'), weather: first('weather') };
 }
 

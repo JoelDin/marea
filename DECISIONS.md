@@ -49,3 +49,7 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Missing secondary data counts at its worst instead of being left out. Reason: hiding the tide raised the index by up to 32 points.
 - 2026-12-27 · Cloud brings the day only 10 % of the way to twilight, and light changes over 10 degrees of sun. Reason: an overcast noon scored 69 for squid.
 - 2026-12-27 · In the test of species out of season the least season value went from 0.3 to 0.25. Reason: mackerel is at 0.26 in late December and is a fair answer at noon now that night species no longer win it.
+- 2026-12-27 · Weather is requested with elevation 0. Reason: the provider adjusts air temperature to the height of the ground at the point, up to 491 m at a node centre, which read 1.4 to 1.9 °C low in the ría de Vigo.
+- 2026-12-27 · Readings come from the nearest real model cell, one across land only when there is no other. Reason: the nearest node can take its values from another ría.
+- 2026-12-27 · Ages say "descargada", with a note that the model may be up to a day older. Reason: the answers do not carry the time of the model run.
+- 2026-12-27 · The Vilarrube, Esteiro and Pantín inlets of Cedeira are closed for boats and also for rods. Reason: the 2024-2026 plan (section 5.7, exceptions 4 and 5) bans boats always and rods for two hours either side of low tide; the index has no rule by tide, so it does not recommend them at any hour and says why.

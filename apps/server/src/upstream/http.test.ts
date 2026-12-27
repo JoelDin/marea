@@ -175,4 +175,13 @@ describe('marine requests', () => {
     expect(await modelOf(marine.seaLevel([point], context))).toBe('meteofrance_currents');
     expect(await modelOf(marine.nodes('waves', [nodeAt(point)], context))).toBeNull();
   });
+  it('ask for the weather at sea level, not on the hill where the node centre may be', async () => {
+    const fetch = vi.fn<FetchLike>(() => Promise.resolve(json({})));
+    const { upstream, ledger, time } = await upstreamWith(fetch);
+    const gate = new OpenMeteoGate({ ledger, dailyBudget: 100, now: time.now, sleep: time.sleep });
+    const nodes = [nodeAt({ lat: 42.29, lon: -8.62 }), nodeAt({ lat: 43.7, lon: -7.4 })];
+    const client = new OpenMeteo(upstream, gate);
+    await client.nodes('weather', nodes, { elsewhere: false, priority: 'visible' }).catch(() => undefined);
+    expect(new URL(String(fetch.mock.lastCall![0])).searchParams.get('elevation')).toBe('0,0');
+  });
 });

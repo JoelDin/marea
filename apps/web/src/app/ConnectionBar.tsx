@@ -1,5 +1,5 @@
 import { useFormat, useI18n } from '../i18n/index.ts';
-import { useConnection } from '../offline/useConnection.ts';
+import { useConnection, useWarningTitle } from '../offline/useConnection.ts';
 import { Button, hasSidePanel, useLayout } from '../ui/index.tsx';
 import { Bar } from './Bars.tsx';
 import { useShell } from './shell.ts';
@@ -13,9 +13,10 @@ export function ConnectionBar() {
   const f = useFormat();
   const side = hasSidePanel(useLayout());
   const { status, warnings } = useConnection();
+  const titleOf = useWarningTitle();
   const [warning] = warnings;
   const text = warning
-    ? t('offline.warning.title', { until: f.dateTime(warning.expires) })
+    ? titleOf(warning)
     : status.age?.level === 'expired'
       ? t(status.key, { age: f.age(status.age.ageMs) })
       : null;

@@ -329,6 +329,8 @@ export class OpenMeteo {
         wind_speed_unit: 'ms',
         cell_selection: 'sea',
         ...(model ? { models: model } : {}),
+        // Without it the air temperature is that of the ground at the point, often a hill beside the ría.
+        ...(source === 'weather' ? { elevation: points.map(() => '0').join(',') } : {}),
       }),
       onAttempt: (attempt) => {
         if (attempt > 0) this.#gate.charge(cost, elsewhere);

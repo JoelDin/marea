@@ -26,6 +26,7 @@ import {
   floorHour,
   speciesFromIndex,
   validUntil,
+  utcMs,
 } from '@marea/shared';
 import { blendHours } from './blend.ts';
 import { cellsOf } from './cells.ts';
@@ -109,7 +110,7 @@ export function groundNear(sea: Sea, p: LatLon): GroundFound | null {
 }
 
 function provenanceOf(place: Place): PointAnswer['provenance'] {
-  const near = nearestPerGroup(place.nodes);
+  const near = nearestPerGroup(place.nodes, place.point);
   const of = (group: ForecastGroup): ModelProvenance | null => {
     const node = near[group];
     const source = node?.sources[group];
@@ -120,6 +121,14 @@ function provenanceOf(place: Place): PointAnswer['provenance'] {
   };
   return { ocean: of('ocean'), waves: of('waves'), weather: of('weather') };
 } // prettier-ignore
+
+function satelliteOf(place: Place): PointAnswer['satellite'] {
+  const oldest = (kind: 'chlorophyll' | 'front') => {
+    const dates = place.nodes.flatMap(({ node }) => node.satelliteDates[kind] ?? []);
+    return dates.length ? utcMs(Math.min(...dates)) : null;
+  };
+  return { chlorophyllDate: oldest('chlorophyll'), frontDate: oldest('front') };
+}
 
 /** Highest wave of the nodes in use: the one that the limits look at. */
 function highestWave(place: Place, t: UtcMs): number | null {
@@ -152,7 +161,7 @@ export async function answerPoint(
       t,
       // Without any node the tides, sun and moon of the place are still known.
       input: nodes.length ? blendHours(nodes) : bareHour(sea, found.point, t),
-      shown: shownAt(place.nodes, t),
+      shown: shownAt(place.nodes, place.point, t),
       verdicts: orderSpecies(speciesFor(query, t).map((id) => verdictAt(sea, place, t, id, safety))),
     };
     judged.push({ hour, safety });
@@ -167,6 +176,7 @@ export async function answerPoint(
     movedKm: found.movedKm,
     ground: place.ground,
     provenance: provenanceOf(place),
+    satellite: satelliteOf(place),
     hours: judged.map((j) => j.hour),
     windows: findWindows(best, outlook, WINDOWS),
     outlook,

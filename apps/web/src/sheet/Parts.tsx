@@ -288,7 +288,10 @@ export function Tide({ series, point }: { readonly series: TideSeries | null; re
           </div>
         </>
       )}
-      {!port && <p className="sheet-small">{t('sheet.tide.modelNote')}</p>}
+      <p className="sheet-small">
+        {!port && `${t('sheet.tide.modelNote')} `}
+        {t(`sheet.tide.datum.${series.datum}`)}
+      </p>
     </Section>
   );
 }
@@ -358,7 +361,7 @@ export function Readings({ hour, forecast }: { readonly hour: PointHour; readonl
       <List>
         <ListRow
           icon="depth"
-          title={t('sheet.readings.depth')}
+          title={t(input.tide?.level.datum === 'lat' ? 'sheet.readings.depth' : 'sheet.readings.depthZero')}
           detail={depthNotes}
           figure={depth === null ? none : t('sheet.readings.approx', { value: f.depth(depth) })}
         />
@@ -669,7 +672,7 @@ export function Sources({ forecast, saved }: { readonly forecast: PointForecast;
   const { t, locale } = useI18n();
   const f = useFormat();
   const now = useApp((s) => s.now);
-  const { provenance, tides, ground } = forecast;
+  const { provenance, satellite, tides, ground } = forecast;
   const age = (kind: 'weather' | 'waves' | 'ocean' | 'tides', fetchedAt: UtcMs) => {
     const { ageMs, level } = freshnessOf(kind, fetchedAt, now, 'network');
     return (
@@ -712,6 +715,19 @@ export function Sources({ forecast, saved }: { readonly forecast: PointForecast;
           }
           {...(tides ? { figure: age('tides', tides.fetchedAt) } : {})}
         />
+        {(['chlorophyll', 'front'] as const).map((kind) => {
+          const date = satellite[`${kind}Date`];
+          return (
+            date !== null && (
+              <ListRow
+                key={kind}
+                title={t(`sheet.sources.${kind}`)}
+                detail={t(`sheet.sources.${kind}From`)}
+                figure={f.date(date)}
+              />
+            )
+          );
+        })}
         <ListRow
           title={t('sheet.sources.seafloor')}
           detail={t(ground.depthSource === 'gebco' ? 'sheet.sources.gebco' : 'sheet.sources.emodnet')}
@@ -721,6 +737,12 @@ export function Sources({ forecast, saved }: { readonly forecast: PointForecast;
           detail={t(ground.maskFromDepth ? 'sheet.sources.coastFromDepth' : 'sheet.sources.osm')}
         />
       </List>
+      <p className="sheet-small">
+        {t('sheet.sources.ageNote')}{' '}
+        <ExternalLink href="https://open-meteo.com/" newTab={t('ui.newTab')}>
+          {t('sheet.sources.openMeteo')}
+        </ExternalLink>
+      </p>
     </Section>
   );
 }
