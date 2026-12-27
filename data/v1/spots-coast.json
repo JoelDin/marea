@@ -1739,6 +1739,15 @@
       "headland": 0.075,
       "maskFromDepth": false
     },
+    "porto-chico-ferrol": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 79.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-da-congorza-cangas-de-morrazo": {
       "state": "sea",
       "zone": "none",
@@ -1766,6 +1775,33 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "porto-de-aganan-boiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 238.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-aguete-marin": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 172.5,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-aguino-ribeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 349.5,
+      "exposure": 0.749,
+      "headland": 0.067,
+      "maskFromDepth": false
+    },
     "porto-de-ares-ares": {
       "state": "sea",
       "zone": "none",
@@ -1775,12 +1811,30 @@
       "headland": 0.753,
       "maskFromDepth": false
     },
+    "porto-de-baiona-baiona": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 277.5,
+      "exposure": 0,
+      "headland": 0.255,
+      "maskFromDepth": false
+    },
     "porto-de-barizo-malpica-de-bergantinos": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 240,
       "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-burela-burela": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 306,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1811,6 +1865,15 @@
       "headland": 0.251,
       "maskFromDepth": false
     },
+    "porto-de-camelle-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 166.5,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-de-cedeira-cedeira": {
       "state": "sea",
       "zone": "none",
@@ -1826,6 +1889,33 @@
       "shoreDistanceM": 100,
       "toShore": 54,
       "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-celeiro-viveiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 88.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-cobres-redondela": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 261,
+      "exposure": 0,
+      "headland": 0.271,
+      "maskFromDepth": false
+    },
+    "porto-de-corcubion-corcubion": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 207,
+      "exposure": 0,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1845,6 +1935,24 @@
       "toShore": 286.5,
       "exposure": 1,
       "headland": 1,
+      "maskFromDepth": false
+    },
+    "porto-de-laxe-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 247.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-malpica-de-bergantinos-malpica-de-bergantinos": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 253.5,
+      "exposure": 1,
+      "headland": 0.384,
       "maskFromDepth": false
     },
     "porto-de-meloxo-o-grove": {
@@ -1874,12 +1982,48 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "porto-de-muros-muros": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 219,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-muxia-muxia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 250.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-pontedeume-pontedeume": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 270,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-de-portocelo-xove": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 219,
       "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-redes-cabanas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 330,
+      "exposure": 0,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1892,6 +2036,15 @@
       "headland": 0.557,
       "maskFromDepth": false
     },
+    "porto-de-ribeira-ribeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 90,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-de-rinlo-ribadeo": {
       "state": "sea",
       "zone": "none",
@@ -1899,6 +2052,15 @@
       "toShore": 196.5,
       "exposure": 1,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-sada-fontan-sada": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 267,
+      "exposure": 0,
+      "headland": 0.286,
       "maskFromDepth": false
     },
     "porto-de-san-pedro-a-coruna": {
@@ -1919,6 +2081,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "porto-de-santa-marina-ponteceso": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 117,
+      "exposure": 1,
+      "headland": 0.02,
+      "maskFromDepth": false
+    },
     "porto-de-sanxenxo-sanxenxo": {
       "state": "sea",
       "zone": "none",
@@ -1937,6 +2108,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "porto-de-taragona-rianxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 75,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-de-tragove-cambados": {
       "state": "sea",
       "zone": "none",
@@ -1946,6 +2126,24 @@
       "headland": 0.384,
       "maskFromDepth": false
     },
+    "porto-de-vilanova-de-arousa-vilanova-de-arousa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 117,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-vilarino-cangas-de-morrazo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 195,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-do-ancoradoiro-muros": {
       "state": "sea",
       "zone": "none",
@@ -1953,6 +2151,15 @@
       "toShore": 46.5,
       "exposure": 1,
       "headland": 0.557,
+      "maskFromDepth": false
+    },
+    "porto-do-barqueiro-manon": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 285,
+      "exposure": 0,
+      "headland": 0,
       "maskFromDepth": false
     },
     "porto-do-cocho-ribadeo": {
@@ -1982,6 +2189,15 @@
       "headland": 0.718,
       "maskFromDepth": false
     },
+    "porto-do-ezaro-corcubion": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 357,
+      "exposure": 0.502,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-do-grove-o-grove": {
       "state": "sea",
       "zone": "none",
@@ -1997,6 +2213,15 @@
       "shoreDistanceM": 100,
       "toShore": 102,
       "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-do-porto-do-son-o-porto-do-son": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 198,
+      "exposure": 0,
       "headland": 0,
       "maskFromDepth": false
     },

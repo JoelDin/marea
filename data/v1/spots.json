@@ -1,7 +1,7 @@
 {
   "version": 1,
   "attribution": [
-    "NGBE, Instituto Geográfico Nacional, CC BY 4.0 ign.es",
+    "NGBE, Instituto Geográfico Nacional, CC BY 4.0 ign.es; harbours of OpenStreetMap: ODbL 1.0",
     "EMODnet Bathymetry Consortium (2024), EMODnet DTM, https://doi.org/10.12770/cf51df64-56f9-4a99-b1aa-36b8d7b743a1, CC BY 4.0",
     "© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"
   ],
@@ -2533,6 +2533,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-chico-ferrol",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.47656,
+      "lon": -8.23802,
+      "label": { "kind": "place", "placeId": "osm-n13383874940", "name": "Porto Chico" },
+      "near": "Ferrol",
+      "tidePortId": 16,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-da-congorza-cangas-de-morrazo",
       "mode": "shore",
       "type": "port",
@@ -2566,6 +2577,39 @@
       "access": ["unverified"]
     },
     {
+      "id": "porto-de-aganan-boiro",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.64323,
+      "lon": -8.85781,
+      "label": { "kind": "place", "placeId": "osm-w444310999", "name": "Porto de Agañán" },
+      "near": "Boiro",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-aguete-marin",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.37552,
+      "lon": -8.73385,
+      "label": { "kind": "place", "placeId": "osm-w1089075799", "name": "Porto de Aguete" },
+      "near": "Marín",
+      "tidePortId": 15,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-aguino-ribeira",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.51823,
+      "lon": -9.01927,
+      "label": { "kind": "place", "placeId": "osm-w984865988", "name": "Porto de Aguiño" },
+      "near": "Ribeira",
+      "tidePortId": 11,
+      "access": ["unverified", "portRules", "reserveNearby"]
+    },
+    {
       "id": "porto-de-ares-ares",
       "mode": "shore",
       "type": "port",
@@ -2577,6 +2621,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-baiona-baiona",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.1224,
+      "lon": -8.84635,
+      "label": { "kind": "place", "placeId": "osm-w431909947", "name": "Porto de Baiona" },
+      "near": "Baiona",
+      "tidePortId": 3,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-barizo-malpica-de-bergantinos",
       "mode": "shore",
       "type": "port",
@@ -2585,6 +2640,17 @@
       "label": { "kind": "place", "placeId": "1674596", "name": "Porto de Barizo" },
       "near": "Malpica de Bergantiños",
       "tidePortId": 9,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-burela-burela",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.65573,
+      "lon": -7.34948,
+      "label": { "kind": "place", "placeId": "osm-w351875133", "name": "Porto de Burela" },
+      "near": "Burela",
+      "tidePortId": 6,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2621,6 +2687,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-camelle-laxe",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.1849,
+      "lon": -9.08802,
+      "label": { "kind": "place", "placeId": "osm-w240449312", "name": "Porto de Camelle" },
+      "near": "Laxe",
+      "tidePortId": 9,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-cedeira-cedeira",
       "mode": "shore",
       "type": "port",
@@ -2638,6 +2715,39 @@
       "lat": 42.94427,
       "lon": -9.18177,
       "label": { "kind": "place", "placeId": "1742749", "name": "Porto de Cee" },
+      "near": "Corcubión",
+      "tidePortId": 7,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-celeiro-viveiro",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.67656,
+      "lon": -7.59844,
+      "label": { "kind": "place", "placeId": "osm-r10844220", "name": "Porto de Celeiro" },
+      "near": "Viveiro",
+      "tidePortId": 6,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-cobres-redondela",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.29844,
+      "lon": -8.65156,
+      "label": { "kind": "place", "placeId": "osm-n11559679952", "name": "Porto de Cobres" },
+      "near": "Redondela",
+      "tidePortId": 3,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-corcubion-corcubion",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.94531,
+      "lon": -9.1901,
+      "label": { "kind": "place", "placeId": "osm-n4418873996", "name": "Porto de Corcubión" },
       "near": "Corcubión",
       "tidePortId": 7,
       "access": ["unverified", "portRules"]
@@ -2662,6 +2772,28 @@
       "label": { "kind": "place", "placeId": "1637319", "name": "Porto de Lago" },
       "near": "Xove",
       "tidePortId": 6,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-laxe-laxe",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.21927,
+      "lon": -9.00156,
+      "label": { "kind": "place", "placeId": "osm-r13161230", "name": "Porto de Laxe" },
+      "near": "Laxe",
+      "tidePortId": 9,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-malpica-de-bergantinos-malpica-de-bergantinos",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.32552,
+      "lon": -8.80573,
+      "label": { "kind": "place", "placeId": "osm-w235060415", "name": "Porto de Malpica de Bergantiños" },
+      "near": "Malpica de Bergantiños",
+      "tidePortId": 9,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2698,6 +2830,39 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-muros-muros",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.7776,
+      "lon": -9.0526,
+      "label": { "kind": "place", "placeId": "osm-w738618775", "name": "Porto de Muros" },
+      "near": "Muros",
+      "tidePortId": 12,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-muxia-muxia",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.10573,
+      "lon": -9.21302,
+      "label": { "kind": "place", "placeId": "osm-n6182279374", "name": "Porto de Muxía" },
+      "near": "Muxía",
+      "tidePortId": 8,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-pontedeume-pontedeume",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.4099,
+      "lon": -8.1724,
+      "label": { "kind": "place", "placeId": "osm-n1706555215", "name": "Porto de Pontedeume" },
+      "near": "Pontedeume",
+      "tidePortId": 16,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-portocelo-xove",
       "mode": "shore",
       "type": "port",
@@ -2706,6 +2871,17 @@
       "label": { "kind": "place", "placeId": "1637320", "name": "Porto de Portocelo" },
       "near": "Xove",
       "tidePortId": 6,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-redes-cabanas",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.42448,
+      "lon": -8.19844,
+      "label": { "kind": "place", "placeId": "osm-n1706555091", "name": "Porto de Redes" },
+      "near": "Cabanas",
+      "tidePortId": 16,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2720,6 +2896,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-ribeira-ribeira",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.5599,
+      "lon": -8.98802,
+      "label": { "kind": "place", "placeId": "osm-n4420390472", "name": "Porto de Ribeira" },
+      "near": "Ribeira",
+      "tidePortId": 11,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-rinlo-ribadeo",
       "mode": "shore",
       "type": "port",
@@ -2728,6 +2915,17 @@
       "label": { "kind": "place", "placeId": "1643157", "name": "Porto de Rinlo" },
       "near": "Ribadeo",
       "tidePortId": 6,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-sada-fontan-sada",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.36302,
+      "lon": -8.24531,
+      "label": { "kind": "place", "placeId": "osm-r2113185", "name": "Porto de Sada-Fontán" },
+      "near": "Sada",
+      "tidePortId": 1,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2753,6 +2951,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-santa-marina-ponteceso",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.29531,
+      "lon": -8.92031,
+      "label": { "kind": "place", "placeId": "osm-w370875168", "name": "Porto de Santa Mariña" },
+      "near": "Ponteceso",
+      "tidePortId": 9,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-sanxenxo-sanxenxo",
       "mode": "shore",
       "type": "port",
@@ -2775,6 +2984,17 @@
       "access": ["unverified", "portRules"]
     },
     {
+      "id": "porto-de-taragona-rianxo",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.67031,
+      "lon": -8.83281,
+      "label": { "kind": "place", "placeId": "osm-n2540117813", "name": "Porto de Taragoña" },
+      "near": "Rianxo",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-de-tragove-cambados",
       "mode": "shore",
       "type": "port",
@@ -2783,6 +3003,28 @@
       "label": { "kind": "place", "placeId": "1792092", "name": "Porto de Tragove" },
       "near": "Cambados",
       "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-vilanova-de-arousa-vilanova-de-arousa",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.5651,
+      "lon": -8.83177,
+      "label": { "kind": "place", "placeId": "osm-w1041619027", "name": "Porto de Vilanova de Arousa" },
+      "near": "Vilanova de Arousa",
+      "tidePortId": 4,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-de-vilarino-cangas-de-morrazo",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.2776,
+      "lon": -8.82656,
+      "label": { "kind": "place", "placeId": "osm-w976262302", "name": "Porto de Vilariño" },
+      "near": "Cangas de Morrazo",
+      "tidePortId": 3,
       "access": ["unverified", "portRules"]
     },
     {
@@ -2795,6 +3037,17 @@
       "near": "Muros",
       "tidePortId": 12,
       "access": ["unverified"]
+    },
+    {
+      "id": "porto-do-barqueiro-manon",
+      "mode": "shore",
+      "type": "port",
+      "lat": 43.73698,
+      "lon": -7.69948,
+      "label": { "kind": "place", "placeId": "osm-n6310610893", "name": "Porto do Barqueiro" },
+      "near": "Mañón",
+      "tidePortId": 6,
+      "access": ["unverified", "portRules"]
     },
     {
       "id": "porto-do-cocho-ribadeo",
@@ -2830,6 +3083,17 @@
       "access": ["unverified", "reserveNearby"]
     },
     {
+      "id": "porto-do-ezaro-corcubion",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.90885,
+      "lon": -9.13594,
+      "label": { "kind": "place", "placeId": "osm-n4420386685", "name": "Porto do Ézaro" },
+      "near": "Corcubión",
+      "tidePortId": 7,
+      "access": ["unverified", "portRules"]
+    },
+    {
       "id": "porto-do-grove-o-grove",
       "mode": "shore",
       "type": "port",
@@ -2849,6 +3113,17 @@
       "label": { "kind": "place", "placeId": "1743138", "name": "Porto do Pindo" },
       "near": "Corcubión",
       "tidePortId": 7,
+      "access": ["unverified", "portRules"]
+    },
+    {
+      "id": "porto-do-porto-do-son-o-porto-do-son",
+      "mode": "shore",
+      "type": "port",
+      "lat": 42.7276,
+      "lon": -9.00156,
+      "label": { "kind": "place", "placeId": "osm-n12992376427", "name": "Porto do Porto do Son" },
+      "near": "O Porto do Son",
+      "tidePortId": 12,
       "access": ["unverified", "portRules"]
     },
     {

@@ -91,6 +91,8 @@ const SHORE = {
   apartKm: 1,
   /** Places of one kind are spread wider, so that one name after another does not repeat the same coast. */
   sameKindApartKm: 2.5,
+  /** Village harbours are added to the coast already chosen, and take nobody's place. */
+  harbourApartKm: 0.6,
 } as const;
 /** Quays of commercial harbours, marinas and the like: named like ports, but nobody may fish there. */
 const NOT_FOR_FISHING =
@@ -141,7 +143,7 @@ export function shoreCandidates(
   // Turns by kind: the best cape, the best beach, the best port... so that no kind crowds out the others.
   const queues = KIND_ORDER.map((kind) =>
     found
-      .filter((c) => c.place.kind === kind)
+      .filter((c) => c.place.kind === kind && !isVillageHarbour(c.place))
       .sort((a, b) => rank(b) - rank(a) || a.place.id.localeCompare(b.place.id)),
   );
   const kept: Candidate[] = [];
@@ -156,8 +158,12 @@ export function shoreCandidates(
       if (!clash) kept.push(c);
     }
   }
+  for (const c of found.filter((c) => isVillageHarbour(c.place)).sort((a, b) => rank(b) - rank(a)))
+    if (kept.every((k) => distanceKm(k, c) >= SHORE.harbourApartKm)) kept.push(c);
   return kept;
 }
+/** From OpenStreetMap, because the national gazetteer lacks them. */
+const isVillageHarbour = (p: Place) => p.kind === 'port' && p.id.startsWith('osm-');
 /** Order inside a kind: marked relief, then open water, and for capes how far they stick out. */
 const rank = (c: Candidate & { readonly interest: number }): number =>
   c.interest + c.facts.coast.exposure + (c.place.kind === 'cape' ? (c.facts.coast.headland ?? 0) : 0);
@@ -190,7 +196,9 @@ const BOAT = {
 const SEAM = { south: 42.834, north: 42.848, east: -9.05 } as const;
 
 export function boatCandidates(places: readonly Place[], window: Window, at: FactsAt): Candidate[] {
-  const landmarks = places.filter((p) => p.kind === 'cape' || p.kind === 'island' || p.kind === 'port');
+  const landmarks = places.filter(
+    (p) => p.kind === 'cape' || p.kind === 'island' || (p.kind === 'port' && !isVillageHarbour(p)),
+  );
   const found: (Omit<Candidate, 'place'> & { readonly interest: number })[] = [];
   const marked = (p: LatLon) => {
     const facts = at(p);

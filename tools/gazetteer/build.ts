@@ -8,8 +8,9 @@ import {
   groundState,
 } from '@marea/shared';
 import { committedGround } from '../ground/committed.ts';
-import { type Options, rawFile } from '../ground/raw.ts';
+import { type Options, json, rawFile } from '../ground/raw.ts';
 import { writeData } from '../ground/write.ts';
+import { HARBOURS_QUERY, OVERPASS_URL, parseHarbours, sameHarbour } from './harbours.ts';
 import { type NamedPlace, parseNamedPlaces, placesUrl } from './ngbe.ts';
 
 const PAGE = 1000;
@@ -102,11 +103,30 @@ export async function buildGazetteer(options: Options): Promise<Gazetteer> {
     }
     console.log(`  ${type}: ${kept} of ${places.length}`);
   }
+  const file = await rawFile(
+    options,
+    'osm/harbours.json',
+    { url: OVERPASS_URL, body: HARBOURS_QUERY },
+    (b) => {
+      parseHarbours(json(b));
+    },
+  );
+  retrieved = Math.max(retrieved, file.at);
+  const harbours = parseHarbours(json(file.bytes)).filter(
+    (h) =>
+      nearWater(h, 0.5) &&
+      !out.some(
+        (o) => o.kind === 'port' && sameHarbour([o.name, ...o.alt], h.names) && distanceKm(o, h) < SAME_KM,
+      ),
+  );
+  for (const { id, names, lat, lon } of harbours)
+    out.push({ id, name: names[0]!, alt: names.slice(1), kind: 'port', lat, lon });
+  console.log(`  Harbours of OpenStreetMap: ${harbours.length}`);
   out.sort((a, b) => a.name.localeCompare(b.name, 'gl') || a.id.localeCompare(b.id, 'en', { numeric: true }));
   const round = (v: number) => Math.round(v * 1e5) / 1e5;
   const gazetteer: Gazetteer = {
-    source: 'NGBE, Instituto Geográfico Nacional',
-    licence: 'CC BY 4.0 ign.es',
+    source: 'NGBE, Instituto Geográfico Nacional; harbours with an id "osm-": OpenStreetMap contributors',
+    licence: 'CC BY 4.0 ign.es; harbours of OpenStreetMap: ODbL 1.0',
     retrieved: new Date(retrieved).toISOString().slice(0, 10),
     places: out.map((p) => ({ ...p, lat: round(p.lat), lon: round(p.lon) })),
   };
