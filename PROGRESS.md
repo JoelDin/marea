@@ -27,10 +27,11 @@ If a report below is missing from disk, relaunch only that agent.
 | Species biology and records | `docs/research/species{.md,-draft.json}`, `fixtures/{obis,gbif}/` | done |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
+| Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling config | running |
 
 ## Pull requests
 
-None yet.
+- #1 Research: merged
 
 ## Review scores
 
