@@ -43,6 +43,10 @@ If a report below is missing from disk, relaunch only that agent.
 | End-to-end tests | `e2e/**`, `playwright.config.ts` | running |
 | Review 1, scoring | `docs/reviews/round-1/scoring.md` | done, 4/10; fixed in #13 |
 | Review 1, data | `docs/reviews/round-1/data.md` | done, 6/10; fixed in #14 |
+| Review 1, security and code | `docs/reviews/round-1/security.md` | done, 7/10; fixed in #16 |
+| Review 1, visual | `docs/reviews/round-1/visual.md` | running |
+| Review 1, angler | `docs/reviews/round-1/angler.md` | running |
+| Review 1, QA; accessibility and performance | `docs/reviews/round-1/` | to launch when the two above end |
 | B6 Catch log and offline | same | done, merged in #7 |
 | B7 Shell and translations | same | done, merged in #7 with the data client, B6 and the map worker |
 | B8 First answer and ranking | same | done, merged in #10 |
@@ -63,13 +67,14 @@ If a report below is missing from disk, relaunch only that agent.
 - #12 True model cell of currents and temperature: merged
 - #13 Strict limits on exposed coast, and the scoring review: merged
 - #14 Data review: merged
-- #15 Octopus closed inside the rías: landing
+- #15 Octopus closed inside the rías: merged
+- #16 Browser tests and the fixes of the security review: merged
 
 ## Review scores
 
 | Round | Visual | Angler | Data | Scoring | QA | Accessibility and performance | Security and code |
 |---|---|---|---|---|---|---|---|
-| 1 | | | 6 | 4 | | | |
+| 1 | | | 6 | 4 | | | 7 |
 
 Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m4 to m8.
 
