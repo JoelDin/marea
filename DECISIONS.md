@@ -30,3 +30,7 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Accessibility is checked with axe in the browser. Reason: the usual lint plugin does not support ESLint 10.
 - 2026-12-27 · Visual direction B, "Instrumento de puente", with a smooth score tint, a seven-day row and approximate numbers taken from the other two. Reason: best average in an independent comparison (7.7 against 7.1 and 6.9) and the clearest time and danger display. See `design/COMPARISON.md`.
 - 2026-12-27 · The no-safe-window screen does not link to boat mode. Reason: it would read as a way round the warning.
+- 2026-12-27 · Danger limits lowered after review: boat 1.5 m, and 2.0 m from exposed rock; 2.5 m stays for less exposed shore. Reason: 2 m is the design limit of category C boats, and single waves reach almost twice the average height. Replaces the earlier boat limit.
+- 2026-12-27 · A missing input that could rule a spot out blocks the recommendation. Reason: in tests, hiding an unsuitable seabed raised the index from 3 to 79.
+- 2026-12-27 · An official warning applies until its own end time, however old the download is. Reason: losing signal must not clear a warning.
+- 2026-12-27 · The app asks for a species on first use, with "any" as one option. Reason: in "any" mode most shore spots tie, so the ranking says little.

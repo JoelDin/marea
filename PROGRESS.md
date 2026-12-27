@@ -1,7 +1,7 @@
 # Progress
 
 **Current phase:** 2 · Architecture review (design is finished)
-**Exact next step:** when `docs/reviews/architecture.md` is complete, fix its critical and major findings and apply `DESIGN.md` section 13 to the shared types, freeze, merge branch `architecture`, then launch the builders (at most 6 at once, owners in `docs/ARCHITECTURE.md` 1.3).
+**Exact next step:** the architect is applying `docs/reviews/architecture.md` and `DESIGN.md` section 13 to the contracts. Then: run all checks, merge branch `architecture`, and launch the first wave of builders (waves and owners in `docs/ARCHITECTURE.md` 1.3 and 1.4).
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -27,8 +27,8 @@ If a report below is missing from disk, relaunch only that agent.
 | Species biology and records | `docs/research/species{.md,-draft.json}`, `fixtures/{obis,gbif}/` | done |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
-| Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling, workspace shells | done |
-| Architecture reviewer | `docs/reviews/architecture.md` | running |
+| Architect | `docs/ARCHITECTURE.md`, `packages/`, `apps/`, `tools/`, `e2e/`, root tooling | applying review fixes |
+| Architecture reviewer | `docs/reviews/architecture.md` | done: 3 critical, 18 major |
 | Designer A, engraved chart | `design/prototypes/a/` | done |
 | Designer B, bridge instrument | `design/prototypes/b/` | done |
 | Designer C, Atlantic light | `design/prototypes/c/` | done |
