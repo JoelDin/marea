@@ -82,6 +82,8 @@ export class MapEngine {
   private i18n: I18n;
   private places: Gazetteer | null = null;
   private insets: Insets = { top: 0, right: 0, bottom: 0, left: 0 };
+  /** Somebody, and not the app, chose what is on screen. */
+  private moved = false;
   private baseTimer: ReturnType<typeof setTimeout> | undefined;
   private saveTimer: ReturnType<typeof setTimeout> | undefined;
   private baseUrl: string | null = null;
@@ -154,7 +156,10 @@ export class MapEngine {
     this.map.on('click', (e: MapMouseEvent) => onTap({ lat: e.lngLat.lat, lon: e.lngLat.lng }));
     this.map.on('error', this.onError);
     this.map.on('moveend', this.onMoved);
-    this.map.on('movestart', () => clearTimeout(this.baseTimer));
+    this.map.on('movestart', (e: { readonly originalEvent?: unknown }) => {
+      clearTimeout(this.baseTimer);
+      if (e.originalEvent) this.moved = true;
+    });
     this.map.on('idle', () => this.checkBase(true));
     this.map.on('webglcontextlost', this.onLost);
     this.map.on('webglcontextrestored', this.onRestored);
@@ -461,6 +466,32 @@ export class MapEngine {
   /** Space covered by the plate, the sheet and the staff: places are centred in what is left. */
   setInsets(insets: Insets): void {
     this.insets = insets;
+    // A flight that has begun already takes the new space into account where it matters: `goTo`.
+    if (this.map.isMoving()) void this.map.once('moveend', () => this.fit());
+    else this.fit();
+  }
+  /** What the map leaves free. At least a strip, also with the sheet on top of everything. */
+  private padding(): Insets {
+    const { clientHeight: h } = this.map.getContainer();
+    const { top, bottom } = this.insets;
+    return { ...this.insets, bottom: clamp(bottom, 0, Math.max(0, h - top - 80)) };
+  }
+  /**
+   * The centre of the map is that of the free part. Until somebody moves it, the coast chosen when opening stays
+   * there; afterwards a panel that opens or closes does not move what is on screen.
+   */
+  private fit(): void {
+    if (this.gone) return;
+    const padding = this.padding();
+    const old = this.map.getPadding();
+    if ((['top', 'right', 'bottom', 'left'] as const).every((k) => old[k] === padding[k])) return;
+    if (!this.moved) return void this.map.jumpTo({ padding });
+    const { clientWidth: w, clientHeight: h } = this.map.getContainer();
+    const middle = this.map.unproject([
+      (padding.left + w - padding.right) / 2,
+      (padding.top + h - padding.bottom) / 2,
+    ]);
+    this.map.jumpTo({ padding, center: middle });
   }
   private follow(): void {
     const target = useApp.getState().cameraTarget;
@@ -469,10 +500,11 @@ export class MapEngine {
     useApp.getState().cameraDone();
   }
   goTo(p: LatLon, zoom?: number): void {
+    this.moved = true;
     this.map.easeTo({
       center: [p.lon, p.lat],
       zoom: zoom ?? Math.max(this.map.getZoom(), 12),
-      offset: [(this.insets.left - this.insets.right) / 2, (this.insets.top - this.insets.bottom) / 2],
+      padding: this.padding(),
       ...this.camera(),
     });
   }
@@ -487,6 +519,7 @@ export class MapEngine {
     this.goTo(p, this.map.getZoom());
   }
   zoomBy(step: number): void {
+    this.moved = true;
     this.map.easeTo({ zoom: this.map.getZoom() + step, ...this.camera() });
   }
   /** Room taken by the marks of the page, so that names of the map keep out of it. */

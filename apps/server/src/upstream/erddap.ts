@@ -60,18 +60,20 @@ export function readGrid(json: unknown, variable: string, now: UtcMs): GridValue
 const range = (a: number, b: number, step = 1) => `%5B(${a.toFixed(2)}):${step}:(${b.toFixed(2)})%5D`;
 
 /** Weekly mean, the main source: a week of passes leaves few holes. */
-export async function fetchChlorophyllWeek(upstream: Upstream, b: Bounds, now: UtcMs) {
+export async function fetchChlorophyllWeek(upstream: Upstream, b: Bounds, now: UtcMs, elsewhere = false) {
   const answer = await upstream.request({
     source: 'coastwatch',
+    elsewhere,
     path: '/erddap/griddap/noaacwN20VIIRSchlaWeekly.json',
     query: `chlor_a%5Blast%5D%5B(0.0)%5D${range(b.north, b.south)}${range(b.west, b.east)}`,
   });
   return readGrid(answer.json(), 'chlor_a', now);
 }
 /** Last five daily passes: fresher, with holes. */
-export async function fetchChlorophyllDays(upstream: Upstream, b: Bounds, now: UtcMs) {
+export async function fetchChlorophyllDays(upstream: Upstream, b: Bounds, now: UtcMs, elsewhere = false) {
   const answer = await upstream.request({
     source: 'coastwatch',
+    elsewhere,
     path: '/erddap/griddap/noaacwS3AOLCIchlaDaily.json',
     query: `chlor_a%5Blast-4:1:last%5D%5B(0.0)%5D${range(b.north, b.south)}${range(b.west, b.east)}`,
   });
@@ -79,9 +81,10 @@ export async function fetchChlorophyllDays(upstream: Upstream, b: Bounds, now: U
 }
 /** One cell of every two, 0.02 degrees: finer would only show the noise of the analysis. */
 export const SST_STEP = 0.02;
-export async function fetchSeaSurface(upstream: Upstream, b: Bounds, now: UtcMs) {
+export async function fetchSeaSurface(upstream: Upstream, b: Bounds, now: UtcMs, elsewhere = false) {
   const answer = await upstream.request({
     source: 'pfeg',
+    elsewhere,
     path: '/erddap/griddap/jplMURSST41.json',
     query: `analysed_sst%5Blast%5D${range(b.south, b.north, 2)}${range(b.west, b.east, 2)}`,
   });

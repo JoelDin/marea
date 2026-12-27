@@ -11,10 +11,10 @@ const pngChunk = (type: string, body: string) => [
   0,
   0,
 ];
-const png = () =>
+const png = (size = '\0\0\0\x40\0\0\0\x40') =>
   bytesOf(
     [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
-    pngChunk('IHDR', 'x'.repeat(13)),
+    pngChunk('IHDR', size + '\x08\x02\0\0\0'),
     pngChunk('eXIf', SECRET),
     pngChunk('tEXt', SECRET),
     pngChunk('IDAT', 'data'),
@@ -39,6 +39,10 @@ const webp = () => {
 };
 
 describe('stripMetadata', () => {
+  it('refuses a picture that announces gigabytes', () => {
+    const side = '\0\0\x75\x30'; // 30000
+    expect(stripMetadata(png(side + side), 'image/png')).toBeNull();
+  });
   it.each([
     ['image/jpeg', jpegWith(SECRET)],
     ['image/png', png()],

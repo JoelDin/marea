@@ -2,12 +2,14 @@ import { isIPv6 } from 'node:net';
 import { ServiceError } from '../upstream/errors.ts';
 
 const MINUTE = 60_000;
-/** Per address and minute. */
+/** Per address and minute, except `upstreamDay`. */
 export const RATE_LIMITS = {
   api: 240,
   files: 1200,
   /** Answers that need a new call to a provider. */
   upstream: 20,
+  /** The same per day: the free services give one allowance for all visitors. */
+  upstreamDay: 400,
   /** Ground tiles built on demand. */
   build: 6,
 } as const;
@@ -44,7 +46,7 @@ export function clientAddress(
   return addressKey(socket ?? 'unknown');
 }
 
-/** Fixed windows of one minute. */
+/** Fixed windows of one minute, or of one day. */
 export class RateLimiter {
   readonly #now: () => number;
   readonly #seen = new Map<string, { since: number; count: number }>();
@@ -53,10 +55,12 @@ export class RateLimiter {
   }
   /** Counts one, or throws `rateLimited` with the seconds left. */
   take(kind: RateClass, address: string): void {
+    if (kind === 'upstream') this.take('upstreamDay', address);
+    const span = kind === 'upstreamDay' ? 1440 * MINUTE : MINUTE;
     const now = this.#now();
     const id = `${kind} ${address}`;
     let w = this.#seen.get(id);
-    if (!w || now - w.since >= MINUTE) {
+    if (!w || now - w.since >= span) {
       this.#seen.delete(id);
       w = { since: now, count: 0 };
       this.#seen.set(id, w);
@@ -66,7 +70,7 @@ export class RateLimiter {
       throw new ServiceError(
         'rateLimited',
         `${kind} from one address`,
-        Math.ceil((w.since + MINUTE - now) / 1000),
+        Math.ceil((w.since + span - now) / 1000),
       );
     }
     w.count++;

@@ -185,7 +185,10 @@ export class TideService {
       schema: zTurns,
       ...AGE_LIMITS.tides,
       beforeLoad,
-      load: async () => jsonBytes(await fetchTideMonth(this.#o.upstream, portId, month)),
+      load: async () =>
+        jsonBytes(
+          await fetchTideMonth(this.#o.upstream, portId, month, month > monthOf(toCivilDate(this.#o.now()))),
+        ),
     });
     const turns = parseOrThrow(zTurns as Schema<TideTurn[]>, bytesJson(body), 'cached tide table');
     return { turns, fetchedAt, outcome };

@@ -5,6 +5,8 @@ import {
   type CatchExport,
   type Result,
   FACTOR_IDS,
+  EARLIEST_CATCH,
+  LATEST_CATCH,
   MAX_IMPORT_BYTES,
   appError,
   err,
@@ -33,9 +35,7 @@ const invalid: { readonly ok: false; readonly error: AppError } = {
   error: appError('importInvalid'),
 };
 /** 1950 to 2100. Any whole number passes the shared schema, but a date out of range cannot be printed. */
-const EARLIEST = Date.UTC(1950, 0, 1);
-const LATEST = Date.UTC(2100, 0, 1);
-const plausible = (t: number | null): boolean => t === null || (t >= EARLIEST && t <= LATEST);
+const plausible = (t: number | null): boolean => t === null || (t >= EARLIEST_CATCH && t <= LATEST_CATCH);
 
 const datesOk = (e: CatchEntry): boolean =>
   [

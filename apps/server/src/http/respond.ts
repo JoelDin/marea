@@ -5,7 +5,7 @@ import { brotliCompress, constants, gzip } from 'node:zlib';
 import { type CacheOutcome, type ErrorCode, HEADER_AGE, HEADER_CACHE } from '@marea/shared';
 import { type ServiceError } from '../upstream/errors.ts';
 
-const TILES = 'https://tiles.openfreemap.org https://tiles.emodnet-bathymetry.eu https://www.ign.es';
+const TILES = 'https://tiles.openfreemap.org https://www.ign.es';
 export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
   'content-security-policy': [
     "default-src 'self'",
@@ -17,10 +17,11 @@ export const SECURITY_HEADERS: Readonly<Record<string, string>> = {
     "object-src 'none'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
+    "form-action 'self'",
   ].join('; '),
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'no-referrer',
-  'permissions-policy': 'geolocation=(self), camera=(self)',
+  'permissions-policy': 'geolocation=(self), camera=(), microphone=()',
 };
 
 const br = promisify(brotliCompress);

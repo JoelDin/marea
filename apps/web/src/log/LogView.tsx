@@ -70,17 +70,11 @@ export function LogView() {
           </Loading>
         )}
         {state.status === 'error' && <ErrorNote code={state.error.code} onRetry={retry} />}
-        {state.status === 'ready' && all.length === 0 && (
-          <>
-            <EmptyNote reason="noCatches" />
-            <Section level={2} title={t('log.data.title')}>
-              <DataControls />
-            </Section>
-          </>
-        )}
-        {state.status === 'ready' && all.length > 0 && (
-          <div className="log-columns">
+        {/* One tree with and without catches: the first import must not lose its own result. */}
+        {state.status === 'ready' && (
+          <div className={all.length > 0 ? 'log-columns' : undefined}>
             <div>
+              {all.length === 0 && <EmptyNote reason="noCatches" />}
               {present.length > 1 && (
                 <div className="log-chips" role="group" aria-label={t('log.filter')}>
                   <Chip pressed={species === null} onClick={() => setSpecies(null)}>
@@ -101,7 +95,7 @@ export function LogView() {
               )}
             </div>
             <div>
-              <InsightsPanel entries={all} species={species} />
+              {all.length > 0 && <InsightsPanel entries={all} species={species} />}
               <Section level={2} title={t('log.data.title')}>
                 <DataControls />
               </Section>

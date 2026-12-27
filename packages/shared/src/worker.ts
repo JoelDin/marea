@@ -73,6 +73,8 @@ export type WorkerRequest =
       readonly epoch: number;
       readonly query: ScoreQuery;
       readonly grid: ScoreGrid;
+      /** Those in view and of this mode: the cell of a spot is judged at the spot, as in the lists and the sheet. */
+      readonly spots: readonly SpotWithGround[];
       readonly hours: readonly UtcMs[];
     }
   | {

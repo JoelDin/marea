@@ -39,6 +39,8 @@ export interface UpstreamRequest {
   readonly query?: URLSearchParams | string;
   /** Sent as a form by POST. Only Overpass needs it. */
   readonly form?: URLSearchParams;
+  /** For a place outside Galicia, which may use only half of the ceiling. */
+  readonly elsewhere?: boolean;
   /** Before every attempt, also repeated ones. May throw to stop. */
   readonly onAttempt?: (attempt: number) => void;
 }
@@ -108,7 +110,11 @@ export class Upstream {
     for (let attempt = 0; ; attempt++) {
       this.#enter(circuit, host);
       try {
-        if (perDay !== null && !ledger.spend([{ name: r.source, cost: 1, limit: perDay }])) {
+        const costs: { name: string; cost: number; limit: number }[] =
+          perDay === null ? [] : [{ name: r.source, cost: 1, limit: perDay }];
+        if (perDay !== null && r.elsewhere)
+          costs.push({ name: `${r.source}Elsewhere`, cost: 1, limit: perDay / 2 });
+        if (!ledger.spend(costs)) {
           throw new ServiceError('budgetExhausted', `${host}: daily ceiling of ${perDay} reached`);
         }
         r.onAttempt?.(attempt);

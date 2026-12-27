@@ -55,7 +55,7 @@ describe('engine', () => {
   it('sends one frame per hour, in the order asked, with buffers to transfer', async () => {
     const { engine, frames, moved } = start();
     const hours = [5, 6, 4].map((h) => addHours(T0, h));
-    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), hours });
+    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), spots: [], hours });
     await engine.idle();
     expect(frames().map((f) => f.t)).toEqual(hours);
     const [f] = frames();
@@ -69,10 +69,10 @@ describe('engine', () => {
 
   it('drops an older job within one hour of work, and answers taps meanwhile', async () => {
     const { engine, frames, got } = start();
-    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), hours: week });
+    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), spots: [], hours: week });
     while (frames().length < 3) await nextTurn();
     engine.handle({ type: 'point', id: 7, query, point: XOVE, hours: week.slice(0, 3) });
-    engine.handle({ type: 'grid', epoch: 2, query, grid: grid(), hours: week.slice(0, 2) });
+    engine.handle({ type: 'grid', epoch: 2, query, grid: grid(), spots: [], hours: week.slice(0, 2) });
     const sent = frames().length;
     await engine.idle();
     const old = frames().slice(sent).filter((f) => f.epoch === 1); // prettier-ignore
@@ -85,7 +85,7 @@ describe('engine', () => {
     const isEast = (m: WorkerRequest) => m.type === 'data' && 'id' in m.data && m.data.id === '0_185_690';
     const { engine, frames } = start(isEast);
     const ask = async (epoch: number) => {
-      engine.handle({ type: 'grid', epoch, query, grid: grid(), hours: [T0] });
+      engine.handle({ type: 'grid', epoch, query, grid: grid(), spots: [], hours: [T0] });
       await engine.idle();
       return frames().at(-1)!;
     };
@@ -104,7 +104,7 @@ describe('engine', () => {
   it('reports bad bytes and goes on', async () => {
     const { engine, got, frames } = start();
     engine.handle({ type: 'data', data: { kind: 'forecast', id: 'f_80_-15', bytes: new Uint8Array([1, 2, 3]).buffer } }); // prettier-ignore
-    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), hours: [T0] });
+    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), spots: [], hours: [T0] });
     await engine.idle();
     expect(got).toContainEqual({ type: 'dataRejected', kind: 'forecast', id: 'f_80_-15' });
     expect(frames()).toHaveLength(1);
@@ -112,12 +112,12 @@ describe('engine', () => {
 
   it('uses returned buffers again', async () => {
     const { engine, frames } = start();
-    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), hours: [T0] });
+    engine.handle({ type: 'grid', epoch: 1, query, grid: grid(), spots: [], hours: [T0] });
     await engine.idle();
     const { score, confidence, flags, species } = frames()[0]!;
     const buffers = [score, confidence, flags, species!].map((a) => a.buffer);
     engine.handle({ type: 'recycle', buffers });
-    engine.handle({ type: 'grid', epoch: 2, query, grid: grid(), hours: [T0] });
+    engine.handle({ type: 'grid', epoch: 2, query, grid: grid(), spots: [], hours: [T0] });
     await engine.idle();
     expect(buffers).toContain(frames()[1]!.score.buffer);
   });

@@ -134,6 +134,20 @@
   bottom: calc(var(--covered) + var(--target) + var(--s-4));
   pointer-events: none;
 }
+/* Over the log and the settings, above their buttons at the foot. */
+.app-view-toasts {
+  grid-area: main;
+  place-self: end center;
+  z-index: var(--z-toast);
+  width: min(100%, 420px);
+  padding: 0 var(--s-2) calc(var(--target) + var(--s-4) * 2);
+  pointer-events: none;
+}
+.app .app-view-toasts .ui-toasts,
+.app .ui-dialog .ui-toasts {
+  position: static;
+  max-width: none;
+}
 /* With large text the species takes its own row. */
 @container (max-width: 17rem) {
   .app-controls {

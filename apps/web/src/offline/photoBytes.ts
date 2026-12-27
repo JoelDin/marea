@@ -77,6 +77,7 @@ const PNG_KEEP = new Set([
   'bKGD',
   'pHYs',
 ]);
+const MAX_PIXELS = 50_000_000;
 function png(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
   const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   if (!signature.every((v, i) => b[i] === v)) return null;
@@ -87,6 +88,8 @@ function png(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
     if (end > b.length) return null;
     const type = ascii(b, at + 4, 4);
     if (at === 8 && type !== 'IHDR') return null;
+    // A few bytes can announce a picture of gigabytes.
+    if (type === 'IHDR' && view.getUint32(at + 8) * view.getUint32(at + 12) > MAX_PIXELS) return null;
     if (PNG_KEEP.has(type)) parts.push(b.subarray(at, end));
     if (type === 'IEND') return join(parts);
     at = end;

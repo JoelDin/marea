@@ -31,8 +31,18 @@ const unescape = (s: string) =>
   s.replace(/&(?:#(\d{1,6})|#x([0-9a-f]{1,5})|(amp|lt|gt|quot|apos));/gi, (_, dec: string, hex: string, name: string) =>
     name ? ENTITIES[name.toLowerCase()]! : String.fromCodePoint(Math.min(0x10ffff, dec ? Number(dec) : parseInt(hex, 16))),
   ); // prettier-ignore
-const blocks = (xml: string, tag: string): string[] =>
-  [...xml.matchAll(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => m[1]!);
+/** Contents of each element. Reads the text once, also when nothing is ever closed. */
+function blocks(xml: string, tag: string): string[] {
+  const out: string[] = [];
+  const open = new RegExp(`<${tag}(?:\\s[^>]*)?>`, 'g');
+  for (let m = open.exec(xml); m; m = open.exec(xml)) {
+    const end = xml.indexOf(`</${tag}>`, open.lastIndex);
+    if (end < 0) break;
+    out.push(xml.slice(open.lastIndex, end));
+    open.lastIndex = end;
+  }
+  return out;
+}
 const first = (xml: string, tag: string): string | null => {
   const b = blocks(xml, tag)[0];
   return b === undefined ? null : unescape(b.trim());

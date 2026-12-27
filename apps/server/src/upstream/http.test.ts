@@ -184,4 +184,32 @@ describe('marine requests', () => {
     await client.nodes('weather', nodes, { elsewhere: false, priority: 'visible' }).catch(() => undefined);
     expect(new URL(String(fetch.mock.lastCall![0])).searchParams.get('elevation')).toBe('0,0');
   });
+  it('let Galicia through while the rest of Europe fills its own half', async () => {
+    const { ledger, time } = await upstreamWith(vi.fn<FetchLike>());
+    let wake = (): void => undefined;
+    // The clock stands still until the test moves it.
+    const sleep = (ms: number) => new Promise<void>((done) => (wake = () => void time.sleep(ms).then(done)));
+    const gate = new OpenMeteoGate({ ledger, dailyBudget: 5000, now: time.now, sleep });
+    const from = time.now();
+    const at: Record<string, number> = {};
+    const far = Array.from({ length: 6 }, (_, i) =>
+      gate.turn(50, 'visible', true).then(() => (at[`far ${i}`] = time.now() - from)),
+    );
+    expect(() => gate.admit(true)).toThrow(/long queue/);
+    expect(() => gate.admit(false)).not.toThrow();
+    const near = gate.turn(50, 'visible').then(() => (at['near'] = time.now() - from));
+    await near;
+    expect(at['near']).toBe(0);
+    wake();
+    await Promise.all(far);
+    expect(at['far 2']).toBe(0);
+    expect(at['far 3']).toBeGreaterThanOrEqual(60_000);
+  });
+  it('keep half of a daily ceiling for Galicia', async () => {
+    const { upstream } = await upstreamWith(vi.fn<FetchLike>(() => Promise.resolve(json({}))));
+    const ask = (elsewhere: boolean) => upstream.request({ source: 'pfeg', path: '/x', elsewhere });
+    for (let i = 0; i < 75; i++) await ask(true);
+    await expect(ask(true)).rejects.toMatchObject({ code: 'budgetExhausted' });
+    await expect(ask(false)).resolves.toBeDefined();
+  });
 });

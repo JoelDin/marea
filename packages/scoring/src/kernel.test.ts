@@ -16,6 +16,7 @@ const VIEW = { west: -7.75, south: 43.55, east: -7.05, north: 43.85 };
 /** Stated error of the map against scorePlace: the depth table and two roundings. */
 const POINTS = 1;
 
+const EXPIRED = -1;
 const arrays = (n: number) => ({
   score: new Uint8Array(n),
   confidence: new Uint8Array(n),
@@ -35,7 +36,9 @@ describe('PROPERTY: the map equals scorePlace at the same place and hour', () =>
     ['calm, boat, any', 'boat', 'any', 0.25, 10],
     ['calm, boat, maragota', 'boat', 'maragota', 0.25, 12],
     ['the real week, shore, abadejo', 'shore', 'abadejo', 1, 11],
+    ['calm but expired, shore, any', 'shore', 'any', EXPIRED, 11],
   ];
+  // The same calm sea, looked at when its forecast is too old to decide.
   const worlds = new Map<number, Awaited<ReturnType<typeof world>>>();
   beforeAll(async () => {
     for (const waves of [0.25, 0.35, 1]) {
@@ -54,9 +57,11 @@ describe('PROPERTY: the map equals scorePlace at the same place and hour', () =>
 
   for (const [name, mode, species, waves, zoom] of cases) {
     it(name, () => {
-      const data = worlds.get(waves)!;
-      const query = { species, mode, methods: [], now: NOW };
-      const sea = new Sea(data, NOW);
+      const old = waves === EXPIRED;
+      const data = worlds.get(old ? 0.35 : waves)!;
+      const now = old ? addHours(NOW, 60) : NOW;
+      const query = { species, mode, methods: [], now };
+      const sea = new Sea(data, now);
       const grid = scoreGridFor(VIEW, zoom, 'full');
       const level = grid.k >= 17 ? 0 : 1;
       const cells: Cells = gridCells(sea, mode, grid, level);
@@ -65,8 +70,8 @@ describe('PROPERTY: the map equals scorePlace at the same place and hour', () =>
       let scored = 0;
       let allowed = 0;
       let largest = 0;
-      for (const h of [0, 1, 7, 21, 33, 62, 65, 90, 121, 131, 167]) {
-        const t = addHours(NOW, h);
+      for (const h of [-2, -1, 0, 1, 7, 21, 33, 62, 65, 90, 121, 131, 167, 168, 175]) {
+        const t = addHours(now, h);
         const out = arrays(cells.count);
         const list = speciesFor(query, t);
         computeHour(cells, t, list, out);
@@ -103,7 +108,8 @@ describe('PROPERTY: the map equals scorePlace at the same place and hour', () =>
         }
       }
       expect(scored).toBeGreaterThan(1000);
-      if (waves < 1) expect(allowed).toBeGreaterThan(20);
+      if (old) expect(allowed).toBe(0);
+      else if (waves < 1) expect(allowed).toBeGreaterThan(20);
       expect(largest).toBeLessThanOrEqual(POINTS);
     });
   }

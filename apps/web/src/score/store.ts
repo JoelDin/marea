@@ -89,6 +89,11 @@ export class DataStore {
           entry.version++;
           entry.error = null;
           entry.loadedAt = now;
+          // Warnings nobody could check are shown as such, and asked again soon like any failure.
+          if (r.value.unchecked) {
+            entry.loadedAt = null;
+            entry.failedAt = performance.now();
+          }
         } else if ((r.error.code === 'notFound' || r.error.code === 'outsideCoverage') && need.kind !== 'warnings') {
           entry.payload = { kind: 'absent' };
           entry.version++;
@@ -114,7 +119,9 @@ export class DataStore {
 
   async #fetch(
     need: Need,
-  ): Promise<Result<{ readonly payload: Payload; readonly freshness: Freshness | null }>> {
+  ): Promise<
+    Result<{ readonly payload: Payload; readonly freshness: Freshness | null; readonly unchecked?: boolean }>
+  > {
     switch (need.kind) {
       case 'forecast': {
         const r = await this.#client.forecastBytes(need.id);
@@ -137,7 +144,10 @@ export class DataStore {
       }
       case 'warnings': {
         const r = await this.#client.warnings();
-        return r.ok ? found({ kind: 'warnings', report: r.value.value }, r.value.freshness) : r;
+        if (!r.ok) return r;
+        const { value: report, freshness } = r.value;
+        const payload = { kind: 'data', data: { kind: 'warnings', report } } as const;
+        return ok({ payload, freshness, unchecked: report.status === 'unavailable' });
       }
     }
   }

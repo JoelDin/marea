@@ -22,5 +22,4 @@ export * from './catchlog.ts';
 export * from './link.ts';
 export * from './api.ts';
 export * from './worker.ts';
-export * from './notImplemented.ts';
 export * from './contracts.ts';

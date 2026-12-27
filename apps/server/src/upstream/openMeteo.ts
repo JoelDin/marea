@@ -33,6 +33,8 @@ export const CALLS_PER_HOUR = 2500;
  * 3,426 (311 nodes x 11 refreshes, and 5 for the tide shift), and the two must fit together.
  */
 const ELSEWHERE_SHARE = 0.3;
+/** And of each minute, so that a view of the whole of Europe never makes Galicia wait. */
+const ELSEWHERE_PER_MINUTE = 0.5;
 
 export const PAST_DAYS = 3;
 export const FORECAST_DAYS = 9;
@@ -55,8 +57,11 @@ export const callCost = (locations: number, variables: number, days: number): nu
 interface Waiting {
   readonly cost: number;
   readonly priority: Priority;
+  readonly elsewhere: boolean;
   readonly start: () => void;
 }
+const rankOf = (w: Pick<Waiting, 'priority' | 'elsewhere'>): number =>
+  w.priority === 'background' ? 2 : w.elsewhere ? 1 : 0;
 export interface GateOptions {
   readonly ledger: Ledger;
   readonly dailyBudget: number;
@@ -69,7 +74,7 @@ export interface GateOptions {
 /** Keeps us inside the provider's limits: a daily count, and a queue where what is on screen goes first. */
 export class OpenMeteoGate {
   readonly #o: Required<GateOptions>;
-  readonly #started: { readonly at: number; readonly cost: number }[] = [];
+  readonly #started: { readonly at: number; readonly cost: number; readonly elsewhere: boolean }[] = [];
   readonly #queue: Waiting[] = [];
   #sleeping = false;
   #refusedOn = '';
@@ -82,6 +87,14 @@ export class OpenMeteoGate {
     return this.#o.ledger.used('openMeteo') >= this.#o.dailyBudget || this.#refusedOn === this.#day();
   }
   #day = () => new Date(this.#o.now()).toISOString().slice(0, 10);
+
+  /** Places outside Galicia wait in a short line: a longer one would only end in a timeout. */
+  admit(elsewhere: boolean): void {
+    if (!elsewhere) return;
+    const waiting = this.#queue.filter((w) => w.elsewhere).reduce((n, w) => n + w.cost, 0);
+    if (waiting >= this.#o.perMinute * ELSEWHERE_PER_MINUTE)
+      throw new ServiceError('rateLimited', 'Open-Meteo: long queue outside Galicia', 60);
+  }
 
   /** Counts the cost against today, or throws `budgetExhausted`. */
   charge(cost: number, elsewhere: boolean): void {
@@ -99,10 +112,10 @@ export class OpenMeteoGate {
   }
 
   /** Resolves when the request may start. */
-  turn(cost: number, priority: Priority): Promise<void> {
+  turn(cost: number, priority: Priority, elsewhere = false): Promise<void> {
     return new Promise((start) => {
-      const item = { cost, priority, start };
-      const at = this.#queue.findIndex((w) => priority === 'visible' && w.priority === 'background');
+      const item = { cost, priority, elsewhere, start };
+      const at = this.#queue.findIndex((w) => rankOf(w) > rankOf(item));
       if (at < 0) this.#queue.push(item);
       else this.#queue.splice(at, 0, item);
       this.#pump();
@@ -111,15 +124,25 @@ export class OpenMeteoGate {
 
   #pump(): void {
     const { now, sleep, perMinute, perHour } = this.#o;
-    while (this.#queue[0]) {
+    while (this.#queue.length > 0) {
       const t = now();
       while (this.#started[0] && this.#started[0].at <= t - HOUR) this.#started.shift();
-      const next = this.#queue[0];
-      const wait = Math.max(
-        this.#waitFor(next.cost, MINUTE, perMinute, t),
-        this.#waitFor(next.cost, HOUR, perHour, t),
-      );
-      if (wait > 0) {
+      let wait = Infinity;
+      let next: Waiting | null = null;
+      for (const w of this.#queue) {
+        const all = Math.max(
+          this.#waitFor(w.cost, MINUTE, perMinute, t, false),
+          this.#waitFor(w.cost, HOUR, perHour, t, false),
+        );
+        const own = w.elsewhere
+          ? this.#waitFor(w.cost, MINUTE, perMinute * ELSEWHERE_PER_MINUTE, t, true)
+          : 0;
+        if (all === 0 && own === 0) next = w;
+        wait = Math.min(wait, Math.max(all, own));
+        // Only what its own limit holds back may be overtaken.
+        if (next || all > 0) break;
+      }
+      if (!next) {
         if (this.#sleeping) return;
         this.#sleeping = true;
         void sleep(wait).then(() => {
@@ -128,14 +151,14 @@ export class OpenMeteoGate {
         });
         return;
       }
-      this.#started.push({ at: t, cost: next.cost });
-      this.#queue.shift();
+      this.#started.push({ at: t, cost: next.cost, elsewhere: next.elsewhere });
+      this.#queue.splice(this.#queue.indexOf(next), 1);
       next.start();
     }
   }
   /** Milliseconds until `cost` more calls fit in the last `span`. */
-  #waitFor(cost: number, span: number, limit: number, t: number): number {
-    const recent = this.#started.filter((s) => s.at > t - span);
+  #waitFor(cost: number, span: number, limit: number, t: number, onlyElsewhere: boolean): number {
+    const recent = this.#started.filter((s) => s.at > t - span && (s.elsewhere || !onlyElsewhere));
     let used = recent.reduce((n, s) => n + s.cost, 0);
     if (used + Math.min(cost, limit) <= limit) return 0;
     for (const s of recent) {
@@ -314,8 +337,9 @@ export class OpenMeteo {
     model?: string,
   ): Promise<unknown> {
     const cost = callCost(points.length, variables.length, days.past + days.ahead);
+    this.#gate.admit(elsewhere);
     this.#gate.charge(cost, elsewhere);
-    await this.#gate.turn(cost, priority);
+    await this.#gate.turn(cost, priority, elsewhere);
     const answer = await this.#upstream.request({
       source,
       path: source === 'marine' ? '/v1/marine' : '/v1/forecast',
