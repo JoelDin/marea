@@ -51,6 +51,12 @@ describe('findWindows', () => {
     );
     expect(windowsOf(found)).toEqual([[6, 10, 80], [18, 20, 80], [0, 4, 50]]); // prettier-ignore
   });
+  it('puts the sooner day first when a later one is no better in practice', () => {
+    const at = (later: number) =>
+      windowsOf(findWindows(day((i) => (i >= 6 && i < 8 ? 80 : i >= 126 && i < 128 ? later : 50), undefined, 168), outlook, 2)); // prettier-ignore
+    expect(at(82)[0]).toEqual([6, 8, 80]);
+    expect(at(90)[0]).toEqual([126, 128, 90]);
+  });
   it('keeps two hours between windows and never overlaps them', () => {
     const w = windowsOf(
       findWindows(
@@ -178,7 +184,12 @@ describe('homeAnswer', () => {
     if (danger.kind !== 'noSafeWindow') throw new Error();
     // It must never look like a suggestion to go: no index, hour or rank.
     expect(Object.keys(danger.lessExposed[0]!).sort()).toEqual(['distanceKm', 'exposure', 'name', 'near', 'point', 'spotId']); // prettier-ignore
-    expect(homeAnswer({ ...base, excluded: { danger: 2, nightFromBoat: 1, lowConfidence: 4 } })).toMatchObject({ kind: 'nothingSuitable', blocked: ['lowConfidence', 'nightFromBoat'] }); // prettier-ignore
+    expect(homeAnswer({ ...base, excluded: { nightFromBoat: 1, lowConfidence: 4 } })).toMatchObject({ kind: 'nothingSuitable', blocked: ['lowConfidence', 'nightFromBoat'] }); // prettier-ignore
+    // Doubts about a sea that is dangerous elsewhere are doubts about that sea, not "nothing suitable".
+    expect(homeAnswer({ ...base, excluded: { danger: 2, lowConfidence: 4 } })).toMatchObject({
+      kind: 'noSafeWindow',
+    });
+    expect(homeAnswer({ ...base, excluded: { danger: 2, nightFromBoat: 1, lowConfidence: 4 } })).toMatchObject({ kind: 'nothingSuitable', blocked: ['nightFromBoat'] }); // prettier-ignore
     expect(homeAnswer({ ...base, candidates: [] }).kind).toBe('noSpots');
   });
   it('hides the less exposed places under a coastal warning and by boat', () => {

@@ -2,12 +2,21 @@
   "version": 1,
   "attribution": ["© OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright"],
   "spots": {
+    "a-area-longa-manon": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 240,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "a-barreira-malpica-de-bergantinos": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 274.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0.02,
       "maskFromDepth": false
     },
@@ -16,7 +25,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 76.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -25,7 +34,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 165,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -34,7 +43,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 15,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.208,
       "maskFromDepth": false
     },
@@ -43,7 +52,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 189,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -52,7 +61,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 196.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.435,
       "maskFromDepth": false
     },
@@ -61,7 +70,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 94.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -70,16 +79,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 142.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.149,
       "maskFromDepth": false
     },
-    "area-das-conchas-laxe": {
+    "aposta-mansa-ribadeo": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 6,
-      "exposure": 0.188,
+      "shoreDistanceM": 100,
+      "toShore": 187.5,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -88,8 +97,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 96,
-      "exposure": 0.439,
+      "exposure": 0.875,
       "headland": 0.737,
+      "maskFromDepth": false
+    },
+    "area-de-cabanas-catoira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 34.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "area-do-bon-bueu": {
@@ -97,17 +115,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 36,
-      "exposure": 0.188,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
-    "area-grande-o-grove": {
+    "as-cales-pontedeume": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 150,
-      "exposure": 0.314,
-      "headland": 0,
+      "shoreDistanceM": 200,
+      "toShore": 105,
+      "exposure": 0.251,
+      "headland": 0.078,
       "maskFromDepth": false
     },
     "as-corveiras-arteixo": {
@@ -115,7 +133,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 177,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -124,17 +142,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 270,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.824,
-      "maskFromDepth": false
-    },
-    "baixos-de-fomelos-ribadeo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 187.5,
-      "exposure": 0.314,
-      "headland": 0,
       "maskFromDepth": false
     },
     "bajo-candieira-valdovino": {
@@ -142,17 +151,8 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 111,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.592,
-      "maskFromDepth": false
-    },
-    "boca-do-sapo-corcubion": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 244.5,
-      "exposure": 0.125,
-      "headland": 0.067,
       "maskFromDepth": false
     },
     "burato-das-pombas-marin": {
@@ -169,7 +169,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 321,
-      "exposure": 0.251,
+      "exposure": 0.749,
       "headland": 0.686,
       "maskFromDepth": false
     },
@@ -178,7 +178,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 93,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0.306,
       "maskFromDepth": false
     },
@@ -187,7 +187,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 252,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.686,
       "maskFromDepth": false
     },
@@ -196,7 +196,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 99,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.518,
       "maskFromDepth": false
     },
@@ -205,7 +205,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 12,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.522,
       "maskFromDepth": false
     },
@@ -214,7 +214,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 100.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -223,7 +223,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 243,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.212,
       "maskFromDepth": false
     },
@@ -232,17 +232,8 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 102,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "carreiro-bo-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 118.5,
-      "exposure": 0.439,
-      "headland": 0.824,
       "maskFromDepth": false
     },
     "channel-a-baixa-4-ese": {
@@ -250,7 +241,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 295.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -259,7 +250,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 180,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -268,7 +259,7 @@
       "zone": "none",
       "shoreDistanceM": 6000,
       "toShore": 223.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.224,
       "maskFromDepth": false
     },
@@ -277,7 +268,7 @@
       "zone": "none",
       "shoreDistanceM": 400,
       "toShore": 279,
-      "exposure": 0.063,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -286,7 +277,7 @@
       "zone": "none",
       "shoreDistanceM": 4100,
       "toShore": 153,
-      "exposure": 0.875,
+      "exposure": 1,
       "headland": 0.878,
       "maskFromDepth": false
     },
@@ -295,7 +286,7 @@
       "zone": "none",
       "shoreDistanceM": 7200,
       "toShore": 124.5,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0.878,
       "maskFromDepth": false
     },
@@ -304,7 +295,7 @@
       "zone": "none",
       "shoreDistanceM": 8600,
       "toShore": 133.5,
-      "exposure": 0.937,
+      "exposure": 1,
       "headland": 0.878,
       "maskFromDepth": false
     },
@@ -313,7 +304,7 @@
       "zone": "none",
       "shoreDistanceM": 6000,
       "toShore": 190.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.514,
       "maskFromDepth": false
     },
@@ -322,7 +313,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 123,
-      "exposure": 0.063,
+      "exposure": 0,
       "headland": 0.318,
       "maskFromDepth": false
     },
@@ -331,7 +322,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 75,
-      "exposure": 0.063,
+      "exposure": 0.376,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -349,7 +340,7 @@
       "zone": "none",
       "shoreDistanceM": 1800,
       "toShore": 81,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -385,7 +376,7 @@
       "zone": "none",
       "shoreDistanceM": 800,
       "toShore": 133.5,
-      "exposure": 0.063,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -394,7 +385,7 @@
       "zone": "none",
       "shoreDistanceM": 600,
       "toShore": 258,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0.486,
       "maskFromDepth": false
     },
@@ -403,7 +394,7 @@
       "zone": "none",
       "shoreDistanceM": 4600,
       "toShore": 213,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.725,
       "maskFromDepth": false
     },
@@ -412,7 +403,7 @@
       "zone": "none",
       "shoreDistanceM": 1800,
       "toShore": 160.5,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -421,7 +412,7 @@
       "zone": "none",
       "shoreDistanceM": 1800,
       "toShore": 12,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.039,
       "maskFromDepth": false
     },
@@ -430,7 +421,7 @@
       "zone": "none",
       "shoreDistanceM": 6900,
       "toShore": 145.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.094,
       "maskFromDepth": false
     },
@@ -439,7 +430,7 @@
       "zone": "none",
       "shoreDistanceM": 1800,
       "toShore": 90,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -448,7 +439,7 @@
       "zone": "none",
       "shoreDistanceM": 1800,
       "toShore": 63,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -457,7 +448,7 @@
       "zone": "none",
       "shoreDistanceM": 800,
       "toShore": 186,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -466,7 +457,7 @@
       "zone": "none",
       "shoreDistanceM": 2400,
       "toShore": 114,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.725,
       "maskFromDepth": false
     },
@@ -475,7 +466,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 310.5,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -484,7 +475,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 211.5,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -493,7 +484,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 175.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -502,7 +493,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 63,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -511,7 +502,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 241.5,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -520,7 +511,16 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 225,
-      "exposure": 0.251,
+      "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "coido-das-negras-muxia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 90,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -529,7 +529,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 282,
-      "exposure": 0.251,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -538,17 +538,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 102,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "coido-de-cuno-muxia": {
+    "coido-de-portocelo-camarinas": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 67.5,
-      "exposure": 0.314,
-      "headland": 0,
+      "shoreDistanceM": 100,
+      "toShore": 4.5,
+      "exposure": 0.251,
+      "headland": 0.388,
       "maskFromDepth": false
     },
     "coido-de-tourinan-muxia": {
@@ -556,7 +556,34 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 24,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "cormellana-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 208.5,
       "exposure": 0.376,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "costa-das-cabras-muxia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 102,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "costa-do-raio-sada": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 163.5,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -565,7 +592,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 45,
-      "exposure": 0.188,
+      "exposure": 0.251,
       "headland": 0.698,
       "maskFromDepth": false
     },
@@ -574,8 +601,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 28.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.114,
+      "maskFromDepth": false
+    },
+    "dique-de-abrigo-barrie-de-la-maza-a-coruna": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 295.5,
+      "exposure": 0.251,
+      "headland": 0.376,
       "maskFromDepth": false
     },
     "dropoff-baixos-das-abruillas-23-wnw": {
@@ -583,7 +619,7 @@
       "zone": "none",
       "shoreDistanceM": 2400,
       "toShore": 141,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.02,
       "maskFromDepth": false
     },
@@ -601,7 +637,7 @@
       "zone": "none",
       "shoreDistanceM": 4400,
       "toShore": 178.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.031,
       "maskFromDepth": false
     },
@@ -610,7 +646,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 115.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -619,7 +655,7 @@
       "zone": "none",
       "shoreDistanceM": 2400,
       "toShore": 223.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.212,
       "maskFromDepth": false
     },
@@ -628,7 +664,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 42,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.49,
       "maskFromDepth": false
     },
@@ -637,7 +673,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 130.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.878,
       "maskFromDepth": false
     },
@@ -646,7 +682,7 @@
       "zone": "none",
       "shoreDistanceM": 6100,
       "toShore": 201,
-      "exposure": 0.937,
+      "exposure": 1,
       "headland": 0.165,
       "maskFromDepth": false
     },
@@ -655,7 +691,7 @@
       "zone": "none",
       "shoreDistanceM": 6600,
       "toShore": 189,
-      "exposure": 0.937,
+      "exposure": 1,
       "headland": 0.878,
       "maskFromDepth": false
     },
@@ -673,7 +709,7 @@
       "zone": "none",
       "shoreDistanceM": 3700,
       "toShore": 186,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.949,
       "maskFromDepth": false
     },
@@ -682,7 +718,7 @@
       "zone": "none",
       "shoreDistanceM": 5700,
       "toShore": 141,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -691,7 +727,7 @@
       "zone": "none",
       "shoreDistanceM": 900,
       "toShore": 181.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -700,7 +736,7 @@
       "zone": "none",
       "shoreDistanceM": 600,
       "toShore": 70.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.725,
       "maskFromDepth": false
     },
@@ -709,7 +745,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 66,
-      "exposure": 0.063,
+      "exposure": 0.376,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -718,7 +754,7 @@
       "zone": "none",
       "shoreDistanceM": 400,
       "toShore": 139.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -727,7 +763,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 223.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -736,7 +772,7 @@
       "zone": "none",
       "shoreDistanceM": 8500,
       "toShore": 132,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0.573,
       "maskFromDepth": false
     },
@@ -745,7 +781,7 @@
       "zone": "none",
       "shoreDistanceM": 3700,
       "toShore": 72,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0.133,
       "maskFromDepth": false
     },
@@ -763,7 +799,7 @@
       "zone": "none",
       "shoreDistanceM": 900,
       "toShore": 307.5,
-      "exposure": 0.125,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -772,7 +808,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 66,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.51,
       "maskFromDepth": false
     },
@@ -781,7 +817,7 @@
       "zone": "none",
       "shoreDistanceM": 1400,
       "toShore": 174,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.208,
       "maskFromDepth": false
     },
@@ -790,7 +826,7 @@
       "zone": "none",
       "shoreDistanceM": 3200,
       "toShore": 160.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.824,
       "maskFromDepth": false
     },
@@ -799,7 +835,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 120,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -808,7 +844,7 @@
       "zone": "none",
       "shoreDistanceM": 3900,
       "toShore": 204,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.698,
       "maskFromDepth": false
     },
@@ -817,7 +853,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 183,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.361,
       "maskFromDepth": false
     },
@@ -835,7 +871,7 @@
       "zone": "none",
       "shoreDistanceM": 400,
       "toShore": 202.5,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0.369,
       "maskFromDepth": false
     },
@@ -844,7 +880,7 @@
       "zone": "none",
       "shoreDistanceM": 4900,
       "toShore": 237,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.012,
       "maskFromDepth": false
     },
@@ -853,7 +889,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 169.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -862,7 +898,7 @@
       "zone": "none",
       "shoreDistanceM": 1400,
       "toShore": 85.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.812,
       "maskFromDepth": false
     },
@@ -871,7 +907,7 @@
       "zone": "none",
       "shoreDistanceM": 2500,
       "toShore": 114,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.373,
       "maskFromDepth": false
     },
@@ -880,7 +916,7 @@
       "zone": "none",
       "shoreDistanceM": 4200,
       "toShore": 90,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.373,
       "maskFromDepth": false
     },
@@ -889,7 +925,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 81,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -898,7 +934,7 @@
       "zone": "none",
       "shoreDistanceM": 1100,
       "toShore": 207,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.706,
       "maskFromDepth": false
     },
@@ -907,7 +943,7 @@
       "zone": "none",
       "shoreDistanceM": 1600,
       "toShore": 43.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.357,
       "maskFromDepth": false
     },
@@ -916,7 +952,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 87,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -925,7 +961,7 @@
       "zone": "none",
       "shoreDistanceM": 400,
       "toShore": 142.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.494,
       "maskFromDepth": false
     },
@@ -934,8 +970,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 261,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.106,
+      "maskFromDepth": false
+    },
+    "enseada-baleeira-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 73.5,
+      "exposure": 0.875,
+      "headland": 0,
       "maskFromDepth": false
     },
     "enseada-bombardeira-baiona": {
@@ -943,7 +988,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 162,
-      "exposure": 0.314,
+      "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-carreira-nigran": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 130.5,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -952,17 +1006,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 31.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.286,
       "maskFromDepth": false
     },
-    "enseada-da-barda-ponteceso": {
+    "enseada-da-grixoa-ponteceso": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 216,
-      "exposure": 0.188,
-      "headland": 0,
+      "shoreDistanceM": 200,
+      "toShore": 226.5,
+      "exposure": 1,
+      "headland": 0.086,
       "maskFromDepth": false
     },
     "enseada-da-langosteira-fisterra": {
@@ -970,7 +1024,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 331.5,
-      "exposure": 0.251,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -979,8 +1033,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 189,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-da-pombina-a-illa-de-arousa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 121.5,
+      "exposure": 0.125,
+      "headland": 0.259,
       "maskFromDepth": false
     },
     "enseada-das-conchas-bueu": {
@@ -988,7 +1051,16 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 94.5,
-      "exposure": 0.376,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-de-banobre-mino": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 100.5,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -997,16 +1069,25 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 81,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0.824,
+      "maskFromDepth": false
+    },
+    "enseada-de-boiro-boiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 289.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "enseada-de-bornalle-muros": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 339,
-      "exposure": 0.125,
+      "toShore": 355.5,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1015,7 +1096,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 126,
-      "exposure": 0.251,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-de-coedo-ribadeo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 165,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1024,7 +1114,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 165,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1033,7 +1123,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 234,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.157,
       "maskFromDepth": false
     },
@@ -1042,7 +1132,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 153,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.196,
       "maskFromDepth": false
     },
@@ -1051,6 +1141,15 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 247.5,
+      "exposure": 0.624,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-de-esteiro-noia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 18,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -1060,26 +1159,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 144,
-      "exposure": 0.188,
+      "exposure": 0.875,
       "headland": 0.812,
       "maskFromDepth": false
     },
-    "enseada-de-fontenla-arteixo": {
+    "enseada-de-lourido-sada": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 199.5,
-      "exposure": 0.376,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "enseada-de-laxe-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 180,
+      "shoreDistanceM": 300,
+      "toShore": 243,
       "exposure": 0.125,
-      "headland": 0,
+      "headland": 0.055,
       "maskFromDepth": false
     },
     "enseada-de-lucin-camarinas": {
@@ -1087,8 +1177,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 135,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.227,
+      "maskFromDepth": false
+    },
+    "enseada-de-merexo-muxia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 261,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "enseada-de-palmeira-a-pobra-do-caraminal": {
@@ -1096,7 +1195,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 342,
-      "exposure": 0.188,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1105,7 +1204,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 151.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1114,7 +1213,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 61.5,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0.431,
       "maskFromDepth": false
     },
@@ -1123,7 +1222,16 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 331.5,
-      "exposure": 0.188,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-de-samil-vigo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 91.5,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1132,8 +1240,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 189,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0.69,
+      "maskFromDepth": false
+    },
+    "enseada-de-san-xoan-viveiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 273,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "enseada-de-santo-andre-cedeira": {
@@ -1141,7 +1258,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 217.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1150,7 +1267,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 345,
-      "exposure": 0.188,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1159,7 +1276,16 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 3,
-      "exposure": 0.125,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-do-campelo-arteixo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 211.5,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1168,7 +1294,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 235.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1177,7 +1303,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 21,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1186,7 +1312,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 79.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1204,15 +1330,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 154.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
     "enseada-dos-canaveiras-viveiro": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 72,
+      "shoreDistanceM": 100,
+      "toShore": 39,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -1226,97 +1352,25 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "estela-de-dentro-baiona": {
+    "enseada-olga-da-arnela-ribadeo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 37.5,
-      "exposure": 0.188,
-      "headland": 0.275,
+      "toShore": 223.5,
+      "exposure": 1,
+      "headland": 0.02,
       "maskFromDepth": false
     },
-    "furado-pollos-cedeira": {
+    "estreito-de-rande-redondela": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 111,
-      "exposure": 0.502,
-      "headland": 0.294,
-      "maskFromDepth": false
-    },
-    "illa-da-estrela-ponteceso": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 163.5,
+      "shoreDistanceM": 200,
+      "toShore": 304.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
-    "illa-de-arousa-a-illa-de-arousa": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 45,
-      "exposure": 0.125,
-      "headland": 0.357,
-      "maskFromDepth": false
-    },
-    "illa-de-xangal-barreiros": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 144,
-      "exposure": 0.314,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "illa-vilan-de-fora-camarinas": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 211.5,
-      "exposure": 0.439,
-      "headland": 1,
-      "maskFromDepth": false
-    },
-    "illote-de-areas-sanxenxo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 102,
-      "exposure": 0.125,
-      "headland": 0.176,
-      "maskFromDepth": false
-    },
-    "insua-da-cal-xove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 252,
-      "exposure": 0.314,
-      "headland": 0.063,
-      "maskFromDepth": false
-    },
-    "insuas-do-lago-ponteceso": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 67.5,
-      "exposure": 0.251,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "mar-da-eiruga-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 49.5,
-      "exposure": 0.314,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "morro-de-canide-a-coruna": {
+    "fontela-castropol": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
@@ -1325,40 +1379,157 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "furado-pollos-cedeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 111,
+      "exposure": 1,
+      "headland": 0.294,
+      "maskFromDepth": false
+    },
+    "illa-da-estrela-ponteceso": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 18,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "illa-de-arousa-a-illa-de-arousa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 36,
+      "exposure": 0.125,
+      "headland": 0.282,
+      "maskFromDepth": false
+    },
+    "illa-de-san-bartomeu-moana": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 39,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "illa-de-xangal-barreiros": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 144,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "illa-vilan-de-fora-camarinas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 211.5,
+      "exposure": 1,
+      "headland": 1,
+      "maskFromDepth": false
+    },
+    "illote-de-areas-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 102,
+      "exposure": 0.251,
+      "headland": 0.176,
+      "maskFromDepth": false
+    },
+    "insua-da-cal-xove": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 252,
+      "exposure": 1,
+      "headland": 0.063,
+      "maskFromDepth": false
+    },
+    "insuas-do-lago-ponteceso": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 67.5,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "mar-da-eiruga-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 49.5,
+      "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "mogotes-cedeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 99,
+      "exposure": 1,
+      "headland": 0.318,
+      "maskFromDepth": false
+    },
     "muelle-da-insuela-ribeira": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 270,
-      "exposure": 0.188,
+      "exposure": 0.251,
       "headland": 0.169,
+      "maskFromDepth": false
+    },
+    "muelle-das-pereiras-redondela": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 55.5,
+      "exposure": 0.125,
+      "headland": 0.141,
+      "maskFromDepth": false
+    },
+    "muelle-de-ameixida-ribeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 289.5,
+      "exposure": 0.376,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-de-campelo-poio": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 72,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "muelle-de-corrubedo-ribeira": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 310.5,
-      "exposure": 0.125,
+      "toShore": 285,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
-    "muelle-de-touro-ribeira": {
+    "muelle-de-la-punta-castropol": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 252,
-      "exposure": 0.188,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "muelle-do-castro-ribeira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 343.5,
+      "shoreDistanceM": 300,
+      "toShore": 133.5,
       "exposure": 0.125,
-      "headland": 0,
+      "headland": 0.424,
       "maskFromDepth": false
     },
     "o-brolo-muxia": {
@@ -1366,7 +1537,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 216,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0.255,
       "maskFromDepth": false
     },
@@ -1375,7 +1546,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 247.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.443,
       "maskFromDepth": false
     },
@@ -1384,8 +1555,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 142.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.573,
+      "maskFromDepth": false
+    },
+    "o-covo-cabanas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 91.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "o-figueirido-ares": {
@@ -1393,7 +1573,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 346.5,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0.055,
       "maskFromDepth": false
     },
@@ -1402,7 +1582,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 103.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1411,7 +1591,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 316.5,
-      "exposure": 0.251,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1420,7 +1600,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 175.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.345,
       "maskFromDepth": false
     },
@@ -1429,7 +1609,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 252,
-      "exposure": 0.439,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "o-queixido-carnota": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 150,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1438,7 +1627,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 33,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.039,
       "maskFromDepth": false
     },
@@ -1447,7 +1636,16 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 106.5,
-      "exposure": 0.502,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "pedra-do-outon-a-pobra-do-caraminal": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 349.5,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1456,16 +1654,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 150,
-      "exposure": 0.439,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "peirao-do-chufre-a-illa-de-arousa": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 234,
-      "exposure": 0.125,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1474,16 +1663,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 166.5,
-      "exposure": 0.376,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "penedo-da-insua-ribadeo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 169.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1491,8 +1671,8 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 97.5,
-      "exposure": 0.125,
+      "toShore": 79.5,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1501,7 +1681,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 238.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1510,17 +1690,8 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 91.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.075,
-      "maskFromDepth": false
-    },
-    "porto-da-barca-ribadeo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 205.5,
-      "exposure": 0.376,
-      "headland": 0,
       "maskFromDepth": false
     },
     "porto-da-congorza-cangas-de-morrazo": {
@@ -1528,7 +1699,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 289.5,
-      "exposure": 0.251,
+      "exposure": 0.376,
       "headland": 0.467,
       "maskFromDepth": false
     },
@@ -1537,7 +1708,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 103.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1546,7 +1717,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 106.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1555,15 +1726,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 240,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
     "porto-de-cabo-de-cruz-boiro": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 37.5,
+      "shoreDistanceM": 200,
+      "toShore": 118.5,
       "exposure": 0.125,
       "headland": 0.953,
       "maskFromDepth": false
@@ -1573,7 +1744,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 190.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1581,9 +1752,27 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 40.5,
+      "toShore": 46.5,
       "exposure": 0.125,
-      "headland": 0.58,
+      "headland": 0.557,
+      "maskFromDepth": false
+    },
+    "porto-de-cee-corcubion": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 54,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-domaio-moana": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 316.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "porto-de-lago-xove": {
@@ -1591,7 +1780,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 286.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -1600,8 +1789,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 36,
-      "exposure": 0.188,
+      "exposure": 0.125,
       "headland": 0.286,
+      "maskFromDepth": false
+    },
+    "porto-de-mino-mino": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 30,
+      "exposure": 0.125,
+      "headland": 0.816,
       "maskFromDepth": false
     },
     "porto-de-mougas-oia": {
@@ -1609,16 +1807,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 43.5,
-      "exposure": 0.439,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "porto-de-portonovo-sanxenxo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 304.5,
-      "exposure": 0.125,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1627,16 +1816,16 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 196.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
     "porto-de-san-pedro-a-coruna": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 109.5,
-      "exposure": 0.125,
+      "shoreDistanceM": 200,
+      "toShore": 33,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1645,8 +1834,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 66,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-sanxenxo-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 303,
+      "exposure": 0.251,
+      "headland": 0.314,
       "maskFromDepth": false
     },
     "porto-de-suevos-arteixo": {
@@ -1654,26 +1852,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 267,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
     "porto-de-tragove-cambados": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 12,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "porto-de-vilaxoan-vilagarcia-de-arousa": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 124.5,
-      "exposure": 0.125,
-      "headland": 0,
+      "shoreDistanceM": 200,
+      "toShore": 3,
+      "exposure": 0.251,
+      "headland": 0.384,
       "maskFromDepth": false
     },
     "porto-do-ancoradoiro-muros": {
@@ -1681,17 +1870,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 46.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.557,
       "maskFromDepth": false
     },
-    "porto-do-covelo-marin": {
+    "porto-do-cocho-ribadeo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 330,
-      "exposure": 0.125,
-      "headland": 0,
+      "toShore": 247.5,
+      "exposure": 0.875,
+      "headland": 0.071,
       "maskFromDepth": false
     },
     "porto-do-curro-carnota": {
@@ -1699,17 +1888,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 48,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.718,
-      "maskFromDepth": false
-    },
-    "porto-do-grove-o-grove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 222,
-      "exposure": 0.125,
-      "headland": 0.129,
       "maskFromDepth": false
     },
     "porto-do-pindo-corcubion": {
@@ -1717,7 +1897,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 102,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1726,7 +1906,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 241.5,
-      "exposure": 0.376,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-dos-negros-carnota": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 55.5,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1744,7 +1933,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 60,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.035,
       "maskFromDepth": false
     },
@@ -1753,7 +1942,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 54,
-      "exposure": 0.251,
+      "exposure": 0.624,
       "headland": 0.451,
       "maskFromDepth": false
     },
@@ -1762,26 +1951,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 55.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0.506,
       "maskFromDepth": false
     },
-    "praia-area-fofa-nigran": {
+    "praia-area-medio-muros": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 3,
-      "exposure": 0.125,
+      "toShore": 12,
+      "exposure": 0.502,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-azul-vigo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 117,
-      "exposure": 0.188,
-      "headland": 0.157,
       "maskFromDepth": false
     },
     "praia-barbeira-baiona": {
@@ -1789,15 +1969,42 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 87,
-      "exposure": 0.188,
+      "exposure": 0.875,
       "headland": 0.671,
+      "maskFromDepth": false
+    },
+    "praia-bitureira-noia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 63,
+      "exposure": 0.125,
+      "headland": 0.2,
+      "maskFromDepth": false
+    },
+    "praia-buceiro-bueu": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 183,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-da-alameda-mino": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 114,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-da-area-viveiro": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 168,
+      "shoreDistanceM": 100,
+      "toShore": 127.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -1811,30 +2018,30 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-da-barrosa-ares": {
+    "praia-da-borna-moana": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 66,
+      "shoreDistanceM": 100,
+      "toShore": 15,
       "exposure": 0.125,
-      "headland": 0.035,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-da-caseta-mugardos": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 298.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-da-concha-carino": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 91.5,
-      "exposure": 0.125,
-      "headland": 0.659,
-      "maskFromDepth": false
-    },
-    "praia-da-covina-bueu": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 90,
-      "exposure": 0.125,
+      "toShore": 240,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1843,7 +2050,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 67.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.286,
       "maskFromDepth": false
     },
@@ -1852,7 +2059,16 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 166.5,
-      "exposure": 0.251,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-da-gavota-carnota": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 150,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1861,17 +2077,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 138,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
     "praia-da-illa-das-ratas-cangas-de-morrazo": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 309,
+      "shoreDistanceM": 100,
+      "toShore": 24,
       "exposure": 0.125,
-      "headland": 0.38,
+      "headland": 0.42,
       "maskFromDepth": false
     },
     "praia-da-lagoa-foz": {
@@ -1879,7 +2095,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 243,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1888,16 +2104,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 76.5,
-      "exposure": 0.251,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-da-merce-a-pobra-do-caraminal": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 282,
-      "exposure": 0.125,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1906,16 +2113,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 97.5,
-      "exposure": 0.251,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-da-panadeira-sanxenxo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 66,
-      "exposure": 0.125,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1924,7 +2122,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 196.5,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0.345,
       "maskFromDepth": false
     },
@@ -1933,17 +2131,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 121.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-da-ribeira-muxia": {
+    "praia-da-salsa-arteixo": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 81,
-      "exposure": 0.125,
-      "headland": 0.498,
+      "shoreDistanceM": 100,
+      "toShore": 163.5,
+      "exposure": 1,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-das-barreiras-ribeira": {
@@ -1951,7 +2149,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 88.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1960,7 +2158,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 88.5,
-      "exposure": 0.125,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1973,30 +2171,12 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-de-alba-arteixo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 114,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-de-ameixida-ribeira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 298.5,
-      "exposure": 0.188,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "praia-de-area-basta-ribeira": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 94.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.475,
       "maskFromDepth": false
     },
@@ -2005,7 +2185,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 174,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.247,
       "maskFromDepth": false
     },
@@ -2014,8 +2194,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 45,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.106,
+      "maskFromDepth": false
+    },
+    "praia-de-area-maior-malpica-de-bergantinos": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 240,
+      "exposure": 1,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-de-arnela-fisterra": {
@@ -2023,7 +2212,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 180,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2032,7 +2221,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 151.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2041,7 +2230,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 228,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0.125,
       "maskFromDepth": false
     },
@@ -2050,6 +2239,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 7.5,
+      "exposure": 0.502,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-de-barrana-boiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 28.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -2059,16 +2257,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 180,
-      "exposure": 0.314,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-de-cabanas-muros": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 333,
-      "exposure": 0.125,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2081,30 +2270,30 @@
       "headland": 0.557,
       "maskFromDepth": false
     },
-    "praia-de-caldebarcos-carnota": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 13.5,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "praia-de-campelo-valdovino": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 48,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-de-canido-malpica-de-bergantinos": {
+    "praia-de-camposancos-a-guarda": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 237,
-      "exposure": 0.314,
+      "toShore": 75,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-de-canelinas-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 291,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2113,16 +2302,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 97.5,
-      "exposure": 0.188,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-de-carragueiros-boiro": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 36,
-      "exposure": 0.125,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2131,15 +2311,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 105,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-de-coira-o-porto-do-son": {
+    "praia-de-castanal-redondela": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 87,
+      "shoreDistanceM": 100,
+      "toShore": 91.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -2147,10 +2327,19 @@
     "praia-de-cotarin-noia": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 301.5,
+      "shoreDistanceM": 200,
+      "toShore": 325.5,
       "exposure": 0.125,
       "headland": 0.059,
+      "maskFromDepth": false
+    },
+    "praia-de-covas-viveiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 172.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-de-dexo-a-coruna": {
@@ -2158,7 +2347,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 157.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2167,7 +2356,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 355.5,
-      "exposure": 0.314,
+      "exposure": 0.624,
       "headland": 0.157,
       "maskFromDepth": false
     },
@@ -2176,7 +2365,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 82.5,
-      "exposure": 0.188,
+      "exposure": 0.875,
       "headland": 0.325,
       "maskFromDepth": false
     },
@@ -2185,15 +2374,15 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 252,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0.18,
       "maskFromDepth": false
     },
     "praia-de-gradin-a-illa-de-arousa": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 79.5,
+      "shoreDistanceM": 100,
+      "toShore": 127.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -2203,7 +2392,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 1.5,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2211,8 +2400,8 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 265.5,
-      "exposure": 0.125,
+      "toShore": 220.5,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2221,7 +2410,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 61.5,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2230,7 +2419,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 57,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.106,
       "maskFromDepth": false
     },
@@ -2239,7 +2428,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 157.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2248,7 +2437,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 58.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2257,17 +2446,35 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 351,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0.251,
       "maskFromDepth": false
     },
-    "praia-de-moreira-muxia": {
+    "praia-de-pampaido-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 310.5,
+      "exposure": 0.125,
+      "headland": 0.059,
+      "maskFromDepth": false
+    },
+    "praia-de-panxon-nigran": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 141,
-      "exposure": 0.125,
+      "toShore": 66,
+      "exposure": 0.502,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-de-pateiro-o-grove": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 118.5,
+      "exposure": 0.749,
+      "headland": 0.58,
       "maskFromDepth": false
     },
     "praia-de-paxareiros-o-grove": {
@@ -2275,6 +2482,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 31.5,
+      "exposure": 0.624,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-de-portocelo-marin": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 121.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -2284,7 +2500,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 175.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2293,17 +2509,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 96,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0.18,
       "maskFromDepth": false
     },
-    "praia-de-ruibo-bueu": {
+    "praia-de-rio-covo-cabana-de-bergantinos": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 250.5,
-      "exposure": 0.188,
-      "headland": 0.333,
+      "shoreDistanceM": 100,
+      "toShore": 55.5,
+      "exposure": 0.502,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-de-salseiras-a-laracha": {
@@ -2311,7 +2527,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 180,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2320,15 +2536,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 211.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-de-san-pedro-laxe": {
+    "praia-de-san-pedro-mino": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 175.5,
+      "toShore": 102,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -2338,7 +2554,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 114,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2347,7 +2563,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 117,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2356,7 +2572,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 126,
-      "exposure": 0.188,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2365,7 +2581,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 45,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2374,7 +2590,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 6,
-      "exposure": 0.251,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2392,6 +2608,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 135,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-de-ver-pontedeume": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 81,
       "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
@@ -2399,9 +2624,9 @@
     "praia-de-xastelas-o-grove": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 348,
-      "exposure": 0.125,
+      "shoreDistanceM": 200,
+      "toShore": 4.5,
+      "exposure": 0.251,
       "headland": 0.918,
       "maskFromDepth": false
     },
@@ -2410,7 +2635,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 108,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2419,7 +2644,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 246,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2428,17 +2653,8 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 87,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.004,
-      "maskFromDepth": false
-    },
-    "praia-do-carreiro-de-centoleira-ribeira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 246,
-      "exposure": 0.314,
-      "headland": 0.514,
       "maskFromDepth": false
     },
     "praia-do-carro-manon": {
@@ -2446,17 +2662,44 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 117,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-do-castro-ribeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 345,
+      "exposure": 0.502,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-do-colado-ares": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 355.5,
+      "exposure": 0.376,
+      "headland": 0.035,
+      "maskFromDepth": false
+    },
+    "praia-do-con-moana": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 289.5,
+      "exposure": 0.125,
+      "headland": 0.063,
       "maskFromDepth": false
     },
     "praia-do-couso-bueu": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 256.5,
-      "exposure": 0.125,
-      "headland": 0.635,
+      "toShore": 123,
+      "exposure": 0.875,
+      "headland": 1,
       "maskFromDepth": false
     },
     "praia-do-esteiro-xove": {
@@ -2464,26 +2707,26 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 133.5,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-do-fucino-do-porco-vilanova-de-arousa": {
+    "praia-do-illote-corcubion": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 120,
-      "exposure": 0.125,
-      "headland": 0.184,
+      "toShore": 79.5,
+      "exposure": 0.376,
+      "headland": 0,
       "maskFromDepth": false
     },
-    "praia-do-lano-marin": {
+    "praia-do-matadeiro-vigo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 349.5,
-      "exposure": 0.125,
-      "headland": 0,
+      "toShore": 138,
+      "exposure": 0.376,
+      "headland": 0.086,
       "maskFromDepth": false
     },
     "praia-do-medio-cabana-de-bergantinos": {
@@ -2491,7 +2734,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 103.5,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2500,8 +2743,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 117,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-do-polvorin-pontevedra": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 7.5,
+      "exposure": 0.125,
+      "headland": 0.137,
       "maskFromDepth": false
     },
     "praia-do-portino-nigran": {
@@ -2509,17 +2761,26 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 127.5,
-      "exposure": 0.125,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
     "praia-do-pouso-o-porto-do-son": {
       "state": "sea",
       "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 168,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-do-raso-ares": {
+      "state": "sea",
+      "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 172.5,
+      "toShore": 76.5,
       "exposure": 0.125,
-      "headland": 0.114,
+      "headland": 0.149,
       "maskFromDepth": false
     },
     "praia-do-rostro-cee": {
@@ -2527,7 +2788,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 114,
-      "exposure": 0.314,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-do-santo-bueu": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 132,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2536,25 +2806,16 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 174,
-      "exposure": 0.188,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-do-vicedo-o-vicedo": {
+    "praia-do-vao-vigo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 300,
-      "toShore": 106.5,
-      "exposure": 0.125,
-      "headland": 0.22,
-      "maskFromDepth": false
-    },
-    "praia-do-xunqueiro-nigran": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 148.5,
-      "exposure": 0.125,
+      "toShore": 154.5,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2563,7 +2824,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 202.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2572,7 +2833,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 240,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2581,7 +2842,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 225,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2590,17 +2851,8 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 238.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-escorregadoira-a-illa-de-arousa": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 132,
-      "exposure": 0.188,
-      "headland": 0.259,
       "maskFromDepth": false
     },
     "praia-gaiosa-cervo": {
@@ -2608,7 +2860,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 286.5,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2617,26 +2869,35 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 177,
-      "exposure": 0.125,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-porqueira-cambados": {
+    "praia-pescadoira-bueu": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 150,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-piquita-a-illa-de-arousa": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 99,
+      "toShore": 15,
       "exposure": 0.125,
-      "headland": 0,
+      "headland": 0.765,
       "maskFromDepth": false
     },
-    "praia-portoancho-carnota": {
+    "praia-portocelo-baiona": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 187.5,
-      "exposure": 0.188,
-      "headland": 0,
+      "shoreDistanceM": 200,
+      "toShore": 102,
+      "exposure": 1,
+      "headland": 0.467,
       "maskFromDepth": false
     },
     "praia-reboeira-xove": {
@@ -2644,7 +2905,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 235.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2653,7 +2914,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 219,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2662,7 +2923,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 70.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.004,
       "maskFromDepth": false
     },
@@ -2671,17 +2932,17 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 247.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-area-das-pipas-o-grove": {
+    "puerto-de-testal-noia": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 141,
+      "shoreDistanceM": 200,
+      "toShore": 187.5,
       "exposure": 0.125,
-      "headland": 0,
+      "headland": 0.247,
       "maskFromDepth": false
     },
     "punta-arlina-muxia": {
@@ -2689,8 +2950,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 204,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-arroas-moana": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 6,
+      "exposure": 0.251,
+      "headland": 0.608,
       "maskFromDepth": false
     },
     "punta-balteira-cedeira": {
@@ -2698,16 +2968,16 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 177,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.031,
       "maskFromDepth": false
     },
-    "punta-borreiro-vilanova-de-arousa": {
+    "punta-barcela-o-grove": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 147,
-      "exposure": 0.188,
+      "shoreDistanceM": 100,
+      "toShore": 150,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2716,26 +2986,26 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 33,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
     "punta-cabalo-baixo-noia": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 139.5,
-      "exposure": 0.125,
+      "shoreDistanceM": 100,
+      "toShore": 163.5,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-cabritas-pontedeume": {
+    "punta-carreiro-muros": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 127.5,
-      "exposure": 0.125,
-      "headland": 0,
+      "toShore": 10.5,
+      "exposure": 1,
+      "headland": 0.376,
       "maskFromDepth": false
     },
     "punta-caveiro-o-porto-do-son": {
@@ -2743,17 +3013,8 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 102,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-centeas-ares": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 13.5,
-      "exposure": 0.125,
-      "headland": 0.608,
       "maskFromDepth": false
     },
     "punta-centinela-baiona": {
@@ -2761,7 +3022,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 78,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2770,7 +3031,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 159,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -2779,7 +3040,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 36,
-      "exposure": 0.251,
+      "exposure": 0.749,
       "headland": 0.8,
       "maskFromDepth": false
     },
@@ -2788,7 +3049,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 84,
-      "exposure": 0.125,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2797,17 +3058,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 118.5,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0.133,
-      "maskFromDepth": false
-    },
-    "punta-corveira-cangas-de-morrazo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 178.5,
-      "exposure": 0.125,
-      "headland": 0,
       "maskFromDepth": false
     },
     "punta-corveira-ribadeo": {
@@ -2815,7 +3067,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 166.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.208,
       "maskFromDepth": false
     },
@@ -2824,7 +3076,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 169.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.404,
       "maskFromDepth": false
     },
@@ -2833,7 +3085,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 147,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2842,7 +3094,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 43.5,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0.173,
       "maskFromDepth": false
     },
@@ -2851,7 +3103,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 180,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.333,
       "maskFromDepth": false
     },
@@ -2860,74 +3112,11 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 180,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.404,
       "maskFromDepth": false
     },
-    "punta-da-corveira-arteixo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 171,
-      "exposure": 0.251,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-da-curra-carnota": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 61.5,
-      "exposure": 0.376,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-da-estaca-de-bares-manon": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 90,
-      "exposure": 0.439,
-      "headland": 0.878,
-      "maskFromDepth": false
-    },
-    "punta-da-falcoeira-malpica-de-bergantinos": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 190.5,
-      "exposure": 0.314,
-      "headland": 0.125,
-      "maskFromDepth": false
-    },
-    "punta-da-frouxeira-valdovino": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 253.5,
-      "exposure": 0.376,
-      "headland": 0.859,
-      "maskFromDepth": false
-    },
-    "punta-da-insua-viveiro": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 265.5,
-      "exposure": 0.125,
-      "headland": 0.455,
-      "maskFromDepth": false
-    },
-    "punta-da-meda-nigran": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 138,
-      "exposure": 0.376,
-      "headland": 0.455,
-      "maskFromDepth": false
-    },
-    "punta-da-trabe-arteixo": {
+    "punta-da-concheira-redondela": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
@@ -2936,22 +3125,121 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-da-vela-cee": {
+    "punta-da-cruz-ares": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 315,
+      "exposure": 0.125,
+      "headland": 0.718,
+      "maskFromDepth": false
+    },
+    "punta-da-estaca-de-bares-manon": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 67.5,
-      "exposure": 0.376,
+      "toShore": 90,
+      "exposure": 1,
+      "headland": 0.878,
+      "maskFromDepth": false
+    },
+    "punta-da-falcoeira-malpica-de-bergantinos": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 190.5,
+      "exposure": 1,
+      "headland": 0.125,
+      "maskFromDepth": false
+    },
+    "punta-da-frouxeira-valdovino": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 253.5,
+      "exposure": 1,
+      "headland": 0.859,
+      "maskFromDepth": false
+    },
+    "punta-da-granxa-boiro": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 114,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-de-alcabre-vigo": {
+    "punta-da-granxa-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 6,
+      "exposure": 0.624,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-da-insua-viveiro": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 79.5,
+      "toShore": 265.5,
+      "exposure": 0.502,
+      "headland": 0.455,
+      "maskFromDepth": false
+    },
+    "punta-da-moa-marin": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 136.5,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-da-trabe-arteixo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 108,
+      "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-das-tres-cruces-catoira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 340.5,
       "exposure": 0.125,
-      "headland": 0.302,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-de-caldebarcos-carnota": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 0,
+      "exposure": 0.875,
+      "headland": 0.349,
+      "maskFromDepth": false
+    },
+    "punta-de-cantodorxo-o-grove": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 190.5,
+      "exposure": 0.125,
+      "headland": 0.063,
+      "maskFromDepth": false
+    },
+    "punta-de-carreiro-noia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 67.5,
+      "exposure": 0.376,
+      "headland": 0.475,
       "maskFromDepth": false
     },
     "punta-de-fazouro-foz": {
@@ -2959,7 +3247,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 202.5,
-      "exposure": 0.439,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-de-langano-o-porto-do-son": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 138,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2968,8 +3265,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 297,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.698,
+      "maskFromDepth": false
+    },
+    "punta-de-padron-cabana-de-bergantinos": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 165,
+      "exposure": 0.624,
+      "headland": 0.067,
       "maskFromDepth": false
     },
     "punta-de-pedrexelos-ribeira": {
@@ -2977,7 +3283,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 49.5,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2986,26 +3292,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 13.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.478,
-      "maskFromDepth": false
-    },
-    "punta-debaixo-dos-pinos-marin": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 126,
-      "exposure": 0.125,
-      "headland": 0.102,
-      "maskFromDepth": false
-    },
-    "punta-do-asalto-cedeira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 150,
-      "exposure": 0.376,
-      "headland": 0,
       "maskFromDepth": false
     },
     "punta-do-boi-ares": {
@@ -3013,7 +3301,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 33,
-      "exposure": 0.188,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3022,17 +3310,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 183,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-do-cabalo-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 160.5,
-      "exposure": 0.188,
-      "headland": 0.369,
       "maskFromDepth": false
     },
     "punta-do-cabo-muros": {
@@ -3040,17 +3319,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 285,
-      "exposure": 0.125,
+      "exposure": 0.376,
       "headland": 0.451,
-      "maskFromDepth": false
-    },
-    "punta-do-cancelo-carnota": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 144,
-      "exposure": 0.251,
-      "headland": 0,
       "maskFromDepth": false
     },
     "punta-do-castelo-fisterra": {
@@ -3058,7 +3328,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 288,
-      "exposure": 0.251,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3067,7 +3337,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 264,
-      "exposure": 0.251,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3076,7 +3346,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 231,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3085,17 +3355,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 109.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.725,
       "maskFromDepth": false
     },
-    "punta-do-convento-a-pobra-do-caraminal": {
+    "punta-do-compas-arteixo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 250.5,
-      "exposure": 0.125,
-      "headland": 0.18,
+      "toShore": 147,
+      "exposure": 1,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-do-corvo-correiro-ribeira": {
@@ -3103,16 +3373,25 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 144,
-      "exposure": 0.251,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-do-corvo-oleiros": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 90,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
     "punta-do-lago-camarinas": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 97.5,
-      "exposure": 0.125,
+      "shoreDistanceM": 100,
+      "toShore": 93,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3121,8 +3400,17 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 238.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.694,
+      "maskFromDepth": false
+    },
+    "punta-do-marco-cambados": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 88.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-do-pombal-o-porto-do-son": {
@@ -3130,7 +3418,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 96,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3139,7 +3427,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 180,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3148,7 +3436,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 154.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.345,
       "maskFromDepth": false
     },
@@ -3157,7 +3445,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 93,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3166,25 +3454,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 207,
-      "exposure": 0.376,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-dos-picos-a-guarda": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 54,
-      "exposure": 0.439,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-elena-vigo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 157.5,
-      "exposure": 0.125,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3193,7 +3463,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 43.5,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3202,7 +3472,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 108,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3211,7 +3481,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 141,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3220,15 +3490,15 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 114,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-fornelos-mugardos": {
+    "punta-formino-noia": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 15,
+      "toShore": 289.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -3238,7 +3508,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 306,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3247,7 +3517,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 193.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.706,
       "maskFromDepth": false
     },
@@ -3256,7 +3526,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 222,
-      "exposure": 0.314,
+      "exposure": 0.875,
       "headland": 0.408,
       "maskFromDepth": false
     },
@@ -3265,7 +3535,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 72,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3274,7 +3544,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 124.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.086,
       "maskFromDepth": false
     },
@@ -3283,7 +3553,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 90,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3292,8 +3562,17 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 138,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.286,
+      "maskFromDepth": false
+    },
+    "punta-louseira-pontedeume": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 103.5,
+      "exposure": 0.251,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-merceira-o-vicedo": {
@@ -3301,7 +3580,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 244.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3310,7 +3589,16 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 186,
-      "exposure": 0.314,
+      "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-nino-do-corvo-cangas-de-morrazo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 82.5,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3319,26 +3607,8 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 307.5,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-papameninos-bueu": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 114,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-pateiro-o-grove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 58.5,
       "exposure": 0.251,
-      "headland": 0.506,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-pedra-de-areas-malpica-de-bergantinos": {
@@ -3346,7 +3616,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 241.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.357,
       "maskFromDepth": false
     },
@@ -3355,15 +3625,15 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 67.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.247,
       "maskFromDepth": false
     },
-    "punta-pescadoiro-bueu": {
+    "punta-pescante-marin": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 159,
+      "shoreDistanceM": 300,
+      "toShore": 103.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -3373,17 +3643,8 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 102,
-      "exposure": 0.188,
+      "exposure": 0.749,
       "headland": 0.212,
-      "maskFromDepth": false
-    },
-    "punta-queixal-muros": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 291,
-      "exposure": 0.125,
-      "headland": 0.369,
       "maskFromDepth": false
     },
     "punta-quilma-a-illa-de-arousa": {
@@ -3395,22 +3656,22 @@
       "headland": 0.298,
       "maskFromDepth": false
     },
-    "punta-rabaleira-ares": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 222,
-      "exposure": 0.125,
-      "headland": 0.122,
-      "maskFromDepth": false
-    },
     "punta-rabela-corcubion": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 103.5,
-      "exposure": 0.188,
+      "exposure": 0.875,
       "headland": 0.573,
+      "maskFromDepth": false
+    },
+    "punta-redonda-ares": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 252,
+      "exposure": 0.251,
+      "headland": 0.141,
       "maskFromDepth": false
     },
     "punta-rio-de-sieira-o-porto-do-son": {
@@ -3418,7 +3679,25 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 88.5,
-      "exposure": 0.376,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-rubia-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 142.5,
+      "exposure": 0.749,
+      "headland": 0.306,
+      "maskFromDepth": false
+    },
+    "punta-salgueiro-bueu": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 157.5,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3427,7 +3706,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 117,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.02,
       "maskFromDepth": false
     },
@@ -3436,7 +3715,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 42,
-      "exposure": 0.188,
+      "exposure": 0.502,
       "headland": 0.89,
       "maskFromDepth": false
     },
@@ -3445,7 +3724,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 150,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3454,16 +3733,25 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 117,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "punta-trimino-bueu": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 238.5,
+      "exposure": 0.125,
+      "headland": 0.333,
       "maskFromDepth": false
     },
     "punta-tupide-foz": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 183,
-      "exposure": 0.188,
+      "shoreDistanceM": 300,
+      "toShore": 358.5,
+      "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3472,17 +3760,8 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 139.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-villoeira-camarinas": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 57,
-      "exposure": 0.188,
-      "headland": 0.267,
       "maskFromDepth": false
     },
     "punta-vixia-cangas-de-morrazo": {
@@ -3490,7 +3769,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 97.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3499,17 +3778,8 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 151.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.02,
-      "maskFromDepth": false
-    },
-    "rada-de-carino-carino": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 258,
-      "exposure": 0.125,
-      "headland": 0,
       "maskFromDepth": false
     },
     "reef-a-insua-18-wsw": {
@@ -3517,7 +3787,7 @@
       "zone": "none",
       "shoreDistanceM": 1900,
       "toShore": 60,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3526,7 +3796,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 169.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.443,
       "maskFromDepth": false
     },
@@ -3544,7 +3814,7 @@
       "zone": "none",
       "shoreDistanceM": 4200,
       "toShore": 244.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3553,7 +3823,7 @@
       "zone": "none",
       "shoreDistanceM": 2700,
       "toShore": 120,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.2,
       "maskFromDepth": false
     },
@@ -3562,7 +3832,7 @@
       "zone": "none",
       "shoreDistanceM": 1100,
       "toShore": 157.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3580,7 +3850,7 @@
       "zone": "none",
       "shoreDistanceM": 5900,
       "toShore": 117,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.325,
       "maskFromDepth": false
     },
@@ -3598,7 +3868,7 @@
       "zone": "none",
       "shoreDistanceM": 6500,
       "toShore": 67.5,
-      "exposure": 0.937,
+      "exposure": 1,
       "headland": 0.686,
       "maskFromDepth": false
     },
@@ -3607,7 +3877,7 @@
       "zone": "none",
       "shoreDistanceM": 1700,
       "toShore": 45,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.376,
       "maskFromDepth": false
     },
@@ -3634,7 +3904,7 @@
       "zone": "none",
       "shoreDistanceM": 1600,
       "toShore": 210,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.141,
       "maskFromDepth": false
     },
@@ -3643,7 +3913,7 @@
       "zone": "none",
       "shoreDistanceM": 3900,
       "toShore": 106.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.941,
       "maskFromDepth": false
     },
@@ -3652,7 +3922,7 @@
       "zone": "none",
       "shoreDistanceM": 5900,
       "toShore": 96,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.941,
       "maskFromDepth": false
     },
@@ -3661,7 +3931,7 @@
       "zone": "none",
       "shoreDistanceM": 6500,
       "toShore": 337.5,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0.894,
       "maskFromDepth": false
     },
@@ -3679,7 +3949,7 @@
       "zone": "none",
       "shoreDistanceM": 3800,
       "toShore": 190.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.376,
       "maskFromDepth": false
     },
@@ -3688,7 +3958,7 @@
       "zone": "none",
       "shoreDistanceM": 6400,
       "toShore": 184.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.376,
       "maskFromDepth": false
     },
@@ -3697,7 +3967,7 @@
       "zone": "none",
       "shoreDistanceM": 8300,
       "toShore": 183,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0.376,
       "maskFromDepth": false
     },
@@ -3706,7 +3976,7 @@
       "zone": "none",
       "shoreDistanceM": 4300,
       "toShore": 82.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.439,
       "maskFromDepth": false
     },
@@ -3715,7 +3985,7 @@
       "zone": "none",
       "shoreDistanceM": 6100,
       "toShore": 87,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.439,
       "maskFromDepth": false
     },
@@ -3724,7 +3994,7 @@
       "zone": "none",
       "shoreDistanceM": 900,
       "toShore": 121.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.373,
       "maskFromDepth": false
     },
@@ -3733,7 +4003,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 99,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0.22,
       "maskFromDepth": false
     },
@@ -3742,7 +4012,7 @@
       "zone": "none",
       "shoreDistanceM": 4200,
       "toShore": 343.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.478,
       "maskFromDepth": false
     },
@@ -3751,7 +4021,7 @@
       "zone": "none",
       "shoreDistanceM": 4400,
       "toShore": 208.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.949,
       "maskFromDepth": false
     },
@@ -3760,7 +4030,7 @@
       "zone": "none",
       "shoreDistanceM": 1700,
       "toShore": 105,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3769,7 +4039,7 @@
       "zone": "none",
       "shoreDistanceM": 1900,
       "toShore": 343.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3778,7 +4048,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 58.5,
-      "exposure": 0.125,
+      "exposure": 0.376,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3787,7 +4057,7 @@
       "zone": "none",
       "shoreDistanceM": 1800,
       "toShore": 199.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.894,
       "maskFromDepth": false
     },
@@ -3796,7 +4066,7 @@
       "zone": "none",
       "shoreDistanceM": 2900,
       "toShore": 160.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3805,7 +4075,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 126,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.224,
       "maskFromDepth": false
     },
@@ -3814,7 +4084,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 118.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3823,7 +4093,7 @@
       "zone": "none",
       "shoreDistanceM": 1600,
       "toShore": 109.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.31,
       "maskFromDepth": false
     },
@@ -3832,7 +4102,7 @@
       "zone": "none",
       "shoreDistanceM": 1500,
       "toShore": 51,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3841,7 +4111,7 @@
       "zone": "none",
       "shoreDistanceM": 2300,
       "toShore": 45,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.016,
       "maskFromDepth": false
     },
@@ -3850,7 +4120,7 @@
       "zone": "none",
       "shoreDistanceM": 5200,
       "toShore": 151.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.404,
       "maskFromDepth": false
     },
@@ -3859,7 +4129,7 @@
       "zone": "none",
       "shoreDistanceM": 3400,
       "toShore": 174,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0.58,
       "maskFromDepth": false
     },
@@ -3868,7 +4138,7 @@
       "zone": "none",
       "shoreDistanceM": 1900,
       "toShore": 193.5,
-      "exposure": 0.125,
+      "exposure": 0.376,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3877,7 +4147,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 78,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.259,
       "maskFromDepth": false
     },
@@ -3886,7 +4156,7 @@
       "zone": "none",
       "shoreDistanceM": 2400,
       "toShore": 97.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.69,
       "maskFromDepth": false
     },
@@ -3895,7 +4165,7 @@
       "zone": "none",
       "shoreDistanceM": 3200,
       "toShore": 40.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3904,7 +4174,7 @@
       "zone": "none",
       "shoreDistanceM": 4000,
       "toShore": 67.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3913,7 +4183,7 @@
       "zone": "none",
       "shoreDistanceM": 5500,
       "toShore": 55.5,
-      "exposure": 0.875,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3922,7 +4192,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 157.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.702,
       "maskFromDepth": false
     },
@@ -3931,7 +4201,7 @@
       "zone": "none",
       "shoreDistanceM": 2000,
       "toShore": 157.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3940,7 +4210,7 @@
       "zone": "none",
       "shoreDistanceM": 3400,
       "toShore": 115.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -3949,7 +4219,7 @@
       "zone": "none",
       "shoreDistanceM": 7600,
       "toShore": 166.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3958,7 +4228,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 211.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.314,
       "maskFromDepth": false
     },
@@ -3967,7 +4237,7 @@
       "zone": "none",
       "shoreDistanceM": 6800,
       "toShore": 163.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -4003,7 +4273,7 @@
       "zone": "none",
       "shoreDistanceM": 600,
       "toShore": 127.5,
-      "exposure": 0.314,
+      "exposure": 0.251,
       "headland": 0.475,
       "maskFromDepth": false
     },
@@ -4012,7 +4282,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 196.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4021,7 +4291,7 @@
       "zone": "none",
       "shoreDistanceM": 6200,
       "toShore": 168,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.031,
       "maskFromDepth": false
     },
@@ -4030,7 +4300,7 @@
       "zone": "none",
       "shoreDistanceM": 6200,
       "toShore": 160.5,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4039,7 +4309,7 @@
       "zone": "none",
       "shoreDistanceM": 8300,
       "toShore": 159,
-      "exposure": 0.937,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4048,7 +4318,7 @@
       "zone": "none",
       "shoreDistanceM": 8300,
       "toShore": 172.5,
-      "exposure": 0.875,
+      "exposure": 1,
       "headland": 0.031,
       "maskFromDepth": false
     },
@@ -4057,7 +4327,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 61.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -4066,7 +4336,7 @@
       "zone": "none",
       "shoreDistanceM": 4200,
       "toShore": 112.5,
-      "exposure": 0.812,
+      "exposure": 1,
       "headland": 0.643,
       "maskFromDepth": false
     },
@@ -4075,7 +4345,7 @@
       "zone": "none",
       "shoreDistanceM": 800,
       "toShore": 91.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0.686,
       "maskFromDepth": false
     },
@@ -4084,7 +4354,7 @@
       "zone": "none",
       "shoreDistanceM": 4600,
       "toShore": 151.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4093,7 +4363,7 @@
       "zone": "none",
       "shoreDistanceM": 3400,
       "toShore": 166.5,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.2,
       "maskFromDepth": false
     },
@@ -4102,7 +4372,7 @@
       "zone": "none",
       "shoreDistanceM": 1600,
       "toShore": 88.5,
-      "exposure": 0.686,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -4111,7 +4381,7 @@
       "zone": "none",
       "shoreDistanceM": 1100,
       "toShore": 156,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4120,7 +4390,7 @@
       "zone": "none",
       "shoreDistanceM": 900,
       "toShore": 76.5,
-      "exposure": 0.376,
+      "exposure": 0.875,
       "headland": 0.82,
       "maskFromDepth": false
     },
@@ -4129,7 +4399,7 @@
       "zone": "none",
       "shoreDistanceM": 2300,
       "toShore": 180,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4138,7 +4408,7 @@
       "zone": "none",
       "shoreDistanceM": 1300,
       "toShore": 141,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -4156,7 +4426,7 @@
       "zone": "none",
       "shoreDistanceM": 900,
       "toShore": 124.5,
-      "exposure": 0.376,
+      "exposure": 1,
       "headland": 0.576,
       "maskFromDepth": false
     },
@@ -4165,7 +4435,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 61.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4174,7 +4444,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 139.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -4183,7 +4453,7 @@
       "zone": "none",
       "shoreDistanceM": 1100,
       "toShore": 204,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.698,
       "maskFromDepth": false
     },
@@ -4192,7 +4462,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 112.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.631,
       "maskFromDepth": false
     },
@@ -4201,7 +4471,7 @@
       "zone": "none",
       "shoreDistanceM": 1900,
       "toShore": 90,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4210,7 +4480,7 @@
       "zone": "none",
       "shoreDistanceM": 1900,
       "toShore": 154.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 1,
       "maskFromDepth": false
     },
@@ -4219,7 +4489,7 @@
       "zone": "none",
       "shoreDistanceM": 1100,
       "toShore": 151.5,
-      "exposure": 0.502,
+      "exposure": 1,
       "headland": 0.761,
       "maskFromDepth": false
     },
@@ -4228,7 +4498,7 @@
       "zone": "none",
       "shoreDistanceM": 500,
       "toShore": 241.5,
-      "exposure": 0.314,
+      "exposure": 1,
       "headland": 0.847,
       "maskFromDepth": false
     },
@@ -4237,7 +4507,7 @@
       "zone": "none",
       "shoreDistanceM": 3000,
       "toShore": 157.5,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.439,
       "maskFromDepth": false
     },
@@ -4246,7 +4516,7 @@
       "zone": "none",
       "shoreDistanceM": 6500,
       "toShore": 136.5,
-      "exposure": 0.749,
+      "exposure": 1,
       "headland": 0.027,
       "maskFromDepth": false
     },
@@ -4255,7 +4525,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 123,
-      "exposure": 0.561,
+      "exposure": 1,
       "headland": 0.486,
       "maskFromDepth": false
     },
@@ -4264,7 +4534,7 @@
       "zone": "none",
       "shoreDistanceM": 2100,
       "toShore": 147,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.6,
       "maskFromDepth": false
     },
@@ -4273,7 +4543,7 @@
       "zone": "none",
       "shoreDistanceM": 1400,
       "toShore": 187.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.435,
       "maskFromDepth": false
     },
@@ -4282,7 +4552,7 @@
       "zone": "none",
       "shoreDistanceM": 1200,
       "toShore": 357,
-      "exposure": 0.125,
+      "exposure": 0.502,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4291,7 +4561,7 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 123,
-      "exposure": 0.251,
+      "exposure": 0.875,
       "headland": 0.573,
       "maskFromDepth": false
     },
@@ -4300,7 +4570,7 @@
       "zone": "none",
       "shoreDistanceM": 300,
       "toShore": 111,
-      "exposure": 0.063,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4309,8 +4579,26 @@
       "zone": "none",
       "shoreDistanceM": 1000,
       "toShore": 117,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.043,
+      "maskFromDepth": false
+    },
+    "rego-cabalo-muxia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 132,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "rego-do-alcalde-vilanova-de-arousa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 136.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "rego-do-barco-ponteceso": {
@@ -4318,16 +4606,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 103.5,
-      "exposure": 0.439,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "ria-de-aldan-cangas-de-morrazo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 90,
-      "exposure": 0.125,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4335,16 +4614,25 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 300,
-      "toShore": 105,
+      "toShore": 88.5,
       "exposure": 0.125,
-      "headland": 0.604,
+      "headland": 0.522,
       "maskFromDepth": false
     },
     "ria-de-corcubion-corcubion": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 70.5,
+      "shoreDistanceM": 200,
+      "toShore": 264,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "ria-do-porto-camarinas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 172.5,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -4354,7 +4642,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 42,
-      "exposure": 0.125,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4363,7 +4651,7 @@
       "zone": "none",
       "shoreDistanceM": 200,
       "toShore": 142.5,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4372,7 +4660,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 46.5,
-      "exposure": 0.251,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4381,7 +4669,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 9,
-      "exposure": 0.188,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -4390,7 +4678,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 21,
-      "exposure": 0.624,
+      "exposure": 1,
       "headland": 0.894,
       "maskFromDepth": false
     },
@@ -4399,7 +4687,7 @@
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 168,
-      "exposure": 0.439,
+      "exposure": 1,
       "headland": 0.4,
       "maskFromDepth": false
     }

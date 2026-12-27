@@ -5,6 +5,15 @@
     "EMODnet Geology, seabed substrate 1:250,000 (Spain: IGME), CC BY 4.0"
   ],
   "spots": {
+    "a-area-longa-manon": {
+      "depth": 1.6,
+      "slopeDeg": 0.45,
+      "reliefNearM": -0.5,
+      "reliefWideM": 0,
+      "seabed": "muddySand",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "a-barreira-malpica-de-bergantinos": {
       "depth": 8.8,
       "slopeDeg": 3.35,
@@ -77,10 +86,10 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "area-das-conchas-laxe": {
-      "depth": 14.2,
-      "slopeDeg": 1.65,
-      "reliefNearM": -4,
+    "aposta-mansa-ribadeo": {
+      "depth": 5.2,
+      "slopeDeg": 0.65,
+      "reliefNearM": -1.75,
       "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
@@ -95,6 +104,15 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
+    "area-de-cabanas-catoira": {
+      "depth": 1.2,
+      "slopeDeg": 0,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "area-do-bon-bueu": {
       "depth": 0.7,
       "slopeDeg": 4.5,
@@ -104,13 +122,13 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "area-grande-o-grove": {
-      "depth": 7.8,
-      "slopeDeg": 1.3,
-      "reliefNearM": -3.25,
-      "reliefWideM": 0,
-      "seabed": "coarse",
-      "smoothed": false,
+    "as-cales-pontedeume": {
+      "depth": 1.5,
+      "slopeDeg": 0.95,
+      "reliefNearM": 2,
+      "reliefWideM": 5.5,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "as-corveiras-arteixo": {
@@ -131,29 +149,11 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "baixos-de-fomelos-ribadeo": {
-      "depth": 5.2,
-      "slopeDeg": 0.65,
-      "reliefNearM": -1.75,
-      "reliefWideM": 0,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
     "bajo-candieira-valdovino": {
       "depth": 20.8,
       "slopeDeg": 3.35,
       "reliefNearM": -2.75,
       "reliefWideM": 0.5,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "boca-do-sapo-corcubion": {
-      "depth": 20,
-      "slopeDeg": 2.1,
-      "reliefNearM": -4.5,
-      "reliefWideM": -8.5,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -235,15 +235,6 @@
       "slopeDeg": 1.15,
       "reliefNearM": 1.75,
       "reliefWideM": 1,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "carreiro-bo-laxe": {
-      "depth": 12.2,
-      "slopeDeg": 1.75,
-      "reliefNearM": 1.5,
-      "reliefWideM": 9,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -527,6 +518,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "coido-das-negras-muxia": {
+      "depth": 12.4,
+      "slopeDeg": 2.9,
+      "reliefNearM": -2.5,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "coido-de-cabanas-fisterra": {
       "depth": 0.8,
       "slopeDeg": 3.15,
@@ -545,11 +545,11 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "coido-de-cuno-muxia": {
-      "depth": 9.4,
-      "slopeDeg": 0.4,
-      "reliefNearM": 0.25,
-      "reliefWideM": 0,
+    "coido-de-portocelo-camarinas": {
+      "depth": 17.6,
+      "slopeDeg": 3,
+      "reliefNearM": -5.75,
+      "reliefWideM": -2.5,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -559,6 +559,33 @@
       "slopeDeg": 2.55,
       "reliefNearM": -4.75,
       "reliefWideM": 5,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "cormellana-laxe": {
+      "depth": 15,
+      "slopeDeg": 0.25,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "costa-das-cabras-muxia": {
+      "depth": 16,
+      "slopeDeg": 0.25,
+      "reliefNearM": -0.25,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "costa-do-raio-sada": {
+      "depth": 1.1,
+      "slopeDeg": 1.95,
+      "reliefNearM": 3.75,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -579,6 +606,15 @@
       "reliefWideM": -4.5,
       "seabed": "rock",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "dique-de-abrigo-barrie-de-la-maza-a-coruna": {
+      "depth": 9.2,
+      "slopeDeg": 0.75,
+      "reliefNearM": -2,
+      "reliefWideM": 2,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "dropoff-baixos-das-abruillas-23-wnw": {
@@ -941,12 +977,30 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "enseada-baleeira-laxe": {
+      "depth": 0.6,
+      "slopeDeg": 3.7,
+      "reliefNearM": 0,
+      "reliefWideM": 15.5,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "enseada-bombardeira-baiona": {
       "depth": 6.6,
       "slopeDeg": 1.35,
       "reliefNearM": -1.75,
       "reliefWideM": 0,
       "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "enseada-carreira-nigran": {
+      "depth": 6.9,
+      "slopeDeg": 1.15,
+      "reliefNearM": -0.5,
+      "reliefWideM": -1,
+      "seabed": "sand",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -959,12 +1013,12 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "enseada-da-barda-ponteceso": {
-      "depth": 9.8,
-      "slopeDeg": 1.25,
-      "reliefNearM": -2,
-      "reliefWideM": 0,
-      "seabed": "mixed",
+    "enseada-da-grixoa-ponteceso": {
+      "depth": 9.2,
+      "slopeDeg": 0.65,
+      "reliefNearM": 0.75,
+      "reliefWideM": 1.5,
+      "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -986,6 +1040,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "enseada-da-pombina-a-illa-de-arousa": {
+      "depth": 16,
+      "slopeDeg": 3.25,
+      "reliefNearM": -1.5,
+      "reliefWideM": 2,
+      "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "enseada-das-conchas-bueu": {
       "depth": 8,
       "slopeDeg": 2.7,
@@ -993,6 +1056,15 @@
       "reliefWideM": 1.5,
       "seabed": "rock",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "enseada-de-banobre-mino": {
+      "depth": 3.6,
+      "slopeDeg": 0.45,
+      "reliefNearM": -1.25,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "enseada-de-barcelo-bueu": {
@@ -1004,11 +1076,20 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
+    "enseada-de-boiro-boiro": {
+      "depth": 5.9,
+      "slopeDeg": 1.95,
+      "reliefNearM": -1.75,
+      "reliefWideM": -1,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "enseada-de-bornalle-muros": {
-      "depth": 3,
-      "slopeDeg": 0.45,
-      "reliefNearM": -0.75,
-      "reliefWideM": 0,
+      "depth": 2.8,
+      "slopeDeg": 1.25,
+      "reliefNearM": 2,
+      "reliefWideM": 2.5,
       "seabed": "coarse",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1018,6 +1099,15 @@
       "slopeDeg": 5.05,
       "reliefNearM": -4.25,
       "reliefWideM": -3,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "enseada-de-coedo-ribadeo": {
+      "depth": 3.2,
+      "slopeDeg": 0.2,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1058,6 +1148,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "enseada-de-esteiro-noia": {
+      "depth": 3.4,
+      "slopeDeg": 1.3,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "enseada-de-fontela-a-coruna": {
       "depth": 19.8,
       "slopeDeg": 2.1,
@@ -1067,21 +1166,12 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "enseada-de-fontenla-arteixo": {
-      "depth": 8.8,
-      "slopeDeg": 0.6,
-      "reliefNearM": -0.5,
-      "reliefWideM": 0,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "enseada-de-laxe-laxe": {
-      "depth": 11.6,
-      "slopeDeg": 2.95,
-      "reliefNearM": -4,
-      "reliefWideM": 0,
-      "seabed": "sand",
+    "enseada-de-lourido-sada": {
+      "depth": 4.8,
+      "slopeDeg": 2.1,
+      "reliefNearM": 2.5,
+      "reliefWideM": 4,
+      "seabed": "coarse",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -1091,6 +1181,15 @@
       "reliefNearM": 0.5,
       "reliefWideM": 5.5,
       "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "enseada-de-merexo-muxia": {
+      "depth": 11.8,
+      "slopeDeg": 2.1,
+      "reliefNearM": -1.25,
+      "reliefWideM": 0,
+      "seabed": "sand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -1130,11 +1229,29 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
+    "enseada-de-samil-vigo": {
+      "depth": 5.8,
+      "slopeDeg": 0.4,
+      "reliefNearM": 0,
+      "reliefWideM": -0.5,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "enseada-de-san-antonio-carino": {
       "depth": 2,
       "slopeDeg": 0.85,
       "reliefNearM": 2.5,
       "reliefWideM": 5,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "enseada-de-san-xoan-viveiro": {
+      "depth": 5,
+      "slopeDeg": 1.3,
+      "reliefNearM": -1.25,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1162,6 +1279,15 @@
       "slopeDeg": 2.7,
       "reliefNearM": -3.25,
       "reliefWideM": -3,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "enseada-do-campelo-arteixo": {
+      "depth": 4.6,
+      "slopeDeg": 0.7,
+      "reliefNearM": 0.5,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1212,10 +1338,10 @@
       "depthSource": "emodnet"
     },
     "enseada-dos-canaveiras-viveiro": {
-      "depth": 12,
-      "slopeDeg": 0.15,
+      "depth": 1.6,
+      "slopeDeg": 2.95,
       "reliefNearM": 0,
-      "reliefWideM": 0.5,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1229,13 +1355,31 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "estela-de-dentro-baiona": {
-      "depth": 3.8,
-      "slopeDeg": 1,
-      "reliefNearM": 1.5,
+    "enseada-olga-da-arnela-ribadeo": {
+      "depth": 0.5,
+      "slopeDeg": 1.7,
+      "reliefNearM": 2.5,
       "reliefWideM": 6.5,
       "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "estreito-de-rande-redondela": {
+      "depth": 10,
+      "slopeDeg": 1.95,
+      "reliefNearM": -3.25,
+      "reliefWideM": -1,
+      "seabed": "mud",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "fontela-castropol": {
+      "depth": 12.9,
+      "slopeDeg": 0.85,
+      "reliefNearM": -1.75,
+      "reliefWideM": 0,
+      "seabed": "muddySand",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "furado-pollos-cedeira": {
@@ -1249,19 +1393,28 @@
     },
     "illa-da-estrela-ponteceso": {
       "depth": 12.4,
-      "slopeDeg": 1.5,
-      "reliefNearM": -4,
+      "slopeDeg": 3.15,
+      "reliefNearM": -4.5,
       "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
     "illa-de-arousa-a-illa-de-arousa": {
-      "depth": 11.9,
-      "slopeDeg": 3.2,
-      "reliefNearM": -3.25,
-      "reliefWideM": -3,
+      "depth": 16.5,
+      "slopeDeg": 1.35,
+      "reliefNearM": -2.75,
+      "reliefWideM": -5.5,
       "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "illa-de-san-bartomeu-moana": {
+      "depth": 6.5,
+      "slopeDeg": 1,
+      "reliefNearM": -1.25,
+      "reliefWideM": -1,
+      "seabed": "mixed",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -1319,10 +1472,10 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "morro-de-canide-a-coruna": {
-      "depth": 7.4,
-      "slopeDeg": 1.6,
-      "reliefNearM": 2.5,
+    "mogotes-cedeira": {
+      "depth": 8,
+      "slopeDeg": 1.75,
+      "reliefNearM": 1.25,
       "reliefWideM": 2.5,
       "seabed": "rock",
       "smoothed": true,
@@ -1337,31 +1490,49 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "muelle-de-corrubedo-ribeira": {
-      "depth": 1,
-      "slopeDeg": 0.6,
-      "reliefNearM": 1.5,
-      "reliefWideM": 3.5,
-      "seabed": "rock",
+    "muelle-das-pereiras-redondela": {
+      "depth": 7.6,
+      "slopeDeg": 0.05,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "mud",
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "muelle-de-touro-ribeira": {
+    "muelle-de-ameixida-ribeira": {
       "depth": 10,
       "slopeDeg": 2.05,
-      "reliefNearM": -5.75,
-      "reliefWideM": -2.5,
+      "reliefNearM": -4.75,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "muelle-do-castro-ribeira": {
-      "depth": 0.7,
-      "slopeDeg": 1.2,
-      "reliefNearM": 3,
-      "reliefWideM": 3.5,
+    "muelle-de-campelo-poio": {
+      "depth": 3,
+      "slopeDeg": 0.35,
+      "reliefNearM": 0,
+      "reliefWideM": -0.5,
+      "seabed": "coarse",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "muelle-de-corrubedo-ribeira": {
+      "depth": 4,
+      "slopeDeg": 0.8,
+      "reliefNearM": -2.25,
+      "reliefWideM": 1.5,
       "seabed": "rock",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "muelle-de-la-punta-castropol": {
+      "depth": 1.8,
+      "slopeDeg": 2.35,
+      "reliefNearM": 9,
+      "reliefWideM": 7,
+      "seabed": "muddySand",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "o-brolo-muxia": {
@@ -1388,6 +1559,15 @@
       "reliefNearM": 3.25,
       "reliefWideM": 8,
       "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "o-covo-cabanas": {
+      "depth": 2,
+      "slopeDeg": 0.1,
+      "reliefNearM": -0.25,
+      "reliefWideM": 0,
+      "seabed": "sand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -1436,6 +1616,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "o-queixido-carnota": {
+      "depth": 7.1,
+      "slopeDeg": 0.4,
+      "reliefNearM": 0.75,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "os-cornos-camarinas": {
       "depth": 0.7,
       "slopeDeg": 4.15,
@@ -1454,6 +1643,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "pedra-do-outon-a-pobra-do-caraminal": {
+      "depth": 5.5,
+      "slopeDeg": 1.55,
+      "reliefNearM": -2,
+      "reliefWideM": -0.5,
+      "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "pedra-do-sal-a-laracha": {
       "depth": 4.4,
       "slopeDeg": 0.7,
@@ -1461,15 +1659,6 @@
       "reliefWideM": 3,
       "seabed": "muddySand",
       "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "peirao-do-chufre-a-illa-de-arousa": {
-      "depth": 9.6,
-      "slopeDeg": 2.65,
-      "reliefNearM": -5,
-      "reliefWideM": 0,
-      "seabed": "mixed",
-      "smoothed": false,
       "depthSource": "emodnet"
     },
     "pena-branca-valdovino": {
@@ -1481,20 +1670,11 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "penedo-da-insua-ribadeo": {
-      "depth": 5.4,
-      "slopeDeg": 1.3,
-      "reliefNearM": -2.25,
-      "reliefWideM": 0,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
     "playa-del-canon-ribadeo": {
-      "depth": 4.2,
-      "slopeDeg": 0.2,
+      "depth": 3.5,
+      "slopeDeg": 0.25,
       "reliefNearM": -0.25,
-      "reliefWideM": 2.5,
+      "reliefWideM": 3.5,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1515,15 +1695,6 @@
       "reliefWideM": 6.5,
       "seabed": "rock",
       "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "porto-da-barca-ribadeo": {
-      "depth": 5,
-      "slopeDeg": 0.15,
-      "reliefNearM": 0.25,
-      "reliefWideM": 1.5,
-      "seabed": "rock",
-      "smoothed": true,
       "depthSource": "emodnet"
     },
     "porto-da-congorza-cangas-de-morrazo": {
@@ -1563,11 +1734,11 @@
       "depthSource": "emodnet"
     },
     "porto-de-cabo-de-cruz-boiro": {
-      "depth": 11.1,
-      "slopeDeg": 2.85,
-      "reliefNearM": 2,
-      "reliefWideM": 3.5,
-      "seabed": "mixed",
+      "depth": 10.1,
+      "slopeDeg": 1.5,
+      "reliefNearM": -3.75,
+      "reliefWideM": 3,
+      "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -1581,12 +1752,30 @@
       "depthSource": "emodnet"
     },
     "porto-de-cedeira-cedeira": {
-      "depth": 7.6,
-      "slopeDeg": 1.55,
-      "reliefNearM": -0.25,
+      "depth": 7,
+      "slopeDeg": 1.1,
+      "reliefNearM": -1,
       "reliefWideM": 1,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "porto-de-cee-corcubion": {
+      "depth": 9.4,
+      "slopeDeg": 2.3,
+      "reliefNearM": -6,
+      "reliefWideM": 0,
       "seabed": "sand",
       "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "porto-de-domaio-moana": {
+      "depth": 5.4,
+      "slopeDeg": 1.65,
+      "reliefNearM": 2.5,
+      "reliefWideM": 3.5,
+      "seabed": "mixed",
+      "smoothed": false,
       "depthSource": "emodnet"
     },
     "porto-de-lago-xove": {
@@ -1607,21 +1796,21 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
+    "porto-de-mino-mino": {
+      "depth": 0.6,
+      "slopeDeg": 0.9,
+      "reliefNearM": 2.25,
+      "reliefWideM": 2.5,
+      "seabed": "sand",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "porto-de-mougas-oia": {
       "depth": 9.1,
       "slopeDeg": 3.05,
       "reliefNearM": -4.25,
       "reliefWideM": 0,
       "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "porto-de-portonovo-sanxenxo": {
-      "depth": 13.3,
-      "slopeDeg": 3.7,
-      "reliefNearM": -2.25,
-      "reliefWideM": -2.5,
-      "seabed": "sand",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -1635,9 +1824,9 @@
       "depthSource": "emodnet"
     },
     "porto-de-san-pedro-a-coruna": {
-      "depth": 0.6,
-      "slopeDeg": 2.4,
-      "reliefNearM": 0,
+      "depth": 11.8,
+      "slopeDeg": 2.2,
+      "reliefNearM": -3,
       "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
@@ -1652,6 +1841,15 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
+    "porto-de-sanxenxo-sanxenxo": {
+      "depth": 0.9,
+      "slopeDeg": 1.3,
+      "reliefNearM": 6.75,
+      "reliefWideM": 7,
+      "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "porto-de-suevos-arteixo": {
       "depth": 14.2,
       "slopeDeg": 3.65,
@@ -1662,20 +1860,11 @@
       "depthSource": "emodnet"
     },
     "porto-de-tragove-cambados": {
-      "depth": 3.4,
-      "slopeDeg": 0.05,
-      "reliefNearM": -0.75,
+      "depth": 3.6,
+      "slopeDeg": 0.25,
+      "reliefNearM": -1.5,
       "reliefWideM": -0.5,
       "seabed": "mixed",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "porto-de-vilaxoan-vilagarcia-de-arousa": {
-      "depth": 7.1,
-      "slopeDeg": 0.7,
-      "reliefNearM": -1.25,
-      "reliefWideM": -1.5,
-      "seabed": "mud",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -1688,13 +1877,13 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "porto-do-covelo-marin": {
+    "porto-do-cocho-ribadeo": {
       "depth": 0.7,
-      "slopeDeg": 2.15,
-      "reliefNearM": 3,
-      "reliefWideM": 0,
-      "seabed": "mud",
-      "smoothed": false,
+      "slopeDeg": 2.1,
+      "reliefNearM": 3.5,
+      "reliefWideM": 7,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "porto-do-curro-carnota": {
@@ -1704,15 +1893,6 @@
       "reliefWideM": 6.5,
       "seabed": "rock",
       "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "porto-do-grove-o-grove": {
-      "depth": 3.8,
-      "slopeDeg": 0.25,
-      "reliefNearM": -0.75,
-      "reliefWideM": 0.5,
-      "seabed": "rock",
-      "smoothed": false,
       "depthSource": "emodnet"
     },
     "porto-do-pindo-corcubion": {
@@ -1729,6 +1909,15 @@
       "slopeDeg": 0.1,
       "reliefNearM": 0.25,
       "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "porto-dos-negros-carnota": {
+      "depth": 6.4,
+      "slopeDeg": 1.5,
+      "reliefNearM": -1,
+      "reliefWideM": 2,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -1769,22 +1958,13 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-area-fofa-nigran": {
-      "depth": 6.3,
-      "slopeDeg": 1.2,
-      "reliefNearM": -0.75,
-      "reliefWideM": 0.5,
+    "praia-area-medio-muros": {
+      "depth": 10.2,
+      "slopeDeg": 1.75,
+      "reliefNearM": -5.75,
+      "reliefWideM": 0,
       "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "praia-azul-vigo": {
-      "depth": 0.7,
-      "slopeDeg": 1.4,
-      "reliefNearM": 4,
-      "reliefWideM": 7,
-      "seabed": "rock",
-      "smoothed": false,
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "praia-barbeira-baiona": {
@@ -1796,9 +1976,36 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
+    "praia-bitureira-noia": {
+      "depth": 0.6,
+      "slopeDeg": 0.35,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "mud",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "praia-buceiro-bueu": {
+      "depth": 9.8,
+      "slopeDeg": 0.8,
+      "reliefNearM": -3,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-da-alameda-mino": {
+      "depth": 1.2,
+      "slopeDeg": 0.05,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "praia-da-area-viveiro": {
-      "depth": 9.6,
-      "slopeDeg": 0.15,
+      "depth": 9.2,
+      "slopeDeg": 0.1,
       "reliefNearM": 0,
       "reliefWideM": 0,
       "seabed": "muddySand",
@@ -1814,31 +2021,31 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-da-barrosa-ares": {
-      "depth": 12.2,
-      "slopeDeg": 1.9,
-      "reliefNearM": -2,
-      "reliefWideM": -0.5,
+    "praia-da-borna-moana": {
+      "depth": 1,
+      "slopeDeg": 2.7,
+      "reliefNearM": 6.25,
+      "reliefWideM": 0,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-da-caseta-mugardos": {
+      "depth": 15.6,
+      "slopeDeg": 1.65,
+      "reliefNearM": -4.75,
+      "reliefWideM": -4,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
     "praia-da-concha-carino": {
-      "depth": 6.4,
-      "slopeDeg": 0.75,
-      "reliefNearM": -1,
+      "depth": 4.4,
+      "slopeDeg": 0.5,
+      "reliefNearM": -1.75,
       "reliefWideM": 0,
-      "seabed": "rock",
+      "seabed": "sand",
       "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "praia-da-covina-bueu": {
-      "depth": 2.8,
-      "slopeDeg": 1.95,
-      "reliefNearM": 1.75,
-      "reliefWideM": 0,
-      "seabed": "rock",
-      "smoothed": false,
       "depthSource": "emodnet"
     },
     "praia-da-cristina-valdovino": {
@@ -1859,6 +2066,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "praia-da-gavota-carnota": {
+      "depth": 5.6,
+      "slopeDeg": 0.15,
+      "reliefNearM": 1.25,
+      "reliefWideM": 1.5,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "praia-da-hortina-naron": {
       "depth": 8.4,
       "slopeDeg": 1.75,
@@ -1869,10 +2085,10 @@
       "depthSource": "emodnet"
     },
     "praia-da-illa-das-ratas-cangas-de-morrazo": {
-      "depth": 0.6,
-      "slopeDeg": 0.05,
-      "reliefNearM": 0.75,
-      "reliefWideM": 4,
+      "depth": 1,
+      "slopeDeg": 1.55,
+      "reliefNearM": 2.5,
+      "reliefWideM": 4.5,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
@@ -1895,29 +2111,11 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-da-merce-a-pobra-do-caraminal": {
-      "depth": 6.4,
-      "slopeDeg": 1.35,
-      "reliefNearM": -1.25,
-      "reliefWideM": -1.5,
-      "seabed": "mixed",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "praia-da-nosa-senora-sanxenxo": {
       "depth": 0.6,
       "slopeDeg": 1.95,
       "reliefNearM": 6.5,
       "reliefWideM": 6.5,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "praia-da-panadeira-sanxenxo": {
-      "depth": 5.6,
-      "slopeDeg": 2,
-      "reliefNearM": -0.5,
-      "reliefWideM": -0.5,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
@@ -1940,12 +2138,12 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-da-ribeira-muxia": {
-      "depth": 14.2,
-      "slopeDeg": 0.15,
-      "reliefNearM": -0.25,
-      "reliefWideM": -1,
-      "seabed": "sand",
+    "praia-da-salsa-arteixo": {
+      "depth": 4,
+      "slopeDeg": 0.7,
+      "reliefNearM": -1,
+      "reliefWideM": 0,
+      "seabed": "muddySand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -1976,24 +2174,6 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-de-alba-arteixo": {
-      "depth": 4.4,
-      "slopeDeg": 0.95,
-      "reliefNearM": -1.5,
-      "reliefWideM": 0,
-      "seabed": "muddySand",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "praia-de-ameixida-ribeira": {
-      "depth": 9.4,
-      "slopeDeg": 1.25,
-      "reliefNearM": -3.75,
-      "reliefWideM": 1,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "praia-de-area-basta-ribeira": {
       "depth": 1.3,
       "slopeDeg": 3.45,
@@ -2019,6 +2199,15 @@
       "reliefWideM": -0.5,
       "seabed": "sand",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-de-area-maior-malpica-de-bergantinos": {
+      "depth": 1.3,
+      "slopeDeg": 1.55,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "praia-de-arnela-fisterra": {
@@ -2057,21 +2246,21 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "praia-de-barrana-boiro": {
+      "depth": 4,
+      "slopeDeg": 0.85,
+      "reliefNearM": -1.75,
+      "reliefWideM": 0,
+      "seabed": "muddySand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "praia-de-barranan-arteixo": {
       "depth": 4.2,
       "slopeDeg": 0.8,
       "reliefNearM": -1.5,
       "reliefWideM": 0,
       "seabed": "muddySand",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "praia-de-cabanas-muros": {
-      "depth": 9.8,
-      "slopeDeg": 1.9,
-      "reliefNearM": -5.75,
-      "reliefWideM": 0,
-      "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -2084,15 +2273,6 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-de-caldebarcos-carnota": {
-      "depth": 3,
-      "slopeDeg": 0.25,
-      "reliefNearM": -0.5,
-      "reliefWideM": 3,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
     "praia-de-campelo-valdovino": {
       "depth": 0.9,
       "slopeDeg": 1.7,
@@ -2102,13 +2282,22 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-de-canido-malpica-de-bergantinos": {
-      "depth": 7.6,
-      "slopeDeg": 0.85,
-      "reliefNearM": -0.75,
-      "reliefWideM": 0,
+    "praia-de-camposancos-a-guarda": {
+      "depth": 3.7,
+      "slopeDeg": 1.3,
+      "reliefNearM": -1,
+      "reliefWideM": 0.5,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-de-canelinas-sanxenxo": {
+      "depth": 0.5,
+      "slopeDeg": 2.45,
+      "reliefNearM": 5.25,
+      "reliefWideM": 8,
       "seabed": "rock",
-      "smoothed": true,
+      "smoothed": false,
       "depthSource": "emodnet"
     },
     "praia-de-carnota-carnota": {
@@ -2120,15 +2309,6 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-de-carragueiros-boiro": {
-      "depth": 2.4,
-      "slopeDeg": 0.7,
-      "reliefNearM": -0.75,
-      "reliefWideM": 0,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "praia-de-carreiro-a-guarda": {
       "depth": 6.5,
       "slopeDeg": 0.6,
@@ -2138,21 +2318,30 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-de-coira-o-porto-do-son": {
-      "depth": 6.6,
-      "slopeDeg": 0.2,
-      "reliefNearM": -0.75,
-      "reliefWideM": -0.5,
+    "praia-de-castanal-redondela": {
+      "depth": 7,
+      "slopeDeg": 0,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-de-cotarin-noia": {
+      "depth": 8.6,
+      "slopeDeg": 1.9,
+      "reliefNearM": -2,
+      "reliefWideM": -1,
       "seabed": "sand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-de-cotarin-noia": {
+    "praia-de-covas-viveiro": {
       "depth": 4,
-      "slopeDeg": 0.85,
-      "reliefNearM": 1,
-      "reliefWideM": 3,
-      "seabed": "rock",
+      "slopeDeg": 0.8,
+      "reliefNearM": -0.75,
+      "reliefWideM": 0,
+      "seabed": "muddySand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -2193,10 +2382,10 @@
       "depthSource": "emodnet"
     },
     "praia-de-gradin-a-illa-de-arousa": {
-      "depth": 9.2,
+      "depth": 0.6,
       "slopeDeg": 1.6,
-      "reliefNearM": -2.75,
-      "reliefWideM": -4.5,
+      "reliefNearM": 4,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
@@ -2212,8 +2401,8 @@
     },
     "praia-de-lago-xove": {
       "depth": 8.6,
-      "slopeDeg": 1.05,
-      "reliefNearM": -2.5,
+      "slopeDeg": 2,
+      "reliefNearM": -2.75,
       "reliefWideM": 0,
       "seabed": "sand",
       "smoothed": true,
@@ -2264,13 +2453,31 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-de-moreira-muxia": {
-      "depth": 15.2,
+    "praia-de-pampaido-sanxenxo": {
+      "depth": 12,
+      "slopeDeg": 3.6,
+      "reliefNearM": -2.25,
+      "reliefWideM": 1,
+      "seabed": "mud",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-de-panxon-nigran": {
+      "depth": 4.2,
       "slopeDeg": 0.05,
-      "reliefNearM": 0,
+      "reliefNearM": -1,
       "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-de-pateiro-o-grove": {
+      "depth": 3.8,
+      "slopeDeg": 0.7,
+      "reliefNearM": 2,
+      "reliefWideM": 7,
       "seabed": "rock",
-      "smoothed": true,
+      "smoothed": false,
       "depthSource": "emodnet"
     },
     "praia-de-paxareiros-o-grove": {
@@ -2279,6 +2486,15 @@
       "reliefNearM": 0,
       "reliefWideM": 0,
       "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-de-portocelo-marin": {
+      "depth": 7.7,
+      "slopeDeg": 1.9,
+      "reliefNearM": -1,
+      "reliefWideM": 0,
+      "seabed": "mixed",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -2300,13 +2516,13 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-de-ruibo-bueu": {
-      "depth": 5.8,
-      "slopeDeg": 1.6,
-      "reliefNearM": 5,
-      "reliefWideM": 9,
-      "seabed": "mixed",
-      "smoothed": false,
+    "praia-de-rio-covo-cabana-de-bergantinos": {
+      "depth": 12.4,
+      "slopeDeg": 2.6,
+      "reliefNearM": -3.5,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "praia-de-salseiras-a-laracha": {
@@ -2327,9 +2543,9 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-de-san-pedro-laxe": {
-      "depth": 14.2,
-      "slopeDeg": 0.15,
+    "praia-de-san-pedro-mino": {
+      "depth": 1,
+      "slopeDeg": 1.15,
       "reliefNearM": 0,
       "reliefWideM": 0,
       "seabed": "rock",
@@ -2399,11 +2615,20 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "praia-de-ver-pontedeume": {
+      "depth": 0.7,
+      "slopeDeg": 1.5,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "praia-de-xastelas-o-grove": {
-      "depth": 3.8,
-      "slopeDeg": 0.65,
-      "reliefNearM": -0.75,
-      "reliefWideM": 0.5,
+      "depth": 3.6,
+      "slopeDeg": 0.35,
+      "reliefNearM": -2,
+      "reliefWideM": 1,
       "seabed": "coarse",
       "smoothed": false,
       "depthSource": "emodnet"
@@ -2435,15 +2660,6 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-do-carreiro-de-centoleira-ribeira": {
-      "depth": 0.5,
-      "slopeDeg": 0.35,
-      "reliefNearM": 4.75,
-      "reliefWideM": 6,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "praia-do-carro-manon": {
       "depth": 1.6,
       "slopeDeg": 0.1,
@@ -2453,11 +2669,38 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "praia-do-castro-ribeira": {
+      "depth": 7.6,
+      "slopeDeg": 2.05,
+      "reliefNearM": -3.25,
+      "reliefWideM": 0,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-do-colado-ares": {
+      "depth": 14.6,
+      "slopeDeg": 2.5,
+      "reliefNearM": -4.75,
+      "reliefWideM": -5,
+      "seabed": "muddySand",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "praia-do-con-moana": {
+      "depth": 8.5,
+      "slopeDeg": 2.5,
+      "reliefNearM": -1.75,
+      "reliefWideM": -1,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "praia-do-couso-bueu": {
-      "depth": 0.5,
-      "slopeDeg": 2.4,
-      "reliefNearM": 3,
-      "reliefWideM": 12.5,
+      "depth": 3.8,
+      "slopeDeg": 0.9,
+      "reliefNearM": 2.5,
+      "reliefWideM": 12,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
@@ -2471,21 +2714,21 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-do-fucino-do-porco-vilanova-de-arousa": {
-      "depth": 2.2,
-      "slopeDeg": 1.6,
-      "reliefNearM": 2.75,
-      "reliefWideM": 6,
-      "seabed": "mud",
-      "smoothed": false,
+    "praia-do-illote-corcubion": {
+      "depth": 10,
+      "slopeDeg": 0.1,
+      "reliefNearM": -2.25,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-do-lano-marin": {
-      "depth": 6.1,
-      "slopeDeg": 1.65,
-      "reliefNearM": -1.25,
-      "reliefWideM": 0,
-      "seabed": "mixed",
+    "praia-do-matadeiro-vigo": {
+      "depth": 8.2,
+      "slopeDeg": 0.55,
+      "reliefNearM": -2.25,
+      "reliefWideM": 2,
+      "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -2507,6 +2750,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "praia-do-polvorin-pontevedra": {
+      "depth": 3.2,
+      "slopeDeg": 0.1,
+      "reliefNearM": -2,
+      "reliefWideM": -0.5,
+      "seabed": "muddySand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "praia-do-portino-nigran": {
       "depth": 5.9,
       "slopeDeg": 1.5,
@@ -2517,12 +2769,21 @@
       "depthSource": "emodnet"
     },
     "praia-do-pouso-o-porto-do-son": {
-      "depth": 6.8,
-      "slopeDeg": 0.45,
-      "reliefNearM": -0.25,
-      "reliefWideM": 2,
+      "depth": 5,
+      "slopeDeg": 0.9,
+      "reliefNearM": 2.5,
+      "reliefWideM": 4,
       "seabed": "rock",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-do-raso-ares": {
+      "depth": 5,
+      "slopeDeg": 0.1,
+      "reliefNearM": -0.25,
+      "reliefWideM": -0.5,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "praia-do-rostro-cee": {
@@ -2534,6 +2795,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "praia-do-santo-bueu": {
+      "depth": 6.8,
+      "slopeDeg": 1.55,
+      "reliefNearM": 1.75,
+      "reliefWideM": 2.5,
+      "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "praia-do-trece-camarinas": {
       "depth": 9.8,
       "slopeDeg": 0.2,
@@ -2543,21 +2813,12 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-do-vicedo-o-vicedo": {
-      "depth": 6.8,
-      "slopeDeg": 0.5,
-      "reliefNearM": 0,
-      "reliefWideM": 0.5,
-      "seabed": "muddySand",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "praia-do-xunqueiro-nigran": {
-      "depth": 0.5,
-      "slopeDeg": 0.1,
-      "reliefNearM": 0,
-      "reliefWideM": 0,
-      "seabed": "rock",
+    "praia-do-vao-vigo": {
+      "depth": 7.2,
+      "slopeDeg": 1.4,
+      "reliefNearM": -2,
+      "reliefWideM": -3.5,
+      "seabed": "coarse",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -2597,15 +2858,6 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-escorregadoira-a-illa-de-arousa": {
-      "depth": 10,
-      "slopeDeg": 3.3,
-      "reliefNearM": 6.5,
-      "reliefWideM": 8,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "praia-gaiosa-cervo": {
       "depth": 5,
       "slopeDeg": 1,
@@ -2624,22 +2876,31 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "praia-porqueira-cambados": {
-      "depth": 3.6,
-      "slopeDeg": 0.1,
-      "reliefNearM": 0,
-      "reliefWideM": -0.5,
-      "seabed": "muddySand",
+    "praia-pescadoira-bueu": {
+      "depth": 5.9,
+      "slopeDeg": 0.95,
+      "reliefNearM": 3.75,
+      "reliefWideM": 2.5,
+      "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "praia-portoancho-carnota": {
-      "depth": 6.4,
-      "slopeDeg": 1.05,
-      "reliefNearM": 0.5,
-      "reliefWideM": 0.5,
+    "praia-piquita-a-illa-de-arousa": {
+      "depth": 0.8,
+      "slopeDeg": 1.85,
+      "reliefNearM": 2.75,
+      "reliefWideM": 7,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "praia-portocelo-baiona": {
+      "depth": 8.6,
+      "slopeDeg": 0.8,
+      "reliefNearM": -1,
+      "reliefWideM": 1,
       "seabed": "rock",
-      "smoothed": true,
+      "smoothed": false,
       "depthSource": "emodnet"
     },
     "praia-reboeira-xove": {
@@ -2678,13 +2939,13 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-area-das-pipas-o-grove": {
-      "depth": 6.7,
-      "slopeDeg": 1.3,
-      "reliefNearM": 1.5,
-      "reliefWideM": 1.5,
-      "seabed": "rock",
-      "smoothed": false,
+    "puerto-de-testal-noia": {
+      "depth": 2,
+      "slopeDeg": 0,
+      "reliefNearM": -0.25,
+      "reliefWideM": 0,
+      "seabed": "mud",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "punta-arlina-muxia": {
@@ -2696,6 +2957,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-arroas-moana": {
+      "depth": 12.9,
+      "slopeDeg": 3.45,
+      "reliefNearM": -2.25,
+      "reliefWideM": -0.5,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "punta-balteira-cedeira": {
       "depth": 12.2,
       "slopeDeg": 3.75,
@@ -2705,12 +2975,12 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-borreiro-vilanova-de-arousa": {
-      "depth": 3.6,
-      "slopeDeg": 1.05,
-      "reliefNearM": 1,
-      "reliefWideM": 2,
-      "seabed": "mud",
+    "punta-barcela-o-grove": {
+      "depth": 7.8,
+      "slopeDeg": 1.3,
+      "reliefNearM": -3.25,
+      "reliefWideM": 0,
+      "seabed": "coarse",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -2724,21 +2994,21 @@
       "depthSource": "emodnet"
     },
     "punta-cabalo-baixo-noia": {
-      "depth": 7.6,
-      "slopeDeg": 0.55,
-      "reliefNearM": -1,
-      "reliefWideM": -1,
-      "seabed": "sand",
+      "depth": 4.2,
+      "slopeDeg": 0.5,
+      "reliefNearM": 1,
+      "reliefWideM": 1.5,
+      "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-cabritas-pontedeume": {
-      "depth": 5.4,
-      "slopeDeg": 0.25,
-      "reliefNearM": 0.25,
-      "reliefWideM": 1,
-      "seabed": "sand",
-      "smoothed": true,
+    "punta-carreiro-muros": {
+      "depth": 0.7,
+      "slopeDeg": 3.25,
+      "reliefNearM": 8.25,
+      "reliefWideM": 16.5,
+      "seabed": "rock",
+      "smoothed": false,
       "depthSource": "emodnet"
     },
     "punta-caveiro-o-porto-do-son": {
@@ -2748,15 +3018,6 @@
       "reliefWideM": -4,
       "seabed": "rock",
       "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "punta-centeas-ares": {
-      "depth": 8.8,
-      "slopeDeg": 1.15,
-      "reliefNearM": -1,
-      "reliefWideM": 0,
-      "seabed": "muddySand",
-      "smoothed": true,
       "depthSource": "emodnet"
     },
     "punta-centinela-baiona": {
@@ -2802,15 +3063,6 @@
       "reliefWideM": 3.5,
       "seabed": "rock",
       "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "punta-corveira-cangas-de-morrazo": {
-      "depth": 10,
-      "slopeDeg": 0.9,
-      "reliefNearM": -4,
-      "reliefWideM": 0,
-      "seabed": "mixed",
-      "smoothed": false,
       "depthSource": "emodnet"
     },
     "punta-corveira-ribadeo": {
@@ -2867,21 +3119,21 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-da-corveira-arteixo": {
-      "depth": 4.6,
-      "slopeDeg": 1.05,
-      "reliefNearM": -0.5,
+    "punta-da-concheira-redondela": {
+      "depth": 10,
+      "slopeDeg": 0,
+      "reliefNearM": 0,
       "reliefWideM": 0,
-      "seabed": "muddySand",
-      "smoothed": true,
+      "seabed": "mud",
+      "smoothed": false,
       "depthSource": "emodnet"
     },
-    "punta-da-curra-carnota": {
-      "depth": 8.6,
-      "slopeDeg": 1.45,
-      "reliefNearM": 1.25,
-      "reliefWideM": 2,
-      "seabed": "rock",
+    "punta-da-cruz-ares": {
+      "depth": 5,
+      "slopeDeg": 1.05,
+      "reliefNearM": -0.5,
+      "reliefWideM": 2.5,
+      "seabed": "muddySand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -2912,6 +3164,24 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-da-granxa-boiro": {
+      "depth": 5,
+      "slopeDeg": 0.95,
+      "reliefNearM": 0,
+      "reliefWideM": 1,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "punta-da-granxa-laxe": {
+      "depth": 14.2,
+      "slopeDeg": 1.65,
+      "reliefNearM": -4,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "punta-da-insua-viveiro": {
       "depth": 0.6,
       "slopeDeg": 3.4,
@@ -2921,40 +3191,58 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-da-meda-nigran": {
+    "punta-da-moa-marin": {
       "depth": 6.3,
-      "slopeDeg": 0.55,
-      "reliefNearM": 3,
-      "reliefWideM": 4.5,
+      "slopeDeg": 1.05,
+      "reliefNearM": 1.5,
+      "reliefWideM": 3,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
     },
     "punta-da-trabe-arteixo": {
-      "depth": 14.2,
-      "slopeDeg": 1.15,
-      "reliefNearM": -1,
-      "reliefWideM": -3.5,
+      "depth": 14.4,
+      "slopeDeg": 1.9,
+      "reliefNearM": -4,
+      "reliefWideM": 0,
       "seabed": "muddySand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-da-vela-cee": {
-      "depth": 0.9,
-      "slopeDeg": 4.35,
-      "reliefNearM": 10.75,
-      "reliefWideM": 12,
+    "punta-das-tres-cruces-catoira": {
+      "depth": 0.6,
+      "slopeDeg": 0.1,
+      "reliefNearM": -0.25,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "punta-de-caldebarcos-carnota": {
+      "depth": 8.6,
+      "slopeDeg": 2.35,
+      "reliefNearM": -0.5,
+      "reliefWideM": 1.5,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-de-alcabre-vigo": {
-      "depth": 5.1,
-      "slopeDeg": 0.5,
-      "reliefNearM": 1.75,
-      "reliefWideM": 0,
-      "seabed": "muddySand",
+    "punta-de-cantodorxo-o-grove": {
+      "depth": 4,
+      "slopeDeg": 0.65,
+      "reliefNearM": 0,
+      "reliefWideM": 0.5,
+      "seabed": "rock",
       "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "punta-de-carreiro-noia": {
+      "depth": 11.5,
+      "slopeDeg": 2.95,
+      "reliefNearM": -2,
+      "reliefWideM": -1,
+      "seabed": "rock",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "punta-de-fazouro-foz": {
@@ -2966,11 +3254,29 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-de-langano-o-porto-do-son": {
+      "depth": 6.7,
+      "slopeDeg": 1.9,
+      "reliefNearM": -1.25,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "punta-de-moras-xove": {
       "depth": 0.9,
       "slopeDeg": 2.5,
       "reliefNearM": 12.5,
       "reliefWideM": 15.5,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "punta-de-padron-cabana-de-bergantinos": {
+      "depth": 9.6,
+      "slopeDeg": 0.25,
+      "reliefNearM": -0.5,
+      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -2993,24 +3299,6 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "punta-debaixo-dos-pinos-marin": {
-      "depth": 7.1,
-      "slopeDeg": 1.3,
-      "reliefNearM": 1.5,
-      "reliefWideM": 3,
-      "seabed": "mixed",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "punta-do-asalto-cedeira": {
-      "depth": 17.2,
-      "slopeDeg": 2.8,
-      "reliefNearM": -0.25,
-      "reliefWideM": -3.5,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
     "punta-do-boi-ares": {
       "depth": 0.5,
       "slopeDeg": 3.95,
@@ -3029,29 +3317,11 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-do-cabalo-laxe": {
-      "depth": 16.6,
-      "slopeDeg": 1.4,
-      "reliefNearM": 2.75,
-      "reliefWideM": 4,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
     "punta-do-cabo-muros": {
       "depth": 0.5,
       "slopeDeg": 5.15,
       "reliefNearM": 14.25,
       "reliefWideM": 21,
-      "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "punta-do-cancelo-carnota": {
-      "depth": 6.3,
-      "slopeDeg": 0.4,
-      "reliefNearM": 1.25,
-      "reliefWideM": 0,
       "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -3092,13 +3362,13 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-do-convento-a-pobra-do-caraminal": {
-      "depth": 0.8,
-      "slopeDeg": 2.2,
-      "reliefNearM": 7,
-      "reliefWideM": 8.5,
-      "seabed": "rock",
-      "smoothed": false,
+    "punta-do-compas-arteixo": {
+      "depth": 7.6,
+      "slopeDeg": 0.35,
+      "reliefNearM": 0,
+      "reliefWideM": -0.5,
+      "seabed": "muddySand",
+      "smoothed": true,
       "depthSource": "emodnet"
     },
     "punta-do-corvo-correiro-ribeira": {
@@ -3110,9 +3380,18 @@
       "smoothed": false,
       "depthSource": "emodnet"
     },
-    "punta-do-lago-camarinas": {
-      "depth": 13.6,
+    "punta-do-corvo-oleiros": {
+      "depth": 5,
       "slopeDeg": 0.1,
+      "reliefNearM": -1.25,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "punta-do-lago-camarinas": {
+      "depth": 0.8,
+      "slopeDeg": 4.6,
       "reliefNearM": 0,
       "reliefWideM": 0,
       "seabed": "sand",
@@ -3126,6 +3405,15 @@
       "reliefWideM": 29,
       "seabed": "rock",
       "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "punta-do-marco-cambados": {
+      "depth": 3.6,
+      "slopeDeg": 0.1,
+      "reliefNearM": 0,
+      "reliefWideM": -1,
+      "seabed": "muddySand",
+      "smoothed": false,
       "depthSource": "emodnet"
     },
     "punta-do-pombal-o-porto-do-son": {
@@ -3173,24 +3461,6 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-dos-picos-a-guarda": {
-      "depth": 10.6,
-      "slopeDeg": 2.95,
-      "reliefNearM": -5.5,
-      "reliefWideM": -6.5,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "punta-elena-vigo": {
-      "depth": 7,
-      "slopeDeg": 1.15,
-      "reliefNearM": -2.25,
-      "reliefWideM": -3.5,
-      "seabed": "coarse",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "punta-escandina-bueu": {
       "depth": 0.6,
       "slopeDeg": 3,
@@ -3227,12 +3497,12 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-fornelos-mugardos": {
-      "depth": 16.4,
-      "slopeDeg": 3.45,
-      "reliefNearM": -3.75,
+    "punta-formino-noia": {
+      "depth": 1.2,
+      "slopeDeg": 0.1,
+      "reliefNearM": -0.25,
       "reliefWideM": 0,
-      "seabed": "rock",
+      "seabed": "mud",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -3299,6 +3569,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-louseira-pontedeume": {
+      "depth": 5,
+      "slopeDeg": 0.05,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "punta-merceira-o-vicedo": {
       "depth": 9.4,
       "slopeDeg": 2.45,
@@ -3317,6 +3596,15 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-nino-do-corvo-cangas-de-morrazo": {
+      "depth": 11.7,
+      "slopeDeg": 2.4,
+      "reliefNearM": -3.5,
+      "reliefWideM": 0,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "punta-ostreira-muros": {
       "depth": 11.1,
       "slopeDeg": 2.2,
@@ -3324,24 +3612,6 @@
       "reliefWideM": -3.5,
       "seabed": "rock",
       "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "punta-papameninos-bueu": {
-      "depth": 4.6,
-      "slopeDeg": 1,
-      "reliefNearM": 0.5,
-      "reliefWideM": 0,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "punta-pateiro-o-grove": {
-      "depth": 4.4,
-      "slopeDeg": 1.1,
-      "reliefNearM": 1.25,
-      "reliefWideM": 4,
-      "seabed": "rock",
-      "smoothed": false,
       "depthSource": "emodnet"
     },
     "punta-pedra-de-areas-malpica-de-bergantinos": {
@@ -3362,12 +3632,12 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-pescadoiro-bueu": {
-      "depth": 6.6,
-      "slopeDeg": 2.2,
-      "reliefNearM": 1.5,
-      "reliefWideM": 0,
-      "seabed": "rock",
+    "punta-pescante-marin": {
+      "depth": 9.8,
+      "slopeDeg": 1.65,
+      "reliefNearM": 2.75,
+      "reliefWideM": 3.5,
+      "seabed": "sand",
       "smoothed": false,
       "depthSource": "emodnet"
     },
@@ -3380,15 +3650,6 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "punta-queixal-muros": {
-      "depth": 0.7,
-      "slopeDeg": 4.6,
-      "reliefNearM": 8.75,
-      "reliefWideM": 19,
-      "seabed": "rock",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "punta-quilma-a-illa-de-arousa": {
       "depth": 5.8,
       "slopeDeg": 1.2,
@@ -3396,15 +3657,6 @@
       "reliefWideM": -1.5,
       "seabed": "mixed",
       "smoothed": false,
-      "depthSource": "emodnet"
-    },
-    "punta-rabaleira-ares": {
-      "depth": 9,
-      "slopeDeg": 2.25,
-      "reliefNearM": -0.5,
-      "reliefWideM": 3.5,
-      "seabed": "rock",
-      "smoothed": true,
       "depthSource": "emodnet"
     },
     "punta-rabela-corcubion": {
@@ -3416,11 +3668,38 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-redonda-ares": {
+      "depth": 4.2,
+      "slopeDeg": 1.4,
+      "reliefNearM": 3,
+      "reliefWideM": 6,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
     "punta-rio-de-sieira-o-porto-do-son": {
       "depth": 5,
       "slopeDeg": 1.25,
       "reliefNearM": 1.5,
       "reliefWideM": 2,
+      "seabed": "rock",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
+    "punta-rubia-laxe": {
+      "depth": 18.6,
+      "slopeDeg": 2.75,
+      "reliefNearM": 2,
+      "reliefWideM": 1.5,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "punta-salgueiro-bueu": {
+      "depth": 8.7,
+      "slopeDeg": 1.55,
+      "reliefNearM": 0.75,
+      "reliefWideM": -0.5,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
@@ -3461,11 +3740,20 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "punta-trimino-bueu": {
+      "depth": 8.3,
+      "slopeDeg": 2.2,
+      "reliefNearM": 4.25,
+      "reliefWideM": 8.5,
+      "seabed": "mixed",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "punta-tupide-foz": {
-      "depth": 0.8,
-      "slopeDeg": 0.2,
-      "reliefNearM": 2,
-      "reliefWideM": 7,
+      "depth": 11.9,
+      "slopeDeg": 2.2,
+      "reliefNearM": -6,
+      "reliefWideM": 0,
       "seabed": "unknown",
       "smoothed": true,
       "depthSource": "emodnet"
@@ -3476,15 +3764,6 @@
       "reliefNearM": 1.25,
       "reliefWideM": 1.5,
       "seabed": "sand",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "punta-villoeira-camarinas": {
-      "depth": 18,
-      "slopeDeg": 1.85,
-      "reliefNearM": -4.5,
-      "reliefWideM": -4,
-      "seabed": "rock",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -3503,15 +3782,6 @@
       "reliefNearM": 10.75,
       "reliefWideM": 13.5,
       "seabed": "rock",
-      "smoothed": true,
-      "depthSource": "emodnet"
-    },
-    "rada-de-carino-carino": {
-      "depth": 4.6,
-      "slopeDeg": 0.8,
-      "reliefNearM": -1,
-      "reliefWideM": 0,
-      "seabed": "sand",
       "smoothed": true,
       "depthSource": "emodnet"
     },
@@ -4316,6 +4586,24 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
+    "rego-cabalo-muxia": {
+      "depth": 10.8,
+      "slopeDeg": 0.55,
+      "reliefNearM": 0.25,
+      "reliefWideM": 0,
+      "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "rego-do-alcalde-vilanova-de-arousa": {
+      "depth": 2.6,
+      "slopeDeg": 0.3,
+      "reliefNearM": -1,
+      "reliefWideM": 0,
+      "seabed": "sand",
+      "smoothed": false,
+      "depthSource": "emodnet"
+    },
     "rego-do-barco-ponteceso": {
       "depth": 10.6,
       "slopeDeg": 3.05,
@@ -4325,30 +4613,30 @@
       "smoothed": true,
       "depthSource": "emodnet"
     },
-    "ria-de-aldan-cangas-de-morrazo": {
-      "depth": 14.6,
-      "slopeDeg": 1.8,
-      "reliefNearM": -2.25,
-      "reliefWideM": 0,
-      "seabed": "mixed",
-      "smoothed": false,
-      "depthSource": "emodnet"
-    },
     "ria-de-baiona-baiona": {
-      "depth": 6.7,
-      "slopeDeg": 0.55,
-      "reliefNearM": 0,
-      "reliefWideM": -1.5,
+      "depth": 6,
+      "slopeDeg": 0.5,
+      "reliefNearM": -0.5,
+      "reliefWideM": -1,
       "seabed": "rock",
       "smoothed": false,
       "depthSource": "emodnet"
     },
     "ria-de-corcubion-corcubion": {
-      "depth": 12.2,
-      "slopeDeg": 1.4,
-      "reliefNearM": 0.5,
-      "reliefWideM": -1,
+      "depth": 9.2,
+      "slopeDeg": 2.25,
+      "reliefNearM": 0.75,
+      "reliefWideM": 4.5,
       "seabed": "rock",
+      "smoothed": true,
+      "depthSource": "emodnet"
+    },
+    "ria-do-porto-camarinas": {
+      "depth": 12.4,
+      "slopeDeg": 0.05,
+      "reliefNearM": 0,
+      "reliefWideM": 0,
+      "seabed": "mud",
       "smoothed": true,
       "depthSource": "emodnet"
     },

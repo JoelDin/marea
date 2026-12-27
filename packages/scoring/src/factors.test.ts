@@ -23,15 +23,16 @@ describe('trap', () => {
 
 describe('1 temperature', () => {
   it('is 1 in the preferred range and 0 outside the tolerated one', () => {
-    expect(temperatureFactor(lubina, 14.5, null)).toBe(1);
+    expect(temperatureFactor(lubina, 14.5, 0)).toBe(1);
     expect(temperatureFactor(lubina, 7, null)).toBe(0);
-    expect(temperatureFactor(lubina, 9.5, null)).toBeCloseTo(0.5);
+    expect(temperatureFactor(lubina, 9.5, 0)).toBeCloseTo(0.5);
     expect(temperatureFactor(lubina, 29, null)).toBe(0);
   });
-  it('loses 15 % after a fall of 1.5 °C in 72 h, and nothing when it rises or is not known', () => {
+  it('loses 15 % after a fall of 1.5 °C in 72 h, also when it is not known, and nothing when it rises', () => {
     expect(temperatureFactor(lubina, 14, -1.5)).toBeCloseTo(0.85);
     expect(temperatureFactor(lubina, 14, -0.5)).toBe(1);
     expect(temperatureFactor(lubina, 14, 2)).toBe(1);
+    expect(temperatureFactor(lubina, 14, null)).toBeCloseTo(0.85);
     expect(temperatureFactor(lubina, null, -1)).toBeNull();
   });
 });
@@ -119,7 +120,7 @@ describe('7 swell', () => {
   it('takes a little off for a short chop and for a long swell', () => {
     expect(swellFactor(lubina, 1.2, 4)).toBeCloseTo(0.85);
     expect(swellFactor(lubina, 1.2, 14)).toBeCloseTo(0.9);
-    expect(swellFactor(lubina, 1.2, null)).toBe(1);
+    expect(swellFactor(lubina, 1.2, null)).toBeCloseTo(0.85);
     expect(swellFactor(lubina, null, 9)).toBeNull();
   });
   it('does not punish a flat sea where the profile has no minimum', () => {
@@ -155,8 +156,14 @@ describe('9 light', () => {
   it('lets cloud help by day only where twilight is better', () => {
     const { dawn, day, dusk } = lubina.light.value;
     expect(lightFactor(lubina, 40, true, null)).toBeCloseTo(day);
-    expect(lightFactor(lubina, 40, true, 100)).toBeCloseTo(day + 0.4 * (Math.max(dawn, dusk) - day));
+    expect(lightFactor(lubina, 40, true, 100)).toBeCloseTo(day + 0.1 * (Math.max(dawn, dusk) - day));
     expect(lightFactor(maragota, 40, true, 100)).toBe(1);
+  });
+  it('an overcast noon keeps limiting the species of the night', () => {
+    for (const profile of speciesConfig().species) {
+      if (profile.light.value.day >= 0.3) continue;
+      expect(lightFactor(profile, 23, true, 100), profile.id).toBeLessThan(0.3);
+    }
   });
 });
 
@@ -166,18 +173,18 @@ describe('10 pressure and moon', () => {
     expect(pressureMoonFactor(-30, 0.5, -30)).toBeCloseTo(0.7);
     expect(pressureMoonFactor(6, 0.5, 30)).toBeCloseTo(0.925);
   });
-  it('uses the moon alone at night without pressure, and nothing by day', () => {
-    expect(pressureMoonFactor(null, 0.5, -30)).toBeCloseTo(0.85);
+  it('takes unknown pressure as the worst at night, and says nothing by day', () => {
+    expect(pressureMoonFactor(null, 0.5, -30)).toBeCloseTo(0.7);
     expect(pressureMoonFactor(null, 0.5, 30)).toBeNull();
   });
 });
 
 describe('11 chlorophyll and fronts', () => {
-  it('goes from 0.6 to 1 and averages what there is', () => {
+  it('goes from 0.6 to 1, and counts a missing half as poor', () => {
     expect(chlorophyllFrontsFactor(0.1, null)).toBeCloseTo(0.6);
-    expect(chlorophyllFrontsFactor(3, null)).toBeCloseTo(1);
+    expect(chlorophyllFrontsFactor(3, null)).toBeCloseTo(0.8);
     expect(chlorophyllFrontsFactor(3, 0)).toBeCloseTo(0.8);
-    expect(chlorophyllFrontsFactor(null, 0.2)).toBeCloseTo(1);
+    expect(chlorophyllFrontsFactor(null, 0.2)).toBeCloseTo(0.8);
     expect(chlorophyllFrontsFactor(25, null)).toBeNull();
     expect(chlorophyllFrontsFactor(null, null)).toBeNull();
   });

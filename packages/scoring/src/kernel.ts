@@ -5,7 +5,7 @@
  * curve, read from a table every 0.1 m.
  */
 import { scoringConfig, speciesProfile } from '@marea/config';
-import { warningLevel } from '@marea/safety';
+import { neededConfidence, warningCounts, warningLevel } from '@marea/safety';
 import {
   type FactorId,
   type SpeciesId,
@@ -13,7 +13,6 @@ import {
   BLOCK_REASONS,
   FACTOR_IDS,
   HORIZON_HOURS,
-  HOUR,
   NO_SCORE,
   SAFETY_LEVELS,
   SPECIES_IDS,
@@ -23,9 +22,9 @@ import {
 import { type Cells, LAND, speciesCells, warnedCells } from './cells.ts';
 import { couldLimit } from './combine.ts';
 import { horizonMultiplier } from './confidence.ts';
-import { depthFactor, windDirectionPart, windSpeedPart } from './factors.ts';
+import { depthFactor, windDirectionPart, windSpeedPart, worstCase } from './factors.ts';
 import { seasonAt } from './place.ts';
-import { MAYBE_DRY_M, nodeFactors } from './scorePlace.ts';
+import { HIGHEST_TIDE_M, MAYBE_DRY_M, nodeFactors } from './scorePlace.ts';
 import { type SafetyClass, hoursFrom } from './sea.ts';
 
 export interface HourArrays {
@@ -58,6 +57,12 @@ interface DepthTable {
   readonly log: Float64Array;
   readonly limit: Float64Array;
 }
+function readTable(values: Float64Array, step: number): number {
+  const last = values.length - 1;
+  if (step >= last) return values[last]!;
+  const a = Math.floor(step);
+  return values[a]! + (values[a + 1]! - values[a]!) * (step - a);
+}
 const depthTables = new Map<SpeciesId, DepthTable>();
 function depthTable(id: SpeciesId): DepthTable {
   const have = depthTables.get(id);
@@ -87,6 +92,8 @@ function nodeSums(cells: Cells, id: SpeciesId, t: UtcMs) {
   const out = {
     log: new Float64Array(n),
     weight: new Float64Array(n),
+    /** Of `log`: what is known, and what is missing at its worst. */
+    total: new Float64Array(n),
     limit: new Float64Array(n),
     unknown: new Uint16Array(n),
   };
@@ -96,11 +103,17 @@ function nodeSums(cells: Cells, id: SpeciesId, t: UtcMs) {
     for (const [f, raw] of Object.entries(factors) as [FactorId, number | null][]) {
       if (raw === null) {
         if (couldLimit(profile, f, config)) out.unknown[k]! |= 1 << FACTOR_IDS.indexOf(f);
+        const worst = worstCase(profile, f, config);
+        if (worst !== null) {
+          out.log[k]! += profile.weights.value[f] * Math.log(Math.max(worst, config.factorFloor));
+          out.total[k]! += profile.weights.value[f];
+        }
         continue;
       }
       const v = Math.max(raw, config.factorFloor);
       out.log[k]! += profile.weights.value[f] * Math.log(v);
       out.weight[k]! += profile.weights.value[f];
+      out.total[k]! += profile.weights.value[f];
       if (limiting.includes(f)) limit = Math.min(limit, Math.log(v / threshold));
     }
     out.limit[k] = limit;
@@ -149,7 +162,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
   });
   const report = sea.data.warnings;
   const warnings = (report?.status === 'available' ? report.warnings : (report?.lastKnown?.warnings ?? []))
-    .filter((w) => w.onset < t + HOUR && t < w.expires)
+    .filter((w) => warningCounts(w, t))
     .map((w) => ({ level: level(warningLevel(w)), mask: warnedCells(cells, w) }));
 
   // ---- per species
@@ -165,6 +178,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
       depth: depthTable(id),
       depthWeight: profile.weights.value.depth,
       windWeight: profile.weights.value.wind,
+      noWind: Math.log(Math.max(worstCase(profile, 'wind', config) ?? 1, config.factorFloor)),
       calmTo: w.idealMaxMs,
       profile,
       confidence: 100 * config.confidence.profile[profile.profileConfidence] * horizonMultiplier(horizon, config),
@@ -174,7 +188,9 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
   const timeBlock = horizon < 0 ? R.past : NO_REASON;
   const lateBlock = horizon >= HORIZON_HOURS ? R.beyondHorizon : NO_REASON;
   const { factorFloor } = config;
-  const { unknownLimitMultiplier, minimumToRecommend } = config.confidence;
+  const { unknownLimitMultiplier, approximateTideMultiplier } = config.confidence;
+
+  const [neededCalm, neededWithCare] = [neededConfidence('ok'), neededConfidence('caution')];
 
   // ---- per cell
   for (let i = 0; i < count; i++) {
@@ -215,6 +231,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
     }
     if (used === 0) safety = UNKNOWN;
     for (const w of warnings) if (w.level > safety && (w.mask === null || w.mask[i])) safety = w.level;
+    const needed = safety === CAUTION ? neededWithCare : neededCalm;
     if (tideShare > 0) height /= tideShare;
     const depth = cells.depth[i]!;
     const now = depth + height;
@@ -260,9 +277,10 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
       let confidence = 0;
       let unknown = 0;
       if (veto === 0) {
-        const { log, weight, limit, unknown: gaps } = s.sums;
+        const { log, weight, total: weighed, limit, unknown: gaps } = s.sums;
         let sum = g.log[i]!;
         let present = g.weight[i]!;
+        let total = g.total[i]!;
         let nodeLimit = 0;
         let mask = 0;
         for (let j = at; j < at + 4; j++) {
@@ -271,25 +289,30 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
           const k = nodeIndex[j]!;
           sum += b * log[k]!;
           present += b * weight[k]!;
+          total += b * weighed[k]!;
           nodeLimit += b * limit[k]!;
           mask |= gaps[k]!;
         }
         const table = s.depth;
-        const last = table.log.length - 1;
-        const a = Math.min(last, Math.floor(step));
-        const e = Math.min(last, a + 1);
-        const x = step >= last ? 0 : step - a;
-        sum += table.log[a]! + (table.log[e]! - table.log[a]!) * x;
+        let depthLog = readTable(table.log, step);
+        let depthLimit = readTable(table.limit, step);
+        if (tideMissing) {
+          const high = (depth + HIGHEST_TIDE_M) * 10;
+          depthLog = Math.min(depthLog, readTable(table.log, high));
+          depthLimit = Math.min(depthLimit, readTable(table.limit, high));
+        }
+        sum += depthLog;
         present += s.depthWeight;
-        const depthLimit = table.limit[a]! + (table.limit[e]! - table.limit[a]!) * x;
+        total += s.depthWeight + s.windWeight;
         if (windShare > 0) {
           const f = (speed <= s.calmTo ? 1 : windSpeedPart(s.profile, speed)) * windDirectionPart(s.profile, onshore);
           if (f < 1) sum += s.windWeight * Math.log(f > factorFloor ? f : factorFloor);
           present += s.windWeight;
-        }
-        score = Math.round(100 * Math.exp(sum / present + Math.min(nodeLimit, depthLimit, g.limit[i]!)));
+        } else sum += s.windWeight * s.noWind;
+        score = Math.round(100 * Math.exp(sum / total + Math.min(nodeLimit, depthLimit, g.limit[i]!)));
         unknown = bitCount(mask) + g.unknown[i]! + maybeDry;
         confidence = s.confidence * cells.confidence[i]! * Math.min(1, present);
+        if (tideMissing && cells.portTide[i]) confidence *= approximateTideMultiplier;
         for (let q = 0; q < unknown; q++) confidence *= unknownLimitMultiplier;
         confidence = Math.round(confidence);
       }
@@ -299,7 +322,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
         : s.season !== NO_REASON ? s.season
         : after !== NO_REASON ? after
         : unknown > 0 ? R.missingKeyInput
-        : confidence < minimumToRecommend ? R.lowConfidence
+        : confidence < needed ? R.lowConfidence
         : NO_REASON; // prettier-ignore
       // The order of orderSpecies: allowed, then complete, then the index; ties keep the order of the list.
       const rank = (block === NO_REASON ? 400 : 0) + (veto === 0 && unknown === 0 ? 200 : 0) + score;

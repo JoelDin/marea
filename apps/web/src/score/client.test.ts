@@ -209,7 +209,7 @@ describe('rank', () => {
     if (!all.ok) throw new Error(all.error.code);
     const { groupSizes, excluded } = all.value.value;
     const total = [...groupSizes, ...Object.values(excluded)].reduce((a, b) => a + b, 0);
-    expect(total).toBe(333);
+    expect(total).toBe(365);
   }, 30_000);
   it('says there are no spots when none is near enough', async () => {
     const { score } = await setUp();

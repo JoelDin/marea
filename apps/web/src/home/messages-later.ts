@@ -146,9 +146,9 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
     'Places less exposed to swell',
   ],
   'home.lessExposed.notAdvice': [
-    'Esto no es una recomendación. Solo mira la forma de la costa frente al oleaje del {bearing}; no sabemos cómo rompe allí.',
-    'Isto non é unha recomendación. Só mira a forma da costa fronte á ondada do {bearing}; non sabemos como rompe alí.',
-    'This is not a recommendation. It only looks at the shape of the coast facing swell from the {bearing}; we do not know how it breaks there.',
+    'Esto no es una recomendación. Son sitios que ven poco mar abierto; no sabemos cómo entra ni cómo rompe allí el oleaje.',
+    'Isto non é unha recomendación. Son sitios que ven pouco mar aberto; non sabemos como entra nin como rompe alí a ondada.',
+    'This is not a recommendation. These places face little open sea; we do not know how swell gets in or breaks there.',
   ],
   'home.alert.title': ['Avisarme cuando baje', 'Avisarme cando baixe', 'Tell me when it eases'],
   'home.alert.note': [

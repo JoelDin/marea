@@ -20,6 +20,7 @@ import {
   zSpotsConfig,
   zSpotsSeafloor,
 } from '@marea/shared';
+import { safetyConfig } from '@marea/config';
 import { describe, expect, it } from 'vitest';
 import { committedGround } from '../ground/committed.ts';
 import { DATA } from '../ground/raw.ts';
@@ -120,6 +121,16 @@ describe('orientation of the real coast', () => {
     ['off As Catedrais', 43.557, -7.158, 180],
   ])('%s', (_name, lat, lon, expected) => {
     expect(turn(factsOf(ground({ lat, lon }, 0))!.coast.toShore!, expected)).toBeLessThan(40);
+  });
+  it('takes capes and open beaches as exposed, and the inside of the rías as sheltered', () => {
+    const { exposedAbove } = safetyConfig();
+    const exposure = (id: string) => coast.spots[id]?.exposure ?? NaN;
+    for (const id of [
+      'punta-da-estaca-de-bares-manon', 'cabo-ortegal-carino', 'illa-vilan-de-fora-camarinas', 'cabo-silleiro-baiona',
+      'porto-do-curro-carnota', 'praia-do-rostro-cee', 'as-salseiras-xove',
+    ]) expect(exposure(id), id).toBeGreaterThan(exposedAbove); // prettier-ignore
+    for (const id of ['illa-de-arousa-a-illa-de-arousa', 'enseada-do-umia-cambados', 'praia-de-cotarin-noia', 'praia-da-area-viveiro'])
+      expect(exposure(id), id).toBeLessThanOrEqual(exposedAbove); // prettier-ignore
   });
   it('knows that Bares sticks out and the inner ría of Vigo is sheltered', () => {
     expect(factsOf(ground({ lat: 43.8, lon: -7.688 }, 0))!.coast.headland).toBeGreaterThan(0.6);

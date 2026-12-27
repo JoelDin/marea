@@ -6,7 +6,9 @@
  * species and are expert judgement: no published study gives any of these numbers.
  */
 import {
+  type FactorId,
   type HourInput,
+  type ScoringConfig,
   type SeabedClass,
   type SpeciesProfile,
   type StructureKind,
@@ -14,6 +16,7 @@ import {
   clamp,
   ramp,
 } from '@marea/shared';
+import { scoringConfig } from '@marea/config';
 import { DAY_ABOVE_DEG, NIGHT_BELOW_DEG, moonIllumination } from '@marea/astro';
 
 /** Expert judgement, all of it. */
@@ -27,7 +30,7 @@ export const SHAPE = {
   structure: { none: 0.45, headlandWithinM: 1000, reefNotOnRock: 0.7, bestShare: 0.75, grade: { slopeDeg: [0.8, 7], reefM: [1, 16], channelNearM: [1, 12], channelWideM: [2, 20] } },
   swell: { atMin: 0.25, atMax: 0.02, short: { s: 5, multiplier: 0.85 }, long: { s: 12, multiplier: 0.9 }, blendS: 1 },
   wind: { atLimit: 0.1, directionWithinM: 5000 },
-  light: { blendDeg: 4, cloudShare: 0.4 },
+  light: { blendDeg: 10, cloudShare: 0.1 },
   pressure: { fullChangeHpa: 12, effect: 0.15 },
   moon: { effect: 0.15 },
   water: { worst: 0.6, chlorophyll: [0.2, 2], cloudyAbove: 20, front: 0.15 },
@@ -48,7 +51,8 @@ export function temperatureFactor(
   if (seaTemperatureC === null) return null;
   const { tolerated, preferred } = profile.temperatureC;
   const { from, to, multiplier } = SHAPE.cooling;
-  const cooling = trendC === null ? 1 : mix(1, multiplier, ramp(-trendC, from, to));
+  // Not knowing whether the water has just cooled is judged as if it had.
+  const cooling = trendC === null ? multiplier : mix(1, multiplier, ramp(-trendC, from, to));
   return (
     trap(seaTemperatureC, tolerated.value[0], preferred.value[0], preferred.value[1], tolerated.value[1]) *
     cooling
@@ -115,7 +119,7 @@ export function structureStrength(g: Relief): Readonly<Record<StructureKind, num
 
 /**
  * The same four kinds, graded for the index. The ramps above answer "is there one?" and are full at a third of
- * the real spots, which then tied. These end beyond the 95th percentile of the 489 committed spots, so a marked reef
+ * the real spots, which then tied. These end beyond the 95th percentile of the committed spots, so a marked reef
  * counts for more than a slight one. That more relief is better is expert judgement.
  */
 export function structureGrade(g: Relief): Readonly<Record<StructureKind, number | null>> {
@@ -181,7 +185,7 @@ export function swellFactor(
     waveHeightM < idealLow
       ? mix(atMin, 1, ramp(waveHeightM, min, idealLow))
       : mix(1, atMax, ramp(waveHeightM, idealHigh, max));
-  if (periodS === null) return height;
+  if (periodS === null) return height * Math.min(short.multiplier, long.multiplier);
   const half = blendS / 2;
   return (
     height *
@@ -209,7 +213,7 @@ export const windFactor = (
 ): number | null =>
   windMs === null ? null : windSpeedPart(profile, windMs) * windDirectionPart(profile, onshore);
 
-/** 1 in full night, 0 above it, over the same four degrees as the light curve. */
+/** 1 in full night, 0 above it, over the same ten degrees as the light curve. */
 export const nightShare = (sunAltitudeDeg: number): number =>
   1 -
   ramp(
@@ -228,7 +232,10 @@ export function lightFactor(
   const { dawn, day, dusk, night } = profile.light.value;
   const { blendDeg, cloudShare } = SHAPE.light;
   const cloudy = (cloudShare * clamp(cloudCoverPct ?? 0, 0, 100)) / 100;
-  const daylight = day + cloudy * Math.max(0, Math.max(dawn, dusk) - day);
+  const lifted = day + cloudy * Math.max(0, Math.max(dawn, dusk) - day);
+  // Cloud never turns a species of the night into one of midday: the day keeps limiting it.
+  const { threshold } = scoringConfig().limiter;
+  const daylight = day < threshold ? Math.min(lifted, (day + threshold) / 2) : lifted;
   const twilight = rising ? dawn : dusk;
   const half = blendDeg / 2;
   return sunAltitudeDeg < 0
@@ -249,7 +256,7 @@ export function pressureMoonFactor(
   if (pressureTrendHpa === null && night === 0) return null;
   const { fullChangeHpa, effect } = SHAPE.pressure;
   const pressure =
-    pressureTrendHpa === null ? 0 : effect * ramp(Math.abs(pressureTrendHpa), 0, fullChangeHpa);
+    pressureTrendHpa === null ? effect : effect * ramp(Math.abs(pressureTrendHpa), 0, fullChangeHpa);
   return 1 - pressure - SHAPE.moon.effect * moonIllumination(moonPhase) * night;
 }
 
@@ -265,7 +272,9 @@ export function chlorophyllFrontsFactor(
     parts.push(mix(worst, 1, ramp(Math.log(chlorophyll), Math.log(range[0]), Math.log(range[1]))));
   }
   if (temperatureFront !== null) parts.push(mix(worst, 1, ramp(temperatureFront, 0, front)));
-  return parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : null;
+  if (parts.length === 0) return null;
+  // The half that is missing counts as poor, never as good as the other.
+  return ((parts[0] ?? worst) + (parts[1] ?? worst)) / 2;
 }
 
 /** 12. Time of year: monthly values at mid-month, straight lines between them. */
@@ -277,4 +286,40 @@ export function seasonFactor(profile: SpeciesProfile, t: UtcMs): number {
   const before = Math.floor(position);
   const values = profile.season.value;
   return mix(values[(before + 12) % 12]!, values[(before + 1) % 12]!, position - before);
+}
+
+/**
+ * What a missing factor counts as in the index: the worst it could be for this species. Leaving it out would
+ * raise the index whenever the hidden value was a poor one. null for those that block the recommendation when
+ * they are missing, whose index stays as a rough figure.
+ */
+export function worstCase(profile: SpeciesProfile, factor: FactorId, config: ScoringConfig): number | null {
+  switch (factor) {
+    case 'tide': {
+      const { low, flood, high, ebb } = profile.tide.value;
+      return Math.min(low, flood, high, ebb) * SHAPE.tideRate.still;
+    }
+    case 'current':
+      return Math.min(SHAPE.current.atZero, SHAPE.current.atLimit);
+    case 'structure':
+      return SHAPE.structure.none;
+    case 'wind': {
+      const { onshore, cross, offshore } = profile.wind.value;
+      return SHAPE.wind.atLimit * Math.min(1, onshore, cross, offshore);
+    }
+    case 'pressureMoon':
+      return 1 - SHAPE.pressure.effect - SHAPE.moon.effect;
+    case 'chlorophyllFronts':
+      return SHAPE.water.worst;
+    case 'seabed': {
+      const least = Math.min(...Object.values(profile.seabed.value));
+      return least < config.limiter.threshold ? null : least;
+    }
+    case 'temperature':
+    case 'depth':
+    case 'swell':
+    case 'light':
+    case 'season':
+      return null;
+  }
 }

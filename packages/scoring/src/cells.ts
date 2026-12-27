@@ -14,7 +14,7 @@ import {
 } from '@marea/shared';
 import { couldLimit } from './combine.ts';
 import { placeMultipliers } from './confidence.ts';
-import { SHAPE, seabedFactor, structureFactor, structureGrade } from './factors.ts';
+import { SHAPE, seabedFactor, structureFactor, structureGrade, worstCase } from './factors.ts';
 import { qualityOf } from './place.ts';
 import { firstVeto, isOutOfReach, lastVeto } from './scorePlace.ts';
 import { GroundReader, type Sea, type SeaNode, UNKNOWN_GROUND } from './sea.ts';
@@ -30,6 +30,8 @@ export interface SpeciesCells {
   /** Weighted logarithms of structure and seabed, and the weight of those known. */
   readonly log: Float64Array;
   readonly weight: Float64Array;
+  /** The same, with what is missing counted at its worst. */
+  readonly total: Float64Array;
   /** Logarithm of the seabed over the threshold when it limits, else 0. */
   readonly limit: Float64Array;
   readonly tooDeep: Uint8Array;
@@ -58,6 +60,8 @@ export interface Cells {
   readonly shoreU: Float64Array;
   readonly shoreV: Float64Array;
   readonly exposed: Uint8Array;
+  /** 1 where the tide comes from the table of a port, so an hour without it is a gap. */
+  readonly portTide: Uint8Array;
   readonly outOfReach: Uint8Array;
   readonly expired: Uint8Array;
   /** Confidence of everything that stays the same all week. */
@@ -88,7 +92,7 @@ function prepare(
   const c = {
     lat: f64(), lon: f64(), nodeIndex: new Int32Array(count * 4), nodeWeight: f64(count * 4),
     mainNode: new Int32Array(count).fill(-1), firstVeto: u8(), lastVeto: u8(), shoreU: f64(), shoreV: f64(),
-    exposed: u8(), outOfReach: u8(), expired: u8(), confidence: f64(),
+    exposed: u8(), portTide: u8(), outOfReach: u8(), expired: u8(), confidence: f64(),
   }; // prettier-ignore
   const strengths: Cells['strengths'] = new Array<Cells['strengths'][number]>(count).fill(null);
   const seabed = new Array<GroundInput['seabed']>(count).fill('unknown');
@@ -128,7 +132,9 @@ function prepare(
     c.exposed[i] = g.exposure > exposedAbove ? 1 : 0;
     c.outOfReach[i] = isOutOfReach(g, mode, config) ? 1 : 0;
     let confidence = 1;
-    for (const m of Object.values(placeMultipliers(g, qualityOf(uses, lat, lon), config))) confidence *= m;
+    const quality = qualityOf(uses, lat, lon);
+    c.portTide[i] = quality.tideSource === 'port' ? 1 : 0;
+    for (const m of Object.values(placeMultipliers(g, quality, config))) confidence *= m;
     c.confidence[i] = confidence;
     strengths[i] = structureGrade(g);
     seabed[i] = g.seabed;
@@ -238,12 +244,14 @@ export function speciesCells(cells: Cells, id: SpeciesId): SpeciesCells {
   const out: SpeciesCells = {
     log: new Float64Array(n),
     weight: new Float64Array(n),
+    total: new Float64Array(n),
     limit: new Float64Array(n),
     tooDeep: new Uint8Array(n),
     unknown: new Uint8Array(n),
   };
   const perClass = new Map<GroundInput['seabed'], number | null>();
   const floor = (v: number) => Math.max(v, config.factorFloor);
+  const worstLog = (f: 'structure' | 'seabed') => Math.log(floor(worstCase(profile, f, config) ?? 1));
   for (let i = 0; i < n; i++) {
     const strength = cells.strengths[i];
     if (!strength) continue;
@@ -251,12 +259,19 @@ export function speciesCells(cells: Cells, id: SpeciesId): SpeciesCells {
     if (structure !== null) {
       out.log[i]! += weights.structure * Math.log(floor(structure));
       out.weight[i]! += weights.structure;
-    }
+    } else out.log[i]! += weights.structure * worstLog('structure');
+    out.total[i]! += weights.structure;
     const kind = cells.seabed[i]!;
     let bed = perClass.get(kind);
     if (bed === undefined) perClass.set(kind, (bed = seabedFactor(profile, kind)));
-    if (bed === null) out.unknown[i] = doubt ? 1 : 0;
-    else {
+    if (bed === null) {
+      out.unknown[i] = doubt ? 1 : 0;
+      if (!doubt) {
+        out.log[i]! += weights.seabed * worstLog('seabed');
+        out.total[i]! += weights.seabed;
+      }
+    } else {
+      out.total[i]! += weights.seabed;
       out.log[i]! += weights.seabed * Math.log(floor(bed));
       out.weight[i]! += weights.seabed;
       if (seabedLimits) out.limit[i] = Math.min(0, Math.log(floor(bed) / threshold));

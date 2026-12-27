@@ -131,10 +131,14 @@ export function headlandStrength(land: Uint8Array, { nearest }: ShoreField, w: W
   return out;
 }
 
-export const EXPOSURE_RAYS = 16;
-export const EXPOSURE_RANGE_M = 10_000;
+export const EXPOSURE_RAYS = 32;
+export const EXPOSURE_RANGE_M = 22_000;
+/** Seeing this much open sea is full exposure. */
+export const EXPOSURE_FULL_DEG = 90;
 /**
- * Share of 16 directions with 10 km of water, 0 on land. Each ray jumps by the distance to the nearest land, so
+ * How much open sea a place faces: degrees of horizon with 22 km of water, 1 from 90 degrees up, 0 on land. Never
+ * a share of the whole circle: on a straight ocean coast half of it is land, so a cape would look half sheltered.
+ * The range is longer than the rías are wide, and most of them long. Each ray jumps by the distance to the nearest land, so
  * open water costs a few steps. Beyond the window counts as water: windows carry a margin wider than a ray.
  */
 export function exposure(land: Uint8Array, { distance }: ShoreField, w: Window): Float32Array {
@@ -173,7 +177,7 @@ export function exposure(land: Uint8Array, { distance }: ShoreField, w: Window):
         }
         if (clear) open++;
       }
-      out[p] = open / EXPOSURE_RAYS;
+      out[p] = Math.min(1, (open * 360) / EXPOSURE_RAYS / EXPOSURE_FULL_DEG);
     }
   }
   return out;

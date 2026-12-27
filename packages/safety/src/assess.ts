@@ -11,6 +11,7 @@ import {
   type SafetyConfig,
   type SafetyInput,
   type SafetyReason,
+  type UtcMs,
   msg,
   worstSafety,
 } from '@marea/shared';
@@ -172,10 +173,15 @@ export function insidePolygon(
   }
   return inside;
 }
+/**
+ * Whether a warning counts for the hour that starts at t: when it covers any part of it or of the hours beside it,
+ * as for waves and wind. A good window must not end where a red warning begins.
+ */
+export const warningCounts = (w: Pick<OfficialWarning, 'onset' | 'expires'>, t: UtcMs): boolean => {
+  const beside = safetyConfig().neighbourHours * HOUR;
+  return w.onset < t + HOUR + beside && t - beside < w.expires;
+};
 export const warningsAt: SafetyApi['warningsAt'] = (report, point, t) => {
   const list = report.status === 'available' ? report.warnings : (report.lastKnown?.warnings ?? []);
-  return list.filter(
-    // The hour that starts at t is covered when any part of it is.
-    (w) => w.onset < t + HOUR && t < w.expires && (w.polygon === null || insidePolygon(point, w.polygon)),
-  );
+  return list.filter((w) => warningCounts(w, t) && (w.polygon === null || insidePolygon(point, w.polygon)));
 };

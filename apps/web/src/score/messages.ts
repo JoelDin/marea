@@ -140,6 +140,11 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'explain.con.current.strong': ['la corriente es fuerte ({speed} m/s)', 'a corrente é forte ({speed} m/s)', 'the current is strong ({speed} m/s)'], // prettier-ignore
   'explain.con.depth.shallow': ['hay poca agua ({depth})', 'hai pouca auga ({depth})', 'the water is shallow ({depth})'], // prettier-ignore
   'explain.con.depth.deep': ['hay demasiado fondo ({depth})', 'hai demasiado fondo ({depth})', 'the water is too deep ({depth})'], // prettier-ignore
+  'explain.con.structure.slight': [
+    'el relieve del fondo es suave',
+    'o relevo do fondo é suave',
+    'the seafloor relief is slight',
+  ],
   'explain.con.structure.flat': ['el fondo tiene poco relieve útil', 'o fondo ten pouco relevo útil', 'the seafloor has little useful relief'], // prettier-ignore
   'explain.con.seabed.rock': ['el fondo es de roca', 'o fondo é de rocha', 'the seabed is rock'],
   'explain.con.seabed.mixed': ['el fondo es mixto', 'o fondo é mixto', 'the seabed is mixed'],

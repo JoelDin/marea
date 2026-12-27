@@ -88,11 +88,10 @@ describe('shore', () => {
     expect(turn(at(bearing, centre), 180)).toBeLessThan(35);
   });
   it('gives open sea, straight coast and harbour their exposure', () => {
-    // Seven directions out to sea and the two along the coast.
     const straight = paint((p) => p.lat < 43.5);
     const e = exposure(straight, distanceTo(straight, box), box);
-    expect(at(e, { lat: 43.502, lon: centre.lon })).toBeCloseTo(9 / 16, 1);
-    expect(at(e, { lat: 43.595, lon: centre.lon })).toBeGreaterThan(0.5);
+    expect(at(e, { lat: 43.502, lon: centre.lon })).toBe(1);
+    expect(at(e, { lat: 43.595, lon: centre.lon })).toBe(1);
     expect(at(e, { lat: 43.45, lon: centre.lon })).toBe(0);
     const pond = paint((p) => distanceKm(p, centre) > 1);
     expect(at(exposure(pond, distanceTo(pond, box), box), centre)).toBe(0);

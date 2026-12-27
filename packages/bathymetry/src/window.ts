@@ -78,7 +78,7 @@ export function tileWindow(id: GroundTileId): Window {
   };
 }
 
-/** Water needed around a tile: 22.2 km for the offshore limit and 10 km for the exposure rays. */
+/** Water needed around a tile: 22.2 km for the offshore limit and 22 km for the exposure rays. */
 const MARGIN_M = 25_000;
 /** Box to download for a tile. Edges fall on whole level-1 cells, so both levels line up with the source. */
 export function sourceArea(id: GroundTileId): Bounds {

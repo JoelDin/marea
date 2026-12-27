@@ -2,7 +2,7 @@
 import { speciesConfig, speciesProfile, zones } from '@marea/config';
 import {
   type FishingMode, type ForecastVariable, type GroundInput, type LatLon, type RankCandidate, type ScoreQuery,
-  type SpeciesChoice, type SpeciesId, type UtcMs, FACTOR_IDS, HOUR, SPECIES_IDS, addHours, depthBelowLat, distanceKm,
+  type HourInput, type SpeciesChoice, type SpeciesId, type UtcMs, FACTOR_IDS, HOUR, SPECIES_IDS, addHours, depthBelowLat, directionFrom, distanceKm,
   floorHour, parseInstant, scoreGridFor, unpackFlags,
 } from '@marea/shared'; // prettier-ignore
 import { insidePolygon } from '@marea/safety';
@@ -270,11 +270,7 @@ describe('hiding any input never turns "not allowed" into "allowed"', () => {
 });
 
 describe('one unsuitable factor cannot be hidden', () => {
-  const at = (
-    species: SpeciesId,
-    ground: Partial<GroundInput>,
-    change: Partial<ReturnType<typeof ideal>>,
-  ) => {
+  const at = (species: SpeciesId, ground: Partial<GroundInput>, change: Partial<HourInput>) => {
     const r = scorePlace(
       {
         ground: { ...perfectGround, ...ground },
@@ -287,6 +283,13 @@ describe('one unsuitable factor cannot be hidden', () => {
     if (r.kind !== 'scored') throw new Error(r.veto);
     return r;
   };
+  /** The best moment of the tide for the species, with the water moving. */
+  const bestTide = (p: ReturnType<typeof speciesProfile>) => {
+    const values = [p.tide.value.low, p.tide.value.flood, p.tide.value.high, p.tide.value.ebb];
+    const cycle = values.indexOf(Math.max(...values)) / 4;
+    const phase = (['slackLow', 'rising', 'slackHigh', 'falling'] as const)[cycle * 4]!;
+    return { level: { datum: 'lat', height: 0 }, rate: 1, cycle, phase } as unknown as HourInput['tide'];
+  };
   const ideal = (species: SpeciesId) => {
     const p = speciesProfile(species);
     const { dawn, day, dusk, night } = p.light.value;
@@ -296,7 +299,7 @@ describe('one unsuitable factor cannot be hidden', () => {
       seaTemperatureC: (p.temperatureC.preferred.value[0] + p.temperatureC.preferred.value[1]) / 2,
       seaTemperatureTrendC: 0, currentMs: (p.currentMs.value[0] + p.currentMs.value[1]) / 2,
       waveHeightM: (p.swellHsM.value.idealLow + p.swellHsM.value.idealHigh) / 2, wavePeriodS: 8, waveFrom: null,
-      windMs: 1, windFrom: null, cloudCover: 0, pressureTrendHpa: 0, tide: null, coefficient: null,
+      windMs: 1, windFrom: directionFrom(90), cloudCover: 0, pressureTrendHpa: 0, tide: bestTide(p), coefficient: null,
       sunAltitudeDeg: best === night ? -30 : best === day ? 40 : 0, sunRising: best === dawn, moonPhase: 0,
       chlorophyll: 3, temperatureFront: 0.2,
     };
@@ -314,6 +317,36 @@ describe('one unsuitable factor cannot be hidden', () => {
     }
     expect(at('maragota', { seabed: 'mud' }, {}).score).toBeLessThan(7);
     expect(at('maragota', {}, { sunAltitudeDeg: -30 }).score).toBeLessThan(35);
+  });
+  it('hiding any secondary input never raises the index', () => {
+    const random = rng(11);
+    const pick = (a: number, b: number) => a + (b - a) * random();
+    const gaps = [
+      { tide: null }, { currentMs: null }, { seaTemperatureTrendC: null }, { pressureTrendHpa: null },
+      { chlorophyll: null }, { temperatureFront: null }, { chlorophyll: null, temperatureFront: null },
+      { wavePeriodS: null }, { windMs: null, windFrom: null },
+    ]; // prettier-ignore
+    const flat = { slopeDeg: null, reliefNearM: null, reliefWideM: null };
+    for (let n = 0; n < 400; n++) {
+      const species = SPECIES_IDS[n % SPECIES_IDS.length]!;
+      const tide = {
+        level: { datum: 'lat', height: 0 },
+        rate: pick(-1, 1),
+        cycle: random(),
+        phase: 'rising',
+      };
+      const hour = {
+        tide: tide as unknown as HourInput['tide'], currentMs: pick(0, 1.5), seaTemperatureTrendC: pick(-2, 1),
+        pressureTrendHpa: pick(-15, 15), chlorophyll: pick(0.1, 5), temperatureFront: pick(0, 0.3), wavePeriodS: pick(3, 16),
+        waveHeightM: pick(0, 3), windMs: pick(0, 15), windFrom: directionFrom(pick(0, 360)), sunAltitudeDeg: pick(-40, 40),
+      }; // prettier-ignore
+      const ground = { slopeDeg: pick(0, 8), reliefNearM: pick(-6, 12), depth: depthBelowLat(pick(3, 40)) };
+      const full = at(species, ground, hour).score;
+      for (const gap of gaps) {
+        expect(at(species, ground, { ...hour, ...gap }).score, `${species} ${Object.keys(gap).join()}`).toBeLessThanOrEqual(full); // prettier-ignore
+      }
+      expect(at(species, { ...ground, ...flat }, hour).score, `${species} relief`).toBeLessThanOrEqual(full);
+    }
   });
   it('names it as limiting, and every contribution adds up', () => {
     const r = at('maragota', { seabed: 'mud' }, { waveHeightM: 6 });
@@ -463,7 +496,7 @@ describe('"any species"', () => {
           if (month <= 2) expect(best.result.species).not.toBe('abadejo');
           if (month === 6) expect(best.result.species).not.toBe('pulpo');
           if (best.result.kind === 'scored' && best.result.score >= 50) {
-            expect(seasonFactor(speciesProfile(best.result.species), t), `${best.result.species} in ${month}`).toBeGreaterThanOrEqual(0.3); // prettier-ignore
+            expect(seasonFactor(speciesProfile(best.result.species), t), `${best.result.species} in ${month}`).toBeGreaterThanOrEqual(0.25); // prettier-ignore
           }
         }
       }

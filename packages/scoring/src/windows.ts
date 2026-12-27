@@ -12,6 +12,7 @@ import {
   type UtcMs,
   type WindowSearch,
   BLOCK_REASONS,
+  DAY,
   HOUR,
   addHours,
   toCivilDate,
@@ -83,6 +84,12 @@ export function searchRuns(
     }
   }
   runs.sort((a, b) => b.value - a.value || hours[a.from]!.t - hours[b.from]!.t);
+  // Between runs as good as the best one, the first to come leads: its forecast is the surest.
+  const tie = scoringConfig().ranking.tiePoints;
+  const soonest = runs
+    .filter((r) => r.value >= runs[0]!.value - tie)
+    .reduce((a, b) => (hours[b.from]!.t + DAY <= hours[a.from]!.t ? b : a));
+  runs.unshift(soonest);
   const chosen: Run[] = [];
   const gap = w.minGapHours * HOUR;
   const start = (r: Run) => hours[r.from]!.t;
