@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** 1 · Research
-**Exact next step:** collect the five research reports, merge source findings into `docs/DATA_SOURCES.md`, commit, then launch the architecture agent (phase 2).
+**Current phase:** 2 · Architecture
+**Exact next step:** architecture agent writes `docs/ARCHITECTURE.md` and the shared types on branch `architecture`; then an adversarial reviewer; then fix and freeze.
 Work on branch `research`; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -10,7 +10,7 @@ If a report below is missing from disk, relaunch only that agent.
 ## Checklist
 
 - [x] State files, spec, git repository
-- [ ] 1 Research (5 agents launched 2026-12-27)
+- [x] 1 Research, merged into `docs/DATA_SOURCES.md`
 - [ ] 2 Architecture: plan and shared types, adversarial review, interface freeze
 - [ ] 3 Design: three prototypes, comparison, `DESIGN.md`
 - [ ] 4 Build: adapters and cache, bathymetry, scoring, map, detail sheet, catch log and offline, translations
@@ -24,7 +24,7 @@ If a report below is missing from disk, relaunch only that agent.
 |---|---|---|
 | Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | done |
 | Bathymetry and seabed | `docs/research/{bathymetry.md,prototypes/}`, `fixtures/{emodnet,gebco}/` | done |
-| Species biology and records | `docs/research/species.md`, `fixtures/{obis,gbif}/` | running |
+| Species biology and records | `docs/research/species{.md,-draft.json}`, `fixtures/{obis,gbif}/` | done |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
 
