@@ -1,7 +1,7 @@
 # Progress
 
 **Current phase:** 4 · Build, end of wave 1 and wave 2
-**Exact next step:** land B4 (`map`, `public/map`), B8 (`home`) and B5 (`sheet`) as they finish, then the integration list below, the end-to-end tests and the review rounds.
+**Exact next step:** land B5 (`sheet`) when it finishes, land the end-to-end tests, go through the integration list below, then start review round 1.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -38,11 +38,12 @@ If a report below is missing from disk, relaunch only that agent.
 | B1 Data and cache | same | server and tides merged in #5; `apps/web/src/data` lands with B7 |
 | B2 Bathymetry | same | done, merged in #4 |
 | B3 Scoring | same | done, merged in #6 and #7 |
-| B4 Map | same | resumed 16:12 after a memory crash; nearly done |
-| B5 Detail sheet | same | paused, about 3,000 lines written; resume when B4 or B8 ends |
+| B4 Map | same | done, merged in #9 |
+| B5 Detail sheet | same | running |
+| End-to-end tests | `e2e/**`, `playwright.config.ts` | running |
 | B6 Catch log and offline | same | done, merged in #7 |
 | B7 Shell and translations | same | done, merged in #7 with the data client, B6 and the map worker |
-| B8 First answer and ranking | same | resumed 16:12; about 2,900 lines written |
+| B8 First answer and ranking | same | done, merged in #10 |
 
 ## Pull requests
 
@@ -53,6 +54,9 @@ If a report below is missing from disk, relaunch only that agent.
 - #5 Server and tides: merged
 - #6 Conditions index, safety and ranking: merged
 - #7 App shell, catch log, offline mode and data client: merged
+- #8 Galician dates, retry, caution wording and wave trend: merged
+- #9 Map, layers and time scrubber: merged
+- #10 First answer, no-safe-window screen and ranking: merged
 
 ## Review scores
 
@@ -66,7 +70,10 @@ None yet.
 - End-to-end: log export, erase and import; offline map in a saved area; expired forecast with tides; warning kept offline; no alert in danger; update with a form open; privacy with the real client.
 - Landing helper: `.git/marea-land.sh <branch> <title> <body-file> <paths>` (local, untracked).
 
-- Lazy scripts measure 434.5 of the 420 KB we set ourselves, before the sheet and the home screens; look for savings.
+- Lazy scripts exceed the 420 KB we set ourselves. MapLibre alone is about 259 KB. Possible savings: load `zones.json` as data (about 6 KB) and one language at a time in `i18n/later.ts` (up to about 10 KB).
+- Map at 200 % text on phones hides the legend; phone landscape leaves the map 127 px high.
+- Frame time at 1440x900 with 4x CPU slowdown is 20.8 ms (p95), over the 16.7 ms target.
+- Plate names are cut short at 200 % text.
 
 ## Known bugs
 
