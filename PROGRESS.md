@@ -44,8 +44,8 @@ If a report below is missing from disk, relaunch only that agent.
 | Review 1, scoring | `docs/reviews/round-1/scoring.md` | done, 4/10; fixed in #13 |
 | Review 1, data | `docs/reviews/round-1/data.md` | done, 6/10; fixed in #14 |
 | Review 1, security and code | `docs/reviews/round-1/security.md` | done, 7/10; fixed in #16 |
-| Review 1, visual | `docs/reviews/round-1/visual.md` | running |
-| Review 1, angler | `docs/reviews/round-1/angler.md` | running |
+| Review 1, visual | `docs/reviews/round-1/visual.md` | cut by the usage limit, resumed 20:32 on 2026-12-27 |
+| Review 1, angler | `docs/reviews/round-1/angler.md` | cut by the usage limit, resumed 20:32 on 2026-12-27 |
 | Review 1, QA; accessibility and performance | `docs/reviews/round-1/` | to launch when the two above end |
 | B6 Catch log and offline | same | done, merged in #7 |
 | B7 Shell and translations | same | done, merged in #7 with the data client, B6 and the map worker |
@@ -76,7 +76,7 @@ If a report below is missing from disk, relaunch only that agent.
 |---|---|---|---|---|---|---|---|
 | 1 | | | 6 | 4 | | | 7 |
 
-Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m4 to m8.
+Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m3 (which weather models to credit), m6 and m8; data m4, m5 and m7 are fixed in the working tree and go with the next pull request.
 
 ## Integration to-do
 
