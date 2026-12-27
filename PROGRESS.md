@@ -23,7 +23,7 @@ If a report below is missing from disk, relaunch only that agent.
 | Agent | Owns | Status |
 |---|---|---|
 | Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | done |
-| Bathymetry and seabed | `docs/research/bathymetry.md`, `fixtures/{emodnet,gebco}/` | running |
+| Bathymetry and seabed | `docs/research/{bathymetry.md,prototypes/}`, `fixtures/{emodnet,gebco}/` | done |
 | Species biology and records | `docs/research/species.md`, `fixtures/{obis,gbif}/` | running |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
@@ -44,6 +44,8 @@ None yet.
 
 - EU recreational pollack rule for areas 8 and 9 from 2027-01-01 (the 2026 rule expires on 2026-12-31).
 - Cedeira and Miñarzos reserve plans for 2027 (current ones expire on 2026-12-31).
+- EMODnet Geology licence (its catalogue records disagree) and EMODnet Seabed Habitats (503 on 2026-12-27).
+- Whether the MeteoGalicia tide zero equals LAT; until then, state the depth uncertainty.
 - Tide coefficient constants over a full year, not only December and January.
 
 ## Environment

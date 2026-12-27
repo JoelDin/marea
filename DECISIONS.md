@@ -10,3 +10,6 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · The owner is the only author of commits and pull requests, using the GitHub noreply address. Reason: the owner's rule, and it keeps the email private.
 - 2026-12-27 · Closed-zone edges get a warning margin around the polygon, not a hard line. Reason: some polygons come out smaller than the official area, so a spot just outside may really be closed.
 - 2026-12-27 · Every regulation has a start and end date; past its end date the app shows "not confirmed" with the official link. Reason: several rules expire on 2026-12-31.
+- 2026-12-27 · The app opens on the sea off Xove (43.73, -7.48), and any chosen point on land snaps to the nearest sea cell with a visible note. Reason: the first test point, 43.72, -7.48, is on land.
+- 2026-12-27 · Depth ships as quantised binary tiles built by a Node script, and the outputs are committed. Reason: half the size of terrain-RGB, no GDAL, and a clean clone works without downloads.
+- 2026-12-27 · Files derived from OpenStreetMap stay separate from EMODnet-derived files. Reason: the ODbL share-alike terms apply only to the former.
