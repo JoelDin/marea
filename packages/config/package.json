@@ -1,0 +1,16 @@
+{
+  "name": "@marea/config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Editable, validated configuration data",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@marea/shared": "*"
+  }
+}

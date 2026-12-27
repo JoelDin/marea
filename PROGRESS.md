@@ -27,7 +27,8 @@ If a report below is missing from disk, relaunch only that agent.
 | Species biology and records | `docs/research/species{.md,-draft.json}`, `fixtures/{obis,gbif}/` | done |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
-| Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling, workspace shells | cut off by the usage limit at 01:48, resumed 04:47 |
+| Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling, workspace shells | done |
+| Architecture reviewer | `docs/reviews/architecture.md` | running |
 | Designer A, engraved chart | `design/prototypes/a/` | done, not yet committed |
 | Designer B, bridge instrument | `design/prototypes/b/` | done, not yet committed |
 | Designer C, Atlantic light | `design/prototypes/c/` | done, not yet committed |

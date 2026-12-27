@@ -17,3 +17,14 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Nearby species records are shown as information and do not change the score at first. Reason: A Mariña has about 30 usable records per grid cell for all species, too few to correct for bias.
 - 2026-12-27 · Tide-phase curves stay shallow, and pressure, moon, chlorophyll and fronts get low weights. Reason: research found little or no direct evidence for them.
 - 2026-12-27 · The app stays non-commercial. Reason: the free Open-Meteo tier and part of the species records require it.
+- 2026-12-27 · TypeScript 6.0 and jsdom 28.1 are pinned. Reason: newer versions do not fit typescript-eslint or the installed Node 22.22.0.
+- 2026-12-27 · No server framework, chart library or PWA plugin. Reason: the needs are small and the caching rules are custom.
+- 2026-12-27 · Currents and waves are requested separately. Reason: currents then come from a nearer model cell.
+- 2026-12-27 · Closed-zone margin is 300 m, and 200 m for the national park. Reason: it covers the largest shortfall found against official areas.
+- 2026-12-27 · A closure whose rule has expired still blocks recommendations on its usual dates until a new rule is confirmed. Reason: caution; it affects pollack from 2027-01-01.
+- 2026-12-27 · Danger limits are the app's own: waves of 2.5 m from shore and 2 m by boat, plus power, wind, gust, visibility and storm limits in `safety.json`. Reason: no official limits for recreational fishing were found.
+- 2026-12-27 · "Any species" takes the best species in season and always names it. Reason: an average would describe no real fish.
+- 2026-12-27 · Structure and wind preferences are expert judgement and labelled so. Reason: the research found no direct source.
+- 2026-12-27 · In shore mode, water beyond 300 m is dimmed and never ranked. Reason: it is out of casting range.
+- 2026-12-27 · Mean sea level at seven ports is estimated from MeteoGalicia tide tables. Reason: no official figure was found.
+- 2026-12-27 · Accessibility is checked with axe in the browser. Reason: the usual lint plugin does not support ESLint 10.

@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "dateChecked": "2026-12-27",
+  "ports": [
+    {
+      "id": 1,
+      "name": {
+        "es": "A Coruña",
+        "gl": "A Coruña",
+        "en": "A Coruña"
+      },
+      "lat": 43.35,
+      "lon": -8.383333,
+      "mslAboveLat": 2.23,
+      "mslSource": "official",
+      "coefficientUnit": 3.54,
+      "selectable": true
+    },
+    {
+      "id": 2,
+      "name": {
+        "es": "Gijón",
+        "gl": "Xixón",
+        "en": "Gijón"
+      },
+      "lat": 43.55,
+      "lon": -5.68333,
+      "mslAboveLat": 2.49,
+      "mslSource": "official",
+      "coefficientUnit": null,
+      "selectable": false
+    },
+    {
+      "id": 3,
+      "name": {
+        "es": "Vigo",
+        "gl": "Vigo",
+        "en": "Vigo"
+      },
+      "lat": 42.233334,
+      "lon": -8.716667,
+      "mslAboveLat": 2.14,
+      "mslSource": "official",
+      "coefficientUnit": 3.32,
+      "selectable": true
+    },
+    {
+      "id": 4,
+      "name": {
+        "es": "Vilagarcía",
+        "gl": "Vilagarcía",
+        "en": "Vilagarcía"
+      },
+      "lat": 42.583332,
+      "lon": -8.766667,
+      "mslAboveLat": 2.12,
+      "mslSource": "official",
+      "coefficientUnit": 3.42,
+      "selectable": true
+    },
+    {
+      "id": 6,
+      "name": {
+        "es": "Ría de Foz",
+        "gl": "Ría de Foz",
+        "en": "Ría de Foz"
+      },
+      "lat": 43.566666,
+      "lon": -7.233333,
+      "mslAboveLat": 2.34,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.71,
+      "selectable": true
+    },
+    {
+      "id": 7,
+      "name": {
+        "es": "Corcubión",
+        "gl": "Corcubión",
+        "en": "Corcubión"
+      },
+      "lat": 42.95,
+      "lon": -9.2,
+      "mslAboveLat": 2.16,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.48,
+      "selectable": true
+    },
+    {
+      "id": 8,
+      "name": {
+        "es": "Ría de Camariñas",
+        "gl": "Ría de Camariñas",
+        "en": "Ría de Camariñas"
+      },
+      "lat": 43.13333,
+      "lon": -9.183333,
+      "mslAboveLat": 2.21,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.48,
+      "selectable": true
+    },
+    {
+      "id": 9,
+      "name": {
+        "es": "Ría de Corme",
+        "gl": "Ría de Corme",
+        "en": "Ría de Corme"
+      },
+      "lat": 43.233334,
+      "lon": -9.0,
+      "mslAboveLat": 2.21,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.48,
+      "selectable": true
+    },
+    {
+      "id": 10,
+      "name": {
+        "es": "A Guarda",
+        "gl": "A Guarda",
+        "en": "A Guarda"
+      },
+      "lat": 41.9,
+      "lon": -8.883333,
+      "mslAboveLat": 1.9,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": null,
+      "selectable": true
+    },
+    {
+      "id": 11,
+      "name": {
+        "es": "Ribeira",
+        "gl": "Ribeira",
+        "en": "Ribeira"
+      },
+      "lat": 42.55,
+      "lon": -8.983333,
+      "mslAboveLat": 2.13,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.42,
+      "selectable": true
+    },
+    {
+      "id": 12,
+      "name": {
+        "es": "Muros",
+        "gl": "Muros",
+        "en": "Muros"
+      },
+      "lat": 42.766666,
+      "lon": -9.05,
+      "mslAboveLat": 2.15,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.48,
+      "selectable": true
+    },
+    {
+      "id": 13,
+      "name": {
+        "es": "Pontevedra",
+        "gl": "Pontevedra",
+        "en": "Pontevedra"
+      },
+      "lat": 42.433334,
+      "lon": -8.65,
+      "mslAboveLat": 2.13,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.42,
+      "selectable": true
+    },
+    {
+      "id": 14,
+      "name": {
+        "es": "Ferrol Porto Exterior",
+        "gl": "Ferrol Porto Exterior",
+        "en": "Ferrol Porto Exterior"
+      },
+      "lat": 43.462776,
+      "lon": -8.325556,
+      "mslAboveLat": 2.24,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.55,
+      "selectable": true
+    },
+    {
+      "id": 15,
+      "name": {
+        "es": "Marín",
+        "gl": "Marín",
+        "en": "Marín"
+      },
+      "lat": 42.406113,
+      "lon": -8.691111,
+      "mslAboveLat": 2.05,
+      "mslSource": "meteogaliciaMean",
+      "coefficientUnit": 3.31,
+      "selectable": true
+    },
+    {
+      "id": 16,
+      "name": {
+        "es": "Ferrol",
+        "gl": "Ferrol",
+        "en": "Ferrol"
+      },
+      "lat": 43.476112,
+      "lon": -8.248333,
+      "mslAboveLat": 2.23,
+      "mslSource": "official",
+      "coefficientUnit": 3.63,
+      "selectable": true
+    }
+  ]
+}

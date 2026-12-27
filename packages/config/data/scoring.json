@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "factorFloor": 0.02,
+  "limiter": {
+    "threshold": 0.3,
+    "factors": ["temperature", "depth", "seabed", "swell", "light", "season"]
+  },
+  "shoreReachM": 300,
+  "maxOffshoreKm": 22.2,
+  "confidence": {
+    "oceanDistanceKm": {
+      "full": 6,
+      "floorAt": 25,
+      "floor": 0.4
+    },
+    "enclosedExposure": 0.35,
+    "enclosedMultiplier": 0.6,
+    "smoothedSeafloorMultiplier": 0.93,
+    "approximateTideMultiplier": 0.85,
+    "outsideGaliciaMultiplier": 0.75,
+    "horizon": {
+      "fullHours": 48,
+      "floorAtHours": 168,
+      "floor": 0.6
+    },
+    "age": {
+      "floor": 0.5
+    },
+    "profile": {
+      "high": 1,
+      "medium": 0.92,
+      "low": 0.8
+    },
+    "bands": {
+      "high": 70,
+      "medium": 45
+    },
+    "minimumToRecommend": 25
+  },
+  "windows": {
+    "minHours": 1,
+    "maxHours": 4,
+    "lengthBonus": 0.75,
+    "maxDrop": 12,
+    "minGapHours": 2,
+    "flatDayPoints": 6,
+    "minimumScore": 40
+  },
+  "ranking": {
+    "tiePoints": 3,
+    "maxSpots": 20,
+    "minSeparationKm": 1
+  }
+}
