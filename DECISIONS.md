@@ -41,3 +41,5 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Days without a catch are log entries, and personal insights need at least 10 entries. Reason: insights from successes alone would mislead.
 - 2026-12-27 · Each builder's module lands through its own branch and pull request. Reason: reviewable units, and the owner's request.
 - 2026-12-27 · At most two agents at once, and heavy commands one at a time under a memory cap. Reason: parallel checks exhausted the laptop's memory and closed the owner's programs.
+- 2026-12-27 · Currents, sea temperature and sea level are requested from `meteofrance_currents` by name. Reason: without it Open-Meteo reports the cell of the waves, so the distance shown was wrong; 14,400 values at 10 points were identical.
+- 2026-12-27 · In danger the sheet titles later windows "Más adelante, aquí", and its actions come after the index. Reason: a good hour must not read as permission for now.

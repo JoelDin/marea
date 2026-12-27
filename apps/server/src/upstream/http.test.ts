@@ -1,10 +1,10 @@
-import { DAY, MINUTE, SECOND } from '@marea/shared';
+import { DAY, MINUTE, SECOND, nodeAt } from '@marea/shared';
 import { describe, expect, it, vi } from 'vitest';
 import { CacheStore } from '../cache/store.ts';
 import { NOW, clock, fixture, json, tempDir, upstreamWith } from '../testing.ts';
 import { type FetchLike, SOURCES } from './http.ts';
 import { Ledger } from './ledger.ts';
-import { OpenMeteoGate, callCost } from './openMeteo.ts';
+import { OpenMeteo, OpenMeteoGate, callCost } from './openMeteo.ts';
 
 const ask = { source: 'photon', path: '/api/' } as const;
 
@@ -156,5 +156,23 @@ describe('call ledger', () => {
     );
     expect(started.filter((t) => t < MINUTE)).toHaveLength(6);
     expect(started.at(-1)).toBeGreaterThanOrEqual(MINUTE);
+  });
+});
+
+describe('marine requests', () => {
+  it('name the model of currents, whose cell is not that of the waves', async () => {
+    const fetch = vi.fn<FetchLike>(() => Promise.resolve(json({})));
+    const { upstream, ledger, time } = await upstreamWith(fetch);
+    const gate = new OpenMeteoGate({ ledger, dailyBudget: 100, now: time.now, sleep: time.sleep });
+    const marine = new OpenMeteo(upstream, gate);
+    const context = { elsewhere: false, priority: 'visible' } as const;
+    const point = { lat: 43.7, lon: -7.4 };
+    const modelOf = async (work: Promise<unknown>) => {
+      await work.catch(() => undefined);
+      return new URL(String(fetch.mock.lastCall![0])).searchParams.get('models');
+    };
+    expect(await modelOf(marine.nodes('ocean', [nodeAt(point)], context))).toBe('meteofrance_currents');
+    expect(await modelOf(marine.seaLevel([point], context))).toBe('meteofrance_currents');
+    expect(await modelOf(marine.nodes('waves', [nodeAt(point)], context))).toBeNull();
   });
 });
