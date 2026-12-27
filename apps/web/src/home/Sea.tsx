@@ -1,5 +1,6 @@
-import { type SafetyOutlook } from '@marea/shared';
+import { type SafetyOutlook, type Spot } from '@marea/shared';
 import { useMemo } from 'react';
+import { spotName } from '../app/spotName.ts';
 import { type PointForecast } from '../contracts.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import { shortCause } from './answer.ts';
@@ -13,13 +14,18 @@ const share = (t: number, from: number, to: number) => ((t - from) / (to - from)
 export function SeaChart({
   forecast,
   outlook,
+  of,
 }: {
   readonly forecast: PointForecast;
   readonly outlook: SafetyOutlook;
+  /** The spot whose sea it is, when it is not that of the reference place. */
+  readonly of: Spot | null;
 }) {
-  const { t } = useI18n();
+  const i18n = useI18n();
+  const { t } = i18n;
   const f = useFormat();
-  const place = useReferenceName();
+  const reference = useReferenceName();
+  const place = of ? spotName(of, i18n) : reference;
   const hours = useMemo(() => seaHours(forecast), [forecast]);
   const days = useMemo(() => seaDays(hours), [hours]);
   const { waveLimitM: limit, worst, calmest, from, to } = outlook;

@@ -90,16 +90,16 @@ export function ToastHost() {
   );
 }
 
-let spoken = '';
+let spoken = { text: '', urgent: false };
 const speakers = new Set<() => void>();
-/** Says a sentence to screen readers, politely. The dock uses it when the hour settles. */
-export function announce(text: string): void {
-  spoken = text;
+/** Says a sentence to screen readers. `urgent` interrupts: only for a danger that was not there. */
+export function announce(text: string, urgent = false): void {
+  spoken = { text, urgent };
   for (const l of speakers) l();
 }
 /** Mounted once by the shell. */
 export function Announcer() {
-  const text = useSyncExternalStore(
+  const { text, urgent } = useSyncExternalStore(
     (l) => {
       speakers.add(l);
       return () => speakers.delete(l);
@@ -107,8 +107,13 @@ export function Announcer() {
     () => spoken,
   );
   return (
-    <div className="ui-hidden" role="status" aria-live="polite">
-      {text}
-    </div>
+    <>
+      <div className="ui-hidden" role="status" aria-live="polite">
+        {!urgent && text}
+      </div>
+      <div className="ui-hidden" role="alert">
+        {urgent && text}
+      </div>
+    </>
   );
 }

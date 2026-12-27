@@ -460,6 +460,16 @@ describe('the built app', () => {
       expect(headers.get('permissions-policy')).toBe('geolocation=(self), camera=(), microphone=()');
     }
   });
+  it('writes the clock of the example data into the page, and nothing in live mode', async () => {
+    const dir = await tempDir();
+    await writeFile(join(dir, 'index.html'), '<!doctype html><html lang="es"></html>');
+    const page = async (MAREA_MODE: 'mock' | 'live') =>
+      (
+        await (await start({ webDir: dir, env: { MAREA_MODE, MAREA_CACHE_DIR: await tempDir() } })).get('/')
+      ).text();
+    expect(await page('mock')).toMatch(/<html data-sample="\d{13}" lang="es">/);
+    expect(await page('live')).toContain('<html lang="es">');
+  });
   it('gives the app for its own addresses, and 404 for missing files', async () => {
     const s = await app();
     const page = await s.get('/ajustes?p=43.73,-7.48');

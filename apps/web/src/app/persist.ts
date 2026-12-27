@@ -8,7 +8,7 @@ import { useApp } from './store.ts';
  */
 export function persistSettings(
   saved: Settings,
-  device: Pick<DeviceStore, 'writeSettings'>,
+  device: Pick<DeviceStore, 'writeSettings'> & Partial<Pick<DeviceStore, 'readSettings'>>,
   onFailure: () => void,
 ): () => void {
   let kept = saved;
@@ -18,6 +18,8 @@ export function persistSettings(
     (now, before) => {
       const changed = (Object.keys(now) as (keyof Settings)[]).filter((k) => now[k] !== before[k]);
       if (changed.length === 0) return;
+      // What another tab saved meanwhile stays.
+      if (!failed) kept = device.readSettings?.() ?? kept;
       kept = { ...kept, ...Object.fromEntries(changed.map((k) => [k, now[k]])) };
       const result = device.writeSettings(kept);
       if (!result.ok && !failed) onFailure();

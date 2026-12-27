@@ -1,5 +1,8 @@
 /**
  * Mobile Lighthouse against the built app in mock mode, so nothing is fetched from outside. Run after the build.
+ * The map must be drawn, or its cost would be left out: with the graphics card where the browser can use it, else in
+ * software, which is far slower than any phone. The line "Map drawn by" says which. With several cards, or when the
+ * browser finds none, VK_DRIVER_FILES chooses the Vulkan driver.
  * Uses the browser that Playwright installed. Middle of three runs, because one run varies by several points.
  */
 import { spawn } from 'node:child_process';
@@ -13,6 +16,28 @@ import lighthouse from 'lighthouse';
 
 const LIMITS = { performance: 85, accessibility: 95 } as const;
 const RUNS = 3;
+
+const FLAGS = [
+  '--headless=new',
+  '--use-angle=vulkan',
+  '--enable-features=Vulkan',
+  '--ignore-gpu-blocklist',
+  '--enable-unsafe-swiftshader',
+];
+/** Who draws WebGL 2 in this browser, or null when nobody does. */
+async function renderer(): Promise<string | null> {
+  const browser = await chromium.launch({ args: FLAGS.slice(1) });
+  try {
+    const page = await browser.newPage();
+    return await page.evaluate(() => {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      const info = gl?.getExtension('WEBGL_debug_renderer_info');
+      return gl && info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : null;
+    });
+  } finally {
+    await browser.close();
+  }
+}
 
 const freePort = () =>
   new Promise<number>((resolve, reject) => {
@@ -40,10 +65,13 @@ try {
       throw new Error('The server did not answer. Run "npm run build" first.');
     await new Promise((r) => setTimeout(r, 200));
   }
+  const drawnBy = await renderer();
+  if (drawnBy === null) throw new Error('This browser cannot draw the map, so the result would not count.');
+  console.log(`Map drawn by ${drawnBy}`);
   const runs: Record<keyof typeof LIMITS, number>[] = [];
   const failing = new Set<string>();
   for (let i = 0; i < RUNS; i++) {
-    const chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags: ['--headless=new'] });
+    const chrome = await launch({ chromePath: chromium.executablePath(), chromeFlags: FLAGS });
     try {
       const result = await lighthouse(url, {
         port: chrome.port,

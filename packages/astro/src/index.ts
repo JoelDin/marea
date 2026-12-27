@@ -1,5 +1,6 @@
 import {
   type AstroApi,
+  type CivilDate,
   type LatLon,
   type LightPhase,
   type UtcMs,
@@ -36,6 +37,16 @@ function inside(moments: readonly (Date | null | undefined)[], start: UtcMs, end
     .filter((t) => t >= start && t < end)
     .sort((a, b) => a - b)[0];
   return found === undefined ? null : utcMs(found);
+}
+
+/** Only the sun, for screens that need many days at once: the moon costs several times more. */
+export function sunDay(point: LatLon, date: CivilDate): { sunrise: UtcMs | null; sunset: UtcMs | null } {
+  const { start, end } = civilDayBounds(date);
+  const sun = [-1, 0, 1].map((d) => getTimes(new Date(start + 12 * HOUR + d * DAY), point.lat, point.lon));
+  return {
+    sunrise: inside(sun.map((s) => s.sunrise), start, end), // prettier-ignore
+    sunset: inside(sun.map((s) => s.sunset), start, end), // prettier-ignore
+  };
 }
 
 /** Dawn and dusk are civil twilight (6 degrees). The day is the one on a clock in Spain. */

@@ -111,7 +111,8 @@ export const appLaterMessages: MessagesByLocale = {
       'Los gustos de cada especie salen de estudios y bases publicadas. Los pesos, y el efecto del relieve y del viento, son criterio nuestro.',
     'app.about.method.confidence':
       'La confianza va aparte. Baja si faltan datos, si la celda del modelo queda lejos, dentro de las rías y cuanto más lejano es el día.',
-    'app.about.method.missing': 'Un dato que falta no se inventa: se quita del cálculo y baja la confianza.',
+    'app.about.method.missing':
+      'Un dato que falta no se inventa: cuenta como desfavorable y baja la confianza.',
     'app.about.safety.title': 'Cómo se decide la seguridad',
     'app.about.safety.body':
       'Va aparte del índice y siempre manda. Los límites son propios de la app, prudentes y no oficiales. Estar dentro del límite no significa que sea seguro.',
@@ -268,7 +269,8 @@ export const appLaterMessages: MessagesByLocale = {
       'Os gustos de cada especie saen de estudos e bases publicadas. Os pesos, e o efecto do relevo e do vento, son criterio noso.',
     'app.about.method.confidence':
       'A confianza vai á parte. Baixa se faltan datos, se a cela do modelo queda lonxe, dentro das rías e canto máis afastado é o día.',
-    'app.about.method.missing': 'Un dato que falta non se inventa: quítase do cálculo e baixa a confianza.',
+    'app.about.method.missing':
+      'Un dato que falta non se inventa: conta como desfavorable e baixa a confianza.',
     'app.about.safety.title': 'Como se decide a seguridade',
     'app.about.safety.body':
       'Vai á parte do índice e sempre manda. Os límites son propios da app, prudentes e non oficiais. Estar dentro do límite non significa que sexa seguro.',
@@ -424,7 +426,8 @@ export const appLaterMessages: MessagesByLocale = {
       'What each species prefers comes from published studies and databases. The weights, and the effect of relief and wind, are our own judgement.',
     'app.about.method.confidence':
       'Confidence is separate. It falls when data is missing, when the model cell is far away, inside inlets, and the further ahead the day is.',
-    'app.about.method.missing': 'Missing data is never invented: it is left out and confidence falls.',
+    'app.about.method.missing':
+      'Missing data is never invented: it counts as unfavourable and confidence falls.',
     'app.about.safety.title': 'How safety is decided',
     'app.about.safety.body':
       'It is separate from the index and always wins. The limits are our own, cautious and not official. Being within the limit does not mean it is safe.',

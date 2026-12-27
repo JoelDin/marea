@@ -97,7 +97,6 @@ export const MapView: MapViewComponent = ({ bottomInset }) => {
         </div>
       ) : (
         <>
-          {engine && status === 'ready' && <Markers engine={engine} bottomInset={bottomInset} />}
           <Notes />
           <div className="map-foot">
             <div className="map-foot-start">
@@ -109,6 +108,8 @@ export const MapView: MapViewComponent = ({ bottomInset }) => {
               <MapControls onZoom={(by) => engine?.zoomBy(by)} onLocate={goTo} />
             </div>
           </div>
+          {/* After the buttons in the order of the keyboard, under them on the screen. */}
+          {engine && status === 'ready' && <Markers engine={engine} bottomInset={bottomInset} />}
           <LocateNote onLocate={goTo} />
         </>
       )}

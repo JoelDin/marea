@@ -2,6 +2,7 @@ import { type AppError, type Bounds, type Favourite, type LatLon } from '@marea/
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
+import { useMap } from '../map/engine/state.ts';
 import { type SavedArea } from '../contracts.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import {
@@ -38,7 +39,9 @@ export function SavedAreas() {
   const { areas, device } = useServices();
   const now = useApp((s) => s.now);
   const online = useApp((s) => s.online);
-  const lastPoint = useApp((s) => s.settings.lastPoint);
+  const lastSaved = useApp((s) => s.settings.lastPoint);
+  // What the map shows, which after a search or a link is not the place kept as one's own.
+  const lastPoint = useMap((s) => (s.status === 'ready' ? s.centre : null)) ?? lastSaved;
   const [saved, setSaved] = useState<readonly SavedArea[]>([]);
   const [favourites, setFavourites] = useState<readonly Favourite[]>([]);
   const [centre, setCentre] = useState('map');

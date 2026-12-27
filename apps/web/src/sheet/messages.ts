@@ -104,6 +104,7 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'sheet.tide.datum.lat': ['Alturas sobre el cero de las cartas náuticas, el nivel de las bajamares más bajas.', 'Alturas sobre o cero das cartas náuticas, o nivel das baixamares máis baixas.', 'Heights above chart datum, the level of the lowest low waters.'],
   'sheet.tide.datum.msl': ['Alturas sobre el nivel medio del mar.', 'Alturas sobre o nivel medio do mar.', 'Heights above mean sea level.'],
   'sheet.tide.none': ['No hay datos de marea para esta zona.', 'Non hai datos de marea para esta zona.', 'There is no tide data for this area.'],
+  'sheet.tide.failed': ['La marea no se ha podido cargar ahora. Vuelve a abrir la zona dentro de un minuto.', 'A marea non se puido cargar agora. Volve abrir a zona dentro dun minuto.', 'The tide could not be loaded now. Open the place again in a minute.'],
   'sheet.tide.helpOpen': ['Qué es el coeficiente', 'Que é o coeficiente', 'What the coefficient is'],
   'sheet.tide.help': ['El coeficiente mide cuánto sube y baja la marea, de 20 a 120. Con marea viva el agua se mueve más; con marea muerta, menos.', 'O coeficiente mide canto sobe e baixa a marea, de 20 a 120. Con marea viva a auga móvese máis; con marea morta, menos.', 'The coefficient measures how far the tide rises and falls, from 20 to 120. Spring tides move more water; neap tides move less.'],
 

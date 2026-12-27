@@ -1,6 +1,6 @@
 import { type CivilDate, MINUTE, civilDayBounds, parseInstant } from '@marea/shared';
 import { describe, expect, it } from 'vitest';
-import { lightPhase, moonIllumination, moonPhaseAt, sunAt, sunMoonDay } from './index.ts';
+import { lightPhase, moonIllumination, moonPhaseAt, sunAt, sunDay, sunMoonDay } from './index.ts';
 
 const coruna = { lat: 43.3667, lon: -8.3833 };
 /**
@@ -22,6 +22,7 @@ describe('sun and moon at A Coruña against published times', () => {
   for (const [date, p] of Object.entries(PUBLISHED)) {
     it(date, () => {
       const day = sunMoonDay(coruna, date as CivilDate);
+      expect(sunDay(coruna, date as CivilDate)).toEqual({ sunrise: day.sunrise, sunset: day.sunset });
       for (const k of ['dawn', 'sunrise', 'sunset', 'dusk', 'moonrise', 'moonset'] as const) {
         expect(Math.abs(day[k]! - parseInstant(p[k])) / MINUTE, k).toBeLessThanOrEqual(1);
       }

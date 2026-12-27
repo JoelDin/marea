@@ -8,6 +8,7 @@ import {
 } from '@marea/shared';
 import { tideAt } from '@marea/tides';
 import { type I18n, type PointForecast } from '../../contracts.ts';
+import { shownScore } from '../../ui/index.tsx';
 import { type Format } from '../../i18n/format.ts';
 
 export interface TideWords {
@@ -68,7 +69,7 @@ export function spoken(
     if ((level === 'ok' || level === 'caution') && v.result.kind === 'scored')
       parts.push(
         i18n.t('map.dock.index', {
-          index: v.result.score,
+          index: shownScore(v.result.score, v.result.confidence.band),
           confidence: i18n.t(`map.confidence.${v.result.confidence.band}`),
         }),
       );

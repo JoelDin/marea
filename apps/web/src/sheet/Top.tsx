@@ -257,10 +257,10 @@ export function IndexBlock({
   return (
     <section className="sheet-index" aria-label={t('sheet.index.title')}>
       <div className="sheet-index-figure">
-        <h3>
-          {t('sheet.index.title')}
+        <div className="sheet-titled">
+          <h3>{t('sheet.index.title')}</h3>
           {show && <Help label={t('sheet.index.helpOpen')}>{t('sheet.index.help')}</Help>}
-        </h3>
+        </div>
         {show && scored ? (
           <>
             <p className="ui-hidden">

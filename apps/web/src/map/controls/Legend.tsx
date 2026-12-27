@@ -30,7 +30,7 @@ function Swatch({ kind }: { readonly kind: 'score' | 'temperature' | 'low' | 'da
       const p = paletteBytes(kind === 'temperature' ? t.temperature : t.score);
       g.globalAlpha = kind === 'temperature' ? TEMPERATURE_STRENGTH : 1;
       for (let x = 0; x < width; x++) {
-        const i = (wide ? Math.round((x / (width - 1)) * 255) : 150) * 4;
+        const i = (wide ? Math.round((x / (width - 1)) * 255) : 200) * 4;
         g.fillStyle = `rgb(${p[i]} ${p[i + 1]} ${p[i + 2]})`;
         g.fillRect(x, 0, 1, BAR);
       }

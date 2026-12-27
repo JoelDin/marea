@@ -36,6 +36,16 @@
 .log-foot > .ui-button {
   flex: 1 1 auto;
 }
+/* Almost no height, as with a very large zoom: the buttons scroll with the list instead of covering it. */
+@media (max-height: 400px) {
+  .log {
+    display: block;
+    overflow: hidden auto;
+  }
+  .log-body {
+    overflow: visible;
+  }
+}
 .log-columns > div > .ui-section:last-child {
   padding-bottom: 0;
 }

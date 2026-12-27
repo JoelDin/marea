@@ -214,6 +214,20 @@ export function maskFrame(
   }
 }
 
+let flagsOut = new Uint8Array(0);
+/** Both textures of a frame. Runs in the worker: for a whole week it would hold up the page. */
+export function drawFrame(
+  frame: Omit<ScoreFrame, 'drawn'>,
+  take: (bytes: number) => Uint8Array<ArrayBuffer>,
+): NonNullable<ScoreFrame['drawn']> {
+  const cells = frame.grid.cols * frame.grid.rows;
+  if (flagsOut.length < cells) flagsOut = new Uint8Array(cells);
+  const drawn = { values: take(cells * 4), masks: take(cells * 4) };
+  packFrame(frame, drawn.values, flagsOut);
+  maskFrame(frame, drawn.values, flagsOut, drawn.masks, scoringConfig().confidence.bands.medium);
+  return drawn;
+}
+
 /** Edges of a grid in 0..1 Mercator coordinates. */
 export const gridEdges = (g: ScoreGrid) => {
   const n = 2 ** g.k;

@@ -1,4 +1,5 @@
 import { createEngine } from '@marea/scoring';
+import { drawFrame } from '../map/gl/frame.ts';
 import { type WorkerRequest } from '@marea/shared';
 
 declare const self: DedicatedWorkerGlobalScope;
@@ -13,5 +14,9 @@ const nextTurn = () =>
     port2.postMessage(null);
   });
 
-const engine = createEngine((response, transfer) => self.postMessage(response, transfer), nextTurn);
+const engine = createEngine(
+  (response, transfer) => self.postMessage(response, transfer),
+  nextTurn,
+  drawFrame,
+);
 self.addEventListener('message', (event: MessageEvent<WorkerRequest>) => engine.handle(event.data));

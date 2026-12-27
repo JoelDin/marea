@@ -108,6 +108,11 @@ export interface ScoreFrame {
   readonly flags: Uint8Array<ArrayBuffer>;
   /** Only for 'any': index into SPECIES_IDS of the winner per cell. */
   readonly species: Uint8Array<ArrayBuffer> | null;
+  /** The two textures of the map, RGBA, made in the worker so that the page only hands them to the card. */
+  readonly drawn: {
+    readonly values: Uint8Array<ArrayBuffer>;
+    readonly masks: Uint8Array<ArrayBuffer>;
+  } | null;
   /** True when some tile of the view had not arrived; a new frame follows when it does. */
   readonly partial: boolean;
   /** Afterwards the frame may not be shown as current: ScoreClient sends new ones by itself. */
@@ -199,4 +204,6 @@ export type WorkerResponse =
 
 /** Buffers to list as transferables when posting a frame. */
 export const frameTransfers = (f: ScoreFrame): ArrayBuffer[] =>
-  [f.score, f.confidence, f.flags, f.species].flatMap((a) => (a ? [a.buffer] : []));
+  [f.score, f.confidence, f.flags, f.species, f.drawn?.values, f.drawn?.masks].flatMap((a) =>
+    a ? [a.buffer] : [],
+  );

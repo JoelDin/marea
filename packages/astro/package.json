@@ -13,5 +13,6 @@
   "dependencies": {
     "@marea/shared": "*",
     "suncalc": "^2.1.4"
-  }
+  },
+  "sideEffects": false
 }

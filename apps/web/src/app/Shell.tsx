@@ -224,6 +224,30 @@ function useAfterFirstPaint(): boolean {
   return ready;
 }
 
+/** The name of the tab, of the history and of what a screen reader says on arriving. */
+function useTitle(): void {
+  const { t } = useI18n();
+  const view = useApp((s) => s.view);
+  const panel = useApp((s) => s.panel);
+  const place = panel.kind === 'place' ? panel.name : null;
+  const part =
+    view === 'log'
+      ? t('app.view.log')
+      : view === 'settings'
+        ? t('settings.title')
+        : view === 'about'
+          ? t('app.view.about')
+          : {
+              home: null,
+              ranking: t('app.sheet.ranking'),
+              place: place ?? t('app.place.unnamed'),
+              compare: t('app.sheet.compare'),
+            }[panel.kind];
+  useEffect(() => {
+    document.title = part === null ? t('app.title') : `${part} · ${t('app.title')}`;
+  }, [part, t]);
+}
+
 /** Less map than this has room for one row of controls, not for the location button above them. */
 const TIGHT_PX = 128;
 
@@ -239,6 +263,7 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
   const covered = useShell((s) => s.covered);
   const ready = useAfterFirstPaint();
   useNightOffer(ready);
+  useTitle();
   const root = useRef<HTMLDivElement>(null);
   const settled = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -266,9 +291,12 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
       data-plate={compact ? 'compact' : 'whole'}
       data-dock={!side && position !== 'low' ? 'compact' : 'whole'}
     >
-      <DemoStrip />
-      <main className="app-main" inert={hidden}>
+      {/* Outside the part that a full screen view switches off, so that every screen has its first heading. */}
+      <header className="app-banner">
         <h1 className="ui-hidden">{t('app.title')}</h1>
+        <DemoStrip />
+      </header>
+      <main className="app-main" inert={hidden}>
         <a
           className="app-skip"
           href="#hora"

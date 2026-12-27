@@ -15,6 +15,7 @@ import { spotName } from '../app/spotName.ts';
 import { type I18n } from '../contracts.ts';
 import { type Format } from '../i18n/index.ts';
 import { blockKey } from '../score/text.ts';
+import { type PointForecast } from '../contracts.ts';
 import { type Home, safetyNow } from './load.ts';
 
 export type PlateView =
@@ -73,8 +74,8 @@ export const shortCause = (r: SafetyReason, i18n: I18n): string => {
   return r.level === 'caution' ? text.replace(/ \([^()]*\)$/, '') : text;
 };
 
-export function tideWord(home: Home, t: UtcMs, i18n: I18n): string | undefined {
-  const phase = home.forecast?.tides && tideAt(home.forecast.tides, t)?.phase;
+export function tideWord(place: PointForecast | null, t: UtcMs, i18n: I18n): string | undefined {
+  const phase = place?.tides && tideAt(place.tides, t)?.phase;
   if (!phase) return undefined;
   return i18n.t(phase === 'rising' || phase === 'falling' ? `home.tide.${phase}` : 'home.tide.slack');
 }
@@ -130,7 +131,7 @@ export function plateOf(
   const safety = safetyNow(home);
   const inDanger = safety?.level === 'danger';
   const official = safety?.reasons.find((r) => r.cause === 'officialWarning' && r.level === 'danger');
-  const tideNow = tideWord(home, now, i18n);
+  const tideNow = tideWord(home.forecast, now, i18n);
   const ahead = tideNow && t('home.tide.now', { tide: tideNow });
   const line = safetyLine(home, i18n, f);
 
@@ -206,7 +207,7 @@ export function plateOf(
       const when = isNow ? 'now' : days === 0 ? 'today' : days === 1 ? 'tomorrow' : 'day';
       const label = (d: string) => t(`home.${low ? 'maybe' : 'best'}.${when}`, { day: d });
       const species = i18n.t(`species.${w.species}.name`);
-      const tide = tideWord(home, isNow ? now : w.peak, i18n);
+      const tide = tideWord(home.proposed ?? home.forecast, isNow ? now : w.peak, i18n);
       const tideText = tide && t(isNow ? 'home.tide.now' : 'home.tide.then', { tide });
       return {
         tone: 'plain',

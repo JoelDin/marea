@@ -921,3 +921,25 @@ label.ui-row:active {
   color: var(--c-ink);
   border: 4px solid var(--c-danger);
 }
+:root[data-theme='night'] :is(.ui-plate[data-tone='danger'], .ui-safety) {
+  --icon-cut: var(--c-face);
+}
+
+/* High contrast of the system removes the backgrounds, and with them what is chosen and how sure the app is. */
+@media (forced-colors: active) {
+  .ui-icon-cut {
+    stroke: Canvas;
+  }
+  .ui-segmented input:checked + span,
+  .ui-chip[aria-pressed='true'],
+  .ui-icon-button[aria-pressed='true'],
+  .ui-row[aria-current] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .ui-blocks i[data-on] {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

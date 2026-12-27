@@ -327,7 +327,9 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
     const tide = tideNeeds([nodeAt(value.point)])[0];
     const freshness = freshnessFor([forecastTileAt(value.point)], store) ?? oldest(needs, store);
     if (!freshness) return err(appError('outsideCoverage'));
-    return ok({ value: { ...value, tides: tide ? store.tides(tide.id) : null }, freshness });
+    const tides = tide ? store.tides(tide.id) : null;
+    const tidesFailed = !tides && !!tide && !!store.get(tide)?.error;
+    return ok({ value: { ...value, tides, tidesFailed }, freshness });
   };
 
   const client: ScoreClient = {
@@ -365,7 +367,8 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       if (r.value.type !== 'rank') return err(appError('internal'));
       const value: Ranking = r.value.ranking;
       const freshness = oldest(needs, store);
-      return freshness ? ok({ value, freshness }) : err(appError('outsideCoverage'));
+      const incomplete = needs.some((n) => n.kind === 'forecast' && !!store.get(n)?.error);
+      return freshness ? ok({ value, freshness, incomplete }) : err(appError('outsideCoverage'));
     },
   };
   return client;

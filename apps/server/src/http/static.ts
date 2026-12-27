@@ -33,8 +33,11 @@ export class StaticFiles {
   readonly #root: string;
   readonly #packed = new Map<string, Packed>();
   #kept = 0;
-  constructor(root: string) {
+  readonly #edit: ((name: string, bytes: Buffer) => Buffer) | undefined;
+  /** `edit` changes a file before it is sent, always in the same way: the result is kept. */
+  constructor(root: string, edit?: (name: string, bytes: Buffer) => Buffer) {
     this.#root = root;
+    this.#edit = edit;
   }
 
   /** False when there is no such file. `path` starts with "/" and is still percent-encoded. */
@@ -69,7 +72,7 @@ export class StaticFiles {
     const encoding = PACKABLE.test(type) ? chooseEncoding(req) : null;
     send(req, res, {
       type,
-      body: await this.#read(file, mtime, encoding),
+      body: await this.#read(file, name, mtime, encoding),
       headers: {
         'cache-control': cacheControl,
         ...(PACKABLE.test(type) ? { vary: 'accept-encoding' } : {}),
@@ -79,11 +82,12 @@ export class StaticFiles {
     return true;
   }
 
-  async #read(file: string, mtime: number, encoding: Encoding): Promise<Uint8Array> {
+  async #read(file: string, name: string, mtime: number, encoding: Encoding): Promise<Uint8Array> {
     const id = `${encoding ?? '-'} ${file}`;
     const kept = this.#packed.get(id);
     if (kept?.mtime === mtime) return kept.body;
-    const body = await compress(await readFile(file), encoding, 9);
+    const bytes = await readFile(file);
+    const body = await compress(this.#edit?.(name, bytes) ?? bytes, encoding, 9);
     if (kept) this.#kept -= kept.body.length;
     this.#packed.delete(id);
     this.#packed.set(id, { mtime, body });

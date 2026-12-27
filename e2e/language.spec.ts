@@ -35,7 +35,7 @@ for (const locale of ['es', 'gl', 'en'] as const) {
             await page.goto(address);
             await expect(page.locator('html')).toHaveAttribute('lang', locale);
             await expect(page.getByRole('slider').first()).toHaveAttribute('aria-valuetext', /\d[.,]\d\sm/);
-            await expect(page.locator('h1').filter({ hasText: /\d/ }).first()).toBeAttached();
+            await expect(page.locator('.app-plate h2').filter({ hasText: /\d/ }).first()).toBeAttached();
             const text = await words(page);
             expect.soft(text, address).toMatch(ONLY[locale]);
             for (const other of ['es', 'gl', 'en'] as const)
@@ -87,7 +87,7 @@ for (const timezoneId of ['Asia/Tokyo', 'Pacific/Honolulu']) {
       await page.goto('/');
       const hand = page.getByRole('slider', { name: 'Hora de la previsión' });
       await expect(hand).toHaveAttribute('aria-valuetext', /^hoy, 11:00\. Marea bajando, 1,1\sm\./);
-      await expect(page.getByRole('heading', { level: 1 }).first()).not.toHaveText(/^Cargando/);
+      await expect(page.locator('.app-plate').getByRole('heading', { level: 2 })).not.toHaveText(/^Cargando/);
       await page.goto(DETAIL);
       const sheet = page.getByRole('region', { name: SPOT.name });
       await expect(sheet).toContainText('Condiciones del domingo 27, a las 11:00');

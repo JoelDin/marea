@@ -234,7 +234,15 @@ export function nightsOf(point: LatLon, start: UtcMs, end: UtcMs): readonly Nigh
   ];
 }
 
-export function Tide({ series, point }: { readonly series: TideSeries | null; readonly point: LatLon }) {
+export function Tide({
+  series,
+  point,
+  failed = false,
+}: {
+  readonly series: TideSeries | null;
+  readonly point: LatLon;
+  readonly failed?: boolean;
+}) {
   const { t, locale } = useI18n();
   const f = useFormat();
   const now = useApp((s) => s.now);
@@ -245,7 +253,7 @@ export function Tide({ series, point }: { readonly series: TideSeries | null; re
   if (!series || !moment)
     return (
       <Section title={t('sheet.tide.title')}>
-        <p>{t('sheet.tide.none')}</p>
+        <p>{t(failed ? 'sheet.tide.failed' : 'sheet.tide.none')}</p>
       </Section>
     );
   const { start, end } = civilDayBounds(toCivilDate(time));

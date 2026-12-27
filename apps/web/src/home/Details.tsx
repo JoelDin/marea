@@ -142,7 +142,7 @@ function SeaPart({
   return (
     <>
       <SeaWords forecast={home.forecast} outlook={outlook} />
-      {home.forecast && <SeaChart forecast={home.forecast} outlook={outlook} />}
+      {home.forecast && <SeaChart forecast={home.forecast} outlook={outlook} of={home.seaOf} />}
     </>
   );
 }

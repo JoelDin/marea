@@ -133,7 +133,7 @@ async function remember(context: BrowserContext, settings: SavedSettings): Promi
 
 export const plate = (page: Page): Locator => page.getByRole('region', { name: 'Respuesta' });
 /** The whole answer in one sentence, as a screen reader says it. */
-export const answer = (page: Page): Locator => plate(page).getByRole('heading', { level: 1 });
+export const answer = (page: Page): Locator => plate(page).getByRole('heading', { level: 2 });
 /** Buttons over the map. */
 export const controls = (page: Page): Locator => page.getByRole('group', { name: 'Controles del mapa' });
 export const hand = (page: Page): Locator => page.getByRole('slider', { name: 'Hora de la previsión' });

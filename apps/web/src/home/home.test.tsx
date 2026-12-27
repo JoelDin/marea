@@ -66,6 +66,8 @@ const home = (answer: HomeAnswer, now: SafetyResult | null, someNow: boolean | n
     hours: [{ t: NOW, shown: { waveHeightM: 1.4, wavePeriodS: 12 }, verdicts: [{ recommendation: { allowed: false, safety: now } }] }],
     tides: null, outlook,
   } as unknown as PointForecast),
+  seaOf: null,
+  proposed: null,
 }); // prettier-ignore
 const plate = (h: Home, over: Partial<Question> = {}, fresh = FRESH) =>
   // Thin and hard spaces are how numbers are set, not what this is about.

@@ -50,7 +50,7 @@ export function SettingsView() {
           hideLabel
           value={settings.locale}
           onChange={(locale) => update({ locale })}
-          options={LOCALES.map((l) => ({ value: l, label: LANGUAGE[l] }))}
+          options={LOCALES.map((l) => ({ value: l, label: LANGUAGE[l], lang: l }))}
         />
       </Section>
       <Section title={t('settings.wind')}>

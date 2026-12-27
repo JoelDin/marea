@@ -29,7 +29,8 @@ export function SpotRow({
   const any = useApp((s) => s.settings.species === 'any');
   const { score, confidence, species } = r.result;
   const w = r.search.kind === 'windows' ? r.search.windows[0] : undefined;
-  const { safety } = r.recommendation;
+  // Of the whole window in the week: its best hour may be in daylight and its first one in the dark.
+  const { safety } = period === 'week' && w ? w : r.recommendation;
   const reason = safety.level === 'caution' ? safety.reasons[0] : undefined;
   const about = [
     any && t(`species.${species}.name`),

@@ -4,6 +4,7 @@ import { tidePorts } from '@marea/config';
 import {
   type CacheOutcome,
   type Meta,
+  type UtcMs,
   API,
   DAY,
   EUROPE_BOUNDS,
@@ -26,6 +27,8 @@ export interface AppOptions {
   readonly backend: (req: IncomingMessage) => Promise<Backend>;
   readonly dataDir: string;
   readonly webDir: string;
+  /** Clock of the example data, or null in live mode. The page carries it, so that its notice is there from the start. */
+  readonly sampleNow: UtcMs | null;
   /** Base map samples, mock mode only. */
   readonly basemap: ((req: IncomingMessage, res: ServerResponse, path: string) => Promise<void>) | null;
   readonly trustedProxies: number;
@@ -52,7 +55,11 @@ function numberIn(text: string, pattern: RegExp, min: number, max: number): numb
 
 export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResponse) => void {
   const { mode, log, deadlineMs = 25_000 } = o;
-  const web = new StaticFiles(o.webDir);
+  const web = new StaticFiles(o.webDir, (name, bytes) =>
+    o.sampleNow !== null && name === '/index.html'
+      ? Buffer.from(bytes.toString('utf8').replace('<html ', `<html data-sample="${o.sampleNow}" `))
+      : bytes,
+  );
   const data = new StaticFiles(join(o.dataDir, 'v1'));
   const label = (outcome: CacheOutcome): CacheOutcome => (mode === 'live' ? outcome : 'sample');
 

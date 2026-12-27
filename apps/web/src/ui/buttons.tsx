@@ -136,7 +136,7 @@ export function Segmented<T extends string>({
         {options.map((o) => (
           <label key={o.value}>
             <input type="radio" name={name} checked={o.value === value} onChange={() => onChange(o.value)} />
-            <span>
+            <span lang={o.lang}>
               {o.icon && <Icon name={o.icon} size={20} />}
               {o.label}
             </span>

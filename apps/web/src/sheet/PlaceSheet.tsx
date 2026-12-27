@@ -177,7 +177,11 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
               </div>
             )}
             <div className="sheet-side">
-              <Tide series={forecast ? forecast.tides : aloneTide} point={place} />
+              <Tide
+                series={forecast ? forecast.tides : aloneTide}
+                point={place}
+                failed={forecast?.tidesFailed ?? false}
+              />
               {forecast && hour && verdict?.kind !== 'expired' && (
                 <Readings hour={hour} forecast={forecast} />
               )}

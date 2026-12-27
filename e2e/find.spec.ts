@@ -192,3 +192,19 @@ test('without favourites it says how to add one', async ({ page }) => {
   await openFromMenu(page, 'Favoritos');
   await expect(dialog(page, 'Favoritos')).toContainText('Aún no hay favoritos');
 });
+
+test('the place of a link does not become the place one starts from', async ({ page }) => {
+  const mine = async () =>
+    (
+      JSON.parse((await page.evaluate(() => localStorage.getItem('marea.settings'))) ?? '{}') as {
+        lastPoint?: { lat: number };
+      }
+    ).lastPoint?.lat;
+  await open(page);
+  const before = await mine();
+  await page.goto('/?p=42.2484,-8.7859&s=pulpo&m=boat');
+  await expect(marks(page).first()).toBeVisible();
+  // The map saves where it was left a moment after it stops.
+  await page.waitForTimeout(1500);
+  expect(await mine()).toBe(before);
+});

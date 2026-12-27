@@ -27,7 +27,7 @@ export function Plate({
 }) {
   return (
     <div className="ui-plate" data-tone={tone}>
-      <h1 className="ui-hidden">{spoken}</h1>
+      <h2 className="ui-hidden">{spoken}</h2>
       {safety}
       <div className="ui-plate-answer" aria-hidden="true">
         {children}

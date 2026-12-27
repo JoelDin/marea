@@ -1,3 +1,4 @@
+import { utcMs } from '@marea/shared';
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
 import { type IconName } from '../contracts.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
@@ -28,13 +29,16 @@ export function DemoStrip() {
   const { t } = useI18n();
   const f = useFormat();
   const meta = useApp((s) => s.meta);
-  if (!meta || meta.mode === 'live') return null;
+  // The server writes it into the page, so that the strip has its place before anything else arrives.
+  const sample = Number(document.documentElement.dataset['sample'] ?? 0);
+  const now = meta ? (meta.mode === 'live' ? null : meta.now) : sample > 0 ? utcMs(sample) : null;
+  if (now === null) return null;
   return (
-    <header className="app-demo">
+    <div className="app-demo">
       <p>
-        <b>{t('app.demo', { date: f.date(meta.now) })}</b> <span>{t('app.demo.detail')}</span>
+        <b>{t('app.demo', { date: f.date(now) })}</b> <span>{t('app.demo.detail')}</span>
       </p>
-    </header>
+    </div>
   );
 }
 

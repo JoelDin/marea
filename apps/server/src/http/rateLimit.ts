@@ -6,8 +6,11 @@ const MINUTE = 60_000;
 export const RATE_LIMITS = {
   api: 240,
   files: 1200,
-  /** Answers that need a new call to a provider. */
-  upstream: 20,
+  /**
+   * Answers that need a new call to a provider. The first view of an empty server takes about 20, and whoever then
+   * looks at another ría must not wait: three areas in a minute. The day's limit is what protects the free services.
+   */
+  upstream: 60,
   /** The same per day: the free services give one allowance for all visitors. */
   upstreamDay: 400,
   /** Ground tiles built on demand. */

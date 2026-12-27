@@ -100,6 +100,7 @@ export function createMareaServer(o: ServerOptions): Server {
       dataDir,
       webDir: o.webDir ?? join(ROOT, 'apps/web/dist'),
       basemap: mode === 'mock' ? sampleBasemap(fixturesDir) : null,
+      sampleNow: mode === 'live' ? null : SAMPLE_NOW,
       trustedProxies: config.TRUSTED_PROXIES,
       rateLimiter: mode === 'mock' ? null : new RateLimiter(),
       log,
