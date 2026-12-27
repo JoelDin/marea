@@ -38,6 +38,12 @@ const ASK_AGAIN_MS: Record<Need['kind'], number> = {
   coast: Infinity,
 };
 export const RETRY_MS = 60_000;
+/** Failures before this moment no longer wait. */
+let forgiven = -Infinity;
+/** Somebody pressed "Reintentar", or the connection came back: ask at once instead of after `RETRY_MS`. */
+export const retryNow = (): void => {
+  forgiven = performance.now();
+};
 /** Compressed tiles kept by the page. */
 const MAX_KEPT = 160;
 
@@ -70,7 +76,8 @@ export class DataStore {
     this.#entries.set(key, e);
     if (e.loading) return e.loading;
     const old = e.loadedAt === null || now - e.loadedAt >= ASK_AGAIN_MS[need.kind];
-    if (!old || performance.now() - e.failedAt < RETRY_MS) return Promise.resolve();
+    const waiting = e.failedAt >= forgiven && performance.now() - e.failedAt < RETRY_MS;
+    if (!old || waiting) return Promise.resolve();
     const entry = e;
     entry.loading = this.#fetch(need)
       .catch(() => err(appError('internal')))

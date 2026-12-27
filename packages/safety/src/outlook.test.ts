@@ -30,6 +30,14 @@ describe('safetyOutlook', () => {
     expect(o.worst).toEqual({ t: t0, waveHeightM: 5 });
     expect(o.calmest).toMatchObject({ t: addHours(t0, 167), level: 'ok' });
   });
+  it('never calls it easing when a higher peak comes first', () => {
+    const height = (i: number) => (i < 24 ? 3 + i * 0.25 : Math.max(1, 9 - (i - 24) * 0.4));
+    const o = safetyOutlook(
+      Array.from({ length: 168 }, (_, i) => hour(i, 'danger', height(i), 'waveHeight')),
+      0.4,
+    );
+    expect(o.trend).toBe('rising');
+  });
   it('says so when nothing is known, and uses the strict limit without an exposure', () => {
     const o = safetyOutlook(
       Array.from({ length: 60 }, (_, i) => hour(i, 'unknown', null, 'waveHeight')),

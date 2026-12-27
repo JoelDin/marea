@@ -62,7 +62,12 @@ export function translator(locale: Locale, format: Format): I18n {
     // Spanish has a third form, "many", only for millions: nothing here counts that far.
     plural: (key, count, params) =>
       t(`${key}.${plurals.select(count) === 'one' ? 'one' : 'other'}` as MessageKey, { count, ...params }),
-    list: (items) => lists.format(items),
+    // Galician joins with "e" where Spanish has "y"; only the joint changes, never the items.
+    list: (items) =>
+      lists
+        .formatToParts(items)
+        .map((p) => (locale === 'gl' && p.type === 'literal' ? p.value.replace(/ [ye] /, ' e ') : p.value))
+        .join(''),
   };
   return i18n;
 }
