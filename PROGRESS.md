@@ -1,7 +1,7 @@
 # Progress
 
 **Current phase:** 4 · Build, end of wave 1 and wave 2
-**Exact next step:** `packages/{scoring,safety,astro,config}` and `apps/server` + `packages/tides` land on their own. All of `apps/web/src` is interdependent: when B7 is solid, land B7 with `data`, `score`, `worker`; then B6 (`log`, `offline`, `sw`), B4 (`map`), B8 (`home`) and B5 (`sheet`). Then the integration list below and the review rounds.
+**Exact next step:** land B4 (`map`, `public/map`), B8 (`home`) and B5 (`sheet`) as they finish, then the integration list below, the end-to-end tests and the review rounds.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -35,11 +35,11 @@ If a report below is missing from disk, relaunch only that agent.
 | Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | done |
 | B1 Data and cache | same | server and tides merged in #5; `apps/web/src/data` lands with B7 |
 | B2 Bathymetry | same | done, merged in #4 |
-| B3 Scoring | same | done, landing |
+| B3 Scoring | same | done, merged in #6 and #7 |
 | B4 Map | same | resumed 15:44 after a session restart |
 | B5 Detail sheet | same | wave 2, resumed 15:44; only the stub existed |
-| B6 Catch log and offline | same | done; land it after B7, whose controls it uses |
-| B7 Shell and translations | same | resumed 15:44 |
+| B6 Catch log and offline | same | done, merged in #7 |
+| B7 Shell and translations | same | done, merged in #7 with the data client, B6 and the map worker |
 | B8 First answer and ranking | same | wave 2, resumed 15:44; only the stub existed |
 
 ## Pull requests
@@ -49,7 +49,8 @@ If a report below is missing from disk, relaunch only that agent.
 - #3 Architecture and contracts: merged
 - #4 Seafloor, spots and place names: merged
 - #5 Server and tides: merged
-- #6 Conditions index, safety and ranking: landing
+- #6 Conditions index, safety and ranking: merged
+- #7 App shell, catch log, offline mode and data client: merged
 
 ## Review scores
 
@@ -57,7 +58,8 @@ None yet.
 
 ## Integration to-do
 
-- Mount `ConnectionNote` in the shell, the home answer and the sheet, so the expired notice and known warnings show.
+- Check that the first answer, the sheet and the map never contradict each other (the shell's sample plate said "Mejor hoy" over a map full of danger).
+- Review the texts of B5 and B8 in Galician and English.
 - Make the map style files available offline from the first visit (`PRECACHE` in `apps/web/vite-plugins/service-worker.ts` omits json and pbf).
 - End-to-end: log export, erase and import; offline map in a saved area; expired forecast with tides; warning kept offline; no alert in danger; update with a form open; privacy with the real client.
 - Landing helper: `.git/marea-land.sh <branch> <title> <body-file> <paths>` (local, untracked).
