@@ -1,0 +1,294 @@
+/* The sheet of the first screen and the lists. Tokens only; danger is always hatching and words. */
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-3);
+  outline: none;
+}
+.home-part {
+  border-top: 2px solid var(--c-rule);
+  padding-top: var(--s-3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-2);
+}
+.home > .home-part:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.home-lead {
+  font: var(--t-lead);
+  max-width: 34em;
+}
+.home-words {
+  display: grid;
+  gap: var(--s-1);
+}
+.home-note {
+  font: var(--t-small);
+  font-weight: 500;
+  color: var(--c-ink-2);
+  max-width: 40em;
+}
+.home-sure .ui-confidence {
+  align-items: baseline;
+}
+.home-chips,
+.home-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.home-filters > .ui-segmented {
+  flex: 1 1 13rem;
+}
+.home-filters > .ui-chip {
+  flex: 1 1 13rem;
+}
+.home-filters > .ui-chip,
+.home-filters > .ui-chip * {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.home-hours b {
+  white-space: nowrap;
+}
+.home-points > li {
+  position: relative;
+  padding: 2px 0 2px var(--s-4);
+}
+.home-points > li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 8px;
+  height: 2px;
+  background: var(--c-ink);
+}
+
+/* Waves of the week */
+.home-sea {
+  display: grid;
+  gap: var(--s-1);
+}
+.home-sea figcaption {
+  font: var(--t-label);
+}
+.home-sea-box {
+  position: relative;
+  height: 8.25rem;
+  border-bottom: 2px solid var(--c-rule);
+  font: var(--t-row-figure);
+}
+.home-sea-box > i {
+  position: absolute;
+  inset: 0;
+}
+.home-sea-water {
+  background: var(--c-tide);
+}
+.home-sea-danger {
+  background: repeating-linear-gradient(135deg, var(--c-danger-text) 0 2.5px, transparent 2.5px 8px);
+}
+.home-sea-box > .home-sea-day {
+  inset: 0 auto 0 0;
+  width: 1px;
+  background: var(--c-rule-2);
+}
+.home-sea-box svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2px;
+}
+.home-sea-limit {
+  position: absolute;
+  inset-inline: 0;
+  border-bottom: 2px dashed var(--c-ink);
+  display: flex;
+}
+.home-sea-limit > b {
+  position: absolute;
+  bottom: 2px;
+  padding: 0 var(--s-1);
+  background: var(--c-face);
+  font: var(--t-small);
+}
+.home-sea-limit > b[data-side='end'] {
+  right: 0;
+}
+.home-sea-mark {
+  position: absolute;
+  transform: translate(-50%, 0);
+  padding: 0 2px 2px;
+}
+.home-sea-mark[data-kind='calm'] {
+  width: 0;
+  padding: 0;
+}
+.home-sea-mark > i {
+  position: absolute;
+  left: -6px;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  transform: rotate(45deg);
+  background: var(--c-face);
+  border: 2.5px solid var(--c-ink);
+}
+.home-sea-mark > b {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  padding: 0 3px;
+  background: var(--c-face);
+  white-space: nowrap;
+}
+.home-sea-mark > b[data-above] {
+  top: auto;
+  bottom: 10px;
+}
+.home-sea-mark > b[data-edge='end'] {
+  transform: translateX(-90%);
+}
+.home-sea-mark > b[data-edge='start'] {
+  transform: translateX(-10%);
+}
+.home-sea-days {
+  display: flex;
+}
+.home-sea-days > li {
+  flex-basis: 0;
+  min-width: 0;
+  overflow: hidden;
+  /* Seven narrow columns: they grow less than the text, and the words over the chart give the days in full. */
+  font: var(--t-small);
+  font-size: min(0.875rem, 4.2vw);
+  color: var(--c-ink-2);
+}
+.home-sea-days b {
+  display: block;
+  color: var(--c-ink);
+}
+
+/* Rows that open in place */
+.home-fold {
+  border-top: 1px solid var(--c-rule-2);
+}
+.home-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 56px;
+  font: var(--t-body);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.home-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.home-fold > summary > span {
+  flex: 1;
+}
+.home-fold[open] > summary > .ui-icon:last-child {
+  transform: rotate(180deg);
+}
+.home-fold-body {
+  display: grid;
+  gap: var(--s-2);
+  padding-bottom: var(--s-3);
+}
+.home-advice {
+  padding: var(--s-3);
+  background: var(--c-face-2);
+  font: var(--t-label);
+}
+.home-places > li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-top: 1px solid var(--c-rule-2);
+}
+.home-places > li:first-child {
+  border-top: 0;
+}
+.home-places small,
+.home-facts small {
+  display: block;
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.home-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--s-3);
+}
+.home-facts dt {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.home-facts dd {
+  font: var(--t-reading);
+}
+
+/* Lists */
+.home-group {
+  border-top: 2px solid var(--c-rule);
+  padding-top: var(--s-2);
+}
+.home-group > h3 {
+  font: var(--t-label);
+}
+.home-rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-round);
+  background: var(--c-ink);
+  color: var(--c-face);
+  font: var(--t-label);
+}
+.home .ui-row-detail > span {
+  display: block;
+}
+.home-hours {
+  color: var(--c-ink);
+  font: var(--t-label);
+}
+.home-hours b {
+  font: var(--t-row-figure);
+}
+.home .ui-row-detail > .home-care {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-1);
+  margin-top: 2px;
+  padding: 2px 6px;
+  --icon-cut: var(--c-caution);
+  background: var(--c-caution);
+  color: var(--c-on-caution);
+}
+.home-figure {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+.home-swatch {
+  width: 40px;
+  height: 6px;
+  border: 1px solid var(--c-edge);
+}
+.home-swatch > i {
+  display: block;
+  height: 100%;
+  background: var(--c-factor);
+}

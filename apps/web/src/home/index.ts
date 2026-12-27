@@ -1,4 +1,8 @@
-import { type HomePanelComponent, type RankingPanelComponent } from '../contracts.ts';
+import { createElement, lazy } from 'react';
+import { type RankingPanelComponent } from '../contracts.ts';
+import { loadMessages } from '../i18n/index.ts';
 
-export const HomePanel: HomePanelComponent = () => null;
-export const RankingPanel: RankingPanelComponent = () => null;
+export { HomePanel } from './HomePanel.tsx';
+/** Its code and texts arrive when a list is opened. */
+const Lists = lazy(async () => (await Promise.all([import('./Ranking.tsx'), loadMessages()]))[0]);
+export const RankingPanel: RankingPanelComponent = (props) => createElement(Lists, props);
