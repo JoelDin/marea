@@ -432,7 +432,7 @@ Tested property: **hiding an input never turns "not allowed" into "allowed"**, f
 | seabed | Table by class | Class unknown |
 | swell | On total wave height: 0.25 at or under `min` (1 if `min` = `idealLow`), 1 across the ideal range, 0.02 at `max`. Times 0.85 under 5 s of mean period and 0.9 over 12 s | No waves |
 | wind | 1 up to `idealMaxMs`, falls to 0.1 at `limitMs`; within 5 km of land times the direction multiplier, blended by `onshoreRatio` | No wind |
-| light | Four values by sun altitude, blended over 4 degrees around -12 and +8. By day, cloud moves it up to 40 % of the way to the better of dawn and dusk, if that is higher | Never |
+| light | Four values by sun altitude, blended over 10 degrees around -12 and +8. By day, cloud moves it up to 10 % of the way to the better of dawn and dusk, if that is higher | Never |
 | pressureMoon | `1 - 0.15 * min(1, abs(24 h change) / 12 hPa) - 0.15 * (illumination)`; the moon part only at night | No pressure: moon part alone |
 | chlorophyllFronts | Mean of the available parts: `ramp(ln chl; ln 0.2, ln 2)` and `ramp(front; 0, 0.15 °C/km)`, each from 0.6 to 1 | Neither; chlorophyll over 20 mg/m3 or older than 21 days |
 | season | Monthly value, linear between mid-months | Never |

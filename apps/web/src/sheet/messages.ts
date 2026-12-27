@@ -81,8 +81,8 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'sheet.factors.lost.one': ['resta {count} punto', 'resta {count} punto', 'takes off {count} point'],
   'sheet.factors.lost.other': ['resta {count} puntos', 'resta {count} puntos', 'takes off {count} points'],
   'sheet.factors.none': ['no resta', 'non resta', 'takes nothing off'],
-  'sheet.factors.missing.one': ['{count} factor sin dato: no cuenta en el índice y baja la confianza.', '{count} factor sen dato: non conta no índice e baixa a confianza.', '{count} factor has no data: it is left out of the index and lowers confidence.'],
-  'sheet.factors.missing.other': ['{count} factores sin dato: no cuentan en el índice y bajan la confianza.', '{count} factores sen dato: non contan no índice e baixan a confianza.', '{count} factors have no data: they are left out of the index and lower confidence.'],
+  'sheet.factors.missing.one': ['{count} factor sin dato: cuenta como desfavorable y baja la confianza.', '{count} factor sen dato: conta como desfavorable e baixa a confianza.', '{count} factor has no data: it counts as unfavourable and lowers confidence.'],
+  'sheet.factors.missing.other': ['{count} factores sin dato: cuentan como desfavorables y bajan la confianza.', '{count} factores sen dato: contan como desfavorables e baixan a confianza.', '{count} factors have no data: they count as unfavourable and lower confidence.'],
   'sheet.factors.show': ['Ver los {count} factores', 'Ver os {count} factores', 'Show all {count} factors'],
   'sheet.factors.hide': ['Ver solo los que más pesan', 'Ver só os que máis pesan', 'Show only the main ones'],
 

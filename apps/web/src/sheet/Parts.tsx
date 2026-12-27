@@ -197,20 +197,17 @@ function Factor({ factor }: { readonly factor: FactorResult }) {
   const { t, ref, plural } = useI18n();
   const f = useFormat();
   const { suitability, effect, limiting, pointsLost } = factor;
-  const lost =
-    effect === 'missing' ? t('sheet.readings.noData') : pointsLost === 0 ? '0' : `−${f.number(pointsLost)}`;
+  const lost = pointsLost === 0 ? '0' : `−${f.number(pointsLost)}`;
   return (
     <li data-effect={limiting ? 'limiting' : effect}>
       <span className="sheet-factor-name">{t(factorKey(factor.id))}</span>
-      <span className="sheet-factor-value">{effect !== 'missing' && ref(factor.value)}</span>
+      <span className="sheet-factor-value">
+        {effect === 'missing' ? t('sheet.readings.noData') : ref(factor.value)}
+      </span>
       <span className="sheet-factor-lost">
         <span aria-hidden="true">{lost}</span>
         <span className="ui-hidden">
-          {effect === 'missing'
-            ? lost
-            : pointsLost === 0
-              ? t('sheet.factors.none')
-              : plural('sheet.factors.lost', pointsLost)}
+          {pointsLost === 0 ? t('sheet.factors.none') : plural('sheet.factors.lost', pointsLost)}
         </span>
       </span>
       <span className="sheet-bar" aria-hidden="true">

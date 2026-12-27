@@ -10,6 +10,8 @@ import {
 const MAX_LESS_EXPOSED = 5;
 /** Reasons that mean "the sea or the forecast does not let us", as opposed to "nothing to suggest". */
 const UNSAFE: readonly BlockReason[] = ['danger', 'safetyUnknown'];
+/** While the sea is dangerous at some spots, doubts about the others are doubts about that same sea. */
+const DOUBTS: readonly BlockReason[] = ['lowConfidence', 'missingKeyInput'];
 
 /**
  * Shape of the coast only: named shore places behind land, by distance. It has no index and no hour on purpose
@@ -58,7 +60,8 @@ export const homeAnswer: ScoringApi['homeAnswer'] = (input) => {
   const reasons = BLOCK_REASONS.filter((r) => (excluded[r] ?? 0) > 0).sort(
     (a, b) => (excluded[b] ?? 0) - (excluded[a] ?? 0),
   );
-  const other = reasons.filter((r) => !UNSAFE.includes(r));
+  const rough = (excluded.danger ?? 0) > 0;
+  const other = reasons.filter((r) => !UNSAFE.includes(r) && !(rough && DOUBTS.includes(r)));
   return other.length > 0
     ? { kind: 'nothingSuitable', blocked: other, outlook }
     : { kind: 'noSafeWindow', outlook, lessExposed: lessExposed(input) };

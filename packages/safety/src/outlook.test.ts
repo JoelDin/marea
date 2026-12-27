@@ -22,7 +22,7 @@ describe('safetyOutlook', () => {
     const week = Array.from({ length: 168 }, (_, i) =>
       hour(i, i < 100 ? 'danger' : i < 120 ? 'caution' : 'ok', 5 - i * 0.02, i < 30 ? 'wind' : 'waveHeight'),
     );
-    const o = safetyOutlook(week, 0.4);
+    const o = safetyOutlook(week, 0.2);
     expect(o.hours).toEqual({ ok: 48, caution: 20, unknown: 0, danger: 100 });
     expect(o).toMatchObject({ mainCause: 'waveHeight', trend: 'falling', waveLimitM: 2.5, mode: 'shore' });
     expect(o.firstUsable).toBe(addHours(t0, 100));

@@ -67,7 +67,7 @@
       "danger": 1000
     }
   },
-  "exposedAbove": 0.6,
+  "exposedAbove": 0.35,
   "thunderCodes": [95, 96, 97, 99],
   "capeCautionJkg": 800,
   "neighbourHours": 1

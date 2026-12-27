@@ -29,6 +29,8 @@ import {
  * Expert judgement, metres.
  */
 export const MAYBE_DRY_M = 0.5;
+/** Highest tides over chart datum in Galicia, metres. Without a table the water may stand anywhere up to here. */
+export const HIGHEST_TIDE_M = 4.5;
 
 /** The eight factors that belong to a model node. */
 export const nodeFactors = (p: SpeciesProfile, h: HourInput): Suitabilities => ({
@@ -121,12 +123,18 @@ export const scorePlace: ScoringApi['scorePlace'] = (place, species, mode): Scor
   const onshore = wind && onshoreAt(ground, wind);
   const judged = nodes.map(({ weight, hour }) => ({ weight, factors: nodeFactors(profile, hour) }));
   const own: Suitabilities = {
-    depth: depthFactor(profile, depthNow),
+    // Without a tide table, the worse of low and high water. The curve has one top, so the ends are the worst.
+    depth: tide.missing
+      ? Math.min(depthFactor(profile, depthNow)!, depthFactor(profile, ground.depth! + HIGHEST_TIDE_M)!)
+      : depthFactor(profile, depthNow),
     structure: structureFactor(profile, structureGrade(ground)),
     seabed: seabedFactor(profile, ground.seabed),
     wind: windFactor(profile, wind && vectorSpeed(wind), onshore),
   };
   const combined = combine(judged, own, profile, config);
+  // The table of a port can end before the week does: those hours have no tide.
+  const hourQuality =
+    tide.missing && quality.tideSource === 'port' ? { ...quality, tideSource: 'none' as const } : quality;
   // Not knowing the tide over very shallow ground is not knowing whether there is any water.
   const maybeDry = tide.missing && ground.depth! <= MAYBE_DRY_M;
   const unknownLimits = FACTOR_IDS.filter(
@@ -153,7 +161,13 @@ export const scorePlace: ScoringApi['scorePlace'] = (place, species, mode): Scor
     score: combined.score,
     factors,
     unknownLimits,
-    confidence: confidenceOf(ground, quality, { present: combined.present, unknownLimits }, profile, config),
+    confidence: confidenceOf(
+      ground,
+      hourQuality,
+      { present: combined.present, unknownLimits },
+      profile,
+      config,
+    ),
     depthNow: waterDepth(depthNow),
     outOfReach: isOutOfReach(ground, mode, config),
     explanation: explain(factors, facts),

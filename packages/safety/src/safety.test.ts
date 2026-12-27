@@ -10,7 +10,8 @@ import {
   parseOpenMeteoGmt,
 } from '@marea/shared';
 import { describe, expect, it } from 'vitest';
-import { assessSafety, warningsAt, worstOfNodes } from './index.ts';
+import { scoringConfig } from '@marea/config';
+import { assessSafety, neededConfidence, warningsAt, worstOfNodes } from './index.ts';
 
 type Hour = SafetyInput['hours'][number];
 const t0 = parseInstant('2026-12-27T10:00Z');
@@ -20,7 +21,7 @@ const calm: Hour = {
 }; // prettier-ignore
 const around = (h: Partial<Hour>): Hour[] => [-1, 0, 1].map((d) => ({ ...calm, ...h, t: addHours(t0, d) }));
 const input = (hours: readonly Hour[], more: Partial<SafetyInput> = {}): SafetyInput => ({
-  t: t0, mode: 'shore', exposure: 0.4, cell: { lat: 43.875, lon: -7.458 }, hours, warnings: [],
+  t: t0, mode: 'shore', exposure: 0.2, cell: { lat: 43.875, lon: -7.458 }, hours, warnings: [],
   warningsChecked: true, forecastExpired: false, ...more,
 }); // prettier-ignore
 const level = (h: Partial<Hour>, more: Partial<SafetyInput> = {}) =>
@@ -31,7 +32,7 @@ describe('assessSafety', () => {
     const at = (waveHeightM: number, more: Partial<SafetyInput>) =>
       level({ waveHeightM, wavePeriodS: 5 }, more);
     expect([at(2.4, {}), at(2.5, {})]).toEqual(['caution', 'danger']);
-    expect([at(1.9, { exposure: 0.61 }), at(2, { exposure: 0.61 })]).toEqual(['caution', 'danger']);
+    expect([at(1.9, { exposure: 0.4 }), at(2, { exposure: 0.4 })]).toEqual(['caution', 'danger']);
     expect(at(2, { exposure: null })).toBe('danger');
     expect([at(1.4, { mode: 'boat' }), at(1.5, { mode: 'boat' })]).toEqual(['caution', 'danger']);
   });
@@ -116,20 +117,36 @@ describe('official warnings', () => {
     polygon: [[[-8, 43], [-7, 43], [-7, 44], [-8, 44], [-8, 43]]], url: 'https://www.aemet.es/',
   }; // prettier-ignore
   const place = { lat: 43.73, lon: -7.48 };
-  it('apply until they expire, even when the service has been unreadable for hours', () => {
+  it('apply until the hour after they expire, even when the service has been unreadable for hours', () => {
     const lost: WarningsReport = {
       status: 'unavailable', reason: 'upstream', officialUrl: 'https://www.aemet.es/',
       lastKnown: { fetchedAt: addHours(t0, -20), warnings: [warning] },
     }; // prettier-ignore
     const later = addHours(t0, 23);
     expect(warningsAt(lost, place, later)).toHaveLength(1);
-    expect(warningsAt(lost, place, addHours(t0, 24))).toHaveLength(0);
+    expect(warningsAt(lost, place, addHours(t0, 25))).toHaveLength(0);
     expect(warningsAt(lost, { lat: 42, lon: -8.8 }, later)).toHaveLength(0);
     expect(warningsAt({ ...lost, lastKnown: null }, place, later)).toHaveLength(0);
     const r = assessSafety(
       input(around({}), { warnings: warningsAt(lost, place, t0), warningsChecked: false }),
     );
     expect(r).toMatchObject({ level: 'danger', warningsChecked: false });
+  });
+  it('make the hours beside them dangerous too: a window cannot end where a red warning begins', () => {
+    const start = addHours(t0, 6);
+    const report: WarningsReport = {
+      status: 'available', source: 'aemet', origin: 'live', fetchedAt: t0, warnings: [{ ...warning, onset: start, expires: addHours(start, 3) }],
+    }; // prettier-ignore
+    const at = (h: number) => warningsAt(report, place, addHours(start, h)).length;
+    expect([-3, -2, -1, 0, 2, 3, 4].map(at)).toEqual([0, 0, 1, 1, 1, 1, 0]);
+  });
+});
+
+describe('a sea that needs care', () => {
+  it('needs a forecast of at least medium confidence', () => {
+    const { bands, minimumToRecommend } = scoringConfig().confidence;
+    expect(neededConfidence('ok')).toBe(minimumToRecommend);
+    expect(neededConfidence('caution')).toBe(bands.medium);
   });
 });
 
@@ -167,7 +184,7 @@ describe('the real week of 27 December 2026 off Xove', () => {
         : [];
     });
   it('leaves one careful hour on sheltered shore, and none on exposed rock or by boat', () => {
-    expect(usable({ exposure: 0.4 })).toEqual(['2027-01-03T09 caution']);
+    expect(usable({ exposure: 0.2 })).toEqual(['2027-01-03T09 caution']);
     expect(usable({ exposure: 0.8 })).toEqual([]);
     expect(usable({ mode: 'boat' })).toEqual([]);
   });

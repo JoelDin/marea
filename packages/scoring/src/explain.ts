@@ -12,8 +12,9 @@ import {
   FACTOR_IDS,
   msg,
 } from '@marea/shared';
+import { scoringConfig } from '@marea/config';
 import { lightPhase, moonIllumination } from '@marea/astro';
-import { structureStrength } from './factors.ts';
+import { structureGrade } from './factors.ts';
 
 export const FAVOURS_FROM = 0.8;
 export const HURTS_TO = 0.4;
@@ -35,7 +36,7 @@ export interface Facts {
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
 function mainStructure(f: Facts): StructureKind | 'flat' {
-  const strength = structureStrength(f.ground);
+  const strength = structureGrade(f.ground);
   const affinity = f.profile.structure.value;
   const [kind, best] = (Object.keys(affinity) as StructureKind[])
     .map((k) => [k, affinity[k] * (strength[k] ?? 0)] as const)
@@ -172,7 +173,7 @@ function con(id: FactorId, f: Facts): MessageRef {
         { depth: { kind: 'depth', value: f.depthNowM } },
       );
     case 'structure':
-      return msg('explain.con.structure.flat');
+      return msg(`explain.con.structure.${mainStructure(f) === 'flat' ? 'flat' : 'slight'}`);
     case 'seabed':
       return msg(`explain.con.seabed.${f.ground.seabed}`);
     case 'swell': {
@@ -199,8 +200,10 @@ function con(id: FactorId, f: Facts): MessageRef {
 export function explain(factors: readonly FactorResult[], f: Facts): Explanation {
   const order = (a: FactorResult, b: FactorResult) => FACTOR_IDS.indexOf(a.id) - FACTOR_IDS.indexOf(b.id);
   const known = factors.filter((x) => x.suitability !== null);
+  const enclosed = f.ground.exposure < scoringConfig().confidence.enclosedExposure;
   const pros = known
-    .filter((x) => x.suitability! >= PRO_FROM)
+    // In enclosed water the figure is that of the open sea outside: no reason to praise it.
+    .filter((x) => x.suitability! >= PRO_FROM && !(x.id === 'swell' && enclosed))
     .sort((a, b) => b.weight - a.weight || order(a, b))
     .slice(0, MOST)
     .map((x) => pro(x.id, f));

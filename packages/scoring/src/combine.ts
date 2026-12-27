@@ -5,6 +5,7 @@ import {
   type SpeciesProfile,
   distributePoints,
 } from '@marea/shared';
+import { worstCase } from './factors.ts';
 
 /** Suitability 0 to 1 per factor. null = its input is missing. A factor not listed belongs to another part. */
 export type Suitabilities = Readonly<Partial<Record<FactorId, number | null>>>;
@@ -43,6 +44,8 @@ export function combine(
   const limiting = new Set<FactorId>();
   const unknown = new Set<FactorId>();
   let present = 0;
+  /** Weight in the mean: what is known, and what is missing at its worst. */
+  let total = 0;
   /** ln P of each part and the factor that set it. */
   const limits: { readonly lnP: number; readonly factor: FactorId | null }[] = [];
 
@@ -54,10 +57,16 @@ export function combine(
       if (raw === undefined) continue;
       if (raw === null) {
         if (couldLimit(profile, f, config)) unknown.add(f);
+        const worstValue = worstCase(profile, f, config);
+        if (worstValue !== null) {
+          total += weight * weightOf[f];
+          loss[f] -= weight * weightOf[f] * Math.log(Math.max(worstValue, config.factorFloor));
+        }
         continue;
       }
       const value = Math.max(raw, config.factorFloor);
       present += weight * weightOf[f];
+      total += weight * weightOf[f];
       loss[f] -= weight * weightOf[f] * Math.log(value);
       if (config.limiter.factors.includes(f) && value < threshold) {
         limiting.add(f);
@@ -68,7 +77,7 @@ export function combine(
     limits.push({ lnP: weight * lnP, factor: worst });
   }
 
-  for (const f of FACTOR_IDS) loss[f] = present > 0 ? loss[f] / present : 0;
+  for (const f of FACTOR_IDS) loss[f] = total > 0 ? loss[f] / total : 0;
   const groundLimit = limits.pop()!;
   const nodeLnP = limits.reduce((sum, l) => sum + l.lnP, 0);
   // Nodes can be held down by different factors: each takes its own share of the loss.

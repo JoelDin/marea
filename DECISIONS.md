@@ -43,3 +43,9 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · At most two agents at once, and heavy commands one at a time under a memory cap. Reason: parallel checks exhausted the laptop's memory and closed the owner's programs.
 - 2026-12-27 · Currents, sea temperature and sea level are requested from `meteofrance_currents` by name. Reason: without it Open-Meteo reports the cell of the waves, so the distance shown was wrong; 14,400 values at 10 points were identical.
 - 2026-12-27 · In danger the sheet titles later windows "Más adelante, aquí", and its actions come after the index. Reason: a good hour must not read as permission for now.
+- 2026-12-27 · Exposure is the open sea a place faces (22 km rays, full at 90 degrees), and the strict shore limits apply above 0.35, that is, everywhere except enclosed water. Reason: as a share of the whole circle, only 3 of 333 shore spots counted as exposed, and capes were allowed at 2.4 m.
+- 2026-12-27 · Swell direction never relaxes a limit. Reason: swell bends round capes, and we do not model it; the shape of the coast already decides the limit.
+- 2026-12-27 · Hours beside an official warning count as covered, and a sea that needs care needs at least medium confidence. Reason: a window must not end where a warning begins, nor rest on a doubtful wave seven days ahead.
+- 2026-12-27 · Missing secondary data counts at its worst instead of being left out. Reason: hiding the tide raised the index by up to 32 points.
+- 2026-12-27 · Cloud brings the day only 10 % of the way to twilight, and light changes over 10 degrees of sun. Reason: an overcast noon scored 69 for squid.
+- 2026-12-27 · In the test of species out of season the least season value went from 0.3 to 0.25. Reason: mackerel is at 0.26 in late December and is a fair answer at noon now that night species no longer win it.
