@@ -14,6 +14,7 @@ import {
   toCivilDate,
   utcMs,
 } from '@marea/shared';
+import { dateFormat } from './dates.ts';
 
 /** Thin no-break space between a number and its unit. */
 const THIN = '\u202f';
@@ -101,11 +102,11 @@ function build(locale: Locale, windUnit: WindUnit): Format {
     return f.format(rounded === 0 ? 0 : rounded);
   };
   const dates = (options: Intl.DateTimeFormatOptions) => {
-    const f = new Intl.DateTimeFormat(tag, { ...options, timeZone: APP_TIME_ZONE });
+    const f = dateFormat(locale, { ...options, timeZone: APP_TIME_ZONE });
     return (t: UtcMs): string => f.format(t);
   };
   const parts = (options: Intl.DateTimeFormatOptions, order: readonly Intl.DateTimeFormatPartTypes[]) => {
-    const f = new Intl.DateTimeFormat(tag, { ...options, timeZone: APP_TIME_ZONE });
+    const f = dateFormat(locale, { ...options, timeZone: APP_TIME_ZONE });
     return (t: UtcMs): string => {
       const p = f.formatToParts(t);
       // Some languages write "dom." and "dic.": the point says nothing on a label this short.

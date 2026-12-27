@@ -1,4 +1,5 @@
-import { type CatchEntry, type SpeciesId, INTL_LOCALE, SPECIES_IDS, toCivilDate } from '@marea/shared';
+import { dateFormat } from '../i18n/dates.ts';
+import { type CatchEntry, type SpeciesId, SPECIES_IDS, toCivilDate } from '@marea/shared';
 import { useMemo, useState } from 'react';
 import { useApp } from '../app/store.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
@@ -116,7 +117,7 @@ export function LogView() {
 function Months({ entries }: { readonly entries: readonly CatchEntry[] }) {
   const { locale } = useI18n();
   const months = useMemo(() => {
-    const name = new Intl.DateTimeFormat(INTL_LOCALE[locale], {
+    const name = dateFormat(locale, {
       month: 'long',
       year: 'numeric',
       timeZone: 'Europe/Madrid',

@@ -1,3 +1,4 @@
+import { retryNow } from '../score/store.ts';
 import { DEFAULT_SETTINGS, MINUTE, appError, err, utcMs } from '@marea/shared';
 import {
   type DataClient,
@@ -104,7 +105,10 @@ function startClock(): void {
     if (document.visibilityState === 'visible') tick();
   });
   addEventListener('pageshow', tick);
-  addEventListener('online', () => useApp.getState().setOnline(true));
+  addEventListener('online', () => {
+    retryNow();
+    useApp.getState().setOnline(true);
+  });
   addEventListener('offline', () => useApp.getState().setOnline(false));
 }
 

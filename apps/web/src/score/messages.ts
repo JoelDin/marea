@@ -218,6 +218,12 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'safety.cause.wind': ['Viento de {value} (límite: {limit})', 'Vento de {value} (límite: {limit})', 'Wind of {value} (limit: {limit})'], // prettier-ignore
   'safety.cause.gust': ['Rachas de {value} (límite: {limit})', 'Refachos de {value} (límite: {limit})', 'Gusts of {value} (limit: {limit})'], // prettier-ignore
   'safety.cause.visibility': ['Visibilidad de {value} (mínimo: {limit})', 'Visibilidade de {value} (mínimo: {limit})', 'Visibility of {value} (minimum: {limit})'], // prettier-ignore
+  'safety.care.waveHeight': ['Olas de {value} (precaución desde {limit})', 'Ondas de {value} (precaución desde {limit})', 'Waves of {value} (caution from {limit})'], // prettier-ignore
+  'safety.care.wavePower': ['Mar de fondo con mucha fuerza: {value} kW/m (precaución desde {limit})', 'Mar de fondo con moita forza: {value} kW/m (precaución desde {limit})', 'Very powerful swell: {value} kW/m (caution from {limit})'], // prettier-ignore
+  'safety.care.wind': ['Viento de {value} (precaución desde {limit})', 'Vento de {value} (precaución desde {limit})', 'Wind of {value} (caution from {limit})'], // prettier-ignore
+  'safety.care.gust': ['Rachas de {value} (precaución desde {limit})', 'Refachos de {value} (precaución desde {limit})', 'Gusts of {value} (caution from {limit})'], // prettier-ignore
+  'safety.care.visibility': ['Visibilidad de {value} (precaución por debajo de {limit})', 'Visibilidade de {value} (precaución por debaixo de {limit})', 'Visibility of {value} (caution below {limit})'], // prettier-ignore
+  'safety.care.stormEnergy': ['Aire inestable, posible tormenta: {value} J/kg (precaución desde {limit})', 'Aire inestable, posible treboada: {value} J/kg (precaución desde {limit})', 'Unstable air, storms possible: {value} J/kg (caution from {limit})'], // prettier-ignore
   'safety.cause.thunder': ['Tormenta prevista', 'Treboada prevista', 'Thunderstorm forecast'],
   'safety.cause.stormEnergy': ['Aire inestable, posible tormenta: {value} J/kg (límite: {limit})', 'Aire inestable, posible treboada: {value} J/kg (límite: {limit})', 'Unstable air, storms possible: {value} J/kg (limit: {limit})'], // prettier-ignore
   'safety.cause.officialWarning': [

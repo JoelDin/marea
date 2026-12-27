@@ -14,6 +14,8 @@ import { limitsFor } from './assess.ts';
 /** Change of wave height over this many hours that counts as rising or falling. */
 const TREND_HOURS = 48;
 const TREND_M = 0.3;
+/** A peak this far over the start means the worst is still to come, even if the sea ends lower. */
+const PEAK_M = 0.5;
 
 type Hours = Parameters<SafetyApi['safetyOutlook']>[0];
 
@@ -28,6 +30,8 @@ function trendOf(hours: Hours): SafetyOutlook['trend'] {
   const first = mean(span.slice(0, 3));
   const last = mean(span.slice(-3));
   if (first === null || last === null) return 'unknown';
+  const peak = Math.max(...span.map((h) => h.waveHeightM ?? 0));
+  if (peak - first > PEAK_M) return 'rising';
   return last - first > TREND_M ? 'rising' : first - last > TREND_M ? 'falling' : 'steady';
 }
 

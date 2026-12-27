@@ -51,7 +51,11 @@ function judgeHour(h: Hour, input: SafetyInput, config: SafetyConfig): SafetyRea
     out.push({
       cause,
       level,
-      message: msg(`safety.cause.${cause}`, { value: shown(cause, value), limit: shown(cause, limit) }),
+      // A caution starts at a lower figure than our limit: calling both "limit" would say that 1.6 m is over it.
+      message: msg(`safety.${level === 'caution' ? 'care' : 'cause'}.${cause}`, {
+        value: shown(cause, value),
+        limit: shown(cause, limit),
+      }),
       decidedBy: { value, limit, t: h.t, cell: input.cell },
     });
   const above = (cause: SafetyCause, value: number, l: { caution: number; danger: number }) => {

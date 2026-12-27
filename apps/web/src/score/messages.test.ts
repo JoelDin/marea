@@ -38,6 +38,9 @@ describe('score messages', () => {
       ...VETO_REASONS.map((v) => `explain.veto.${v}`),
       ...CONFIDENCE_CAUSES.map((c) => `confidence.cause.${c}`),
       ...SAFETY_CAUSES.map((c) => `safety.cause.${c}`),
+      ...(['waveHeight', 'wavePower', 'wind', 'gust', 'visibility', 'stormEnergy'] as const).map(
+        (c) => `safety.care.${c}`,
+      ),
       ...SAFETY_LEVELS.map((l) => `safety.level.${l}`),
       ...BLOCK_REASONS.map((b) => `safety.blocked.${b}`),
     ];

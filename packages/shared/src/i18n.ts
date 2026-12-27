@@ -6,7 +6,8 @@
 export const LOCALES = ['es', 'gl', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'es';
-export const INTL_LOCALE: Record<Locale, string> = { es: 'es-ES', gl: 'gl-ES', en: 'en-GB' };
+/** For `Intl`. Galician uses the Spanish rules, which are the same for numbers: Chrome has no Galician data. */
+export const INTL_LOCALE: Record<Locale, string> = { es: 'es-ES', gl: 'es-ES', en: 'en-GB' };
 
 /** One namespace per owner. The Spanish text sits beside the code that uses it. */
 export const MESSAGE_NAMESPACES = [
