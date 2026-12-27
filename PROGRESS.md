@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** 2 · Architecture and 3 · Design prototypes, in parallel
-**Exact next step:** architecture agent writes `docs/ARCHITECTURE.md` and the shared types on branch `architecture`; then an adversarial reviewer; then fix and freeze. The three prototypes go on branch `design`; when all are done, a fourth agent compares them and `DESIGN.md` is written.
+**Current phase:** 2 · Architecture review (design is finished)
+**Exact next step:** when `docs/reviews/architecture.md` is complete, fix its critical and major findings and apply `DESIGN.md` section 13 to the shared types, freeze, merge branch `architecture`, then launch the builders (at most 6 at once, owners in `docs/ARCHITECTURE.md` 1.3).
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -12,7 +12,7 @@ If a report below is missing from disk, relaunch only that agent.
 - [x] State files, spec, git repository
 - [x] 1 Research, merged into `docs/DATA_SOURCES.md`
 - [ ] 2 Architecture: plan and shared types, adversarial review, interface freeze
-- [ ] 3 Design: three prototypes, comparison, `DESIGN.md`
+- [x] 3 Design: three prototypes, comparison, `DESIGN.md`
 - [ ] 4 Build: adapters and cache, bathymetry, scoring, map, detail sheet, catch log and offline, translations
 - [ ] 5 Integrate
 - [ ] 6 Review rounds (minimum 3)
@@ -29,14 +29,15 @@ If a report below is missing from disk, relaunch only that agent.
 | Competing apps | `docs/research/competitors.md` | done |
 | Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling, workspace shells | done |
 | Architecture reviewer | `docs/reviews/architecture.md` | running |
-| Designer A, engraved chart | `design/prototypes/a/` | done, not yet committed |
-| Designer B, bridge instrument | `design/prototypes/b/` | done, not yet committed |
-| Designer C, Atlantic light | `design/prototypes/c/` | done, not yet committed |
-| Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | running since 04:52 |
+| Designer A, engraved chart | `design/prototypes/a/` | done |
+| Designer B, bridge instrument | `design/prototypes/b/` | done |
+| Designer C, Atlantic light | `design/prototypes/c/` | done |
+| Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | done |
 
 ## Pull requests
 
 - #1 Research: merged
+- #2 Design system and prototypes: merged
 
 ## Review scores
 

@@ -28,3 +28,5 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · In shore mode, water beyond 300 m is dimmed and never ranked. Reason: it is out of casting range.
 - 2026-12-27 · Mean sea level at seven ports is estimated from MeteoGalicia tide tables. Reason: no official figure was found.
 - 2026-12-27 · Accessibility is checked with axe in the browser. Reason: the usual lint plugin does not support ESLint 10.
+- 2026-12-27 · Visual direction B, "Instrumento de puente", with a smooth score tint, a seven-day row and approximate numbers taken from the other two. Reason: best average in an independent comparison (7.7 against 7.1 and 6.9) and the clearest time and danger display. See `design/COMPARISON.md`.
+- 2026-12-27 · The no-safe-window screen does not link to boat mode. Reason: it would read as a way round the warning.
