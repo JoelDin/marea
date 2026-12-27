@@ -1,0 +1,1019 @@
+{
+ "offset": 0,
+ "limit": 3,
+ "endOfRecords": false,
+ "count": 87,
+ "results": [
+  {
+   "key": 6320231826,
+   "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "publishingOrgKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+   "datasetCategory": [
+    "CitizenScience"
+   ],
+   "installationKey": "997448a8-f762-11e1-a439-00145eb45e9a",
+   "hostingOrganizationKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+   "publishingCountry": "US",
+   "protocol": "DWC_ARCHIVE",
+   "lastCrawled": "2026-12-17T16:59:05.590+00:00",
+   "lastParsed": "2026-12-18T04:56:40.347+00:00",
+   "crawlId": 620,
+   "extensions": {
+    "http://rs.gbif.org/terms/1.0/Multimedia": [
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417664/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "658417664",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-04-26",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/658417664",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     },
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417688/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "658417688",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-04-26",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/658417688",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     },
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417719/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "658417719",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-04-26",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/658417719",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     },
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417757/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "658417757",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-04-26",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/658417757",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     }
+    ]
+   },
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceStatus": "DETECTED",
+   "classifications": {
+    "7ddf754f-d193-4cc9-b351-99906754a03b": {
+     "usage": {
+      "key": "35J92",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "acceptedUsage": {
+      "key": "35J92",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "taxonomicStatus": "ACCEPTED",
+     "classification": [
+      {
+       "key": "CS5HF",
+       "name": "Eukaryota",
+       "rank": "DOMAIN"
+      },
+      {
+       "key": "N",
+       "name": "Animalia",
+       "rank": "KINGDOM"
+      },
+      {
+       "key": "CH2",
+       "name": "Chordata",
+       "rank": "PHYLUM"
+      },
+      {
+       "key": "8V4V3",
+       "name": "Vertebrata",
+       "rank": "SUBPHYLUM"
+      },
+      {
+       "key": "8V4V5",
+       "name": "Gnathostomata",
+       "rank": "INFRAPHYLUM"
+      },
+      {
+       "key": "8VVWB",
+       "name": "Osteichthyes",
+       "rank": "PARVPHYLUM"
+      },
+      {
+       "key": "8VR36",
+       "name": "Actinopterygii",
+       "rank": "GIGACLASS"
+      },
+      {
+       "key": "KTWM8",
+       "name": "Actinopteri",
+       "rank": "SUPERCLASS"
+      },
+      {
+       "key": "8V4VD",
+       "name": "Teleostei",
+       "rank": "CLASS"
+      },
+      {
+       "key": "PC",
+       "name": "Perciformes",
+       "rank": "ORDER"
+      },
+      {
+       "key": "KVMBP",
+       "name": "Percoidei",
+       "rank": "SUBORDER"
+      },
+      {
+       "key": "KVH3M",
+       "name": "Moronidae",
+       "rank": "FAMILY"
+      },
+      {
+       "key": "KV94R",
+       "name": "Dicentrarchus",
+       "rank": "GENUS"
+      },
+      {
+       "key": "35J92",
+       "name": "Dicentrarchus labrax",
+       "rank": "SPECIES"
+      }
+     ],
+     "iucnRedListCategoryCode": "NT",
+     "environments": [],
+     "issues": [
+      "TAXON_ID_NOT_FOUND"
+     ]
+    },
+    "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+     "usage": {
+      "key": "2394622",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "acceptedUsage": {
+      "key": "2394622",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "taxonomicStatus": "ACCEPTED",
+     "classification": [
+      {
+       "key": "1",
+       "name": "Animalia",
+       "rank": "KINGDOM"
+      },
+      {
+       "key": "44",
+       "name": "Chordata",
+       "rank": "PHYLUM"
+      },
+      {
+       "key": "587",
+       "name": "Perciformes",
+       "rank": "ORDER"
+      },
+      {
+       "key": "8545",
+       "name": "Moronidae",
+       "rank": "FAMILY"
+      },
+      {
+       "key": "2394621",
+       "name": "Dicentrarchus",
+       "rank": "GENUS"
+      },
+      {
+       "key": "2394622",
+       "name": "Dicentrarchus labrax",
+       "rank": "SPECIES"
+      }
+     ],
+     "iucnRedListCategoryCode": "NT",
+     "environments": [],
+     "issues": [
+      "TAXON_ID_NOT_FOUND"
+     ]
+    }
+   },
+   "taxonKey": 2394622,
+   "kingdomKey": 1,
+   "phylumKey": 44,
+   "orderKey": 587,
+   "familyKey": 8545,
+   "genusKey": 2394621,
+   "speciesKey": 2394622,
+   "acceptedTaxonKey": 2394622,
+   "scientificName": "Dicentrarchus labrax (Linnaeus, 1758)",
+   "scientificNameAuthorship": "(Linnaeus, 1758)",
+   "acceptedScientificName": "Dicentrarchus labrax (Linnaeus, 1758)",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Perciformes",
+   "family": "Moronidae",
+   "genus": "Dicentrarchus",
+   "species": "Dicentrarchus labrax",
+   "genericName": "Dicentrarchus",
+   "specificEpithet": "labrax",
+   "taxonRank": "SPECIES",
+   "taxonomicStatus": "ACCEPTED",
+   "iucnRedListCategory": "NT",
+   "dateIdentified": "2026-05-12T06:19:43",
+   "decimalLatitude": 42.289792,
+   "decimalLongitude": -8.790458,
+   "coordinateUncertaintyInMeters": 27661.0,
+   "continent": "EUROPE",
+   "stateProvince": "Galicia",
+   "gadm": {
+    "level0": {
+     "gid": "ESP",
+     "name": "Spain"
+    },
+    "level1": {
+     "gid": "ESP.12_1",
+     "name": "Galicia"
+    },
+    "level2": {
+     "gid": "ESP.12.4_1",
+     "name": "Pontevedra"
+    },
+    "level3": {
+     "gid": "ESP.12.4.3_1",
+     "name": "n.a. (209)"
+    }
+   },
+   "year": 2026,
+   "month": 4,
+   "day": 26,
+   "eventDate": "2026-04-26",
+   "startDayOfYear": 116,
+   "endDayOfYear": 116,
+   "issues": [
+    "COORDINATE_ROUNDED",
+    "CONTINENT_DERIVED_FROM_COORDINATES",
+    "TAXON_ID_NOT_FOUND"
+   ],
+   "modified": "2026-05-18T23:09:38.000+00:00",
+   "lastInterpreted": "2026-12-18T04:56:40.347+00:00",
+   "references": "https://www.inaturalist.org/observations/360807788",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "isSequenced": false,
+   "identifiers": [
+    {
+     "identifier": "360807788"
+    }
+   ],
+   "media": [
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/658417664",
+     "created": "2026-04-26T00:00:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417664/original.jpg"
+    },
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/658417688",
+     "created": "2026-04-26T00:00:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417688/original.jpg"
+    },
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/658417719",
+     "created": "2026-04-26T00:00:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417719/original.jpg"
+    },
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/658417757",
+     "created": "2026-04-26T00:00:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/658417757/original.jpg"
+    }
+   ],
+   "facts": [],
+   "relations": [],
+   "isInCluster": false,
+   "datasetName": "iNaturalist research-grade observations",
+   "recordedBy": "REDACTED",
+   "identifiedBy": "REDACTED",
+   "dnaSequenceID": [],
+   "nucleotideSequence": [],
+   "geodeticDatum": "WGS84",
+   "countryCode": "ES",
+   "recordedByIDs": [],
+   "identifiedByIDs": [],
+   "gbifRegion": "EUROPE",
+   "country": "Spain",
+   "publishedByGbifRegion": "NORTH_AMERICA",
+   "rightsHolder": "REDACTED",
+   "identifier": "360807788",
+   "http://unknown.org/nick": "REDACTED",
+   "informationWithheld": "Coordinate uncertainty increased to 27661m to protect threatened taxon",
+   "verbatimEventDate": "2026-04-26",
+   "gbifID": "6320231826",
+   "verbatimLocality": "Galicia, ES",
+   "collectionCode": "Observations",
+   "occurrenceID": "https://www.inaturalist.org/observations/360807788",
+   "taxonID": "99269",
+   "http://unknown.org/captive_cultivated": "wild",
+   "catalogNumber": "360807788",
+   "institutionCode": "iNaturalist",
+   "identificationID": "809962967"
+  },
+  {
+   "key": 6470043366,
+   "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "publishingOrgKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+   "datasetCategory": [
+    "CitizenScience"
+   ],
+   "installationKey": "997448a8-f762-11e1-a439-00145eb45e9a",
+   "hostingOrganizationKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+   "publishingCountry": "US",
+   "protocol": "DWC_ARCHIVE",
+   "lastCrawled": "2026-12-17T16:59:05.590+00:00",
+   "lastParsed": "2026-12-18T04:57:39.023+00:00",
+   "crawlId": 620,
+   "extensions": {
+    "http://rs.gbif.org/terms/1.0/Multimedia": [
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704739935/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "704739935",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-07-24T18:09:00Z",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/704739935",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     },
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704739943/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "704739943",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-07-24T18:09:00Z",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/704739943",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     }
+    ]
+   },
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceStatus": "DETECTED",
+   "classifications": {
+    "7ddf754f-d193-4cc9-b351-99906754a03b": {
+     "usage": {
+      "key": "35J92",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "acceptedUsage": {
+      "key": "35J92",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "taxonomicStatus": "ACCEPTED",
+     "classification": [
+      {
+       "key": "CS5HF",
+       "name": "Eukaryota",
+       "rank": "DOMAIN"
+      },
+      {
+       "key": "N",
+       "name": "Animalia",
+       "rank": "KINGDOM"
+      },
+      {
+       "key": "CH2",
+       "name": "Chordata",
+       "rank": "PHYLUM"
+      },
+      {
+       "key": "8V4V3",
+       "name": "Vertebrata",
+       "rank": "SUBPHYLUM"
+      },
+      {
+       "key": "8V4V5",
+       "name": "Gnathostomata",
+       "rank": "INFRAPHYLUM"
+      },
+      {
+       "key": "8VVWB",
+       "name": "Osteichthyes",
+       "rank": "PARVPHYLUM"
+      },
+      {
+       "key": "8VR36",
+       "name": "Actinopterygii",
+       "rank": "GIGACLASS"
+      },
+      {
+       "key": "KTWM8",
+       "name": "Actinopteri",
+       "rank": "SUPERCLASS"
+      },
+      {
+       "key": "8V4VD",
+       "name": "Teleostei",
+       "rank": "CLASS"
+      },
+      {
+       "key": "PC",
+       "name": "Perciformes",
+       "rank": "ORDER"
+      },
+      {
+       "key": "KVMBP",
+       "name": "Percoidei",
+       "rank": "SUBORDER"
+      },
+      {
+       "key": "KVH3M",
+       "name": "Moronidae",
+       "rank": "FAMILY"
+      },
+      {
+       "key": "KV94R",
+       "name": "Dicentrarchus",
+       "rank": "GENUS"
+      },
+      {
+       "key": "35J92",
+       "name": "Dicentrarchus labrax",
+       "rank": "SPECIES"
+      }
+     ],
+     "iucnRedListCategoryCode": "NT",
+     "environments": [],
+     "issues": [
+      "TAXON_ID_NOT_FOUND"
+     ]
+    },
+    "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+     "usage": {
+      "key": "2394622",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "acceptedUsage": {
+      "key": "2394622",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "taxonomicStatus": "ACCEPTED",
+     "classification": [
+      {
+       "key": "1",
+       "name": "Animalia",
+       "rank": "KINGDOM"
+      },
+      {
+       "key": "44",
+       "name": "Chordata",
+       "rank": "PHYLUM"
+      },
+      {
+       "key": "587",
+       "name": "Perciformes",
+       "rank": "ORDER"
+      },
+      {
+       "key": "8545",
+       "name": "Moronidae",
+       "rank": "FAMILY"
+      },
+      {
+       "key": "2394621",
+       "name": "Dicentrarchus",
+       "rank": "GENUS"
+      },
+      {
+       "key": "2394622",
+       "name": "Dicentrarchus labrax",
+       "rank": "SPECIES"
+      }
+     ],
+     "iucnRedListCategoryCode": "NT",
+     "environments": [],
+     "issues": [
+      "TAXON_ID_NOT_FOUND"
+     ]
+    }
+   },
+   "taxonKey": 2394622,
+   "kingdomKey": 1,
+   "phylumKey": 44,
+   "orderKey": 587,
+   "familyKey": 8545,
+   "genusKey": 2394621,
+   "speciesKey": 2394622,
+   "acceptedTaxonKey": 2394622,
+   "scientificName": "Dicentrarchus labrax (Linnaeus, 1758)",
+   "scientificNameAuthorship": "(Linnaeus, 1758)",
+   "acceptedScientificName": "Dicentrarchus labrax (Linnaeus, 1758)",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Perciformes",
+   "family": "Moronidae",
+   "genus": "Dicentrarchus",
+   "species": "Dicentrarchus labrax",
+   "genericName": "Dicentrarchus",
+   "specificEpithet": "labrax",
+   "taxonRank": "SPECIES",
+   "taxonomicStatus": "ACCEPTED",
+   "iucnRedListCategory": "NT",
+   "dateIdentified": "2026-07-25T18:22:12",
+   "decimalLatitude": 43.60147,
+   "decimalLongitude": -7.424218,
+   "coordinateUncertaintyInMeters": 27443.0,
+   "continent": "EUROPE",
+   "stateProvince": "Galicia",
+   "gadm": {
+    "level0": {
+     "gid": "ESP",
+     "name": "Spain"
+    },
+    "level1": {
+     "gid": "ESP.12_1",
+     "name": "Galicia"
+    },
+    "level2": {
+     "gid": "ESP.12.2_1",
+     "name": "Lugo"
+    },
+    "level3": {
+     "gid": "ESP.12.2.4_1",
+     "name": "n.a. (172)"
+    }
+   },
+   "year": 2026,
+   "month": 7,
+   "day": 24,
+   "eventDate": "2026-07-24T20:09",
+   "startDayOfYear": 205,
+   "endDayOfYear": 205,
+   "issues": [
+    "COORDINATE_ROUNDED",
+    "CONTINENT_DERIVED_FROM_COORDINATES",
+    "TAXON_ID_NOT_FOUND"
+   ],
+   "modified": "2026-07-26T21:09:12.000+00:00",
+   "lastInterpreted": "2026-12-18T04:57:39.023+00:00",
+   "references": "https://www.inaturalist.org/observations/384971633",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "isSequenced": false,
+   "identifiers": [
+    {
+     "identifier": "384971633"
+    }
+   ],
+   "media": [
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/704739935",
+     "created": "2026-07-24T18:09:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704739935/original.jpg"
+    },
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/704739943",
+     "created": "2026-07-24T18:09:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704739943/original.jpg"
+    }
+   ],
+   "facts": [],
+   "relations": [],
+   "isInCluster": false,
+   "datasetName": "iNaturalist research-grade observations",
+   "recordedBy": "REDACTED",
+   "identifiedBy": "REDACTED",
+   "dnaSequenceID": [],
+   "nucleotideSequence": [],
+   "geodeticDatum": "WGS84",
+   "countryCode": "ES",
+   "recordedByIDs": [],
+   "identifiedByIDs": [],
+   "gbifRegion": "EUROPE",
+   "country": "Spain",
+   "publishedByGbifRegion": "NORTH_AMERICA",
+   "rightsHolder": "REDACTED",
+   "identifier": "384971633",
+   "http://unknown.org/nick": "REDACTED",
+   "informationWithheld": "Coordinate uncertainty increased to 27443m to protect threatened taxon",
+   "verbatimEventDate": "2026/07/24 8:09 PM",
+   "gbifID": "6470043366",
+   "collectionCode": "Observations",
+   "occurrenceID": "https://www.inaturalist.org/observations/384971633",
+   "taxonID": "99269",
+   "http://unknown.org/captive_cultivated": "wild",
+   "catalogNumber": "384971633",
+   "institutionCode": "iNaturalist",
+   "eventTime": "20:09:00+02:00",
+   "identificationID": "857904733"
+  },
+  {
+   "key": 6470278606,
+   "datasetKey": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "publishingOrgKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+   "datasetCategory": [
+    "CitizenScience"
+   ],
+   "installationKey": "997448a8-f762-11e1-a439-00145eb45e9a",
+   "hostingOrganizationKey": "28eb1a3f-1c15-4a95-931a-4af90ecb574d",
+   "publishingCountry": "US",
+   "protocol": "DWC_ARCHIVE",
+   "lastCrawled": "2026-12-17T16:59:05.590+00:00",
+   "lastParsed": "2026-12-18T04:57:41.456+00:00",
+   "crawlId": 620,
+   "extensions": {
+    "http://rs.gbif.org/terms/1.0/Multimedia": [
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704737241/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "704737241",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-07-22T18:09:00Z",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/704737241",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     },
+     {
+      "http://purl.org/dc/terms/license": "https://creativecommons.org/licenses/by/4.0/",
+      "http://purl.org/dc/terms/identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704737336/original.jpg",
+      "http://rs.tdwg.org/dwc/terms/catalogNumber": "704737336",
+      "http://purl.org/dc/terms/creator": "REDACTED",
+      "http://purl.org/dc/terms/publisher": "iNaturalist",
+      "http://purl.org/dc/terms/created": "2026-07-22T18:09:00Z",
+      "http://purl.org/dc/terms/references": "https://www.inaturalist.org/photos/704737336",
+      "http://purl.org/dc/terms/rightsHolder": "REDACTED",
+      "http://purl.org/dc/terms/format": "image/jpeg",
+      "http://purl.org/dc/terms/type": "StillImage"
+     }
+    ]
+   },
+   "basisOfRecord": "HUMAN_OBSERVATION",
+   "occurrenceStatus": "DETECTED",
+   "classifications": {
+    "7ddf754f-d193-4cc9-b351-99906754a03b": {
+     "usage": {
+      "key": "35J92",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "acceptedUsage": {
+      "key": "35J92",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "taxonomicStatus": "ACCEPTED",
+     "classification": [
+      {
+       "key": "CS5HF",
+       "name": "Eukaryota",
+       "rank": "DOMAIN"
+      },
+      {
+       "key": "N",
+       "name": "Animalia",
+       "rank": "KINGDOM"
+      },
+      {
+       "key": "CH2",
+       "name": "Chordata",
+       "rank": "PHYLUM"
+      },
+      {
+       "key": "8V4V3",
+       "name": "Vertebrata",
+       "rank": "SUBPHYLUM"
+      },
+      {
+       "key": "8V4V5",
+       "name": "Gnathostomata",
+       "rank": "INFRAPHYLUM"
+      },
+      {
+       "key": "8VVWB",
+       "name": "Osteichthyes",
+       "rank": "PARVPHYLUM"
+      },
+      {
+       "key": "8VR36",
+       "name": "Actinopterygii",
+       "rank": "GIGACLASS"
+      },
+      {
+       "key": "KTWM8",
+       "name": "Actinopteri",
+       "rank": "SUPERCLASS"
+      },
+      {
+       "key": "8V4VD",
+       "name": "Teleostei",
+       "rank": "CLASS"
+      },
+      {
+       "key": "PC",
+       "name": "Perciformes",
+       "rank": "ORDER"
+      },
+      {
+       "key": "KVMBP",
+       "name": "Percoidei",
+       "rank": "SUBORDER"
+      },
+      {
+       "key": "KVH3M",
+       "name": "Moronidae",
+       "rank": "FAMILY"
+      },
+      {
+       "key": "KV94R",
+       "name": "Dicentrarchus",
+       "rank": "GENUS"
+      },
+      {
+       "key": "35J92",
+       "name": "Dicentrarchus labrax",
+       "rank": "SPECIES"
+      }
+     ],
+     "iucnRedListCategoryCode": "NT",
+     "environments": [],
+     "issues": [
+      "TAXON_ID_NOT_FOUND"
+     ]
+    },
+    "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c": {
+     "usage": {
+      "key": "2394622",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "acceptedUsage": {
+      "key": "2394622",
+      "name": "Dicentrarchus labrax (Linnaeus, 1758)",
+      "rank": "SPECIES",
+      "code": "ZOOLOGICAL",
+      "authorship": "(Linnaeus, 1758)",
+      "genericName": "Dicentrarchus",
+      "specificEpithet": "labrax",
+      "formattedName": "<i>Dicentrarchus</i> <i>labrax</i> (Linnaeus, 1758)"
+     },
+     "taxonomicStatus": "ACCEPTED",
+     "classification": [
+      {
+       "key": "1",
+       "name": "Animalia",
+       "rank": "KINGDOM"
+      },
+      {
+       "key": "44",
+       "name": "Chordata",
+       "rank": "PHYLUM"
+      },
+      {
+       "key": "587",
+       "name": "Perciformes",
+       "rank": "ORDER"
+      },
+      {
+       "key": "8545",
+       "name": "Moronidae",
+       "rank": "FAMILY"
+      },
+      {
+       "key": "2394621",
+       "name": "Dicentrarchus",
+       "rank": "GENUS"
+      },
+      {
+       "key": "2394622",
+       "name": "Dicentrarchus labrax",
+       "rank": "SPECIES"
+      }
+     ],
+     "iucnRedListCategoryCode": "NT",
+     "environments": [],
+     "issues": [
+      "TAXON_ID_NOT_FOUND"
+     ]
+    }
+   },
+   "taxonKey": 2394622,
+   "kingdomKey": 1,
+   "phylumKey": 44,
+   "orderKey": 587,
+   "familyKey": 8545,
+   "genusKey": 2394621,
+   "speciesKey": 2394622,
+   "acceptedTaxonKey": 2394622,
+   "scientificName": "Dicentrarchus labrax (Linnaeus, 1758)",
+   "scientificNameAuthorship": "(Linnaeus, 1758)",
+   "acceptedScientificName": "Dicentrarchus labrax (Linnaeus, 1758)",
+   "kingdom": "Animalia",
+   "phylum": "Chordata",
+   "order": "Perciformes",
+   "family": "Moronidae",
+   "genus": "Dicentrarchus",
+   "species": "Dicentrarchus labrax",
+   "genericName": "Dicentrarchus",
+   "specificEpithet": "labrax",
+   "taxonRank": "SPECIES",
+   "taxonomicStatus": "ACCEPTED",
+   "iucnRedListCategory": "NT",
+   "dateIdentified": "2026-07-25T18:21:56",
+   "decimalLatitude": 43.71352,
+   "decimalLongitude": -7.437202,
+   "coordinateUncertaintyInMeters": 27443.0,
+   "continent": "EUROPE",
+   "stateProvince": "Galicia",
+   "gadm": {},
+   "year": 2026,
+   "month": 7,
+   "day": 22,
+   "eventDate": "2026-07-22T20:09",
+   "startDayOfYear": 203,
+   "endDayOfYear": 203,
+   "issues": [
+    "COORDINATE_ROUNDED",
+    "CONTINENT_DERIVED_FROM_COORDINATES",
+    "TAXON_ID_NOT_FOUND"
+   ],
+   "modified": "2026-07-26T21:07:05.000+00:00",
+   "lastInterpreted": "2026-12-18T04:57:41.456+00:00",
+   "references": "https://www.inaturalist.org/observations/384971510",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "isSequenced": false,
+   "identifiers": [
+    {
+     "identifier": "384971510"
+    }
+   ],
+   "media": [
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/704737241",
+     "created": "2026-07-22T18:09:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704737241/original.jpg"
+    },
+    {
+     "type": "StillImage",
+     "format": "image/jpeg",
+     "references": "https://www.inaturalist.org/photos/704737336",
+     "created": "2026-07-22T18:09:00.000+00:00",
+     "creator": "REDACTED",
+     "publisher": "iNaturalist",
+     "license": "http://creativecommons.org/licenses/by/4.0/",
+     "rightsHolder": "REDACTED",
+     "identifier": "https://inaturalist-open-data.s3.amazonaws.com/photos/704737336/original.jpg"
+    }
+   ],
+   "facts": [],
+   "relations": [],
+   "isInCluster": false,
+   "datasetName": "iNaturalist research-grade observations",
+   "recordedBy": "REDACTED",
+   "identifiedBy": "REDACTED",
+   "dnaSequenceID": [],
+   "nucleotideSequence": [],
+   "geodeticDatum": "WGS84",
+   "countryCode": "ES",
+   "recordedByIDs": [],
+   "identifiedByIDs": [],
+   "gbifRegion": "EUROPE",
+   "country": "Spain",
+   "publishedByGbifRegion": "NORTH_AMERICA",
+   "rightsHolder": "REDACTED",
+   "identifier": "384971510",
+   "http://unknown.org/nick": "REDACTED",
+   "informationWithheld": "Coordinate uncertainty increased to 27443m to protect threatened taxon",
+   "verbatimEventDate": "2026/07/22 8:09 PM",
+   "gbifID": "6470278606",
+   "collectionCode": "Observations",
+   "occurrenceID": "https://www.inaturalist.org/observations/384971510",
+   "taxonID": "99269",
+   "http://unknown.org/captive_cultivated": "wild",
+   "catalogNumber": "384971510",
+   "institutionCode": "iNaturalist",
+   "eventTime": "20:09:00+02:00",
+   "identificationID": "857904529"
+  }
+ ],
+ "facets": []
+}

@@ -1,0 +1,12 @@
+Dataset {
+    Float64 lon[lon = 86400];
+    Float64 lat[lat = 43200];
+    String crs;
+    Grid {
+     ARRAY:
+        Int16 elevation[lat = 43200][lon = 86400];
+     MAPS:
+        Float64 lat[lat = 43200];
+        Float64 lon[lon = 86400];
+    } elevation;
+} bodc/gebco/global/gebco_2026/ice_surface_elevation/netcdf/GEBCO_2026.nc;
