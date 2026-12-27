@@ -22,7 +22,7 @@ If a report below is missing from disk, relaunch only that agent.
 
 | Agent | Owns | Status |
 |---|---|---|
-| Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | running |
+| Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | done |
 | Bathymetry and seabed | `docs/research/bathymetry.md`, `fixtures/{emodnet,gebco}/` | running |
 | Species biology and records | `docs/research/species.md`, `fixtures/{obis,gbif}/` | running |
 | Regulations, zones, basemap | `docs/research/regulations.md`, `fixtures/{zones,basemap}/` | running |
