@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** 4 · Build, wave 1
-**Exact next step:** as each builder in the table below finishes, check its work, land it with its own pull request, and update the table. When the wave 2 conditions in `docs/ARCHITECTURE.md` 1.4 hold, launch B5 (sheet) and B8 (home). After an interruption, resume the stopped builders; their partial files are in the working tree, uncommitted.
+**Current phase:** 4 · Build, end of wave 1 and wave 2
+**Exact next step:** `packages/{scoring,safety,astro,config}` and `apps/server` + `packages/tides` land on their own. All of `apps/web/src` is interdependent: when B7 is solid, land B7 with `data`, `score`, `worker`; then B6 (`log`, `offline`, `sw`), B4 (`map`), B8 (`home`) and B5 (`sheet`). Then the integration list below and the review rounds.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -33,14 +33,14 @@ If a report below is missing from disk, relaunch only that agent.
 | Designer B, bridge instrument | `design/prototypes/b/` | done |
 | Designer C, Atlantic light | `design/prototypes/c/` | done |
 | Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | done |
-| B1 Data and cache | see `docs/ARCHITECTURE.md` 1.3 | wave 1, running |
+| B1 Data and cache | same | done, landing |
 | B2 Bathymetry | same | done, merged in #4 |
-| B3 Scoring | same | wave 1, running |
-| B4 Map | same | wave 1, running |
-| B5 Detail sheet | same | wave 2 |
+| B3 Scoring | same | done, landing |
+| B4 Map | same | resumed 15:44 after a session restart |
+| B5 Detail sheet | same | wave 2, resumed 15:44; only the stub existed |
 | B6 Catch log and offline | same | done; land it after B7, whose controls it uses |
-| B7 Shell and translations | same | wave 1, running |
-| B8 First answer and ranking | same | wave 2 |
+| B7 Shell and translations | same | resumed 15:44 |
+| B8 First answer and ranking | same | wave 2, resumed 15:44; only the stub existed |
 
 ## Pull requests
 
@@ -59,6 +59,8 @@ None yet.
 - Make the map style files available offline from the first visit (`PRECACHE` in `apps/web/vite-plugins/service-worker.ts` omits json and pbf).
 - End-to-end: log export, erase and import; offline map in a saved area; expired forecast with tides; warning kept offline; no alert in danger; update with a form open; privacy with the real client.
 - Landing helper: `.git/marea-land.sh <branch> <title> <body-file> <paths>` (local, untracked).
+
+- Lazy scripts measure 434.5 of the 420 KB we set ourselves, before the sheet and the home screens; look for savings.
 
 ## Known bugs
 

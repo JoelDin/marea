@@ -284,7 +284,7 @@ Every data answer carries `x-marea-age` and `x-marea-cache`, plus `ETag` and `Ca
 
 ### 3.3 Open-Meteo arithmetic
 
-Counted on the EMODnet grid at 1/240 degree: 254 nodes contain sea within 12 nautical miles of the coast. In 8.5 % of that sea, interpolation also needs a neighbour outside the group, so a tile holds those neighbours too: **292 nodes in 18 tiles**. A tile holds only these nodes, not every node with sea, which would cost about twice as much. B2 commits the list as `data/nodes.json` (`zNodeList`) from the same rule; the build fails if it is not between 260 and 320.
+Counted on the EMODnet grid at 1/240 degree: 254 nodes contain sea within 12 nautical miles of the coast. In 8.5 % of that sea, interpolation also needs a neighbour outside the group, so a tile holds those neighbours too: **311 nodes in 18 tiles**. A tile holds only these nodes, not every node with sea, which would cost about twice as much. B2 commits the list as `data/nodes.json` (`zNodeList`) from the same rule; the build fails if it is not between 260 and 320.
 
 Cost = locations x max(1, variables / 10) x max(1, days / 14). Every request here has at most 10 variables and 12 days, so 1 call per node.
 
@@ -294,11 +294,11 @@ Cost = locations x max(1, variables / 10) x max(1, days / 14). Every request her
 | Waves | 6 | 3 | 876 |
 | Weather | 10 | 6 | 1,752 |
 | Tide shift check, 2 ports, 31 days | 1 | 1 | 5 |
-| **All Galicia, watched all day** | | | **3,217 (32 % of 10,000)** |
+| **All Galicia, watched all day** | | | **3,426 (34 % of 10,000)** |
 
 This is a ceiling: a tile nobody opens is not refreshed, and the number does not grow with users.
 
-Rest of Europe: a new 0.5 degree tile costs at most 108 calls, a model tide series 3. The server counts weighted calls in a persistent daily ledger: 5,000 in total by default, of which at most 1,700 for places outside Galicia, so that the two together fit. At the limit it answers from the saved copy, or `budgetExhausted`.
+Rest of Europe: a new 0.5 degree tile costs at most 108 calls, a model tide series 3. The server counts weighted calls in a persistent daily ledger: 5,000 in total by default, of which at most 1,500 for places outside Galicia, so that the two together fit. At the limit it answers from the saved copy, or `budgetExhausted`.
 
 A full first fill is 876 calls, over the provider's 600 per minute. A token bucket keeps us at 300 per minute and 2,500 per hour, so it takes about 3 minutes. The queue has priorities: the tile under the user first, then the rest of the view, then background refreshes. On an empty cache the phone's opening view needs 177 calls and a 1440 x 900 one 333 (counted), so they take under 40 s and just over a minute; the first tile goes at once.
 
