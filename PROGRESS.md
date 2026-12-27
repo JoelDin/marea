@@ -30,7 +30,8 @@ If a report below is missing from disk, relaunch only that agent.
 | Architect | `docs/ARCHITECTURE.md`, `packages/shared/`, root tooling, workspace shells | cut off by the usage limit at 01:48, resumed 04:47 |
 | Designer A, engraved chart | `design/prototypes/a/` | done, not yet committed |
 | Designer B, bridge instrument | `design/prototypes/b/` | done, not yet committed |
-| Designer C, Atlantic light | `design/prototypes/c/` | cut off by the usage limit at 01:48, resumed 04:47 |
+| Designer C, Atlantic light | `design/prototypes/c/` | done, not yet committed |
+| Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | running since 04:52 |
 
 ## Pull requests
 
