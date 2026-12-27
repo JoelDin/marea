@@ -1,0 +1,7 @@
+/* design/tokens.css is the only place for colours, type, space and motion. Never copy its values here. */
+@import '../../../../design/tokens.css';
+
+body {
+  margin: 0;
+  font: var(--t-body);
+}

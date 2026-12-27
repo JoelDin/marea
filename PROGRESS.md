@@ -1,8 +1,8 @@
 # Progress
 
-**Current phase:** 2 · Architecture
-**Exact next step:** architecture agent writes `docs/ARCHITECTURE.md` and the shared types on branch `architecture`; then an adversarial reviewer; then fix and freeze.
-Work on branch `research`; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
+**Current phase:** 4 · Build, wave 1
+**Exact next step:** as each builder in the table below finishes, check its work, land it with its own pull request, and update the table. When the wave 2 conditions in `docs/ARCHITECTURE.md` 1.4 hold, launch B5 (sheet) and B8 (home). After an interruption, resume the stopped builders; their partial files are in the working tree, uncommitted.
+Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
 **Resuming:** an hourly in-session check restarts interrupted work. It disappears if the session is closed; then reopen the session in this folder and ask to continue.
@@ -11,8 +11,8 @@ If a report below is missing from disk, relaunch only that agent.
 
 - [x] State files, spec, git repository
 - [x] 1 Research, merged into `docs/DATA_SOURCES.md`
-- [ ] 2 Architecture: plan and shared types, adversarial review, interface freeze
-- [ ] 3 Design: three prototypes, comparison, `DESIGN.md`
+- [x] 2 Architecture: plan and shared types, adversarial review, interface freeze
+- [x] 3 Design: three prototypes, comparison, `DESIGN.md`
 - [ ] 4 Build: adapters and cache, bathymetry, scoring, map, detail sheet, catch log and offline, translations
 - [ ] 5 Integrate
 - [ ] 6 Review rounds (minimum 3)
@@ -27,10 +27,26 @@ If a report below is missing from disk, relaunch only that agent.
 | Species biology and records | `docs/research/species{.md,-draft.json}`, `fixtures/{obis,gbif}/` | done |
 | Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
+| Architect | contracts, now frozen | done |
+| Architecture reviewer | `docs/reviews/architecture.md` | done: 3 critical, 18 major |
+| Designer A, engraved chart | `design/prototypes/a/` | done |
+| Designer B, bridge instrument | `design/prototypes/b/` | done |
+| Designer C, Atlantic light | `design/prototypes/c/` | done |
+| Design director | `DESIGN.md`, `design/COMPARISON.md`, `design/tokens.css` | done |
+| B1 Data and cache | see `docs/ARCHITECTURE.md` 1.3 | wave 1, running |
+| B2 Bathymetry | same | wave 1, running |
+| B3 Scoring | same | wave 1, running |
+| B4 Map | same | wave 1, running |
+| B5 Detail sheet | same | wave 2 |
+| B6 Catch log and offline | same | wave 1, running |
+| B7 Shell and translations | same | wave 1, running |
+| B8 First answer and ranking | same | wave 2 |
 
 ## Pull requests
 
-None yet.
+- #1 Research: merged
+- #2 Design system and prototypes: merged
+- #3 Architecture and contracts: merged
 
 ## Review scores
 

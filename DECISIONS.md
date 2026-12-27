@@ -17,3 +17,26 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Nearby species records are shown as information and do not change the score at first. Reason: A Mariña has about 30 usable records per grid cell for all species, too few to correct for bias.
 - 2026-12-27 · Tide-phase curves stay shallow, and pressure, moon, chlorophyll and fronts get low weights. Reason: research found little or no direct evidence for them.
 - 2026-12-27 · The app stays non-commercial. Reason: the free Open-Meteo tier and part of the species records require it.
+- 2026-12-27 · TypeScript 6.0 and jsdom 28.1 are pinned. Reason: newer versions do not fit typescript-eslint or the installed Node 22.22.0.
+- 2026-12-27 · No server framework, chart library or PWA plugin. Reason: the needs are small and the caching rules are custom.
+- 2026-12-27 · Currents and waves are requested separately. Reason: currents then come from a nearer model cell.
+- 2026-12-27 · Closed-zone margin is 300 m, and 200 m for the national park. Reason: it covers the largest shortfall found against official areas.
+- 2026-12-27 · A closure whose rule has expired still blocks recommendations on its usual dates until a new rule is confirmed. Reason: caution; it affects pollack from 2027-01-01.
+- 2026-12-27 · Danger limits are the app's own: waves of 2.5 m from shore and 2 m by boat, plus power, wind, gust, visibility and storm limits in `safety.json`. Reason: no official limits for recreational fishing were found.
+- 2026-12-27 · "Any species" takes the best species in season and always names it. Reason: an average would describe no real fish.
+- 2026-12-27 · Structure and wind preferences are expert judgement and labelled so. Reason: the research found no direct source.
+- 2026-12-27 · In shore mode, water beyond 300 m is dimmed and never ranked. Reason: it is out of casting range.
+- 2026-12-27 · Mean sea level at seven ports is estimated from MeteoGalicia tide tables. Reason: no official figure was found.
+- 2026-12-27 · Accessibility is checked with axe in the browser. Reason: the usual lint plugin does not support ESLint 10.
+- 2026-12-27 · Visual direction B, "Instrumento de puente", with a smooth score tint, a seven-day row and approximate numbers taken from the other two. Reason: best average in an independent comparison (7.7 against 7.1 and 6.9) and the clearest time and danger display. See `design/COMPARISON.md`.
+- 2026-12-27 · The no-safe-window screen does not link to boat mode. Reason: it would read as a way round the warning.
+- 2026-12-27 · Danger limits lowered after review: boat 1.5 m, and 2.0 m from exposed rock; 2.5 m stays for less exposed shore. Reason: 2 m is the design limit of category C boats, and single waves reach almost twice the average height. Replaces the earlier boat limit.
+- 2026-12-27 · A missing input that could rule a spot out blocks the recommendation. Reason: in tests, hiding an unsuitable seabed raised the index from 3 to 79.
+- 2026-12-27 · An official warning applies until its own end time, however old the download is. Reason: losing signal must not clear a warning.
+- 2026-12-27 · The app asks for a species on first use, with "any" as one option. Reason: in "any" mode most shore spots tie, so the ranking says little.
+- 2026-12-27 · Contracts are frozen after the architecture review; only the orchestrator changes them. Reason: parallel builders depend on them.
+- 2026-12-27 · Caution limits: exposed shore 1.2 m and 9 kW/m, boat 0.9 m and 5 kW/m; missing safety data blocks a recommendation. Reason: hiding a thunderstorm code must never turn danger into allowed.
+- 2026-12-27 · A model cell across more than 1 km of land lowers confidence (x0.6). Reason: inner Vigo can receive the waves of the Pontevedra ría.
+- 2026-12-27 · Saving an area includes ground, the current forecast and 60 days of tides. Reason: tides stay useful offline long after the forecast expires.
+- 2026-12-27 · Days without a catch are log entries, and personal insights need at least 10 entries. Reason: insights from successes alone would mislead.
+- 2026-12-27 · Each builder's module lands through its own branch and pull request. Reason: reviewable units, and the owner's request.

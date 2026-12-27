@@ -1,0 +1,160 @@
+import { safetyConfig } from '@marea/config';
+import {
+  HOUR,
+  SAFETY_CAUSES,
+  SAFETY_LEVELS,
+  type LatLon,
+  type OfficialWarning,
+  type SafetyApi,
+  type SafetyCause,
+  type SafetyConfig,
+  type SafetyInput,
+  type SafetyReason,
+  msg,
+  worstSafety,
+} from '@marea/shared';
+
+type Hour = SafetyInput['hours'][number];
+const rank = (r: SafetyReason): number => SAFETY_LEVELS.indexOf(r.level);
+const worstFirst = (a: SafetyReason, b: SafetyReason): number =>
+  rank(b) - rank(a) || SAFETY_CAUSES.indexOf(a.cause) - SAFETY_CAUSES.indexOf(b.cause);
+
+/** Limits for a mode; unknown exposure takes the strict shore ones. */
+export const limitsFor = (config: SafetyConfig, mode: SafetyInput['mode'], exposure: number | null) =>
+  mode === 'boat'
+    ? config.boat
+    : exposure === null || exposure > config.exposedAbove
+      ? config.shoreExposed
+      : config.shore;
+
+/**
+ * Reasons of one hour. A missing value that could mean danger gives `unknown`, never `caution`: caution may be
+ * recommended, so hiding a thunderstorm code would otherwise turn "danger" into "allowed".
+ */
+function judgeHour(h: Hour, input: SafetyInput, config: SafetyConfig): SafetyReason[] {
+  const out: SafetyReason[] = [];
+  const limits = limitsFor(config, input.mode, input.exposure);
+  const missing = (cause: SafetyCause, level: 'unknown' | 'caution' = 'unknown') =>
+    out.push({ cause, level, message: msg(`safety.cause.${cause}`), decidedBy: null });
+  const number = (cause: SafetyCause, level: SafetyReason['level'], value: number, limit: number) =>
+    out.push({
+      cause,
+      level,
+      message: msg(`safety.cause.${cause}`, { value, limit }),
+      decidedBy: { value, limit, t: h.t, cell: input.cell },
+    });
+  const above = (cause: SafetyCause, value: number, l: { caution: number; danger: number }) => {
+    if (value >= l.danger) number(cause, 'danger', value, l.danger);
+    else if (value >= l.caution) number(cause, 'caution', value, l.caution);
+  };
+
+  const { waveHeightM, wavePeriodS, windMs, gustMs, visibilityM, weatherCode, capeJkg, precipitationMm } = h;
+  if (waveHeightM === null) missing('missingWaves');
+  else {
+    above('waveHeight', waveHeightM, limits.waveHeightM);
+    if (wavePeriodS === null) missing('missingPeriod');
+    else above('wavePower', 0.49 * waveHeightM ** 2 * wavePeriodS, limits.wavePowerKwM);
+  }
+  if (windMs === null) missing('missingWind');
+  else above('wind', windMs, limits.windMs);
+  if (gustMs === null) missing('missingGust');
+  else above('gust', gustMs, limits.gustMs);
+  if (visibilityM !== null) {
+    const l = limits.visibilityM;
+    if (visibilityM < l.danger) number('visibility', 'danger', visibilityM, l.danger);
+    else if (visibilityM < l.caution) number('visibility', 'caution', visibilityM, l.caution);
+  }
+  if (weatherCode !== null && config.thunderCodes.includes(weatherCode)) {
+    out.push({ cause: 'thunder', level: 'danger', message: msg('safety.cause.thunder'), decidedBy: null });
+  }
+  if (visibilityM === null || weatherCode === null) missing('missingWeather');
+  else if (capeJkg === null || precipitationMm === null) missing('missingWeather', 'caution');
+  else if (capeJkg > config.capeCautionJkg && precipitationMm > 0) {
+    number('stormEnergy', 'caution', capeJkg, config.capeCautionJkg);
+  }
+  return out;
+}
+
+const HARD_TYPES: readonly OfficialWarning['type'][] = ['coastal', 'wind', 'thunderstorm'];
+const warningReason = (warning: OfficialWarning): SafetyReason => ({
+  cause: 'officialWarning',
+  level: HARD_TYPES.includes(warning.type) || warning.level !== 'yellow' ? 'danger' : 'caution',
+  message: msg('safety.cause.officialWarning'),
+  decidedBy: null,
+  warning,
+});
+
+/** Keeps each cause once, with its worst reason, and every official warning. */
+function tidy(reasons: readonly SafetyReason[]): SafetyReason[] {
+  const seen = new Set<string>();
+  const byWorst = [...reasons].sort((a, b) => {
+    const value = (r: SafetyReason) =>
+      (r.cause === 'visibility' ? -1 : 1) * (r.decidedBy?.value ?? Number.NEGATIVE_INFINITY);
+    return worstFirst(a, b) || (a.decidedBy && b.decidedBy ? value(b) - value(a) : 0);
+  });
+  return byWorst.filter((r) => {
+    const key = r.warning ? `warning ${r.warning.id}` : r.cause;
+    return seen.has(key) ? false : seen.add(key);
+  });
+}
+
+export const assessSafety: SafetyApi['assessSafety'] = (input) => {
+  const config = safetyConfig();
+  const reasons = input.warnings.map(warningReason);
+  if (input.forecastExpired) {
+    reasons.push({
+      cause: 'expiredForecast',
+      level: 'unknown',
+      message: msg('safety.cause.expiredForecast'),
+      decidedBy: null,
+    });
+  }
+  for (let d = -config.neighbourHours; d <= config.neighbourHours; d++) {
+    const hour = input.hours.find((h) => h.t === input.t + d * HOUR);
+    if (hour) reasons.push(...judgeHour(hour, input, config));
+    else {
+      const cause = d === 0 ? 'missingWaves' : 'missingNeighbour';
+      reasons.push({ cause, level: 'unknown', message: msg(`safety.cause.${cause}`), decidedBy: null });
+    }
+  }
+  const tidied = tidy(reasons);
+  return {
+    t: input.t,
+    mode: input.mode,
+    level: worstSafety(tidied.map((r) => r.level)),
+    reasons: tidied,
+    warningsChecked: input.warningsChecked,
+  };
+};
+
+export const worstOfNodes: SafetyApi['worstOfNodes'] = (results) => {
+  const first = results[0];
+  if (!first) throw new Error('worstOfNodes needs at least one node');
+  const reasons = tidy(results.flatMap((r) => r.reasons));
+  return {
+    ...first,
+    level: worstSafety(results.map((r) => r.level)),
+    reasons,
+    warningsChecked: results.every((r) => r.warningsChecked),
+  };
+};
+
+/** Even-odd rule over all rings, so holes work. */
+function insidePolygon(p: LatLon, rings: readonly (readonly (readonly [number, number])[])[]): boolean {
+  let inside = false;
+  for (const ring of rings) {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i]!;
+      const [xj, yj] = ring[j]!;
+      if (yi > p.lat !== yj > p.lat && p.lon < ((xj - xi) * (p.lat - yi)) / (yj - yi) + xi) inside = !inside;
+    }
+  }
+  return inside;
+}
+export const warningsAt: SafetyApi['warningsAt'] = (report, point, t) => {
+  const list = report.status === 'available' ? report.warnings : (report.lastKnown?.warnings ?? []);
+  return list.filter(
+    // The hour that starts at t is covered when any part of it is.
+    (w) => w.onset < t + HOUR && t < w.expires && (w.polygon === null || insidePolygon(point, w.polygon)),
+  );
+};

@@ -1,0 +1,17 @@
+{
+  "name": "@marea/astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sun, moon and light phase",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@marea/shared": "*",
+    "suncalc": "^2.1.4"
+  }
+}

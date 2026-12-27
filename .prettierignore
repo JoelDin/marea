@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+.cache
+fixtures
+design
+data/tiles
+docs
+package-lock.json
+*.md
+.*/

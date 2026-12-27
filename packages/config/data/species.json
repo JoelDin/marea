@@ -1,0 +1,1695 @@
+{
+  "version": 1,
+  "species": [
+    {
+      "id": "lubina",
+      "scientificName": "Dicentrarchus labrax",
+      "aphiaId": 126975,
+      "temperatureC": {
+        "tolerated": {
+          "value": [7, 28],
+          "grade": "B",
+          "sources": ["fao-bass", "fb-dl", "lagoon"],
+          "note": "Conflict: FAO 5-28, FishBase 8-24. Chosen 7-28 because feeding is reported to stop at 7 (lagoon, secondary)."
+        },
+        "preferred": {
+          "value": [12, 22],
+          "grade": "J",
+          "sources": ["wright24", "fb-dl"],
+          "note": "No measured wild preference found. Tagged UK bass averaged about 8.5 °C in winter, so cold water does not exclude them."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 141],
+          "grade": "A",
+          "sources": ["wright24", "fb-dl"],
+          "note": "FishBase says 10-100 m; tags reached 141 m. Bass also use very shallow water."
+        },
+        "anglerUseful": {
+          "value": [0, 25],
+          "grade": "J",
+          "sources": ["wright24", "bsf-bass"]
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.8, 1.5],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 1,
+          "mixed": 1,
+          "coarse": 0.9,
+          "sand": 0.8,
+          "muddySand": 0.65,
+          "mud": 0.5
+        },
+        "grade": "J",
+        "sources": ["fb-dl"],
+        "note": "FishBase: various bottoms, littoral, estuaries. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0.2,
+          "idealLow": 0.6,
+          "idealHigh": 1.8,
+          "max": 3
+        },
+        "grade": "J",
+        "sources": ["bsf-weather"],
+        "note": "No study of catch against wave height was found. Whitewater preference is angling knowledge."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 8,
+          "limitMs": 15,
+          "onshore": 1,
+          "cross": 0.9,
+          "offshore": 0.8
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 1,
+          "day": 0.6,
+          "dusk": 1,
+          "night": 0.8
+        },
+        "grade": "J",
+        "sources": ["pita11", "bsf-day"],
+        "note": "Detected by day and night in A Coruña (pita11). The dusk peak is angling knowledge."
+      },
+      "tide": {
+        "value": {
+          "low": 0.6,
+          "flood": 1,
+          "high": 0.85,
+          "ebb": 0.75
+        },
+        "grade": "J",
+        "sources": ["coros", "doyle17"],
+        "note": "Rising tide is angling knowledge only. Doyle 2017 worked in a tidal area, but its abstract reports no tide effect."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.8,
+          "reef": 0.9,
+          "channel": 0.8,
+          "headland": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.55, 0.45, 0.45, 0.65, 0.75, 0.75, 0.7, 0.7, 0.85, 0.95, 0.9, 0.7],
+        "grade": "J",
+        "sources": ["wright24", "euskadi"],
+        "note": "Tagged bass are shallow in Q2-Q3 and deeper in Q4-Q1 for spawning (UK, shifted for warmer water). Basque season is April to December."
+      },
+      "methods": {
+        "shore": ["spinning", "surfcasting", "float"],
+        "boat": ["trolling", "spinning"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.08,
+          "tide": 0.12,
+          "current": 0.08,
+          "depth": 0.1,
+          "structure": 0.12,
+          "seabed": 0.06,
+          "swell": 0.14,
+          "wind": 0.06,
+          "light": 0.12,
+          "pressureMoon": 0.02,
+          "chlorophyllFronts": 0.03,
+          "season": 0.07
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "medium"
+    },
+    {
+      "id": "dorada",
+      "scientificName": "Sparus aurata",
+      "aphiaId": 151523,
+      "temperatureC": {
+        "tolerated": {
+          "value": [12, 28],
+          "grade": "J",
+          "sources": ["ibarz07", "lagoon"],
+          "note": "Fish refused food at 12 °C and 8 °C; critical minimum 9.3 °C is quoted for 25 °C-acclimated juveniles. The 28 °C upper bound is judgement."
+        },
+        "preferred": {
+          "value": [16, 26],
+          "grade": "J",
+          "sources": ["naseMore24", "ibarz07"],
+          "note": "Culture optimum 24-26 °C is never reached in Galicia. Lower bound is judgement."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [1, 150],
+          "grade": "B",
+          "sources": ["fb-sa"],
+          "note": "Usually 1-30 m."
+        },
+        "anglerUseful": {
+          "value": [1, 30],
+          "grade": "B",
+          "sources": ["fb-sa"]
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.6, 1.2],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 0.5,
+          "mixed": 0.9,
+          "coarse": 0.95,
+          "sand": 1,
+          "muddySand": 0.8,
+          "mud": 0.6
+        },
+        "grade": "J",
+        "sources": ["fb-sa"],
+        "note": "FishBase: seagrass, sand and the surf zone. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0.2,
+          "idealHigh": 1.0,
+          "max": 2
+        },
+        "grade": "J",
+        "sources": ["fb-sa"],
+        "note": "No evidence found. Judgement."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 6,
+          "limitMs": 12,
+          "onshore": 0.95,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 1,
+          "day": 0.9,
+          "dusk": 0.9,
+          "night": 0.6
+        },
+        "grade": "J",
+        "sources": ["goldorada"],
+        "note": "No wild diel study was read. Nearly neutral on purpose."
+      },
+      "tide": {
+        "value": {
+          "low": 0.6,
+          "flood": 1,
+          "high": 0.95,
+          "ebb": 0.7
+        },
+        "grade": "J",
+        "sources": ["fb-sa"],
+        "note": "No tide study found. Assumes feeding on flooded flats."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.4,
+          "reef": 0.4,
+          "channel": 0.9,
+          "headland": 0.5
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.25, 0.2, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1, 0.85, 0.5, 0.3],
+        "grade": "J",
+        "sources": ["goldorada", "lagoon", "ibarz07", "openmeteo"],
+        "note": "Mediterranean fish leave lagoons in autumn, spawn with a peak in mid-November and return around March. Local water of 13-14 °C in Jan-Apr is close to the feeding limit."
+      },
+      "methods": {
+        "shore": ["surfcasting"],
+        "boat": ["bottom"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.16,
+          "tide": 0.11,
+          "current": 0.06,
+          "depth": 0.1,
+          "structure": 0.05,
+          "seabed": 0.13,
+          "swell": 0.08,
+          "wind": 0.04,
+          "light": 0.08,
+          "pressureMoon": 0.02,
+          "chlorophyllFronts": 0.03,
+          "season": 0.14
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "medium"
+    },
+    {
+      "id": "sargo",
+      "scientificName": "Diplodus sargus",
+      "aphiaId": 127053,
+      "temperatureC": {
+        "tolerated": {
+          "value": [10, 28],
+          "grade": "J",
+          "sources": ["fb-ds"],
+          "note": "No thermal limits were found; FishBase gives none. Neutral wide range."
+        },
+        "preferred": {
+          "value": [13, 24],
+          "grade": "J",
+          "sources": ["fb-ds"],
+          "note": "No evidence. Neutral wide range, so temperature gets a low weight."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 50],
+          "grade": "B",
+          "sources": ["fb-ds", "aspillaga16"],
+          "note": "Telemetry also saw spawning trips deeper than 50 m."
+        },
+        "anglerUseful": {
+          "value": [0, 20],
+          "grade": "J",
+          "sources": ["fb-ds"]
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.8, 1.5],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 1,
+          "mixed": 0.9,
+          "coarse": 0.65,
+          "sand": 0.4,
+          "muddySand": 0.25,
+          "mud": 0.1
+        },
+        "grade": "J",
+        "sources": ["fb-ds"],
+        "note": "Rocky reefs and Posidonia. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0.2,
+          "idealLow": 0.6,
+          "idealHigh": 1.8,
+          "max": 2.8
+        },
+        "grade": "J",
+        "sources": ["fb-ds", "aspillaga16"],
+        "note": "FishBase: frequents the surf zone. Telemetry: fish move to shelter in storms. So moderate swell helps and storms do not. The metre values are judgement."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 8,
+          "limitMs": 15,
+          "onshore": 1,
+          "cross": 0.9,
+          "offshore": 0.85
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 1,
+          "day": 0.8,
+          "dusk": 0.85,
+          "night": 0.6
+        },
+        "grade": "J",
+        "sources": ["giacalone22", "fb-ds", "sargoSicily"],
+        "note": "Review: diurnal with a few exceptions. FishBase: surf zone mainly at dawn. Four Sicilian fish were nocturnal."
+      },
+      "tide": {
+        "value": {
+          "low": 0.5,
+          "flood": 1,
+          "high": 0.95,
+          "ebb": 0.65
+        },
+        "grade": "J",
+        "sources": ["fb-ds"],
+        "note": "No tide study found. Assumes feeding on intertidal rock as it floods."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.7,
+          "reef": 1,
+          "channel": 0.5,
+          "headland": 0.9
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.8, 0.75, 0.7, 0.65, 0.65, 0.65, 0.65, 0.65, 0.75, 0.85, 0.85, 0.8],
+        "grade": "J",
+        "sources": ["fb-ds", "giacalone22"],
+        "note": "Resident, so nearly flat. FishBase spawning January to March. Autumn and winter rise reflects swell and is judgement."
+      },
+      "methods": {
+        "shore": ["float", "bottom"],
+        "boat": ["bottom"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.04,
+          "tide": 0.12,
+          "current": 0.06,
+          "depth": 0.12,
+          "structure": 0.14,
+          "seabed": 0.13,
+          "swell": 0.16,
+          "wind": 0.05,
+          "light": 0.09,
+          "pressureMoon": 0.02,
+          "chlorophyllFronts": 0.02,
+          "season": 0.05
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "medium"
+    },
+    {
+      "id": "maragota",
+      "scientificName": "Labrus bergylta",
+      "aphiaId": 126965,
+      "temperatureC": {
+        "tolerated": {
+          "value": [5, 25],
+          "grade": "B",
+          "sources": ["fb-lb", "almaiz25"],
+          "note": "FishBase 5-25; experiment gives an acquired tolerance zone of 3.4-22.8 °C in small Scottish fish."
+        },
+        "preferred": {
+          "value": [12, 18],
+          "grade": "J",
+          "sources": ["aasen25", "almaiz25"],
+          "note": "Grazing optimum 15.3 °C (wrasses pooled); intrinsic zone 7.9-16.8 °C."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [1, 50],
+          "grade": "B",
+          "sources": ["fb-lb"],
+          "note": "Usually 2-30 m."
+        },
+        "anglerUseful": {
+          "value": [2, 25],
+          "grade": "J",
+          "sources": ["fb-lb"]
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.5, 1.0],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 1,
+          "mixed": 0.7,
+          "coarse": 0.4,
+          "sand": 0.1,
+          "muddySand": 0.05,
+          "mud": 0
+        },
+        "grade": "J",
+        "sources": ["fb-lb", "bsf-wrasse"],
+        "note": "Rocks, reefs and seaweed. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0.2,
+          "idealHigh": 1.0,
+          "max": 2
+        },
+        "grade": "J",
+        "sources": ["fb-lb"],
+        "note": "No evidence found. Judgement."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 6,
+          "limitMs": 12,
+          "onshore": 0.9,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 0.8,
+          "day": 1,
+          "dusk": 0.7,
+          "night": 0.1
+        },
+        "grade": "J",
+        "sources": ["villegasHR"],
+        "note": "92% of 25 Galician fish were detected more, and moved further, by day."
+      },
+      "tide": {
+        "value": {
+          "low": 0.7,
+          "flood": 1,
+          "high": 0.95,
+          "ebb": 0.8
+        },
+        "grade": "J",
+        "sources": ["fb-lb"],
+        "note": "No tide study found. Nearly neutral."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.7,
+          "reef": 1,
+          "channel": 0.4,
+          "headland": 0.7
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.4, 0.4, 0.45, 0.6, 0.8, 0.9, 0.95, 0.95, 0.9, 0.8, 0.6, 0.45],
+        "grade": "J",
+        "sources": ["villegasRep", "euskadi", "bsf-season"],
+        "note": "Females spawn January to April in Galicia. Basque list: all year. UK anglers catch most in summer."
+      },
+      "methods": {
+        "shore": ["bottom", "float", "spinning"],
+        "boat": ["bottom"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.08,
+          "tide": 0.06,
+          "current": 0.04,
+          "depth": 0.12,
+          "structure": 0.16,
+          "seabed": 0.2,
+          "swell": 0.09,
+          "wind": 0.03,
+          "light": 0.13,
+          "pressureMoon": 0.01,
+          "chlorophyllFronts": 0.01,
+          "season": 0.07
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "high"
+    },
+    {
+      "id": "caballa",
+      "scientificName": "Scomber scombrus",
+      "aphiaId": 127023,
+      "temperatureC": {
+        "tolerated": {
+          "value": [8, 20],
+          "grade": "J",
+          "sources": ["mackEgg", "fb-ss"],
+          "note": "Spawners avoid below 8.5 and above 13.5 °C, but that is egg habitat. The upper bound is judgement."
+        },
+        "preferred": {
+          "value": [11, 16],
+          "grade": "J",
+          "sources": ["fb-ss", "mackSpawn", "mackEgg"],
+          "note": "FishBase: inshore in spring at 11-14 °C. Spawning optimum about 11 °C. Upper end widened for summer juveniles."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 1000],
+          "grade": "B",
+          "sources": ["fb-ss"],
+          "note": "Usually 0-200 m."
+        },
+        "anglerUseful": {
+          "value": [5, 60],
+          "grade": "J",
+          "sources": ["fb-ss", "bsf-mack"],
+          "note": "Shore catches need deep water close in."
+        }
+      },
+      "currentMs": {
+        "value": [0.1, 0.9, 1.8],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 0.8,
+          "mixed": 0.8,
+          "coarse": 0.8,
+          "sand": 0.8,
+          "muddySand": 0.8,
+          "mud": 0.8
+        },
+        "grade": "J",
+        "sources": ["fb-ss"],
+        "note": "Pelagic: seabed is almost irrelevant. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0,
+          "idealHigh": 1.2,
+          "max": 2.2
+        },
+        "grade": "J",
+        "sources": ["bsf-weather"],
+        "note": "No evidence found. Judgement, mainly fishability."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 6,
+          "limitMs": 12,
+          "onshore": 0.95,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 1,
+          "day": 0.8,
+          "dusk": 1,
+          "night": 0.25
+        },
+        "grade": "J",
+        "sources": ["fb-ss", "mackLight"],
+        "note": "Mainly diurnal (FishBase). Feeding falls to nearly zero below a light threshold, though surface feeding at night is possible."
+      },
+      "tide": {
+        "value": {
+          "low": 0.7,
+          "flood": 1,
+          "high": 0.9,
+          "ebb": 0.9
+        },
+        "grade": "J",
+        "sources": ["bsf-mack"],
+        "note": "Anglers favour tidal runs. Nearly neutral."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.8,
+          "reef": 0.6,
+          "channel": 0.5,
+          "headland": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.3, 0.5, 0.85, 1, 0.9, 0.65, 0.6, 0.6, 0.6, 0.5, 0.35, 0.25],
+        "grade": "J",
+        "sources": ["mackCant", "euskadi"],
+        "note": "Spring spawning run along the Cantabrian coast; Basque season April and May with isolated fish all year. Galicia set slightly earlier by judgement."
+      },
+      "methods": {
+        "shore": ["feathers", "spinning"],
+        "boat": ["feathers"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.13,
+          "tide": 0.05,
+          "current": 0.06,
+          "depth": 0.1,
+          "structure": 0.04,
+          "seabed": 0.01,
+          "swell": 0.06,
+          "wind": 0.07,
+          "light": 0.12,
+          "pressureMoon": 0.02,
+          "chlorophyllFronts": 0.1,
+          "season": 0.24
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "medium"
+    },
+    {
+      "id": "jurel",
+      "scientificName": "Trachurus trachurus",
+      "aphiaId": 126822,
+      "temperatureC": {
+        "tolerated": {
+          "value": [10, 21],
+          "grade": "J",
+          "sources": ["scadEgg", "scadEgg2"],
+          "note": "Proxy: eggs develop at 10.5-21.2 °C. No adult limits were found."
+        },
+        "preferred": {
+          "value": [12, 18],
+          "grade": "J",
+          "sources": ["scadEgg"],
+          "note": "Proxy: best egg survival 12.2-15.8 °C, widened."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 1050],
+          "grade": "B",
+          "sources": ["fb-tt"],
+          "note": "Usually 100-200 m."
+        },
+        "anglerUseful": {
+          "value": [3, 60],
+          "grade": "J",
+          "sources": ["fb-tt", "bsf-scad"]
+        }
+      },
+      "currentMs": {
+        "value": [0.05, 0.8, 1.6],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 0.8,
+          "mixed": 0.8,
+          "coarse": 0.85,
+          "sand": 0.9,
+          "muddySand": 0.8,
+          "mud": 0.7
+        },
+        "grade": "J",
+        "sources": ["fb-tt"],
+        "note": "Schools over sand; pelagic, so weak effect. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0,
+          "idealHigh": 1.2,
+          "max": 2.2
+        },
+        "grade": "J",
+        "sources": ["bsf-weather"],
+        "note": "No evidence found. Judgement."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 6,
+          "limitMs": 12,
+          "onshore": 0.95,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 0.8,
+          "day": 0.5,
+          "dusk": 1,
+          "night": 0.9
+        },
+        "grade": "J",
+        "sources": ["bsf-scad"],
+        "note": "Most active from sunset and nearer the bottom by day (angling source)."
+      },
+      "tide": {
+        "value": {
+          "low": 0.8,
+          "flood": 1,
+          "high": 0.9,
+          "ebb": 0.9
+        },
+        "grade": "J",
+        "sources": ["fb-tt"],
+        "note": "No tide study found. Nearly neutral."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.7,
+          "reef": 0.6,
+          "channel": 0.5,
+          "headland": 0.9
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.45, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.85, 0.95, 1, 0.85, 0.6],
+        "grade": "J",
+        "sources": ["euskadi"],
+        "note": "Basque list: almost all year, especially autumn."
+      },
+      "methods": {
+        "shore": ["feathers", "spinning"],
+        "boat": ["feathers"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.08,
+          "tide": 0.06,
+          "current": 0.06,
+          "depth": 0.09,
+          "structure": 0.04,
+          "seabed": 0.02,
+          "swell": 0.07,
+          "wind": 0.07,
+          "light": 0.19,
+          "pressureMoon": 0.03,
+          "chlorophyllFronts": 0.09,
+          "season": 0.2
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "low"
+    },
+    {
+      "id": "abadejo",
+      "scientificName": "Pollachius pollachius",
+      "aphiaId": 126440,
+      "temperatureC": {
+        "tolerated": {
+          "value": [9, 20],
+          "grade": "J",
+          "sources": ["pollGrow", "gonse24"],
+          "note": "Tested 9-21 °C: no growth at 21. One tagged fish ranged from about 9.5 to 18 °C. Bounds rounded."
+        },
+        "preferred": {
+          "value": [11, 15],
+          "grade": "A",
+          "sources": ["pollGrow", "gonse24"],
+          "note": "Growth plateau 12-15 °C, lower at 18. Iroise Sea tags: 11-13 °C in winter and 13-14 °C in summer."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 200],
+          "grade": "B",
+          "sources": ["fb-pp", "gonse24"],
+          "note": "FishBase 40-200, usually 40-100; tags show 0-80 m most of the time and up to 186 m."
+        },
+        "anglerUseful": {
+          "value": [5, 80],
+          "grade": "J",
+          "sources": ["gonse24", "fb-pp"]
+        }
+      },
+      "currentMs": {
+        "value": [0.05, 0.9, 1.6],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 1,
+          "mixed": 0.8,
+          "coarse": 0.5,
+          "sand": 0.2,
+          "muddySand": 0.15,
+          "mud": 0.1
+        },
+        "grade": "J",
+        "sources": ["fb-pp", "bsf-poll"],
+        "note": "Hard bottoms, kelp and wrecks. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0.3,
+          "idealHigh": 1.5,
+          "max": 2.5
+        },
+        "grade": "J",
+        "sources": ["bsf-weather"],
+        "note": "No evidence found. Judgement."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 6,
+          "limitMs": 12,
+          "onshore": 0.9,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 1,
+          "day": 0.7,
+          "dusk": 1,
+          "night": 0.5
+        },
+        "grade": "J",
+        "sources": ["bsf-poll", "gonse24"],
+        "note": "Surface feeding at dusk is angling knowledge. One tagged fish dived by day and rose at night."
+      },
+      "tide": {
+        "value": {
+          "low": 0.7,
+          "flood": 1,
+          "high": 0.85,
+          "ebb": 0.85
+        },
+        "grade": "J",
+        "sources": ["fb-pp"],
+        "note": "No tide study found. Nearly neutral."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 1,
+          "reef": 1,
+          "channel": 0.5,
+          "headland": 0.9
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.7, 0.6, 0.6, 0.75, 0.85, 0.8, 0.65, 0.6, 0.65, 0.75, 0.8, 0.75],
+        "grade": "J",
+        "sources": ["pollRep", "pollGrow", "openmeteo"],
+        "note": "Galician spawning January to April, peak in February. In summer the 17-19 °C surface exceeds its preference, so it is deeper. UK shore season is summer, which does not transfer to warmer Galicia."
+      },
+      "methods": {
+        "shore": ["spinning"],
+        "boat": ["jigging", "spinning"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.15,
+          "tide": 0.06,
+          "current": 0.07,
+          "depth": 0.14,
+          "structure": 0.15,
+          "seabed": 0.12,
+          "swell": 0.06,
+          "wind": 0.04,
+          "light": 0.12,
+          "pressureMoon": 0.01,
+          "chlorophyllFronts": 0.02,
+          "season": 0.06
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "high"
+    },
+    {
+      "id": "congrio",
+      "scientificName": "Conger conger",
+      "aphiaId": 126285,
+      "temperatureC": {
+        "tolerated": {
+          "value": [7, 24],
+          "grade": "J",
+          "sources": ["fb-cc"],
+          "note": "No thermal data were found. Neutral wide range."
+        },
+        "preferred": {
+          "value": [10, 20],
+          "grade": "J",
+          "sources": ["fb-cc"],
+          "note": "No evidence. Neutral wide range covering all local values."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 1171],
+          "grade": "B",
+          "sources": ["fb-cc"]
+        },
+        "anglerUseful": {
+          "value": [3, 100],
+          "grade": "J",
+          "sources": ["fb-cc", "bsf-conger"]
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.4, 1.0],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 1,
+          "mixed": 0.8,
+          "coarse": 0.55,
+          "sand": 0.3,
+          "muddySand": 0.3,
+          "mud": 0.3
+        },
+        "grade": "J",
+        "sources": ["fb-cc", "bsf-conger"],
+        "note": "Rock and sand (FishBase); holes, wrecks and very rough ground (anglers). coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0.2,
+          "idealHigh": 1.5,
+          "max": 2.5
+        },
+        "grade": "J",
+        "sources": ["fb-cc"],
+        "note": "No evidence found. Judgement."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 7,
+          "limitMs": 13,
+          "onshore": 0.9,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 0.4,
+          "day": 0.1,
+          "dusk": 0.8,
+          "night": 1
+        },
+        "grade": "J",
+        "sources": ["fb-cc", "pita11"],
+        "note": "Nocturnal (FishBase). In A Coruña it left its refuge at dusk or at night."
+      },
+      "tide": {
+        "value": {
+          "low": 0.85,
+          "flood": 1,
+          "high": 1,
+          "ebb": 0.85
+        },
+        "grade": "J",
+        "sources": ["fwg-conger"],
+        "note": "Anglers prefer slack water so that the bait holds bottom; that is about fishability."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.9,
+          "reef": 1,
+          "channel": 0.7,
+          "headland": 0.6
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.5, 0.45, 0.45, 0.5, 0.6, 0.75, 0.85, 0.9, 0.9, 0.85, 0.7, 0.55],
+        "grade": "J",
+        "sources": ["fwg-conger", "bsf-season"],
+        "note": "General guide says June to October; UK source says closest inshore in summer. Citizen records also follow diver effort, so they are not used."
+      },
+      "methods": {
+        "shore": ["bottom"],
+        "boat": ["bottom"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.03,
+          "tide": 0.05,
+          "current": 0.07,
+          "depth": 0.09,
+          "structure": 0.17,
+          "seabed": 0.16,
+          "swell": 0.05,
+          "wind": 0.03,
+          "light": 0.25,
+          "pressureMoon": 0.02,
+          "chlorophyllFronts": 0.01,
+          "season": 0.07
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "medium"
+    },
+    {
+      "id": "calamar",
+      "scientificName": "Loligo vulgaris",
+      "aphiaId": 140271,
+      "temperatureC": {
+        "tolerated": {
+          "value": [10, 20],
+          "grade": "J",
+          "sources": ["slb-lv"],
+          "note": "Conflict inside SeaLifeBase: range 13-20, \"preferred\" 18, model 7.4-19.4 with mean 11. Chosen 10-20."
+        },
+        "preferred": {
+          "value": [13, 17],
+          "grade": "J",
+          "sources": ["squidThesis", "squidEnv", "slb-lv"],
+          "note": "Egg development range 12-17 °C (secondary). Catch per effort rose at low SST in Mallorca."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 500],
+          "grade": "B",
+          "sources": ["slb-lv"],
+          "note": "Usually 20-250 m."
+        },
+        "anglerUseful": {
+          "value": [5, 40],
+          "grade": "J",
+          "sources": ["squidMove"],
+          "note": "Detections peaked at 25-30 m; anglers fished 20-35 m. Harbours extend it shallower."
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.4, 0.9],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 0.7,
+          "mixed": 0.9,
+          "coarse": 0.95,
+          "sand": 1,
+          "muddySand": 0.8,
+          "mud": 0.6
+        },
+        "grade": "J",
+        "sources": ["octSpawn"],
+        "note": "No strong evidence. Nearly neutral. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0,
+          "idealHigh": 0.7,
+          "max": 1.6
+        },
+        "grade": "J",
+        "sources": ["squidEnv"],
+        "note": "Low wind maximised catch. Swell itself was not tested."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 3,
+          "limitMs": 9,
+          "onshore": 0.85,
+          "cross": 0.9,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": ["squidEnv"],
+        "note": "Our judgement: no study of wind limits was found. Squid catch was best in low wind (squidEnv)."
+      },
+      "light": {
+        "value": {
+          "dawn": 0.7,
+          "day": 0.15,
+          "dusk": 1,
+          "night": 0.75
+        },
+        "grade": "J",
+        "sources": ["squidEnv", "squidThesis", "squidMove"],
+        "note": "Best 30 minutes are around sunset; more active from sunset to sunrise."
+      },
+      "tide": {
+        "value": {
+          "low": 0.8,
+          "flood": 1,
+          "high": 1,
+          "ebb": 0.85
+        },
+        "grade": "J",
+        "sources": ["squidEnv"],
+        "note": "No tide evidence; the studies come from a nearly tideless sea."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.6,
+          "reef": 0.4,
+          "channel": 0.6,
+          "headland": 0.6
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.75, 0.6, 0.45, 0.35, 0.4, 0.45, 0.5, 0.6, 0.8, 0.95, 1, 0.9],
+        "grade": "J",
+        "sources": ["squidEnv", "euskadi", "squidGal"],
+        "note": "Higher catch per effort in colder months (Mallorca). Basque season May to December, possible all year. Mature animals all year in Galicia. Autumn peak is judgement."
+      },
+      "methods": {
+        "shore": ["squidJig"],
+        "boat": ["squidJig"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.1,
+          "tide": 0.05,
+          "current": 0.06,
+          "depth": 0.11,
+          "structure": 0.03,
+          "seabed": 0.04,
+          "swell": 0.12,
+          "wind": 0.12,
+          "light": 0.22,
+          "pressureMoon": 0.04,
+          "chlorophyllFronts": 0.03,
+          "season": 0.08
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "medium"
+    },
+    {
+      "id": "pulpo",
+      "scientificName": "Octopus vulgaris",
+      "aphiaId": 140605,
+      "temperatureC": {
+        "tolerated": {
+          "value": [10, 23.5],
+          "grade": "J",
+          "sources": ["octEbro", "slb-ov"],
+          "note": "Growth was positive from 12.3 to 23.5 °C in the Ebro Delta. Lower bound is judgement from the SeaLifeBase model minimum of 10."
+        },
+        "preferred": {
+          "value": [13, 20],
+          "grade": "J",
+          "sources": ["octEbro", "octOtero"],
+          "note": "Bottom at Cíes averaged 12.9 °C in the upwelling months, so cool water is normal here. A reported 17.5 °C growth optimum is UNVERIFIED."
+        }
+      },
+      "depthM": {
+        "total": {
+          "value": [0, 347],
+          "grade": "B",
+          "sources": ["slb-ov"],
+          "note": "Usually 0-100 m."
+        },
+        "anglerUseful": {
+          "value": [1, 30],
+          "grade": "J",
+          "sources": ["octDen", "octSpawn"],
+          "note": "On sand, 76.5% of dens were at 5-10 m (survey 5-21 m). Spawning habitat 5-30 m on rock."
+        }
+      },
+      "currentMs": {
+        "value": [0, 0.4, 0.9],
+        "grade": "J",
+        "sources": ["stoner04"],
+        "note": "No species-specific current speed was found. Neutral wide range [ideal low, ideal high, upper limit] by judgement; stoner04 only supports that current matters in general."
+      },
+      "seabed": {
+        "value": {
+          "rock": 1,
+          "mixed": 1,
+          "coarse": 0.85,
+          "sand": 0.7,
+          "muddySand": 0.55,
+          "mud": 0.4
+        },
+        "grade": "J",
+        "sources": ["octDen", "octSpawn"],
+        "note": "Dens on both rock and sand in Galicia. coarse and muddySand are averages of their neighbours, our judgement."
+      },
+      "swellHsM": {
+        "value": {
+          "min": 0,
+          "idealLow": 0,
+          "idealHigh": 1.0,
+          "max": 2
+        },
+        "grade": "J",
+        "sources": ["octDen"],
+        "note": "No evidence found. Judgement, mainly gear contact with the bottom."
+      },
+      "wind": {
+        "value": {
+          "idealMaxMs": 6,
+          "limitMs": 12,
+          "onshore": 0.9,
+          "cross": 0.95,
+          "offshore": 1
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement: no study of wind limits was found."
+      },
+      "light": {
+        "value": {
+          "dawn": 1,
+          "day": 0.7,
+          "dusk": 1,
+          "night": 0.7
+        },
+        "grade": "J",
+        "sources": ["octTele"],
+        "note": "Crepuscular in Galician telemetry (24 tagged), with regular daytime trips."
+      },
+      "tide": {
+        "value": {
+          "low": 1,
+          "flood": 0.9,
+          "high": 0.75,
+          "ebb": 0.9
+        },
+        "grade": "J",
+        "sources": ["octTele"],
+        "note": "No tide study found. Low water only improves access from shore."
+      },
+      "structure": {
+        "value": {
+          "dropOff": 0.6,
+          "reef": 1,
+          "channel": 0.5,
+          "headland": 0.6
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Our judgement from the habitat described in the species research."
+      },
+      "season": {
+        "value": [0.85, 0.85, 0.7, 0.5, 0.4, 0.4, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9],
+        "grade": "J",
+        "sources": ["octLpue", "octOtero"],
+        "note": "Landings per effort peak in winter in NW Spain. Females lay mostly in spring and then guard eggs. Closed seasons must be handled as regulation, not here."
+      },
+      "methods": {
+        "shore": ["octopusJig"],
+        "boat": ["octopusJig"]
+      },
+      "weights": {
+        "value": {
+          "temperature": 0.07,
+          "tide": 0.05,
+          "current": 0.07,
+          "depth": 0.13,
+          "structure": 0.12,
+          "seabed": 0.16,
+          "swell": 0.11,
+          "wind": 0.05,
+          "light": 0.11,
+          "pressureMoon": 0.01,
+          "chlorophyllFronts": 0.04,
+          "season": 0.08
+        },
+        "grade": "J",
+        "sources": [],
+        "note": "Expert judgement. No catch data calibrates these."
+      },
+      "profileConfidence": "high"
+    }
+  ],
+  "sources": {
+    "aasen25": {
+      "title": "Aasen et al. 2025, wrasse and lumpfish delousing model",
+      "url": "https://doi.org/10.1016/j.aquaculture.2025.743127",
+      "grade": "A",
+      "note": "Several wrasse species pooled."
+    },
+    "almaiz25": {
+      "title": "Almaiz Palma et al. 2025, ballan wrasse thermal tolerance",
+      "url": "https://doi.org/10.3389/fmars.2024.1507994",
+      "grade": "A",
+      "note": "Juveniles of about 21 g."
+    },
+    "aspillaga16": {
+      "title": "Aspillaga et al. 2016, white seabream telemetry",
+      "url": "https://doi.org/10.1371/journal.pone.0159813",
+      "grade": "A"
+    },
+    "bsf-bass": {
+      "title": "British Sea Fishing: bass",
+      "url": "https://britishseafishing.co.uk/bass/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-conger": {
+      "title": "British Sea Fishing: conger",
+      "url": "https://britishseafishing.co.uk/conger/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-day": {
+      "title": "British Sea Fishing: day and night",
+      "url": "https://britishseafishing.co.uk/techniques-and-info/daynight-fishing/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-mack": {
+      "title": "British Sea Fishing: mackerel",
+      "url": "https://britishseafishing.co.uk/mackerel/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-poll": {
+      "title": "British Sea Fishing: pollock",
+      "url": "https://britishseafishing.co.uk/pollock/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-scad": {
+      "title": "British Sea Fishing: scad",
+      "url": "https://britishseafishing.co.uk/scad/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-season": {
+      "title": "British Sea Fishing: seasons",
+      "url": "https://britishseafishing.co.uk/techniques-and-info/sea-fishing-and-seasons/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-weather": {
+      "title": "British Sea Fishing: weather and sea",
+      "url": "https://britishseafishing.co.uk/techniques-and-info/weather-and-sea-conditions/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "bsf-wrasse": {
+      "title": "British Sea Fishing: wrasse",
+      "url": "https://britishseafishing.co.uk/wrasse/",
+      "grade": "C",
+      "note": "UK angling, not Galicia."
+    },
+    "coros": {
+      "title": "COROS: shore bass and tides",
+      "url": "https://coros.com/es/stories/coros-fishing/shore-seabass-fishing-understanding-tides",
+      "grade": "C"
+    },
+    "doyle17": {
+      "title": "Doyle et al. 2017, sea bass acoustic telemetry, Ireland",
+      "url": "https://doi.org/10.1038/srep45841",
+      "grade": "A"
+    },
+    "euskadi": {
+      "title": "Basque Government: species and fishing seasons",
+      "url": "https://www.euskadi.eus/web01-a2arraku/es/contenidos/informacion/especies_tallas_cupos/es_def/index.shtml",
+      "grade": "C",
+      "note": "Official page, but its season list is angling information for the Basque coast, not Galicia."
+    },
+    "fao-bass": {
+      "title": "FAO: European seabass fact sheet",
+      "url": "https://www.fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_europeanseabass.htm",
+      "grade": "B"
+    },
+    "fb-cc": {
+      "title": "FishBase: Conger conger",
+      "url": "https://www.fishbase.se/summary/Conger-conger.html",
+      "grade": "B"
+    },
+    "fb-dl": {
+      "title": "FishBase: Dicentrarchus labrax",
+      "url": "https://www.fishbase.se/summary/Dicentrarchus-labrax.html",
+      "grade": "B"
+    },
+    "fb-ds": {
+      "title": "FishBase: Diplodus sargus",
+      "url": "https://www.fishbase.se/summary/Diplodus-sargus.html",
+      "grade": "B"
+    },
+    "fb-lb": {
+      "title": "FishBase: Labrus bergylta",
+      "url": "https://www.fishbase.se/summary/Labrus-bergylta.html",
+      "grade": "B"
+    },
+    "fb-pp": {
+      "title": "FishBase: Pollachius pollachius",
+      "url": "https://www.fishbase.se/summary/Pollachius-pollachius.html",
+      "grade": "B"
+    },
+    "fb-sa": {
+      "title": "FishBase: Sparus aurata",
+      "url": "https://www.fishbase.se/summary/Sparus-aurata.html",
+      "grade": "B"
+    },
+    "fb-ss": {
+      "title": "FishBase: Scomber scombrus",
+      "url": "https://www.fishbase.se/summary/Scomber-scombrus.html",
+      "grade": "B"
+    },
+    "fb-tt": {
+      "title": "FishBase: Trachurus trachurus",
+      "url": "https://www.fishbase.se/summary/Trachurus-trachurus.html",
+      "grade": "B"
+    },
+    "fwg-conger": {
+      "title": "Fishing World Guide: congrio",
+      "url": "https://www.fishingworldguide.com/es/fish/congrio",
+      "grade": "C",
+      "note": "General guide, not Galicia."
+    },
+    "giacalone22": {
+      "title": "Giacalone et al. 2022, white seabream movement review",
+      "url": "https://doi.org/10.1007/s10641-022-01258-0",
+      "grade": "A"
+    },
+    "goldorada": {
+      "title": "Gulf of Lion seabream telemetry, 222 fish (Movement Ecology)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12927243/",
+      "grade": "A"
+    },
+    "gonse24": {
+      "title": "Gonse et al. 2024, pollack telemetry and archival tags",
+      "url": "https://doi.org/10.1111/jfb.15750",
+      "grade": "A"
+    },
+    "ibarz07": {
+      "title": "Ibarz et al. 2007, gilthead sea bream at low temperature",
+      "url": "https://doi.org/10.1016/j.aquaculture.2006.11.008",
+      "grade": "A"
+    },
+    "lagoon": {
+      "title": "Prévost Lagoon telemetry (seabream, seabass, salema), Archimer 96070",
+      "url": "https://archimer.ifremer.fr/doc/00849/96070/104122.pdf",
+      "grade": "A",
+      "note": "Thermal limits are cited by it from other papers (secondary)."
+    },
+    "mackCant": {
+      "title": "Rodríguez-Basalo et al. 2022, mackerel in the Cantabrian Sea",
+      "url": "https://doi.org/10.1111/fog.12594",
+      "grade": "A"
+    },
+    "mackEgg": {
+      "title": "Mackerel egg habitat study, Frontiers 2024",
+      "url": "https://doi.org/10.3389/fmars.2024.1461982",
+      "grade": "A",
+      "note": "Spawning habitat, not feeding."
+    },
+    "mackLight": {
+      "title": "Mackerel feeding versus light, MEPS 1998",
+      "url": "https://doi.org/10.3354/meps172089",
+      "grade": "A"
+    },
+    "mackSpawn": {
+      "title": "dos Santos Schmidt et al. 2023, mackerel spawning",
+      "url": "https://doi.org/10.1093/icesjms/fsad098",
+      "grade": "A"
+    },
+    "naseMore24": {
+      "title": "Naše more 2024, sea bream feed trial at low temperature",
+      "url": "https://hrcak.srce.hr/file/468148",
+      "grade": "A",
+      "note": "States the culture optimum as background, not as its own result."
+    },
+    "octDen": {
+      "title": "Octopus dens on sand, Cíes (2014)",
+      "url": "https://doi.org/10.3989/scimar.04071.28f",
+      "grade": "A"
+    },
+    "octEbro": {
+      "title": "Octopus growth in tanks, Ebro Delta (2011)",
+      "url": "https://doi.org/10.3989/scimar.2011.75n1053",
+      "grade": "A"
+    },
+    "octLpue": {
+      "title": "Costas et al. 2014, octopus landings NW Spain (ICES CM 2014/P:06)",
+      "url": "https://www.ices.dk/sites/pub/CM%20Doccuments/CM-2014/Theme%20Session%20P%20contributions/P0614.pdf",
+      "grade": "A",
+      "note": "Conference paper."
+    },
+    "octOtero": {
+      "title": "Otero et al., octopus life cycle in Galicia (Xunta PDF)",
+      "url": "https://gaia.xunta.gal/sites/default/files/documentos/2025-09/Resultado_21.pdf",
+      "grade": "A"
+    },
+    "octSpawn": {
+      "title": "Essential habitats of cephalopods, Cíes (OAPN report)",
+      "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/red-parques-nacionales/programa-investigacion/1-identificacionycaracterizacion13-43_tcm30-445360.pdf",
+      "grade": "A"
+    },
+    "octTele": {
+      "title": "Octopus telemetry, Atlantic Islands of Galicia (2024)",
+      "url": "https://doi.org/10.1186/s40317-024-00361-6",
+      "grade": "A"
+    },
+    "openmeteo": {
+      "title": "Open-Meteo Marine SST, 2024-2025, two points",
+      "url": "https://marine-api.open-meteo.com/v1/marine",
+      "grade": "B",
+      "note": "Model/analysis values, two years, not a climatology."
+    },
+    "pita11": {
+      "title": "Pita & Freire 2011, telemetry of wrasse, bass and conger, A Coruña",
+      "url": "https://doi.org/10.3989/scimar.2011.75n4759",
+      "grade": "A",
+      "note": "Preliminary study, very few fish."
+    },
+    "pollGrow": {
+      "title": "Person-Le Ruyet et al. 2006, pollack growth and temperature",
+      "url": "https://doi.org/10.1016/j.aquaculture.2005.06.029",
+      "grade": "A",
+      "note": "Juveniles of about 143 g."
+    },
+    "pollRep": {
+      "title": "Pollack reproduction, Galician shelf (2013)",
+      "url": "https://doi.org/10.1017/s0025315413000283",
+      "grade": "A"
+    },
+    "sargoSicily": {
+      "title": "White seabream tracked on an artificial reef, Sicily (2010)",
+      "url": "https://doi.org/10.1080/11250000903464059",
+      "grade": "A",
+      "note": "Four fish."
+    },
+    "scadEgg": {
+      "title": "Horse mackerel egg development, J. Fish Biol. 1987",
+      "url": "https://doi.org/10.1111/j.1095-8649.1987.tb05270.x",
+      "grade": "A",
+      "note": "Eggs, not adults."
+    },
+    "scadEgg2": {
+      "title": "Cunha et al. 2008, horse mackerel eggs",
+      "url": "https://doi.org/10.1093/icesjms/fsm166",
+      "grade": "A",
+      "note": "Eggs, not adults."
+    },
+    "slb-lv": {
+      "title": "SeaLifeBase: Loligo vulgaris",
+      "url": "https://www.sealifebase.se/summary/Loligo-vulgaris.html",
+      "grade": "B"
+    },
+    "slb-ov": {
+      "title": "SeaLifeBase: Octopus vulgaris",
+      "url": "https://www.sealifebase.se/summary/Octopus-vulgaris.html",
+      "grade": "B",
+      "note": "Pools \"O. vulgaris\" worldwide; its temperature figures are dominated by tropical cells."
+    },
+    "squidEnv": {
+      "title": "Cabanellas-Reboredo et al. 2012, recreational squid jigging",
+      "url": "https://doi.org/10.1093/icesjms/fss159",
+      "grade": "A",
+      "note": "Balearic Islands."
+    },
+    "squidGal": {
+      "title": "Aspectos biológicos y ecológicos de Loligo vulgaris y Loligo forbesi en las costas de Galicia (1995)",
+      "url": "https://openalex.org/W2916622208",
+      "grade": "A"
+    },
+    "squidMove": {
+      "title": "Cabanellas-Reboredo et al. 2012, squid telemetry",
+      "url": "https://doi.org/10.3354/meps09925",
+      "grade": "A",
+      "note": "Balearic Islands, 26 squid."
+    },
+    "squidThesis": {
+      "title": "Cabanellas-Reboredo PhD thesis",
+      "url": "https://ibdigital.uib.es/greenstone/sites/localsite/collect/tesisUIB/index/assoc/Cabanell.dir/Cabanellas_Reboredo_Miguel.pdf",
+      "grade": "A"
+    },
+    "stoner04": {
+      "title": "Stoner 2004, environment and baited gear (review)",
+      "url": "https://doi.org/10.1111/j.0022-1112.2004.00593.x",
+      "grade": "A"
+    },
+    "villegasHR": {
+      "title": "Villegas-Ríos et al. 2013, ballan wrasse telemetry, Galicia",
+      "url": "https://agris.fao.org/search/en/records/679ba4b4969e37f4376ee8a5",
+      "grade": "A"
+    },
+    "villegasRep": {
+      "title": "Villegas-Ríos et al. 2013, ballan wrasse reproduction, NW Spain",
+      "url": "https://doi.org/10.1071/MF12362",
+      "grade": "A"
+    },
+    "wright24": {
+      "title": "Wright et al. 2024, sea bass data-storage tags, UK",
+      "url": "https://doi.org/10.1186/s40462-024-00482-w",
+      "grade": "A"
+    }
+  }
+}

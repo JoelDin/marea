@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "regulations": [
+    {
+      "id": "lubina-size",
+      "speciesId": "lubina",
+      "jurisdiction": "spain",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 42,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.boe.es/eli/es/rd/2011/03/11/347/con",
+      "sourceName": "RD 347/2011, art. 4 bis",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1302040800000,
+      "validTo": null,
+      "caution": "legal.caution.bassSizeOuterWaters"
+    },
+    {
+      "id": "dorada-size",
+      "speciesId": "dorada",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 19,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "sargo-size",
+      "speciesId": "sargo",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 22,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "maragota-size",
+      "speciesId": "maragota",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 20,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "caballa-size",
+      "speciesId": "caballa",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 20,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "jurel-size",
+      "speciesId": "jurel",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 15,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "congrio-size",
+      "speciesId": "congrio",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 58,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "calamar-size",
+      "speciesId": "calamar",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 10,
+        "unit": "cmMantle"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "pulpo-size",
+      "speciesId": "pulpo",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 1,
+        "unit": "kg"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "abadejo-size-eu",
+      "speciesId": "abadejo",
+      "jurisdiction": "eu",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 42,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2026/249/oj/eng",
+      "sourceName": "Reg. (UE) 2026/249",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1767222000000,
+      "validTo": 1798757999999
+    },
+    {
+      "id": "abadejo-size-galicia",
+      "speciesId": "abadejo",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "minimumSize",
+        "value": 30,
+        "unit": "cm"
+      },
+      "messageKey": "legal.rule.minimumSize",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2012/20121127/AnuncioG0165-191112-0006_es.html",
+      "sourceName": "Orden 27/07/2012 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1355698800000,
+      "validTo": null
+    },
+    {
+      "id": "abadejo-limit-eu",
+      "speciesId": "abadejo",
+      "jurisdiction": "eu",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "dailyLimit",
+        "value": 2,
+        "unit": "pieces",
+        "per": "person"
+      },
+      "messageKey": "legal.rule.dailyPieces",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2026/249/oj/eng",
+      "sourceName": "Reg. (UE) 2026/249",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1767222000000,
+      "validTo": 1798757999999
+    },
+    {
+      "id": "abadejo-closure-eu",
+      "speciesId": "abadejo",
+      "jurisdiction": "eu",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "closedSeason",
+        "from": "01-01",
+        "to": "04-30"
+      },
+      "messageKey": "legal.rule.closedSeason",
+      "sourceUrl": "https://eur-lex.europa.eu/eli/reg/2026/249/oj/eng",
+      "sourceName": "Reg. (UE) 2026/249",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1767222000000,
+      "validTo": 1798757999999,
+      "caution": "legal.caution.pollack2027"
+    },
+    {
+      "id": "pulpo-limit",
+      "speciesId": "pulpo",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "dailyLimit",
+        "value": 2,
+        "unit": "pieces",
+        "per": "person"
+      },
+      "messageKey": "legal.rule.dailyPieces",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2009/20090924/Anuncio2E716_es.html",
+      "sourceName": "Orden 17/09/2009 (DOG), art. 12",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1253829600000,
+      "validTo": null,
+      "caution": "legal.caution.octopusRules"
+    },
+    {
+      "id": "pulpo-closure-2026",
+      "speciesId": "pulpo",
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "closedSeason",
+        "from": "05-01",
+        "to": "07-01"
+      },
+      "messageKey": "legal.rule.closedSeason",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2026/20260506/AnuncioG0427-270426-0001_es.html",
+      "sourceName": "Resolución 27/04/2026 (DOG)",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1777672740000,
+      "validTo": 1782874800000,
+      "caution": "legal.caution.octopusClosure2027"
+    },
+    {
+      "id": "lubina-declare",
+      "speciesId": "lubina",
+      "jurisdiction": "spain",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "declareCatch",
+        "withinHours": 24
+      },
+      "messageKey": "legal.rule.declareCatch",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-6401",
+      "sourceName": "RD 214/2026",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1773961200000,
+      "validTo": null
+    },
+    {
+      "id": "abadejo-declare",
+      "speciesId": "abadejo",
+      "jurisdiction": "spain",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "declareCatch",
+        "withinHours": 24
+      },
+      "messageKey": "legal.rule.declareCatch",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-6401",
+      "sourceName": "RD 214/2026",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1773961200000,
+      "validTo": null
+    },
+    {
+      "id": "daily-weight",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "dailyLimit",
+        "value": 5,
+        "unit": "kg",
+        "per": "person"
+      },
+      "messageKey": "legal.rule.dailyWeight",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2009/20090924/Anuncio2E716_es.html",
+      "sourceName": "Orden 17/09/2009 (DOG), art. 12",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1253829600000,
+      "validTo": null
+    },
+    {
+      "id": "boat-daylight",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "boat",
+      "rule": {
+        "kind": "daylightOnly"
+      },
+      "messageKey": "legal.rule.boatDaylight",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2009/20090924/Anuncio2E716_es.html",
+      "sourceName": "Orden 17/09/2009 (DOG), art. 13",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1253829600000,
+      "validTo": null
+    },
+    {
+      "id": "licence",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "licence"
+      },
+      "messageKey": "legal.rule.licence",
+      "sourceUrl": "https://sede.xunta.gal/detalle-procedemento?codtram=PE405A",
+      "sourceName": "Decreto 211/1999",
+      "dateChecked": "2026-12-27",
+      "validFrom": 935186400000,
+      "validTo": null
+    },
+    {
+      "id": "beach-distance",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "text"
+      },
+      "messageKey": "legal.rule.beachDistance",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/1999/19990721/AnuncioCAB6_gl.html",
+      "sourceName": "Decreto 211/1999, arts. 15, 18",
+      "dateChecked": "2026-12-27",
+      "validFrom": 935186400000,
+      "validTo": null
+    },
+    {
+      "id": "ports",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "shore",
+      "rule": {
+        "kind": "text"
+      },
+      "messageKey": "legal.rule.ports",
+      "sourceUrl": "https://www.portosdegalicia.gal/pesca-recreativa-portos",
+      "sourceName": "Ley 6/2017, art. 131; Resolución 25/05/2022",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1655503200000,
+      "validTo": null
+    },
+    {
+      "id": "no-sale",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "text"
+      },
+      "messageKey": "legal.rule.noSale",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/1999/19990721/AnuncioCAB6_gl.html",
+      "sourceName": "Decreto 211/1999",
+      "dateChecked": "2026-12-27",
+      "validFrom": 935186400000,
+      "validTo": null
+    }
+  ]
+}
