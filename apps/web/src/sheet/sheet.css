@@ -1,0 +1,474 @@
+/* Detail of one place. Shared controls come from styles/ui.css; here only what they do not have. */
+.sheet {
+  container-type: inline-size;
+  font: var(--t-body);
+}
+.sheet-small {
+  margin-top: var(--s-2);
+  max-width: 40em;
+  font: var(--t-small);
+  font-weight: 500;
+  color: var(--c-ink-2);
+}
+.sheet-intro > p {
+  margin-bottom: var(--s-2);
+}
+.sheet-note {
+  display: flex;
+  gap: var(--s-2);
+  font: var(--t-label);
+}
+.sheet-waiting {
+  display: grid;
+  gap: var(--s-3);
+}
+.sheet-top {
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* Reasons inside a notice: the cause in strong, where it comes from under it. */
+.sheet-order {
+  font: var(--t-lead);
+}
+.sheet-reasons {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}
+.sheet-reasons li > * {
+  display: block;
+}
+.ui-notice .sheet-small {
+  color: inherit;
+}
+
+/* Index and confidence: two columns that never touch, because they are two different things. */
+.sheet-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--s-3) var(--s-4);
+}
+.sheet-index h3 {
+  min-height: 32px;
+  font: var(--t-label);
+}
+.sheet-figure {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+}
+.sheet-figure strong {
+  font: var(--t-index);
+  font-variant-numeric: tabular-nums;
+}
+.sheet-figure span {
+  font: var(--t-label);
+  color: var(--c-ink-2);
+}
+.sheet-figure[data-band='low'] strong {
+  color: var(--c-face);
+  -webkit-text-stroke: 2px var(--c-ink);
+}
+.sheet-wedge {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin-top: var(--s-1);
+  overflow: visible;
+}
+.sheet-wedge-edge {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 1.5;
+}
+.sheet-wedge-hand {
+  stroke: var(--c-accent);
+  stroke-width: 4;
+}
+.sheet-word,
+.sheet-withdrawn {
+  font: var(--t-heading);
+}
+.sheet-index-figure:last-child {
+  grid-column: 1 / -1;
+}
+.sheet-trust {
+  border-left: 1px solid var(--c-rule-2);
+  padding-left: var(--s-4);
+}
+.sheet-trust ul {
+  display: grid;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+  font: var(--t-small);
+  font-weight: 500;
+  color: var(--c-ink-2);
+}
+.sheet-sentence,
+.sheet-limit {
+  grid-column: 1 / -1;
+}
+.sheet-sentence > p:first-child {
+  font: var(--t-lead);
+}
+.sheet-limit {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+
+/* Help in place */
+.sheet-help button {
+  position: relative;
+  width: max(24px, 1.6em);
+  height: max(24px, 1.6em);
+  margin: 0 var(--s-2);
+  border: 1.5px solid currentcolor;
+  border-radius: var(--r-round);
+  background: none;
+  color: inherit;
+  font: var(--t-small);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.sheet-help button::after {
+  content: '';
+  position: absolute;
+  inset: -11px;
+}
+.sheet-help-text:not([hidden]) {
+  display: block;
+  margin: var(--s-1) 0 var(--s-2);
+  font: var(--t-small);
+  font-weight: 500;
+}
+
+.sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-2);
+  margin: var(--s-4) 0 var(--s-5);
+}
+/* Large text: one below the other, never cut. */
+@container (max-width: 17rem) {
+  .sheet-index,
+  .sheet-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet-trust {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .sheet .ui-row {
+    flex-wrap: wrap;
+  }
+  .sheet .ui-row-text {
+    flex-basis: 9rem;
+  }
+}
+.sheet-pick-title {
+  margin-top: var(--s-3);
+  font: var(--t-heading);
+}
+
+.sheet-lead {
+  font: var(--t-lead);
+}
+.sheet-facts {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-3);
+}
+.sheet-facts li {
+  border-top: 1px solid var(--c-rule-2);
+  padding-top: var(--s-2);
+}
+.sheet-window {
+  min-width: 4.4em;
+  font: var(--t-row-figure);
+}
+
+/* Factors. The bar says how good each one is; the figure, what it costs. */
+.sheet-factors {
+  margin-bottom: var(--s-3);
+}
+.sheet-factors > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--s-3);
+  padding: var(--s-2) 0 var(--s-3);
+}
+.sheet-factors > li + li {
+  border-top: 1px solid var(--c-rule-2);
+}
+.sheet-factor-name {
+  font: var(--t-label);
+}
+.sheet-factor-value {
+  grid-area: 2 / 1;
+  font: var(--t-small);
+  font-weight: 500;
+  color: var(--c-ink-2);
+}
+.sheet-factor-value:empty {
+  display: none;
+}
+.sheet-factor-lost {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
+  font: var(--t-row-figure);
+  text-align: right;
+}
+[data-effect='missing'] .sheet-factor-lost {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.sheet-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-end;
+  height: 12px;
+  margin-top: var(--s-1);
+  border-bottom: 1px solid var(--c-edge);
+}
+.sheet-bar > span {
+  height: 100%;
+  background: var(--c-factor);
+}
+[data-effect='neutral'] .sheet-bar > span {
+  height: 60%;
+}
+[data-effect='hurts'] .sheet-bar > span,
+[data-effect='limiting'] .sheet-bar > span {
+  background: repeating-linear-gradient(115deg, var(--c-factor) 0 3px, transparent 3px 7px);
+}
+[data-effect='limiting'] .sheet-bar > span {
+  min-width: 10px;
+  outline: 2px solid var(--c-ink);
+  outline-offset: -2px;
+}
+[data-effect='missing'] .sheet-bar {
+  border-bottom-style: dashed;
+}
+.sheet-factor-effect {
+  grid-column: 1 / -1;
+  font: var(--t-small);
+}
+.sheet-total {
+  margin-top: var(--s-3);
+  font: var(--t-label);
+}
+
+/* Tide */
+.sheet-port {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.sheet-tide-slider {
+  margin-top: var(--s-2);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.sheet-tide-slider svg {
+  display: block;
+  overflow: visible;
+}
+.sheet-tide-slider text {
+  fill: var(--c-ink);
+  font: var(--t-small);
+  /* The drawing has a fixed height. Larger text is in the line under it, which grows as asked. */
+  font-size: min(0.875rem, 17px);
+  font-variant-numeric: tabular-nums;
+}
+.sheet-night {
+  fill: var(--c-night-band);
+}
+.sheet-tide-area {
+  fill: var(--c-tide);
+}
+.sheet-tide-past {
+  fill: var(--c-tide-past);
+}
+.sheet-tide-line {
+  fill: none;
+  stroke: var(--c-ink);
+  stroke-width: 2;
+}
+[data-model] .sheet-tide-line {
+  stroke-dasharray: 7 4;
+}
+.sheet-tick {
+  stroke: var(--c-ink);
+}
+.sheet-turn text {
+  paint-order: stroke;
+  stroke: var(--c-face);
+  stroke-width: 3px;
+}
+.sheet-turn .sheet-turn-height {
+  font-weight: 500;
+}
+.sheet-now line {
+  stroke: var(--c-accent);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+.sheet-tide-slider .sheet-now text {
+  fill: var(--c-accent);
+}
+.sheet-hand line {
+  stroke: var(--c-accent);
+  stroke-width: 3;
+}
+.sheet-hand circle {
+  fill: var(--c-accent);
+  stroke: var(--c-face);
+  stroke-width: 2;
+}
+.sheet-tide-reading,
+.sheet-coefficient {
+  margin-top: var(--s-2);
+  font: var(--t-label);
+}
+
+.sheet .ui-row-figure {
+  text-align: right;
+}
+.sheet-figure-words {
+  font: var(--t-label);
+}
+.sheet-moon {
+  flex: none;
+}
+/* The lit part is the light one in every theme. */
+.sheet-moon circle {
+  fill: var(--c-ink);
+  stroke: var(--c-ink);
+  stroke-width: 1.5;
+}
+.sheet-moon path {
+  fill: var(--c-face);
+}
+:root:is([data-theme='dark'], [data-theme='night']) .sheet-moon circle {
+  fill: var(--c-face);
+}
+:root:is([data-theme='dark'], [data-theme='night']) .sheet-moon path {
+  fill: var(--c-ink);
+}
+.sheet-no-icon {
+  flex: none;
+  width: 24px;
+}
+
+/* Rules */
+.sheet-rules > li {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3) 0;
+  font: var(--t-small);
+  font-weight: 500;
+}
+.sheet-rules > li + li {
+  border-top: 1px solid var(--c-rule-2);
+}
+.sheet-rules > li[data-status='unconfirmed'] {
+  border-left: 3px dashed var(--c-edge);
+  padding-left: var(--s-3);
+}
+.sheet-rule-text {
+  font: var(--t-label);
+}
+.sheet-rule-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-3);
+  color: var(--c-ink-2);
+}
+.sheet-more summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  font: var(--t-label);
+  cursor: pointer;
+  list-style: none;
+}
+.sheet-more summary::-webkit-details-marker {
+  display: none;
+}
+.sheet-more[open] summary .ui-icon {
+  rotate: 180deg;
+}
+.sheet-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
+  gap: var(--s-2) var(--s-4);
+}
+.sheet-records span {
+  color: var(--c-ink-2);
+}
+.sheet-age {
+  font: var(--t-small);
+}
+.sheet-where {
+  border-top: 2px solid var(--c-rule);
+  padding: var(--s-3) 0 var(--s-5);
+  font: var(--t-small);
+  font-weight: 500;
+  color: var(--c-ink-2);
+}
+
+/* Comparison */
+.sheet-compare {
+  width: 100%;
+  margin-top: var(--s-4);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sheet-compare caption {
+  margin-bottom: var(--s-2);
+  font: var(--t-small);
+  color: var(--c-ink-2);
+  text-align: left;
+}
+.sheet-compare :is(th, td) {
+  padding: var(--s-2) var(--s-2) var(--s-2) 0;
+  border-top: 1px solid var(--c-rule-2);
+  text-align: left;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+.sheet-compare tbody th {
+  font: var(--t-small);
+  color: var(--c-ink-2);
+}
+.sheet-compare thead th {
+  border-top: 0;
+  border-bottom: 2px solid var(--c-rule);
+  font: var(--t-label);
+}
+
+/* Wide enough for two columns: tablets, never the side panel. */
+@container (min-width: 620px) {
+  .sheet-actions {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sheet-actions > .ui-button {
+    padding-inline: var(--s-2);
+  }
+  .sheet-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--s-6);
+  }
+  .sheet-columns {
+    grid-template-rows: auto 1fr;
+  }
+  .sheet-side {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+.sheet-care {
+  display: block;
+}

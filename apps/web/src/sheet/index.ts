@@ -1,9 +1,4 @@
-import {
-  type CompareSheetComponent,
-  type PlaceSheetComponent,
-  type TideCurveComponent,
-} from '../contracts.ts';
-
-export const PlaceSheet: PlaceSheetComponent = () => null;
-export const CompareSheet: CompareSheetComponent = () => null;
-export const TideCurve: TideCurveComponent = () => null;
+/** Loaded on its own, the first time a place opens (app/parts.tsx). */
+export { PlaceSheet } from './PlaceSheet.tsx';
+export { CompareSheet } from './CompareSheet.tsx';
+export { TideCurve } from './TideCurve.tsx';
