@@ -1,4 +1,8 @@
-import { type Messages } from '@marea/shared';
+import { type MessagesByLocale } from '@marea/shared';
 
-/** Spanish source text. Namespaces: app, ui, error, empty, settings, glossary, compass. */
-export const appMessages = {} satisfies Messages;
+/** Namespaces: app, ui, error, empty, settings, glossary, compass. Write the three languages together; Spanish is the source. */
+export const appMessages: MessagesByLocale = {
+  es: {},
+  gl: {},
+  en: {},
+};

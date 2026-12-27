@@ -10,7 +10,8 @@ export const INTL_LOCALE: Record<Locale, string> = { es: 'es-ES', gl: 'gl-ES', e
 
 /** One namespace per owner. The Spanish text sits beside the code that uses it. */
 export const MESSAGE_NAMESPACES = [
-  'app', // shell, navigation, home answer, ranking
+  'app', // shell, navigation, banners
+  'home', // first answer, ranking, no safe window
   'ui', // shared controls
   'error',
   'empty',
@@ -53,6 +54,8 @@ export const msg = (key: MessageKey, params?: Readonly<Record<string, MessagePar
   params ? { key, params } : { key };
 
 export type Messages = Readonly<Record<MessageKey, string>>;
+/** What each part exports from its `messages.ts`. Spanish is the source; the other two must match its keys. */
+export type MessagesByLocale = Readonly<Record<Locale, Messages>>;
 export const placeholders = (text: string): string[] =>
   [...new Set([...text.matchAll(/\{([a-zA-Z0-9]+)\}/g)].map((m) => m[1]!))].sort();
 

@@ -1,6 +1,9 @@
+import { SEABED_CLASSES } from './ground.ts';
 import { zLocalizedName } from './schemas.ts';
+import { type GroundInput } from './scoring.ts';
 import { FISHING_MODES } from './species.ts';
-import { z, zLat, zLon } from './zod.ts';
+import { type DepthBelowLat, type DirectionTowards } from './units.ts';
+import { z, zLat, zLon, zUnit01 } from './zod.ts';
 
 export const zPlace = z.object({
   id: z.string(),
@@ -11,6 +14,7 @@ export const zPlace = z.object({
   lon: zLon,
 });
 export type Place = z.infer<typeof zPlace>;
+export type Gazetteer = z.infer<typeof zGazetteer>;
 export const zGazetteer = z.object({
   source: z.string(),
   licence: z.string(),
@@ -54,3 +58,65 @@ export const zSpotsConfig = z.object({
   areaName: zLocalizedName,
 });
 export type SpotsConfig = z.infer<typeof zSpotsConfig>;
+
+/** Ground facts of the spots, made at build time so that ranking needs no ground tiles. EMODnet only, CC BY 4.0. */
+export const zSpotsSeafloor = z.object({
+  version: z.int(),
+  attribution: z.array(z.string()),
+  spots: z.record(
+    z.string(),
+    z.object({
+      depth: z.nullable(z.number()),
+      slopeDeg: z.nullable(z.number()),
+      reliefNearM: z.nullable(z.number()),
+      reliefWideM: z.nullable(z.number()),
+      seabed: z.enum(SEABED_CLASSES),
+      smoothed: z.boolean(),
+      depthSource: z.enum(['emodnet', 'gebco']),
+    }),
+  ),
+});
+export type SpotsSeafloor = z.infer<typeof zSpotsSeafloor>;
+/** Derived from OpenStreetMap, ODbL. Never merge it with the file above, on disk or on the wire. */
+export const zSpotsCoast = z.object({
+  version: z.int(),
+  attribution: z.array(z.string()),
+  spots: z.record(
+    z.string(),
+    z.object({
+      state: z.enum(['sea', 'drying']),
+      zone: z.enum(['none', 'margin', 'closed']),
+      shoreDistanceM: z.number(),
+      toShore: z.nullable(z.number()),
+      exposure: zUnit01,
+      headland: z.nullable(zUnit01),
+      maskFromDepth: z.boolean(),
+    }),
+  ),
+});
+export type SpotsCoast = z.infer<typeof zSpotsCoast>;
+
+export interface SpotWithGround {
+  readonly spot: Spot;
+  readonly ground: GroundInput;
+}
+/** Joins the three files in memory. A spot missing from either ground file is left out, never guessed. */
+export function joinSpots(
+  config: SpotsConfig,
+  seafloor: SpotsSeafloor,
+  coast: SpotsCoast,
+): readonly SpotWithGround[] {
+  return config.spots.flatMap((spot) => {
+    if (!Object.hasOwn(seafloor.spots, spot.id) || !Object.hasOwn(coast.spots, spot.id)) return [];
+    const { smoothed, depth, ...s } = seafloor.spots[spot.id]!;
+    const { toShore, ...c } = coast.spots[spot.id]!;
+    const ground: GroundInput = {
+      ...s,
+      ...c,
+      depth: depth as DepthBelowLat | null,
+      toShore: toShore as DirectionTowards | null,
+      smoothedSeafloor: smoothed,
+    };
+    return [{ spot, ground }];
+  });
+}

@@ -1,5 +1,6 @@
 import { type MessageRef } from './i18n.ts';
 import { type SafetyCause, type SafetyLevel, type SafetyResult } from './safety.ts';
+import { type LatLon } from './geo.ts';
 import { type Spot } from './spots.ts';
 import { type SeabedClass } from './ground.ts';
 import { type FactorId, type FishingMode, type SpeciesId } from './species.ts';
@@ -41,7 +42,10 @@ export interface GroundInput {
   readonly shoreDistanceM: number;
   readonly toShore: DirectionTowards | null;
   readonly exposure: number;
+  /** Depth and relief come from a smoothed contour survey. */
   readonly smoothedSeafloor: boolean;
+  readonly depthSource: 'emodnet' | 'gebco';
+  /** The coast is the zero line of the depth grid, because the real coastline was not available. */
   readonly maskFromDepth: boolean;
 }
 
@@ -74,9 +78,40 @@ export interface HourInput {
   readonly temperatureFront: number | null;
 }
 
+/**
+ * Values of the nearest node exactly as received: the numbers on the sheet, in the log and in shared text.
+ * null = missing, shown as "sin dato". The index uses the blend of nodes, never these.
+ */
+export interface ShownValues {
+  readonly seaTemperatureC: number | null;
+  readonly currentMs: number | null;
+  readonly currentTowards: DirectionTowards | null;
+  /** Significant height of the whole sea. */
+  readonly waveHeightM: number | null;
+  /** MEAN period. */
+  readonly wavePeriodS: number | null;
+  readonly waveFrom: DirectionFrom | null;
+  readonly swellHeightM: number | null;
+  readonly swellPeriodS: number | null;
+  readonly swellFrom: DirectionFrom | null;
+  readonly windMs: number | null;
+  readonly windFrom: DirectionFrom | null;
+  /** Highest gust of the preceding hour. */
+  readonly gustMs: number | null;
+  readonly pressureHpa: number | null;
+  readonly airTemperatureC: number | null;
+  readonly cloudCover: number | null;
+  readonly precipitationMm: number | null;
+  readonly visibilityM: number | null;
+  readonly weatherCode: number | null;
+}
+
 /** What confidence needs to know besides the values. */
 export interface QualityInput {
+  /** From the scored point, not from the node centre, to the real cell. Worse of waves and ocean. */
   readonly oceanDistanceKm: number | null;
+  /** Some node in use takes its waves or ocean from a cell on the other side of land. */
+  readonly cellAcrossLand: boolean;
   readonly horizonHours: number;
   /** Worst age of the model groups in use, 0 = fresh, 1 = at its hard limit. */
   readonly ageFraction: number;
@@ -92,7 +127,7 @@ export interface FactorResult {
   readonly weight: number;
   /** Whole points this factor takes off 100. Over all factors: sum(pointsLost) = 100 - score. */
   readonly pointsLost: number;
-  /** True for the one factor whose low value also scales the whole index. */
+  /** True for EVERY limiting factor under the threshold. Any of them alone would hold the index down. */
   readonly limiting: boolean;
   /** favours >= 0.8, hurts <= 0.4. */
   readonly effect: 'favours' | 'neutral' | 'hurts' | 'missing';
@@ -103,6 +138,7 @@ export interface FactorResult {
 export const CONFIDENCE_CAUSES = [
   'missingInputs',
   'oceanCellFar',
+  'cellAcrossLand',
   'enclosedWater',
   'smoothedSeafloor',
   'approximateTide',
@@ -150,6 +186,11 @@ export type ScoreResult =
       /** 0 to 100, whole. "Índice de condiciones", never a probability. */
       readonly score: number;
       readonly factors: readonly FactorResult[];
+      /**
+       * Limiting factors with no data that could be under the threshold for this species. When it is not
+       * empty the index may be far too high, so `recommend` blocks with `missingKeyInput`.
+       */
+      readonly unknownLimits: readonly FactorId[];
       readonly confidence: Confidence;
       readonly depthNow: WaterDepth;
       /** Shore mode only: too far out to reach by casting. Shown dimmed, never ranked. */
@@ -157,24 +198,38 @@ export type ScoreResult =
       readonly explanation: Explanation;
     };
 
+/** Why something may not be suggested, in the order they are reported. Danger always comes first. */
+export const BLOCK_REASONS = [
+  'danger',
+  'safetyUnknown',
+  /** The hour has ended, for example in an old shared link. */
+  'past',
+  'forecastExpired',
+  'beyondHorizon',
+  'vetoed',
+  'closedSeason',
+  'maybeClosedSeason',
+  'nightFromBoat',
+  'outOfReach',
+  /** `unknownLimits` is not empty. */
+  'missingKeyInput',
+  'lowConfidence',
+] as const;
+export type BlockReason = (typeof BLOCK_REASONS)[number];
 /** The only answer to "may the app suggest this?". Built by @marea/safety, used by every list, label and link. */
-export type BlockReason =
-  | 'danger'
-  | 'safetyUnknown'
-  | 'vetoed'
-  | 'closedSeason'
-  | 'maybeClosedSeason'
-  | 'nightFromBoat'
-  | 'outOfReach'
-  | 'lowConfidence'
-  | 'forecastExpired'
-  | 'beyondHorizon';
 export interface Recommendation {
   readonly allowed: boolean;
-  /** Danger always comes first. */
+  /** In the order of BLOCK_REASONS; empty only when allowed. */
   readonly blocked: readonly BlockReason[];
   readonly safety: SafetyResult;
   readonly season: SeasonState;
+}
+
+/** One species at one place and hour, with the gate already applied. */
+export interface HourVerdict {
+  readonly t: UtcMs;
+  readonly result: ScoreResult;
+  readonly recommendation: Recommendation;
 }
 
 /** 1 to 4 whole hours: [start, end). */
@@ -213,6 +268,8 @@ export interface SafetyOutlook {
   readonly hours: Readonly<Record<SafetyLevel, number>>;
   /** Cause behind most dangerous hours. */
   readonly mainCause: SafetyCause | null;
+  /** Exposure used to choose the limits; null = unknown, judged by the strictest shore limits. */
+  readonly exposure: number | null;
   /** Worst and calmest hour by wave height; null when waves are missing for the whole period. */
   readonly worst: { readonly t: UtcMs; readonly waveHeightM: number } | null;
   readonly calmest: { readonly t: UtcMs; readonly waveHeightM: number; readonly level: SafetyLevel } | null;
@@ -224,6 +281,21 @@ export interface SafetyOutlook {
   readonly waveLimitM: number;
 }
 
+/**
+ * A row of "Zonas menos expuestas al oleaje". It describes the shape of the coast and is NEVER a suggestion to
+ * go: it has no index, rank, colour or hour on purpose, and must not get any. The first line of the list is
+ * always `home.lessExposed.notAdvice` ("Esto no es una recomendación...").
+ */
+export interface LessExposedPlace {
+  readonly spotId: string;
+  readonly name: string;
+  readonly near: string | null;
+  readonly point: LatLon;
+  /** 0 closed inlet, 1 open sea. Never null here: places with unknown exposure are left out. */
+  readonly exposure: number;
+  readonly distanceKm: number;
+}
+
 /** What the first screen says, in this order of precedence. Every kind has its own designed screen. */
 export type HomeAnswer =
   /** Fish now or later: best window among the ranked spots. */
@@ -232,10 +304,22 @@ export type HomeAnswer =
       readonly spot: Spot;
       readonly window: FishingWindow;
       readonly isNow: boolean;
+      /** Spots in the same tie group, this one included: "125 sitios equivalentes; este es el más cercano". */
+      readonly equivalentSpots: number;
     }
-  | { readonly kind: 'flat'; readonly spot: Spot; readonly level: number }
+  | {
+      readonly kind: 'flat';
+      readonly spot: Spot;
+      readonly level: number;
+      readonly equivalentSpots: number;
+    }
   /** Every hour of the week is dangerous or unknown for every spot in range. */
-  | { readonly kind: 'noSafeWindow'; readonly outlook: SafetyOutlook }
+  | {
+      readonly kind: 'noSafeWindow';
+      readonly outlook: SafetyOutlook;
+      /** By distance. Empty, and then not shown, while an official coastal warning applies or in boat mode. */
+      readonly lessExposed: readonly LessExposedPlace[];
+    }
   /** Safe hours exist, but none may be suggested: closed season, night from a boat, low confidence. */
   | {
       readonly kind: 'nothingSuitable';

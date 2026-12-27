@@ -1,8 +1,9 @@
 import { type MessageKey } from '@marea/shared';
 import { type I18n } from '../contracts.ts';
-import { es } from './es.ts';
+import { messagesFor } from './messages.ts';
 
 // Shell only: placeholders, plurals, units and the other languages belong to the translations builder.
+const es = messagesFor('es');
 const t = (key: MessageKey): string => (Object.hasOwn(es, key) ? es[key]! : key);
 const spanish: I18n = {
   locale: 'es',

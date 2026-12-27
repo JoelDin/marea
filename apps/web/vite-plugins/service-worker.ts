@@ -3,8 +3,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import { type Plugin, type ResolvedConfig, build } from 'vite';
 
-/** Files the service worker stores on install; bigger or optional ones are cached when first used. */
-const PRECACHE = /\.(html|js|css|woff2|svg|webmanifest)$/;
+/** Files the service worker stores on install. MapLibre's worker is an .mjs: without it there is no offline map. Bigger or optional ones are cached when first used. */
+const PRECACHE = /\.(html|js|mjs|css|woff2|svg|png|webmanifest)$/;
 
 /**
  * Builds the service worker as one classic script at /sw.js after the app, and gives it the list of built

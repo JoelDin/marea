@@ -13,6 +13,8 @@
       "floorAt": 25,
       "floor": 0.4
     },
+    "acrossLandMultiplier": 0.6,
+    "unknownLimitMultiplier": 0.5,
     "enclosedExposure": 0.35,
     "enclosedMultiplier": 0.6,
     "smoothedSeafloorMultiplier": 0.93,

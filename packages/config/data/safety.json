@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "basis": "appPrecaution",
   "shore": {
     "waveHeightM": {
@@ -23,14 +23,36 @@
       "danger": 100
     }
   },
-  "boat": {
+  "shoreExposed": {
     "waveHeightM": {
-      "caution": 1,
-      "danger": 2
+      "caution": 1.2,
+      "danger": 2.0
     },
     "wavePowerKwM": {
-      "caution": 6,
-      "danger": 18
+      "caution": 9,
+      "danger": 20
+    },
+    "windMs": {
+      "caution": 10.8,
+      "danger": 17.2
+    },
+    "gustMs": {
+      "caution": 13.9,
+      "danger": 20.8
+    },
+    "visibilityM": {
+      "caution": 500,
+      "danger": 100
+    }
+  },
+  "boat": {
+    "waveHeightM": {
+      "caution": 0.9,
+      "danger": 1.5
+    },
+    "wavePowerKwM": {
+      "caution": 5,
+      "danger": 12
     },
     "windMs": {
       "caution": 8,
@@ -45,6 +67,7 @@
       "danger": 1000
     }
   },
+  "exposedAbove": 0.6,
   "thunderCodes": [95, 96, 97, 99],
   "capeCautionJkg": 800,
   "neighbourHours": 1

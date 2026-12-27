@@ -1,5 +1,5 @@
 import { notImplemented } from '@marea/shared';
-import { type DeviceStore, type OfflineAreas } from '../contracts.ts';
+import { type AlertsHostComponent, type DeviceStore, type OfflineAreas } from '../contracts.ts';
 
 export const createDeviceStore: () => DeviceStore = notImplemented('offline.createDeviceStore');
 export const createOfflineAreas: () => OfflineAreas = notImplemented('offline.createOfflineAreas');
@@ -7,3 +7,4 @@ export const createOfflineAreas: () => OfflineAreas = notImplemented('offline.cr
 export const registerServiceWorker: (onUpdate: (apply: () => void) => void) => Promise<void> = notImplemented(
   'offline.registerServiceWorker',
 );
+export const AlertsHost: AlertsHostComponent = () => null;

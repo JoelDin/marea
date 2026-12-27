@@ -1,4 +1,8 @@
-import { type Messages } from '@marea/shared';
+import { type MessagesByLocale } from '@marea/shared';
 
-/** Spanish source text. Namespaces: offline. */
-export const offlineMessages = {} satisfies Messages;
+/** Namespaces: offline. Write the three languages together; Spanish is the source. */
+export const offlineMessages: MessagesByLocale = {
+  es: {},
+  gl: {},
+  en: {},
+};

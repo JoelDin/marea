@@ -1,5 +1,5 @@
 import { type MessageRef } from './i18n.ts';
-import { type UtcMs } from './units.ts';
+import { type UtcMs, utcMs } from './units.ts';
 import { z } from './zod.ts';
 
 /** Every failure the interface can show. Text lives at `error.<code>.title` and `error.<code>.body`. */
@@ -90,7 +90,10 @@ export const EMPTY_REASONS = [
 ] as const;
 export type EmptyReason = (typeof EMPTY_REASONS)[number];
 
-/** Limits per kind of data, milliseconds. `soft` = refresh in the background, `hard` = stop recommending. */
+/**
+ * Limits per kind of data, milliseconds. `soft` = refresh in the background, `hard` = stop recommending.
+ * For warnings `hard` means "can no longer say there are none"; known ones still apply until they expire.
+ */
 const h = 3_600_000;
 export const AGE_LIMITS = {
   weather: { soft: 4 * h, hard: 36 * h },
@@ -101,6 +104,21 @@ export const AGE_LIMITS = {
   satellite: { soft: 24 * h, hard: 21 * 24 * h },
 } as const;
 export type AgedData = keyof typeof AGE_LIMITS;
+
+/**
+ * Until when a verdict may be shown as allowed: the next full hour, or the moment the first input reaches its
+ * hard age. `inputs` are those in use; warnings do not count, because losing them never allows anything.
+ */
+export function validUntil(
+  now: UtcMs,
+  inputs: readonly { readonly kind: Exclude<AgedData, 'warnings'>; readonly fetchedAt: UtcMs }[],
+): UtcMs {
+  const nextHour = (Math.floor(now / h) + 1) * h;
+  return utcMs(Math.min(nextHour, ...inputs.map((i) => i.fetchedAt + AGE_LIMITS[i.kind].hard)));
+}
+/** Check before showing anything as recommended. When false, show it as old and ask again. */
+export const isCurrent = (verdict: { readonly validUntil: UtcMs }, now: UtcMs): boolean =>
+  now < verdict.validUntil;
 
 export function freshnessOf(kind: AgedData, fetchedAt: UtcMs, now: UtcMs, via: Freshness['via']): Freshness {
   const ageMs = Math.max(0, now - fetchedAt);

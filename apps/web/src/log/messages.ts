@@ -1,4 +1,8 @@
-import { type Messages } from '@marea/shared';
+import { type MessagesByLocale } from '@marea/shared';
 
-/** Spanish source text. Namespaces: log. */
-export const logMessages = {} satisfies Messages;
+/** Namespaces: log. Write the three languages together; Spanish is the source. */
+export const logMessages: MessagesByLocale = {
+  es: {},
+  gl: {},
+  en: {},
+};

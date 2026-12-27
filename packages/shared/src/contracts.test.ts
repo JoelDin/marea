@@ -5,7 +5,8 @@ import { decodeView, encodeView } from './link.ts';
 import { worstSafety, zWarningsReport } from './safety.ts';
 import { distributePoints } from './scoring.ts';
 import { DEFAULT_SETTINGS, readSettings } from './settings.ts';
-import { appError, freshnessOf } from './state.ts';
+import { joinSpots, zSpotsCoast, zSpotsConfig, zSpotsSeafloor } from './spots.ts';
+import { appError, freshnessOf, isCurrent, validUntil } from './state.ts';
 import { zTideSeries } from './tides.ts';
 import { parseInstant, HOUR } from './time.ts';
 import { utcMs } from './units.ts';
@@ -76,7 +77,7 @@ describe('catch log file', () => {
     exportedAt: t,
     entries: [
       {
-        id, caughtAt: t, createdAt: t, updatedAt: t, species: 'sargo', otherSpecies: null, lengthCm: 27,
+        id, outcome: 'catch', caughtAt: t, createdAt: t, updatedAt: t, species: 'sargo', otherSpecies: null, lengthCm: 27,
         weightKg: null, released: true, mode: 'shore', method: 'float', point: null, placeName: null, notes: '',
         photoIds: [photo], conditions: null,
       },
@@ -93,6 +94,11 @@ describe('catch log file', () => {
       false,
     );
     expect(parseCatchExport({ ...file, version: 2 }).ok).toBe(false);
+  });
+  it('accepts a blank day, but not one with a fish', () => {
+    const blank = { ...file.entries[0]!, outcome: 'blank', lengthCm: null, released: false, photoIds: [] };
+    expect(parseCatchExport({ ...file, entries: [blank], photos: [] }).ok).toBe(true);
+    expect(parseCatchExport({ ...file, entries: [{ ...blank, lengthCm: 30 }], photos: [] }).ok).toBe(false);
   });
 });
 
@@ -114,6 +120,15 @@ describe('states', () => {
   it('cannot express failed warnings as an empty list', () => {
     expect(parseWith(zWarningsReport, { status: 'unavailable', warnings: [] }).ok).toBe(false);
   });
+  it('ends every verdict at the next full hour or at the first hard age', () => {
+    const at = parseInstant('2026-12-27T12:20Z');
+    const fresh = { kind: 'weather', fetchedAt: at } as const;
+    expect(validUntil(at, [fresh])).toBe(parseInstant('2026-12-27T13:00Z'));
+    expect(validUntil(parseInstant('2026-12-27T12:00Z'), [])).toBe(parseInstant('2026-12-27T13:00Z'));
+    const old = { kind: 'weather', fetchedAt: utcMs(at - 36 * HOUR + 60_000) } as const;
+    expect(validUntil(at, [fresh, old])).toBe(at + 60_000);
+    expect(isCurrent({ validUntil: at }, at)).toBe(false);
+  });
 });
 
 describe('tide series', () => {
@@ -133,7 +148,11 @@ describe('worker messages', () => {
     for (const veto of [null, ...VETO_REASONS])
       for (const safety of SAFETY_LEVELS)
         for (const outOfReach of [true, false])
-          expect(unpackFlags(packFlags(veto, safety, outOfReach))).toEqual({ veto, safety, outOfReach });
+          for (const notRecommended of [true, false]) {
+            const f = packFlags(veto, safety, outOfReach, notRecommended);
+            expect(f).toBeLessThan(256);
+            expect(unpackFlags(f)).toEqual({ veto, safety, outOfReach, notRecommended });
+          }
   });
   it('lists the buffers of a frame once each', () => {
     const grid = scoreGridFor({ west: -7.5, south: 43.7, east: -7.4, north: 43.8 }, 11, 'draft');
@@ -147,8 +166,39 @@ describe('worker messages', () => {
       flags: a(),
       species: null,
       partial: false,
+      validUntil: utcMs(1),
     };
     expect(new Set(frameTransfers(frame)).size).toBe(3);
+  });
+});
+
+describe('spots', () => {
+  it('join their three files and leave out any without ground facts', () => {
+    const spot = (id: string) => ({
+      id, mode: 'shore', lat: 43.7, lon: -7.5, label: { kind: 'place', placeId: 'p', name: 'Punta' }, near: null,
+      tidePortId: 6, access: ['unverified'],
+    }); // prettier-ignore
+    const head = { version: 1, attribution: [] };
+    const config = parseWith(zSpotsConfig, {
+      ...head, areaName: { es: 'Galicia', gl: 'Galicia', en: 'Galicia' }, spots: [spot('punta'), spot('sin-datos')],
+    }); // prettier-ignore
+    const floor = parseWith(zSpotsSeafloor, {
+      ...head,
+      spots: { punta: { depth: 6, slopeDeg: 2, reliefNearM: null, reliefWideM: 1, seabed: 'rock', smoothed: true, depthSource: 'emodnet' } },
+    }); // prettier-ignore
+    const coast = parseWith(zSpotsCoast, {
+      ...head,
+      spots: { punta: { state: 'sea', zone: 'none', shoreDistanceM: 100, toShore: 180, exposure: 0.7, headland: 0.4, maskFromDepth: false } },
+    }); // prettier-ignore
+    if (!config.ok || !floor.ok || !coast.ok) throw new Error('bad sample');
+    const joined = joinSpots(config.value, floor.value, coast.value);
+    expect(joined.map((s) => s.spot.id)).toEqual(['punta']);
+    expect(joined[0]!.ground).toMatchObject({
+      depth: 6,
+      smoothedSeafloor: true,
+      exposure: 0.7,
+      toShore: 180,
+    });
   });
 });
 

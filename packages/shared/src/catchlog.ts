@@ -36,12 +36,18 @@ export const PHOTO_TYPES = ['image/jpeg', 'image/webp', 'image/png'] as const;
 export const MAX_PHOTO_BYTES = 1_500_000;
 export const MAX_IMPORT_BYTES = 200_000_000;
 
-export const zCatchEntry = z.object({
+/** Insights need at least this many entries; below it the screen says how many are missing. */
+export const MIN_ENTRIES_FOR_INSIGHTS = 10;
+
+const zCatchFields = z.object({
   id: z.uuid(),
-  /** When the fish was caught. */
+  /** `blank` = went fishing and caught nothing. Without blank days the insights would only see good ones. */
+  outcome: z.enum(['catch', 'blank']),
+  /** When the fish was caught, or the blank outing took place. The only field the form requires. */
   caughtAt: zUtcMs,
   createdAt: zUtcMs,
   updatedAt: zUtcMs,
+  /** Caught, or looked for on a blank day. */
   species: z.nullable(zSpeciesId),
   /** For a species outside the list. */
   otherSpecies: z.nullable(z.string().check(z.maxLength(80))),
@@ -57,6 +63,12 @@ export const zCatchEntry = z.object({
   photoIds: z.array(z.uuid()).check(z.maxLength(6)),
   conditions: z.nullable(zConditionsSnapshot),
 });
+export const zCatchEntry = zCatchFields.check(
+  z.refine(
+    (e) => e.outcome === 'catch' || (e.lengthCm === null && e.weightKg === null && !e.released),
+    'a blank day has no fish',
+  ),
+);
 export type CatchEntry = z.infer<typeof zCatchEntry>;
 
 export const CATCH_EXPORT_VERSION = 1;

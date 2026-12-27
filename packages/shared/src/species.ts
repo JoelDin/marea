@@ -140,6 +140,10 @@ export const zScoringConfig = z.object({
   maxOffshoreKm: z.number().check(z.minimum(1), z.maximum(25)),
   confidence: z.object({
     oceanDistanceKm: z.object({ full: positive, floorAt: positive, floor: zUnit01 }),
+    /** For values taken from a cell on the other side of land. */
+    acrossLandMultiplier: zUnit01,
+    /** For each limiting factor that has no data and could be a bad one. */
+    unknownLimitMultiplier: zUnit01,
     enclosedExposure: zUnit01,
     enclosedMultiplier: zUnit01,
     smoothedSeafloorMultiplier: zUnit01,

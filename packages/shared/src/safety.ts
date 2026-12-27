@@ -1,4 +1,5 @@
 import { type MessageRef } from './i18n.ts';
+import { type LatLon } from './geo.ts';
 import { type FishingMode } from './species.ts';
 import { type UtcMs } from './units.ts';
 import { z, zHttpsUrl, zUtcMs } from './zod.ts';
@@ -19,8 +20,12 @@ export const zSafetyConfig = z.object({
   version: z.int(),
   /** Shown wherever a limit is shown: these are the app's own cautious limits, not official ones. */
   basis: z.literal('appPrecaution'),
+  /** Shore with exposure up to `exposedAbove`. */
   shore: modeLimits,
+  /** Exposed rock and open beaches: exposure over `exposedAbove`, or unknown. */
+  shoreExposed: modeLimits,
   boat: modeLimits,
+  exposedAbove: z.number().check(z.minimum(0), z.maximum(1)),
   thunderCodes: z.array(z.int()),
   capeCautionJkg: z.number(),
   /** An hour is judged by the worst hour within this many hours. */
@@ -47,7 +52,10 @@ export const zWarning = z.object({
 });
 export type OfficialWarning = z.infer<typeof zWarning>;
 
-/** `unavailable` must never be shown as "no warnings". */
+/**
+ * `unavailable` must never be shown as "no warnings". A warning applies until its own `expires`, however old
+ * the copy is: the server and the DataClient both keep the last good list and hand it over as `lastKnown`.
+ */
 export const zWarningsReport = z.discriminatedUnion('status', [
   z.object({
     status: z.literal('available'),
@@ -60,11 +68,13 @@ export const zWarningsReport = z.discriminatedUnion('status', [
     status: z.literal('unavailable'),
     reason: z.enum(['upstream', 'notCovered']),
     officialUrl: zHttpsUrl,
+    /** Last list that was read. null = never read. It proves warnings, never their absence. */
+    lastKnown: z.nullable(z.object({ fetchedAt: zUtcMs, warnings: z.array(zWarning) })),
   }),
 ]);
 export type WarningsReport = z.infer<typeof zWarningsReport>;
 
-/** unknown = waves or wind are missing. It is not "safe": the spot is not recommended. */
+/** unknown = waves, period, wind, gust, visibility or weather code are missing for the hour or a neighbour. It is not "safe": the spot is not recommended. */
 export const SAFETY_LEVELS = ['ok', 'caution', 'unknown', 'danger'] as const;
 export type SafetyLevel = (typeof SAFETY_LEVELS)[number];
 /** Later in the list wins when several apply. */
@@ -81,7 +91,13 @@ export const SAFETY_CAUSES = [
   'stormEnergy',
   'officialWarning',
   'missingWaves',
+  'missingPeriod',
   'missingWind',
+  'missingGust',
+  /** Weather code or visibility (level unknown), or storm energy or rain (level caution). */
+  'missingWeather',
+  /** The hour before or after is not in the forecast. */
+  'missingNeighbour',
   'expiredForecast',
 ] as const;
 export type SafetyCause = (typeof SAFETY_CAUSES)[number];
@@ -89,6 +105,16 @@ export interface SafetyReason {
   readonly cause: SafetyCause;
   readonly level: Exclude<SafetyLevel, 'ok'>;
   readonly message: MessageRef;
+  /**
+   * Number, limit, hour and model cell that decided. The sheet shows the nearest cell, but the worst of up to
+   * four decides, so the text must name it: "2,7 m en la celda a 14 km". null for causes without a number.
+   */
+  readonly decidedBy: {
+    readonly value: number;
+    readonly limit: number;
+    readonly t: UtcMs;
+    readonly cell: LatLon | null;
+  } | null;
   readonly warning?: OfficialWarning;
 }
 export interface SafetyResult {
@@ -97,13 +123,21 @@ export interface SafetyResult {
   readonly level: SafetyLevel;
   /** Worst first. Empty only when level is ok. */
   readonly reasons: readonly SafetyReason[];
-  /** False when the warnings service could not be read; the interface says so beside the level. */
+  /** False when the warnings service could not be read, even if `lastKnown` gave some; the interface says so beside the level. */
   readonly warningsChecked: boolean;
 }
-/** Plain numbers in SI units, null when missing. Wave values are never reduced for shelter. */
+/**
+ * One model node. Plain numbers in SI units, null when missing. Wave values are never reduced for shelter.
+ * A place uses up to four nodes: judge each and join them with `worstOfNodes`.
+ */
 export interface SafetyInput {
   readonly t: UtcMs;
   readonly mode: FishingMode;
+  /** Of the place, 0 to 1. null = unknown: the exposed limits apply. */
+  readonly exposure: number | null;
+  /** Real wave cell behind these values. */
+  readonly cell: LatLon | null;
+  /** The hour itself and its neighbours. One that is not in the list counts as missing. */
   readonly hours: readonly {
     readonly t: UtcMs;
     readonly waveHeightM: number | null;

@@ -17,6 +17,7 @@ const server = createServer((req, res) => {
       now: utcMs(Date.now()),
       fixedNow: null,
       budgetExhausted: false,
+      basemapTiles: 'https://tiles.openfreemap.org/planet',
     };
     res.writeHead(200, { 'content-type': 'application/json; charset=utf-8' }).end(JSON.stringify(meta));
     return;
@@ -35,7 +36,13 @@ const TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.woff2': 'font/woff2',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
 };
 async function serveStatic(url: string) {
   const root = resolve(import.meta.dirname, '../../web/dist');

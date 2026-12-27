@@ -69,9 +69,12 @@ export const FORECAST_VARIABLE_NAMES = Object.keys(FORECAST_VARIABLES) as Foreca
 export const variablesOf = (group: ForecastGroup): ForecastVariable[] =>
   FORECAST_VARIABLE_NAMES.filter((v) => FORECAST_VARIABLES[v].group === group);
 
-/** Three days back (temperature trend, swell after a storm) and eight days ahead. */
+/**
+ * Three days back (temperature trend, swell after a storm) and nine ahead, today included: a copy fetched late
+ * in the day and served until its hard limit still covers the 168 hours offered.
+ */
 export const FORECAST_PAST_HOURS = 72;
-export const FORECAST_AHEAD_HOURS = 192;
+export const FORECAST_AHEAD_HOURS = 216;
 export const FORECAST_HOURS = FORECAST_PAST_HOURS + FORECAST_AHEAD_HOURS;
 /** What the interface offers: now plus 167 hours. */
 export const HORIZON_HOURS = 168;
@@ -86,6 +89,8 @@ const zSource = z.object({
   lon: zLon,
   /** Distance from the node centre to that cell; above about 5 km the value is borrowed. */
   km: z.number().check(z.minimum(0), z.maximum(MAX_BORROW_KM)),
+  /** The straight line from the cell to the node crosses more than 1 km of land in one stretch. */
+  acrossLand: z.boolean(),
 });
 export type NodeSource = z.infer<typeof zSource>;
 
@@ -99,10 +104,17 @@ const zGroupMeta = z.object({
 export const zForecastHeader = z.object({
   kind: z.literal('forecast'),
   id: z.custom<ForecastTileId>((v) => typeof v === 'string' && isForecastTileId(v), 'bad tile id'),
-  /** First hour; later hours follow every 3600 s in UTC, so daylight saving never matters here. */
+  /**
+   * First hour, the same for the three groups: 00:00 UTC three days before the newest group was fetched. The
+   * server moves older groups onto it and leaves their last hours missing. Later hours follow every 3600 s in
+   * UTC, so daylight saving never matters here.
+   */
   start: zUtcMs,
   hours: z.int().check(z.minimum(1), z.maximum(400)),
-  /** Only nodes with sea in them; land nodes are left out. */
+  /**
+   * In Galicia, the nodes of `data/nodes.json` that fall in this tile: sea within 12 nautical miles, plus the
+   * neighbours needed to interpolate there. Elsewhere, every node with sea.
+   */
   nodes: z.array(z.object({ row: z.int(), col: z.int() })).check(z.maxLength(FORECAST_TILE_NODES ** 2)),
   groups: z.object({ ocean: zGroupMeta, waves: zGroupMeta, weather: zGroupMeta }),
   /** 'live', or a sample used by demo and mock modes. The interface must label anything but live. */
@@ -167,6 +179,18 @@ export function decodeForecastTile(bytes: Uint8Array): ForecastTile {
 export interface ModelProvenance {
   readonly group: ForecastGroup;
   readonly cell: LatLon;
+  /** From the scored point to the cell. */
   readonly distanceKm: number;
+  /** "Celda de otra ría". */
+  readonly acrossLand: boolean;
   readonly fetchedAt: UtcMs;
 }
+
+/** `data/nodes.json`, made once by tools/ground. */
+export const zNodeList = z.object({
+  version: z.int(),
+  attribution: z.array(z.string()),
+  /** [row, col] from north to south, then west to east. */
+  nodes: z.array(z.tuple([z.int(), z.int()])),
+});
+export type NodeList = z.infer<typeof zNodeList>;

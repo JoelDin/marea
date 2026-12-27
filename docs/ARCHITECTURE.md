@@ -1,6 +1,6 @@
 # Architecture
 
-Status: proposed 2026-12-27, for adversarial review and then freeze. The types in `packages/shared/src` and `apps/web/src/contracts.ts` are the contract; this file explains them. If they disagree, the types win and this file is wrong.
+Status: **frozen 2026-12-27**, after the review in `docs/reviews/architecture.md`. A change to a frozen type needs the orchestrator, who tells every builder that uses it. The types in `packages/shared/src` and `apps/web/src/contracts.ts` are the contract; this file explains them. If they disagree, the types win and this file is wrong. Two files that never run, `packages/scoring/src/callers.typetest.ts` and `apps/web/src/callers.typetest.tsx`, use every contract the way its builders will; `npm run typecheck` checks them.
 
 Terms used throughout:
 
@@ -33,7 +33,7 @@ Terms used throughout:
 
 Arrows point to what is imported. `eslint.config.js` rejects any other import between packages. The browser never imports `bathymetry` or `geotiff`; the server never imports `scoring`. Packages do no network or disk access; anything they need is passed in.
 
-Workspaces run from source: Node 22.18+ strips types itself and Vite bundles the same files, so there is no build step between packages. That requires `erasableSyntaxOnly` (no enums, no parameter properties), `.ts` in relative imports, and `with { type: 'json' }` for JSON.
+Workspaces run from source: Node (22.19 or later) strips types itself and Vite bundles the same files, so there is no build step between packages. That requires `erasableSyntaxOnly` (no enums, no parameter properties), `.ts` in relative imports, and `with { type: 'json' }` for JSON.
 
 ### 1.2 Why each dependency is there
 
@@ -46,6 +46,7 @@ Workspaces run from source: Node 22.18+ strips types itself and Vite bundles the
 | suncalc 2 | Sun and moon; small, typed, UTC in and out |
 | geotiff | Decodes EMODnet WCS. Server and tools only |
 | jsdom, fake-indexeddb, testing-library, axe, playwright | Tests only |
+| lighthouse, chrome-launcher | `npm run check:lighthouse`, an acceptance condition of the spec. Never shipped. They need Node 22.19 |
 
 Not used, on purpose: a server framework (12 GET routes with no bodies fit `node:http`), a chart library (hand-made SVG), a PWA plugin (about 40 lines in `apps/web/vite-plugins` replace it; our caching rules are custom), an i18n library, a CSS framework.
 
@@ -53,41 +54,64 @@ Pinned versions: TypeScript 6.0 (typescript-eslint supports below 6.1; npm's lat
 
 ### 1.3 Owners
 
-Seven builders. **A path has exactly one owner.** Need a change elsewhere? Ask the orchestrator; do not edit.
+Eight builders. **A path has exactly one owner.** Need a change elsewhere? Ask the orchestrator; do not edit.
 
 | # | Builder | Owns |
 |---|---|---|
 | B1 | Data adapters and cache | `apps/server/**`, `packages/tides/**`, `apps/web/src/data/**`, `packages/config/data/tide-ports.json` |
-| B2 | Bathymetry pipeline | `packages/bathymetry/**`, `tools/ground/**`, `tools/spots/**`, `tools/gazetteer/**`, `data/**` except `data/v1/species-records.json`, `packages/config/data/zones.json` |
+| B2 | Bathymetry pipeline | `packages/bathymetry/**`, `tools/ground/**`, `tools/spots/**`, `tools/gazetteer/**`, `data/**` (spots in three files, gazetteer, `nodes.json`, tiles) except `data/v1/species-records.json`, `packages/config/data/zones.json` |
 | B3 | Scoring engine | `packages/scoring/**`, `packages/safety/**`, `packages/astro/**`, `apps/web/src/worker/**`, `apps/web/src/score/**`, `tools/records/**`, `data/v1/species-records.json`, `packages/config/data/{species,scoring,safety}.json` |
-| B4 | Map and layers | `apps/web/src/map/**` (map, all layers, time scrubber, legend, search, geolocation), `apps/web/public/map/**` |
+| B4 | Map and layers | `apps/web/src/map/**` (map, all layers, time scrubber, legend, search, geolocation), `apps/web/public/map/**` (style, letters, symbols) |
 | B5 | Detail sheet and charts | `apps/web/src/sheet/**` (place sheet, breakdown, charts, compare, share), `packages/config/data/regulations.json` |
 | B6 | Catch log and offline | `apps/web/src/log/**` (log, form, insights), `apps/web/src/offline/**` (IndexedDB, settings and favourites storage, saved areas, alerts), `apps/web/src/sw/**` |
-| B7 | Shell and translations | `apps/web/src/app/**` (shell, router, store, home answer, ranking list, settings, about and sources), `apps/web/src/ui/**`, `apps/web/src/i18n/**`, `apps/web/src/styles/**`, `apps/web/src/main.tsx`, `apps/web/index.html`, `apps/web/public/**` except `public/map/` |
-| Orch. | Orchestrator | Root files, `packages/shared/**`, `packages/config/src/**`, `apps/web/src/contracts.ts`, `apps/web/vite.config.ts`, `apps/web/vite-plugins/**`, every `package.json` and `tsconfig.json`, `e2e/**`, `docs/**`, `README.md`, `tools/dev.ts` |
+| B7 | Shell and translations | `apps/web/src/app/**` (shell, router, store, settings, about and sources, demo banner), `apps/web/src/ui/**`, `apps/web/src/i18n/**`, `apps/web/src/styles/**`, `apps/web/src/main.tsx`, `apps/web/index.html`, `apps/web/public/**` except `public/map/`. Reviews the Galician and English of every part |
+| B8 | First answer and ranking | `apps/web/src/home/**` (every `HomeAnswer` screen, no safe window, species question on first use, ranking list) |
+| Orch. | Orchestrator | Root files, `packages/shared/**`, `packages/config/src/**`, `apps/web/src/contracts.ts`, `apps/web/vite.config.ts`, `apps/web/vite-plugins/**`, every `package.json` and `tsconfig.json`, `e2e/**`, `docs/**`, `README.md`, `tools/{dev,check-size,check-lighthouse}.ts`, `tools/fonts/**` |
 
 - **App shell, routing, state store, shared controls:** B7. **Config files of the toolchain:** orchestrator.
-- `store.ts`, `services.ts`, `ui/index.tsx` and `i18n/index.ts` already work in a plain form, and every other part exports a stub with its frozen name. So all seven can start at once.
+- `store.ts`, `services.ts`, `ui/index.tsx` and `i18n/index.ts` already work in a plain form, and every other part exports a stub with its frozen name. So nobody is blocked by a missing import.
 - A new dependency needs the orchestrator, who edits `package.json`.
+- **Who answers for the shared limits:**
+
+| Limit | Runs it | Fixes it |
+|---|---|---|
+| `npm run check:size` | Orchestrator, at the end of each wave | B7 for scripts before the first answer, styles and fonts; B4 for the map; whoever added the rest |
+| `npm run check:lighthouse` (mobile, mock mode, middle of three runs: performance >= 85, accessibility >= 95) | Same | Performance B7; accessibility the owner of the screen named in the report |
+| `README.md` | Orchestrator writes it before wave 2 ends | Must say: `npx playwright install chromium` before the end-to-end tests; and set `TRUSTED_PROXIES` behind a proxy, or all users share one rate limit |
+
+- `design/tokens.css` is the only source of colours, type, space and motion. `apps/web/src/styles/index.css` imports it, so a build always has the current values. It is not copied, and components use its variables only. The map reads them once per theme change with `getComputedStyle`.
+- Fonts: `apps/web/public/fonts` holds two subset files (Sofia Sans 500 to 700 and Extra Condensed 700 to 850, 45 KB together) and their licence. `tools/fonts/subset.sh` rebuilds them.
+- `public/theme.js` sets `data-theme` and `data-motion` before the first paint. It is a file, not an inline script, because the security policy forbids those.
 - Builders send end-to-end scenarios to the orchestrator as text; one owner for `e2e/` avoids collisions.
 
-### 1.4 Landing order
+### 1.4 Two waves
 
-1. Done: tooling, shared types, config data, stubs, store.
-2. First, because others see it: B7 themed `ui/` and tokens from `DESIGN.md`; B1 `mock` mode with fixtures; B2 the two level-1 tiles around Xove. Until then use the plain controls, `readFileSync` on fixtures, and hand-made tiles.
-3. B1 forecast, tides and warnings routes, then `DataClient`. B3 pure factors and safety, then the kernel and worker. B2 the full Galicia run and spots.
-4. B4, B5 and B6 connect to the real clients in place of fakes.
-5. B7 home answer and ranking, which need B3.
-6. Integration by the orchestrator.
+At most six builders run at once. A builder goes in wave 2 when its screens are mostly somebody else's results.
 
-Each step leaves `npm run typecheck`, `lint`, `test` and `build` green.
+| Wave | Builders | Why now |
+|---|---|---|
+| **1** | B1 data, B2 bathymetry, B3 scoring, B4 map, B6 log and offline, B7 shell | B1, B2 and B3 produce what everyone shows, and can test against fixtures alone. B4 must prove the frame rate first, with made-up frames; that needs nobody. B6 works on its own storage and files. B7 gives the styled controls that wave 2 builds with |
+| **2** | B5 sheet, B8 first answer and ranking | Every element is a result of B3 with data of B1, in controls of B7. Against stubs they would design for numbers that never occur |
+
+**Wave 2 starts** when these are real, not when all of wave 1 ends: B3's `scorePlace`, `findWindows`, `rankSpots`, `homeAnswer` and `createScoreClient`; B1's mock mode, forecast, tides and warnings through `DataClient`; B7's `ui/`. B2's spots are welcome but B8 can start on a handful made by hand.
+
+Order inside wave 1:
+
+1. **B4's first task is a gate**, before any other layer: the real style with 38 layers and `ScoreLayer` fed with made-up frames, on a phone or a visible browser window with a graphics card. Pass: p95 of 16.7 ms per frame while dragging. If it fails, tell the orchestrator before going on (section 12.2).
+2. B1: mock mode, then routes, then `DataClient`. B2: `nodes.json` and the two level-1 tiles around Xove, then all Galicia, then spots. B3: the factors with `combine.ts`, then the first four functions above, then the kernel. B7: `ui/` first.
+3. B6 leaves alerts and "save an area" for last, because both use `ScoreClient` and `DataClient`.
+4. B4 connects to real frames when B3's worker lands. Until then: plain controls, `readFileSync` on fixtures, made-up tiles.
+
+The orchestrator integrates after each wave. Each step leaves `npm run typecheck`, `lint`, `test` and `build` green.
 
 ### 1.5 Rules for everybody
 
 - Time comes from `useApp(s => s.now)`, never `Date.now()`, except in the server clock, `tick` and `fetchedAt`.
 - Outside data enters through a schema in `shared`; inside the app it is trusted.
 - Functions that can fail in normal use return `Result`; they do not throw.
-- Logic returns `MessageRef`, never text. Spanish text sits in the `messages.ts` of each part.
+- Logic returns `MessageRef`, never text. Each part writes Spanish, Galician and English together in its own `messages.ts`; `i18n/messages.test.ts` fails on a missing key.
+- Before showing anything as recommended, check `isCurrent(result, now)` (section 5.12).
+- Build queries with `scoreQuery` and distances with `distanceOrigin` (`app/selectors.ts`), so map, sheet and lists ask the same question.
 - Angles are averaged and interpolated only as vectors.
 - `null` means missing. Never replace it with 0 or a default.
 
@@ -106,17 +130,19 @@ Each step leaves `npm run typecheck`, `lint`, `test` and `build` green.
 | Place and hour, computed | Sun, moon | `astro` |
 | Ground cell **and** hour | Depth now; wind against the shore bearing | Combined in the kernel |
 
-**No false detail.** Model values are interpolated only between nodes and are never sharpened by the coast. What varies finely on the map is depth, structure, seabed and shore direction, which are really known at that scale. Arrows, wave marks and temperature labels are drawn at nodes only, one per node at most. Animated current particles start from node vectors and are hidden where `exposure < 0.35` (inner rías, harbours), where the map shows the low-resolution pattern instead. Tapping the pattern explains "modelo de 9 km".
+**No false detail.** Model values are interpolated only between nodes and are never sharpened by the coast. What varies finely on the map is depth, structure, seabed and shore direction, which are really known at that scale. Arrows, wave marks and temperature labels are drawn at the **real cell** (`sources[i]`), once per cell, however many nodes borrow it: off Xove two nodes use the same one, and an arrow at each would repeat a value up to 18 km from where it applies. Animated current particles start from node vectors and are hidden where `exposure < 0.35` (inner rías, harbours), where the map shows the low-resolution pattern instead. Tapping the pattern explains "modelo de 9 km".
 
 ### 2.2 Files
 
 | File | Size of one | Contents | Real or expected weight |
 |---|---|---|---|
-| Forecast tile `f_y_x` | 0.5 degree, up to 6 x 6 nodes, 264 h, 20 variables, Int16 | `forecast.ts` | 380 KB in memory. At most 107 KB on the wire (measured: 3.0 KB per node gzipped) |
+| Forecast tile `f_y_x` | 0.5 degree, up to 6 x 6 nodes, 288 h, 20 variables, Int16 | `forecast.ts` | 415 KB in memory. About 3.3 KB per node on the wire (3.0 measured with 264 h), so at most 118 KB |
 | Ground tile, level 1 | 1 degree, 240 x 240 cells of about 460 m | `ground.ts` | 8 tiles cover Galicia to 12 nm (counted). Expected 40 to 80 KB for the pair of files |
 | Ground tile, level 0 | 0.25 degree, 240 x 240 cells of about 115 m | same | 43 tiles (counted). Expected 60 to 110 KB per pair |
 
 Each ground tile is two files: `seafloor` (EMODnet only, CC BY 4.0) and `coast` (OpenStreetMap derived, ODbL). They are never merged on disk.
+
+**Depth, contours and seabed on the map (B4).** Drawn in the browser from the same ground tiles as the index, so they always agree with it: colour by depth, contours by marching squares in a worker at 5, 10, 20, 50 and 100 m, seabed by class. EMODnet's own picture tiles are only the background beyond the 12 miles covered by ground tiles, with its credit. Order from below: score or depth, land, contours, coast, labels. One colour layer and one movement layer at a time.
 
 ### 2.3 Score grid
 
@@ -136,6 +162,7 @@ Score cells are squares of the Web Mercator world split `2^k` times (`scoreGridF
 - k stops at 18: a finer cell would be thinner than the depth grid. From zoom 14 the layer fades to 40 % and a note says "detalle máximo de los datos: 115 m".
 - While the scrubber moves, `draft` uses k - 1. Hard limits: 8,000 cells draft, 60,000 full; k drops until they fit (a 1440 x 900 window gets 8 px cells).
 - At k below 17 or where a score cell covers several ground cells, sample 2 x 2 positions inside it, use only the sea ones, and take the mean of their static log terms and the median depth. If none is sea, the cell is land.
+- **Frames carry the gate.** Bit 7 of a flag is `!recommendation.allowed` for that cell and hour, computed with the same rules as `recommend`: closed season, night from a boat, a key input missing, low confidence and the rest. With "any species" the cell shows the best **allowed** species; if there is none, the best of the others with bit 7 set.
 
 ### 2.4 Computing a frame
 
@@ -157,16 +184,27 @@ The score layer is a MapLibre **custom WebGL2 layer** (`ScoreLayer`). The Canvas
 
 | When | Work | Where | Budget on a phone |
 |---|---|---|---|
-| **Every animation frame while dragging** | Set `mix` and the two texture units; one quad; two texture reads and one palette read per pixel; map repaint | GPU, 2 uniforms from the main thread | our JavaScript under 1 ms |
+| **Every animation frame while dragging** | Set `mix` and the four texture units; one quad; two value reads, two flag reads and one palette read per pixel; map repaint | GPU, a few uniforms from the main thread | our JavaScript under 1 ms |
 | **Every animation frame, if the layer is on** | Current particles: state in a texture, moved by a shader, at most 2,000 (none with reduced motion) | GPU | under 1 ms of JavaScript |
 | **Hour boundary crossed** | Point `show(from, to)` at two textures already uploaded; update label and tide marker | main | under 2 ms |
-| **A frame arrives from the worker** | One `texSubImage2D` of 32 to 240 KB, at most one per animation frame | main | under 1 ms |
+| **A frame arrives from the worker** | Two `texSubImage2D`, 40 to 300 KB together, at most one frame per animation frame | main | under 1 ms |
 | **View, species, mode or data change** | Steps 1 to 3 above | worker | first frame within 150 ms |
 | **Scrubber at rest for 120 ms** | Full frames for this hour and the next, then draft hours outwards | worker | 25 ms each, not blocking |
 
 Dragging therefore never waits for the worker: `time` is fractional, and the shader blends the two hours around it. If an hour is not ready the layer keeps the nearest one and the scrubber shows the hour of that frame.
 
-Texture format, RGBA8: `R = score x 2.55 x valid`, `G = confidence x 2.55 x valid`, `B = valid` (0 or 255), `A = danger or out of reach` (danger 255, unknown 170, out of reach 85). Linear filtering would otherwise mix real scores with empty cells; the shader divides R and G by B and discards where B is under half. Danger and low confidence are drawn as **patterns** in screen space (hatching, dots), so colour is never the only sign. Where danger is on, the colours are also greyed: a stormy map must not look inviting.
+**Two textures per frame**, because amounts may be blended and codes may not:
+
+| Texture | Format | Content | Read with |
+|---|---|---|---|
+| Values | RGBA8, linear | `R = score x 2.55 x valid`, `G = confidence x 2.55 x valid`, `B = valid` | `texture()` in both hours, blended by `mix`; divide R and G by B; discard where B is under half |
+| Flags | R8UI, nearest | The byte of `packFlags`, untouched | `texelFetch` in both hours, **never filtered or mixed**; the worse safety level of the two wins, and bits 6 and 7 count if either hour has them |
+
+If flags were blended as numbers, half-way from safe to danger would read "out of reach". The byte already holds danger and out of reach together, so the shore can be hatched without hatching the whole sea.
+
+The two hours may have different grids (one draft, one full), so **each texture keeps its own bounds** and the shader computes a position in each. `ScoreLayer.upload` stores them with the frame.
+
+Patterns, in screen space, so colour is never the only sign: **dots** are good conditions (small 60 to 74, larger from 75), **gaps** in the tint are low confidence, **hatching** is danger. Cells with bit 7 get no dots. Where danger is on, the colours are also greyed: a stormy map must not look inviting.
 
 Notes for B4: positions go in 0..1 Mercator coordinates through `shaderData.vertexShaderPrelude` and `projectTile`; output premultiplied alpha; rebuild textures on `webglcontextrestored`; call `map.triggerRepaint()` only while something changes; cap the pixel ratio at 2. Put the layer above `water` and below roads and labels.
 
@@ -184,21 +222,25 @@ Without WebGL2 there is no map at all: show `mapUnavailable`, with the home answ
 | Memory on a phone | Limit | Size |
 |---|---|---|
 | Ground tiles unpacked, 11 bytes per cell | 24 per worker, least recently used goes | 15 MB |
-| Forecast tiles unpacked | 9 per worker | 3.4 MB |
-| Draft frames, whole week | 168 x 8,000 x 4 bytes | 5.4 MB, on the GPU |
-| Full frames | 24 | 2 MB |
-| **Total of our own data** | | **about 45 MB with two workers** |
+| Forecast tiles unpacked | 9 per worker | 3.7 MB |
+| Draft frames, whole week | 168 x 8,000 x 5 bytes | 6.7 MB, on the GPU |
+| Full frames | 24 | 2.5 MB |
+| **Total of our own data** | | **about 47 MB with two workers** |
 
-A 60,000-cell desktop view needs 5.8 MB for 24 full frames.
+A 60,000-cell desktop view needs 7.2 MB for 24 full frames.
 
 ### 2.7 First load
 
 1. HTML, one stylesheet and the shell script (without the map). The shell paints the home answer area with real layout and a skeleton: this is the largest paint.
-2. In parallel: settings, `meta`, warnings, the forecast tile of the last place, tides, spots.
+2. In parallel: settings, `meta`, warnings, the forecast tiles within the search distance of the opening point, tides, and the three spot files. The ranking takes the ground facts of each spot from those files and needs **no ground tile**. Within 30 km of Xove that is 3 forecast tiles with 59 nodes, about 195 KB (counted, then scaled by weight per node), plus an expected 60 KB of spots.
 3. The spots worker answers the home question.
 4. The map module loads after that first paint, then level-1 ground tiles, then neighbouring forecast tiles.
 
 Saved data is painted at once with its age, and replaced when newer data arrives.
+
+**On first use** (`settings.speciesChosen` is false) the first answer comes with the species question, with "cualquiera" as one choice. It is a panel, not a wizard: map, tides and warnings already work.
+
+**Distance** is measured from the user, or without a location from the map centre at opening (`openingPoint`). The screen names it with the nearest gazetteer place: "a 12 km de Xove". It does not change while panning.
 
 ---
 
@@ -221,6 +263,7 @@ All are GET. Paths come from `API` in `api.ts`. "Soft" is the age after which a 
 | `/api/v1/geocode?q&lat&lon` | `zGeocodeAnswer` | normalised text + 1 degree box | 7 days / 30 days |
 | `/tiles/v1/seafloor/{id}.bin`, `/tiles/v1/coast/{id}.bin` | gzipped container | file, or built tile | built ones 180 days |
 | `/data/v1/*.json` | committed JSON | file | immutable per release |
+| `/basemap/*` | committed map tiles, mock mode only | file | none |
 | anything else | built app; unknown paths without a dot give `index.html` | file | hashed files one year, HTML `no-cache` |
 
 The three forecast groups are cached separately and joined on each answer, so new wind does not refetch currents.
@@ -236,31 +279,36 @@ Every data answer carries `x-marea-age` and `x-marea-cache`, plus `ETag` and `Ca
 - **Stale while revalidate:** between soft and hard, answer now and refresh behind. Past hard, wait for upstream; if it fails, send the old copy only if under 7 days old, and the client marks it `expired`.
 - **Backoff per host:** retry twice after 1 s and 4 s with random jitter for network errors, 429 and 5xx. Five failures in a row open the circuit for 60 s, doubling to 30 min. `Retry-After` always wins. Nothing else in the 4xx range is retried.
 - **A bad answer never replaces a good copy.**
+- **Warnings:** the last good list is kept for ever. When the service cannot be read, the answer is `unavailable` with that list in `lastKnown`. `DataClient` does the same on the device.
+- **One time axis.** Groups fetched on different days start on different days. When the server joins them (B1), `start` is 00:00 UTC three days before the newest fetch; older groups are moved onto it and their last hours stay missing.
 
 ### 3.3 Open-Meteo arithmetic
 
-Counted from the EMODnet grid: **254 nodes** have sea within 12 nautical miles of the Galician coast, in 17 forecast tiles. Cost = locations x max(1, variables / 10) x max(1, days / 14). Every request here has at most 10 variables and 11 days, so 1 call per node.
+Counted on the EMODnet grid at 1/240 degree: 254 nodes contain sea within 12 nautical miles of the coast. In 8.5 % of that sea, interpolation also needs a neighbour outside the group, so a tile holds those neighbours too: **292 nodes in 18 tiles**. A tile holds only these nodes, not every node with sea, which would cost about twice as much. B2 commits the list as `data/nodes.json` (`zNodeList`) from the same rule; the build fails if it is not between 260 and 320.
+
+Cost = locations x max(1, variables / 10) x max(1, days / 14). Every request here has at most 10 variables and 12 days, so 1 call per node.
 
 | Group | Variables | Refreshes per day | Calls per day |
 |---|---|---|---|
-| Ocean | 4 | 2 | 508 |
-| Waves | 6 | 3 | 762 |
-| Weather | 10 | 6 | 1,524 |
+| Ocean | 4 | 2 | 584 |
+| Waves | 6 | 3 | 876 |
+| Weather | 10 | 6 | 1,752 |
 | Tide shift check, 2 ports, 31 days | 1 | 1 | 5 |
-| **All Galicia, watched all day** | | | **2,799 (28 % of 10,000)** |
+| **All Galicia, watched all day** | | | **3,217 (32 % of 10,000)** |
 
 This is a ceiling: a tile nobody opens is not refreshed, and the number does not grow with users.
 
-Rest of Europe: a new 0.5 degree tile costs at most 108 calls, a model tide series 3. The server counts weighted calls in a persistent daily ledger: 5,000 in total by default, of which at most 2,000 for places outside Galicia. At the limit it answers from the saved copy, or `budgetExhausted`.
+Rest of Europe: a new 0.5 degree tile costs at most 108 calls, a model tide series 3. The server counts weighted calls in a persistent daily ledger: 5,000 in total by default, of which at most 1,700 for places outside Galicia, so that the two together fit. At the limit it answers from the saved copy, or `budgetExhausted`.
 
-A full first fill is 762 calls, over the provider's 600 per minute. A token bucket keeps us at 300 per minute and 2,500 per hour; one tile (up to 108) still goes at once.
+A full first fill is 876 calls, over the provider's 600 per minute. A token bucket keeps us at 300 per minute and 2,500 per hour, so it takes about 3 minutes. The queue has priorities: the tile under the user first, then the rest of the view, then background refreshes. On an empty cache the phone's opening view needs 177 calls and a 1440 x 900 one 333 (counted), so they take under 40 s and just over a minute; the first tile goes at once.
 
 ### 3.4 Requests to Open-Meteo
 
-- `timezone=GMT`, `wind_speed_unit=ms`, `cell_selection=sea`, `past_days=3`, `forecast_days=8`.
-- Ocean and waves are separate requests. Asked together, Xove gets a cell 17 km out; asked alone, currents come from 43.79 N, about 8 km out.
+- `timezone=GMT`, `wind_speed_unit=ms`, `cell_selection=sea`, `past_days=3`, `forecast_days=9`. That is 288 hours. With 8 days, a copy fetched late in the day and some hours old ran out before the 168 hours offered.
+- Ocean and waves are separate requests because they are refreshed at different times. They give the same cell: today waves, the ocean group and currents alone all return 43.875 N, 16.2 km from the default point.
 - `hourly_units` must equal the unit in `FORECAST_VARIABLES`, or the answer is `upstreamInvalid`.
 - The answer states the real cell. If it is not the node asked for, the value is **borrowed**: allowed up to 20 km, always with its distance in `sources`, which lowers confidence. Farther than that the node has no data.
+- **Cells across land.** The nearest sea cell can be in another ría: inner Vigo receives one from the ría de Pontevedra. The server walks the straight line from the cell to the node over its level-1 coast tiles and sets `acrossLand` when more than 1 km of land lies in one stretch. Tried on the depth grid: Vigo gives 10 km of land; Xove, Viveiro and Coruña 0; Foz 0.2. Confidence falls (section 5.5) and the sheet says "celda de otra ría".
 
 ### 3.5 Answers that look fine and are not
 
@@ -289,7 +337,7 @@ AEMET details come in a `tar.gz` of CAP files. Read it with `zlib` and a small t
 - **Validation:** tile ids must be in the canonical spelling (`isForecastTileId`, `isGroundTileId`) and inside Europe; `q` 2 to 80 characters; `days` 1 to 31; `from` within 400 days. Unknown query names give 400, so nobody can fill the cache with variants.
 - **Rate limits per address:** 240 requests a minute for the API and 1,200 for files; 20 a minute for answers that need a new upstream call; 6 a minute for ground tiles built on demand, and 2 built at once in total. `X-Forwarded-For` is read only for `TRUSTED_PROXIES` hops.
 - **Static files:** resolved inside the folder, then checked; no dot files.
-- **Headers:** `Content-Security-Policy` with `default-src 'self'`; `script-src 'self'`; `worker-src 'self'`; `style-src 'self' 'unsafe-inline'` (MapLibre sets inline styles); `connect-src 'self' https://tiles.openfreemap.org`; `img-src 'self' data: blob: https://tiles.openfreemap.org https://tiles.emodnet-bathymetry.eu https://www.ign.es`; `object-src 'none'`; `base-uri 'none'`; `frame-ancestors 'none'`. Also `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: geolocation=(self), camera=(self)`. MapLibre's worker is loaded from our own files with `setWorkerUrl`.
+- **Headers:** `Content-Security-Policy` with `default-src 'self'`; `script-src 'self'`; `worker-src 'self'`; `style-src 'self' 'unsafe-inline'` (MapLibre sets inline styles); `connect-src 'self' https://tiles.openfreemap.org https://tiles.emodnet-bathymetry.eu https://www.ign.es` (MapLibre loads picture tiles with `fetch`, so `img-src` alone is not enough); `img-src 'self' data: blob: https://tiles.openfreemap.org https://tiles.emodnet-bathymetry.eu https://www.ign.es`; `object-src 'none'`; `base-uri 'none'`; `frame-ancestors 'none'`. Also `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy: geolocation=(self), camera=(self)`. MapLibre's worker is loaded from our own files with `setWorkerUrl`.
 - **Privacy:** no cookies and no accounts. Coordinates are logged only as tile ids. No route accepts a catch. The rounded position in `geocode` is 0.1 degree.
 
 ---
@@ -354,7 +402,21 @@ loss_i = -(blended w_i * ln f'_i) / W        plus -ln P for the one factor that 
 pointsLost = distributePoints(100 - index, loss)     whole points, largest remainder
 ```
 
-`sum(pointsLost) = 100 - index` always holds, and it is tested. The sheet reads "100 - 9 oleaje - 6 estación ... = 71". Factors with `f >= 0.8` are shown as favourable, `f <= 0.4` as harmful. If several factors tie for `P`, the first in `FACTOR_IDS` takes it.
+`sum(pointsLost) = 100 - index` always holds, and it is tested. The sheet reads "100 - 9 oleaje - 6 estación ... = 71". Factors with `f >= 0.8` are shown as favourable, `f <= 0.4` as harmful. If several factors tie for `P`, the first in `FACTOR_IDS` takes it. When the nodes set `P` and each is held down by a different factor, each factor takes the share of its node. **Every** limiting factor under the threshold has `limiting: true`, not only the one that set `P`.
+
+`packages/scoring/src/combine.ts` already does all of 5.1 and 5.2, with tests.
+
+### 5.2.1 A missing input is not good news
+
+A factor without data leaves both the mean and `P`, so a bad one disappears: hiding a muddy seabed raised maragota from 3 to 79. The value is not invented. The doubt is stated:
+
+- `unknownLimits` lists the limiting factors with no data, at any node in use, that could be under the threshold for that species. Seabed counts only if some class is under it.
+- `recommend` then blocks with `missingKeyInput`, and confidence is halved for each.
+- With "any species", allowed species go first, then complete ones, then the index (`orderSpecies`).
+- Frames follow the same rule through bit 7.
+- A node is dropped only when its tile has arrived and says that no real cell exists. While a tile is missing, its nodes stay with nulls.
+
+Tested property: **hiding an input never turns "not allowed" into "allowed"**, for one species, for "any" and for safety. It does not cover the warnings service: see 5.10.
 
 ### 5.3 Factors
 
@@ -398,8 +460,9 @@ Order in `VETO_REASONS`; the first that applies is reported, the index is 0 and 
 
 | Cause | Multiplier |
 |---|---|
-| missingInputs | `W`, the weight of the factors present |
-| oceanCellFar | 1 up to 6 km from the real cell, falling to 0.4 at 25 km. Blended over the nodes used, worse of waves and ocean |
+| missingInputs | `W`, the weight of the factors present, x 0.5 for each entry of `unknownLimits` |
+| oceanCellFar | 1 up to 6 km from the real cell, falling to 0.4 at 25 km. Distance from the **scored point**, not from the node centre. Blended over the nodes used, worse of waves and ocean |
+| cellAcrossLand | 0.6 if a node in use has `acrossLand` |
 | enclosedWater | 0.6 where `exposure < 0.35` |
 | smoothedSeafloor | 0.93 (north coast survey), 0.85 for GEBCO |
 | approximateTide | 0.85 for a model series |
@@ -408,7 +471,7 @@ Order in `VETO_REASONS`; the first that applies is reported, the index is 0 and 
 | oldForecast | 1 when fresh, 0.5 at the hard limit |
 | speciesProfile | 1, 0.92 or 0.8 |
 
-High from 70, medium from 45. Under 25 nothing is recommended. Expected off Xove now, for sea bass: 0.97 x 0.8 x 0.93 x 0.92 = 66, medium.
+High from 70, medium from 45. Under 25 nothing is recommended. Expected off Xove now, for sea bass: 0.97 x 0.68 x 0.93 x 0.92 = 56, medium.
 
 ### 5.6 Sentence
 
@@ -416,7 +479,7 @@ High from 70, medium from 45. Under 25 nothing is recommended. Expected off Xove
 
 ### 5.7 "Any species"
 
-Per cell and hour, the best index among species that are not in a closed season (or possible one), with that species always named. It is a maximum, not a mean: the question is "is there something worth fishing for here?". The method filter narrows the list first. The page says that a maximum over ten is naturally higher than the index of one species.
+Per cell and hour, the best index among species that are not in a closed season (or possible one), with that species always named. It is a maximum, not a mean: the question is "is there something worth fishing for here?". The method filter (`ScoreQuery.methods`) narrows the list first, the same on the map, the sheet and the ranking. The page says that a maximum over ten is naturally higher than the index of one species.
 
 ### 5.8 Windows
 
@@ -427,7 +490,7 @@ Input: consecutive hours with result and recommendation. Hour `t` covers `[t, t+
 3. Value = mean index + 0.75 per hour beyond the first.
 4. Take the best, drop runs that touch it or start within 2 h of it, repeat up to the limit. Ties go to the earlier one.
 5. If on every day with usable hours the best is less than 6 points over that day's median, answer `flat`: "sin una hora claramente mejor".
-6. No usable hour: `none` with a `SafetyOutlook`.
+6. No usable hour: `none` with the `SafetyOutlook` the caller passes in.
 
 Boats also need the sun up (Orden 17/09/2009, art. 13).
 
@@ -435,49 +498,76 @@ Boats also need the sun up (Orden 17/09/2009, art. 13).
 
 Score the spots with the same kernel, treating each spot as a cell: 150 spots x 168 h x 10 species is 252,000 cells, about 12 frames of a phone view. Only the 20 best get the full result.
 
-Sort by index. The first starts group 1; every spot within 3 points **of the group's best** joins it; the next one starts a new group. Comparing with the best, not the neighbour, avoids endless chains. In a group: nearer first, then higher confidence, then id. Skip a spot within 1 km of one already listed with the same species.
+Sort by index. The first starts group 1; every spot within 3 points **of the group's best** joins it; the next one starts a new group. Comparing with the best, not the neighbour, avoids endless chains. In a group: nearer first, then higher confidence, then id. `groupSizes` counts all the spots of each group, also those not listed, so the screen can be honest: "125 sitios equivalentes; este es el más cercano". With one weather cell for many spots, large groups are normal. The ramps are tuned after the freeze with the real spots. Skip a spot within 1 km of one already listed with the same species.
 
 ### 5.10 Safety is separate and wins
 
 `@marea/safety` does not know the index. Flow: `assessSafety` for each node used, take the worst; then `recommend` joins safety, season, veto, light, confidence, age and horizon into one `Recommendation`. **Every** list, window, label, alert, comparison, favourite and shared link reads `recommendation.allowed`; none decides alone.
 
-| Our own cautious limits | Shore: caution / danger | Boat: caution / danger |
-|---|---|---|
-| Wave height | 1.5 / 2.5 m | 1.0 / 2.0 m |
-| Wave power, `0.49 * Hs^2 * mean period` | 12 / 28 kW/m | 6 / 18 kW/m |
-| Mean wind | 39 / 62 km/h | 29 / 39 km/h |
-| Gusts | 50 / 75 km/h | 39 / 50 km/h |
-| Visibility | 500 / 100 m | 2,000 / 1,000 m |
-| Thunder in the forecast (95, 96, 97, 99) | danger | danger |
-| CAPE over 800 J/kg with rain | caution | caution |
+| Our own cautious limits | Shore: caution / danger | Exposed shore: caution / danger | Boat: caution / danger |
+|---|---|---|---|
+| Wave height | 1.5 / 2.5 m | 1.2 / 2.0 m | 0.9 / 1.5 m |
+| Wave power, `0.49 * Hs^2 * mean period` | 12 / 28 kW/m | 9 / 20 kW/m | 5 / 12 kW/m |
+| Mean wind | 39 / 62 km/h | same | 29 / 39 km/h |
+| Gusts | 50 / 75 km/h | same | 39 / 50 km/h |
+| Visibility | 500 / 100 m | same | 2,000 / 1,000 m |
+| Thunder in the forecast (95, 96, 97, 99) | danger | danger | danger |
+| CAPE over 800 J/kg with rain | caution | caution | caution |
 
-- Always labelled "límite propio de la app, prudente y no oficial". For boats, 2 m and force 6 are the design limits of category C in RD 98/2016; for the shore no official figure exists.
+- Always labelled "límite propio de la app, prudente y no oficial". For boats, 2 m and force 6 are the design limits of category C in RD 98/2016, and single waves reach almost twice the significant height, so we stop at 1.5 m. For the shore no official figure exists. Caution starts at 60 % of the dangerous height in the three columns.
+- **Exposed** means `exposure` over 0.6, or unknown.
 - An hour takes the worst of itself and one hour on each side.
-- An official coastal, wind or thunderstorm warning of any level is danger. Other types: yellow is caution, orange and red are danger. Applied from onset to expiry.
-- Missing waves or wind is `unknown`: not recommended, "no podemos comprobar la seguridad".
+- An official coastal, wind or thunderstorm warning of any level is danger. Other types: yellow is caution, orange and red are danger. Applied from onset to expiry, **however old the copy is**: losing signal must not clear a red warning.
+- Missing waves, period, wind, gust, visibility or weather code, in the hour or in a neighbour, is `unknown`: not recommended, "no podemos comprobar la seguridad". So is a neighbour hour that is not in the forecast. Caution would not be enough: a hidden thunderstorm code would go from danger to allowed. The committed forecast has no gaps in these variables. Missing CAPE or rain is caution.
+- Each reason carries the number, limit, hour and cell that decided (`decidedBy`). The sheet shows the nearest cell, but the worst of four decides, so the text names it: "2,7 m en la celda a 14 km".
 - Warnings that could not be read do not block, but the notice "avisos oficiales no disponibles" with the AEMET link stays beside the level.
-- Wave height is never reduced for shelter. In rías this is pessimistic, and the text says so.
-- Safety is computed from wave, wind and weather data only, so no species or index setting can change it.
+- Wave height is never reduced for shelter. In rías this is usually pessimistic, and the text says so. Not always: a cell from another ría can be calmer than the real sea, which is why such cells are flagged.
+- Safety is computed from wave, wind and weather data only, so no species or index setting can change it. `assessSafety`, `worstOfNodes`, `warningsAt` and `recommend` are written and tested.
 
 ### 5.11 No safe window: a main screen
 
-In the forecast fetched on 2026-12-27, 166 of the next 168 hours off Xove are over the shore limits (waves 2.3 to 5.7 m). The other two, 3 January at 08 and 09 UTC with 2.4 m, touch dangerous hours, so the one-hour rule blocks them as well. A regression test keeps this exact case. The first screen must be complete in that case. `HomeAnswer.kind = 'noSafeWindow'` carries a `SafetyOutlook`, and B7 builds, at the same level of care as the normal one:
+In the forecast fetched on 2026-12-27 for Xove, with waves of 2.3 to 5.7 m, by the limits above:
+
+| Mode | Hours of the 168 that may be recommended |
+|---|---|
+| Boat | none |
+| Shore, exposed | none |
+| Shore, not exposed | one, with caution: 3 January at 09 UTC (2.38 m). At 08 the sea is similar, but the hour before is over the limit |
+
+A regression test in `packages/safety` keeps this exact case. The first screen must be complete when nothing may be recommended. `HomeAnswer.kind = 'noSafeWindow'` carries a `SafetyOutlook`, and B8 builds, at the same level of care as the normal one:
 
 1. A plain headline: "Esta semana no recomendamos pescar desde costa", with cause and number ("olas de hasta 5,7 m; nuestro límite es 2,5 m").
-2. The week's wave height against the limit line, with the calmest hour marked and labelled as **still over the limit** when it is.
+2. The week's wave height against the limit line, from the hours of `ScoreClient.point` at `outlookAt`, with the calmest hour marked and labelled as **still over the limit** when it is.
 3. When it may change: `firstUsable`, or "no en los próximos 7 días". `trend` adds "mar bajando" or "mar subiendo".
 4. What remains useful: tides, sun, the map in its warning style, past catches, and an alert for favourites when the limit is met.
-5. A mode switch only as "Ver embarcación" with its own result; boat limits are stricter, so it is never offered as a way round.
+5. No link to boat mode: it would read as a way round the warning. The species control already changes mode.
+6. "Zonas menos expuestas al oleaje" (`lessExposed`): ports and inlets by distance, with their exposure. **This row is information about the shape of the coast, never a suggestion to go.** Its first line is always "Esto no es una recomendación. Solo mira la forma de la costa frente al oleaje del {rumbo}; no sabemos cómo rompe allí." It has no index, rank, colour or hour, and the type has no field for them. Places of unknown exposure are left out; the whole row disappears by boat and while an official coastal warning applies.
 
 It never shows a "least bad" spot, a green tone, or the index in large type. A tapped place still shows its index, below the warning and marked "no recomendado".
 
-`nothingSuitable` (safe, but closed season, night by boat or low confidence), `flat` and `noSpots` have their own designs too. Any other list with everything excluded uses `excluded` to say why: "12 no recomendados por oleaje".
+`nothingSuitable` (safe, but closed season, night by boat or low confidence), `flat` and `noSpots` have their own designs too. Any other list with everything excluded uses `excluded` to say why: "12 no recomendados por oleaje". A listed spot may still be `caution`, and its row says so.
+
+### 5.12 Verdicts expire
+
+`PointAnswer`, `Ranking` and `ScoreFrame` have `validUntil`: the next full hour, or the moment the first forecast group in use reaches its hard age (`validUntil()` in `state.ts`). An installed app that wakes after two days must not say "go".
+
+- The shell calls `tick` each minute and at once when the page becomes visible.
+- Any screen checks `isCurrent(result, now)` before showing something as allowed. If not, it shows it as old and asks again. `ScoreClient.watchGrid` sends new frames by itself.
+- A shared link may ask for an hour that is over. The store keeps it in `linkTime`, shows the nearest hour offered, and `linkNotice` says so: "esa hora ya pasó". An hour that has ended is blocked with `past`.
 
 ---
 
 ## 6. Ranked spots
 
-Made once by `tools/spots`, stored in `data/v1/spots.json` (`zSpotsConfig`). Nothing is typed by hand.
+Made once by `tools/spots`. Nothing is typed by hand. Three files, because their licences differ:
+
+| File | Schema | Content |
+|---|---|---|
+| `data/v1/spots.json` | `zSpotsConfig` | Names, positions, access notes |
+| `data/v1/spots-seafloor.json` | `zSpotsSeafloor` | Depth, slope, relief, seabed. EMODnet, CC BY 4.0 |
+| `data/v1/spots-coast.json` | `zSpotsCoast` | Shore distance and bearing, exposure, headland, zones. OpenStreetMap, ODbL |
+
+`joinSpots` puts them together in memory only. A spot missing from either ground file is left out. The build recomputes both files from the tiles and fails if they differ from the committed ones. Structure strength comes from `structureStrength` in `@marea/scoring`; until B3 writes it, B2 uses the formulas of section 5.3.
 
 **Names.** `tools/gazetteer` extends the committed north-coast sample to all Galicia from the same IGN service (CC BY 4.0).
 
@@ -508,7 +598,7 @@ In `packages/config/data`, checked by schemas in `shared` on first use; a mistak
 |---|---|---|
 | `species.json` | `zSpeciesConfig` | Ten profiles with value, grade, source and note |
 | `scoring.json` | `zScoringConfig` | Floor, limiter, confidence, windows, ranking |
-| `safety.json` | `zSafetyConfig` | Our limits. `basis` must be `appPrecaution` |
+| `safety.json` | `zSafetyConfig` | Our limits for shore, exposed shore and boat. `basis` must be `appPrecaution` |
 | `regulations.json` | `zRegulationsConfig` | 23 rules with source, date checked and validity |
 | `tide-ports.json` | `zTidePortsConfig` | 15 ports. Mean level is official for five, otherwise from the December 2026 tables |
 | `zones.json` | `zZonesConfig` | 6 closed zones and A Zanqueira |
@@ -523,7 +613,7 @@ In `packages/config/data`, checked by schemas in `shared` on first use; a mistak
 
 | Store | Content | Limit |
 |---|---|---|
-| Cache Storage `app-<build>` | HTML, scripts, styles, fonts. Installed as a whole; older builds deleted on activation | about 2 MB |
+| Cache Storage `app-<build>` | HTML, scripts (also MapLibre's `.mjs` worker), styles, fonts, icons. Installed as a whole; older builds deleted on activation | about 2 MB |
 | Cache Storage `ground-v1` | Seafloor and coast tiles, spots, gazetteer | 60 MB, oldest first |
 | Cache Storage `basemap-v1` | OpenFreeMap tiles of areas saved by the user, plus style, fonts and sprite | 50 MB and 3,000 tiles **per area**, 3 areas |
 | IndexedDB `marea`: `forecast`, `tides`, `warnings`, `satellite` | Last answer per key with `fetchedAt` | Pruned after 10 days |
@@ -533,6 +623,10 @@ In `packages/config/data`, checked by schemas in `shared` on first use; a mistak
 **Service worker.** App files: cache first. Navigation: cached HTML. `/tiles` and `/data`: cache, then network. `/api`: **not touched**; `DataClient` keeps forecasts in IndexedDB with their age, so there is one owner of freshness. Basemap: network, with saved areas as fallback. A new version waits until the user accepts it, or until all windows close.
 
 **Age.** `freshnessOf` gives `fresh`, `stale` or `expired` with the limits in `AGE_LIMITS`. The age is always visible: "hace 3 h", and offline "sin conexión · datos de hace 3 h". Expired data shows as history: no recommendations, safety `unknown`. Tide tables stay valid for months, so tides keep working.
+
+**Saving an area** stores its basemap, its ground tiles at both levels, the forecast tiles of that moment and 60 days of tides. Basemap and ground stay until removed. The forecast ages like any other and is renewed only by using the app online; the list shows its age.
+
+**Catch log.** "Sin captura" is an entry like any other (`outcome: 'blank'`), and only the time is required. Insights start at 10 entries (`MIN_ENTRIES_FOR_INSIGHTS`). An entry written later takes its conditions from `ScoreClient.snapshotAt`, up to 72 h back; if that hour is no longer saved, `conditions` is null and is never filled in afterwards.
 
 **OpenFreeMap.** Only on a button press, for a chosen area; tiles counted first and refused over 3,000 or 50 MB; 4 parallel requests; the dated path read from the TileJSON at the start; **an answer of 0 bytes is a failure**. Ordinary browsing fills only the browser's own cache: automatic collection is against their terms.
 
@@ -554,7 +648,7 @@ In `packages/config/data`, checked by schemas in `shared` on first use; a mistak
 | No index | `ScoreResult.kind = 'vetoed'` | `VetoReason` |
 | Not recommended | `Recommendation.blocked` | `BlockReason`, danger first |
 | Nothing safe | `HomeAnswer`, `WindowSearch` | section 5.11 |
-| Warnings unknown | `WarningsReport.status = 'unavailable'` | "avisos no disponibles" |
+| Warnings unknown | `WarningsReport.status = 'unavailable'`, with `lastKnown` | "avisos no disponibles" |
 
 Lint requires every `switch` over these to be complete, so a new state breaks the build until each screen handles it. `LoadableView` draws the common ones the same way everywhere.
 
@@ -583,15 +677,19 @@ The map draws the index outside Galicia only from zoom 9, so a view of Europe ca
 |---|---|
 | Unit, `*.test.ts` beside the code | Pure functions. Runs in the America/New_York zone on purpose, so nothing can depend on a machine in Spain |
 | Fixtures | Adapters read the committed answers in `fixtures/`, including every error file |
-| Properties | `scorePlace` against the kernel; points add up; worse safety never improves a recommendation; removing an input never raises confidence; land and closed zones are always 0; moving only the moon changes at most 5 points |
+| Properties | `scorePlace` against the kernel; points add up; worse safety never improves a recommendation; hiding an input never turns "not allowed" into "allowed", nor raises confidence; land and closed zones are always 0; moving only the moon changes at most 5 points |
 | Tides | Three ports against the tables within 5 min; both clock changes; months with three-tide days |
 | Components | jsdom with fake `Services` |
 | End to end | Playwright at 390 x 844, 768 x 1024 and 1440 x 900 against `mock` mode |
 | Accessibility | axe on each screen, state and theme |
 
-**Mock mode** (`MAREA_MODE=mock`): the same server and adapters, but `fetch` is replaced by a table from address to fixture, and `now` is fixed at 2026-12-27T10:00Z. No request leaves the machine; an address without a fixture fails the test. The header `x-marea-scenario` picks a case and is ignored in other modes: `normal`, `calm`, `storm`, `upstreamDown`, `html200`, `allNull`, `slow`, `warningsDown`, `orangeWarning`, `budget`, `staleDay`. `normal` is the real week, in which **no hour may be recommended from the shore** (section 5.11); `calm` scales waves and wind down so the recommending screens can be tested. Both matter equally.
+**Mock mode** (`MAREA_MODE=mock`): the same server and adapters, but `fetch` is replaced by a table from address to fixture, and `now` is fixed at 2026-12-27T10:00Z. No request leaves the machine; an address without a fixture fails the test. The header `x-marea-scenario` picks a case and is ignored in other modes: `normal`, `calm`, `storm`, `upstreamDown`, `html200`, `allNull`, `slow`, `warningsDown`, `orangeWarning`, `budget`, `staleDay`. `normal` is the real week: nothing by boat or from exposed shore, and one hour with caution elsewhere (section 5.11). `storm` scales it up so that no hour is left in any mode; `calm` scales waves and wind down so the recommending screens can be tested. All matter equally.
 
-**Demo mode** (`MAREA_MODE=demo`): the same samples and frozen clock for people without a connection. Everything carries `origin: 'sample'`, a banner "DATOS DE EJEMPLO, 27 dic 2026" stays on every screen and in shared text, and catches saved there are marked. Demo has no failure scenarios; mock is refused in production.
+- **Each scenario has its own cache, circuit breakers and call ledger.** Playwright runs three projects in parallel against one server; with shared state, `upstreamDown` would leak into `normal`.
+- **The header goes only to our own origin**, added by route in the tests and not as a header on every request, which would trigger cross-origin checks elsewhere.
+- **The base map is local too.** `Meta.basemapTiles` points to `/basemap/tiles.json`, served by B1 from the committed samples in `fixtures/basemap`; a tile that is not there answers 204. The style, letters and symbols are our own files in `public/map` in every mode.
+
+**Demo mode** (`MAREA_MODE=demo`): the same samples and frozen clock for people without a connection. Everything carries `origin: 'sample'`, a banner "DATOS DE EJEMPLO, 27 dic 2026" (B7) stays on every screen and in shared text, and catches saved there are marked. Demo has no failure scenarios; mock is refused in production.
 
 The fixtures cover Xove, Foz, A Coruña and Vigo only. Mock mode serves the Xove series for every node of its tile, as sample data.
 
@@ -604,9 +702,9 @@ The fixtures cover Xove, Foz, A Coruña and Vigo only. Mock mode serves the Xove
 | Item | Budget | Note |
 |---|---|---|
 | Scripts before the first answer | 130 KB gzipped | React and its DOM package already take 68 KB |
-| Map module, loaded after | 330 KB, plus MapLibre's worker | maplibre-gl 6.23 is 271 KB, its worker 144 KB (measured) |
+| Scripts loaded later, all together | 420 KB, plus 160 KB for MapLibre's worker | maplibre-gl 6.23 is 271 KB, its worker 144 KB (measured) |
 | Styles | 20 KB | |
-| Fonts | 2 files, 60 KB, `font-display: swap` | |
+| Fonts | 2 files, 60 KB, `font-display: swap` | 45 KB now |
 | Largest contentful paint | 2.5 s | The home answer, never the map |
 | Total blocking time | 200 ms | Parsing and scoring in workers |
 | Layout shift | under 0.05 | Sheet and scrubber have fixed places |
@@ -615,13 +713,13 @@ The fixtures cover Xove, Foz, A Coruña and Vigo only. Mock mode serves the Xove
 | Tap to sheet with saved data | 300 ms | |
 | Offline start | 3 s | |
 
-Integration fails over any size budget.
+`npm run check:size` and `npm run check:lighthouse` check them after a build. The bare shell scores 100 and 100 today.
 
 ### 12.2 Risks
 
 | Risk | Mitigation |
 |---|---|
-| MapLibre redraws the whole map on each scrub frame, and that alone may pass 16 ms on a phone | B4 measures it in the first two days with an empty custom layer. Then: a style with under 40 layers, pixel ratio 1.5 while dragging, labels hidden while dragging |
+| MapLibre redraws the whole map on each scrub frame, and that alone may pass 16 ms on a phone | **Not proven yet.** The review measured under 1 ms of our JavaScript and 3.6 ms of MapLibre's with 38 layers, but without a graphics card. B4's first task is a gate (section 1.4). Plan for the 38-layer style. If it fails: pixel ratio 1.5 while dragging, labels hidden while dragging |
 | The nearest wave cell is 8 to 17 km off the coast; local swell can be very different | Distance in confidence and on screen; safety never reduced; text asks the user to look at the sea |
 | Weights and curves are judgement, not calibrated | "Índice de condiciones", grades visible, config files, data kept for later calibration |
 | Users find the limits too strict in winter | A useful no-window screen; limits explained. They are not adjustable in the app |
@@ -630,10 +728,10 @@ Integration fails over any size budget.
 | MeteoGalicia tide zero is not exactly LAT | About 0.1 m; depth in whole metres, "aprox." |
 | Regulations change on 1 January | `unconfirmed`, dated links, release check |
 | OpenFreeMap is down | Style accepts another tile source; the app works on a plain coast drawn from our own coast tiles |
-| Seven builders drift apart | Frozen types, stubs, import rules in lint, one owner per path |
+| The cache fills with places outside Galicia and pushes out our own copies | After the freeze (B1): a quota per kind, Galicia never evicted by other areas, a limit on the number of files, and daily ledgers for Overpass, EMODnet and Photon |
+| Eight builders drift apart | Frozen types, compiled callers, stubs, import rules in lint, one owner per path |
 
-### 12.3 Open questions for the reviewer
+### 12.3 Still uncertain
 
-1. Do bilinear blends across a headland (nodes on both sides) mislead, or does the confidence cover it?
-2. Is 5 x laptop time right for a mid-range phone?
-3. Are 300 m margins right for the Miñarzos strips that exist only in words?
+1. Is 5 x laptop time right for a mid-range phone? B4's gate and B3's kernel should measure it.
+2. Are 300 m margins right for the Miñarzos strips that exist only in words?

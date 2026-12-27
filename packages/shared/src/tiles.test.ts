@@ -77,7 +77,7 @@ describe('forecast tile', () => {
   const node = nodeAt({ lat: 43.79, lon: -7.458 });
   const start = parseOpenMeteoGmt(marine.hourly.time[0]!);
   const speeds: readonly ForecastVariable[] = ['currentSpeed', 'windSpeed', 'windGust'];
-  const source = { lat: 43.875, lon: -7.4583, km: 9.3 };
+  const source = { lat: 43.875, lon: -7.4583, km: 9.3, acrossLand: false };
   const group = { fetchedAt: utcMs(1_798_330_800_000), sources: [source] };
 
   const data = {} as Record<ForecastVariable, Int16Array>;

@@ -69,5 +69,9 @@ export default tseslint.config(
   },
   { files: ['tools/**/*.ts', 'apps/server/**/*.ts'], rules: { 'no-console': 'off' } },
   { files: ['apps/web/**/*.{ts,tsx}'], ...reactHooks.configs.flat['recommended-latest'] },
+  {
+    files: ['apps/web/public/**/*.js'],
+    languageOptions: { globals: { document: 'readonly', localStorage: 'readonly', matchMedia: 'readonly' } },
+  },
   ...boundaries,
 );

@@ -47,11 +47,16 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
     </fieldset>
   );
 }
-export function Sheet({ title, children, onClose }: SheetProps) {
+export function Sheet({ title, children, onClose, position, onPosition }: SheetProps) {
   const { t } = useI18n();
   return (
-    <section aria-label={title}>
+    <section aria-label={title} data-position={position}>
       <h2>{title}</h2>
+      <IconButton
+        icon={position === 'full' ? 'chevronDown' : 'chevronUp'}
+        label={t(position === 'full' ? 'ui.sheet.collapse' : 'ui.sheet.expand')}
+        onClick={() => onPosition(position === 'low' ? 'half' : position === 'half' ? 'full' : 'low')}
+      />
       {onClose && <IconButton icon="close" label={t('ui.close')} onClick={onClose} />}
       {children}
     </section>

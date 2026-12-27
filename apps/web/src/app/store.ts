@@ -31,12 +31,32 @@ export const useApp = create<AppStore>()(
     panel: { kind: 'home' },
     settings: DEFAULT_SETTINGS,
     userLocation: null,
+    openingPoint: DEFAULT_SETTINGS.lastPoint,
+    linkTime: null,
     cameraTarget: null,
 
     setMeta: (meta) =>
       set((s) => {
         const now = meta.fixedNow ?? s.now;
-        return { meta, now, time: meta.fixedNow === null ? withinHorizon(s.time, now) : floorHour(now) };
+        // The clock may jump to the frozen one: a time nobody chose must follow it.
+        const wanted = s.linkTime ?? (s.meta === null ? floorHour(now) : s.time);
+        return { meta, now, time: withinHorizon(wanted, now) };
+      }),
+    restore: (saved, link) =>
+      set((s) => {
+        const settings = {
+          ...saved,
+          ...(link.species ? { species: link.species, speciesChosen: true } : {}),
+          ...(link.mode ? { mode: link.mode } : {}),
+          ...(link.point ? { lastPoint: link.point } : {}),
+        };
+        return {
+          settings,
+          openingPoint: settings.lastPoint,
+          panel: link.point ? { kind: 'place', point: link.point, name: null } : s.panel,
+          linkTime: link.time ?? null,
+          time: withinHorizon(link.time ?? s.time, s.now),
+        };
       }),
     setOnline: (online) => set({ online }),
     tick: (t) =>
@@ -44,7 +64,8 @@ export const useApp = create<AppStore>()(
         const now = s.meta?.fixedNow ?? t;
         return { now, time: withinHorizon(s.time, now) };
       }),
-    setTime: (time, scrubbing) => set((s) => ({ time: withinHorizon(time, s.now), scrubbing })),
+    setTime: (time, scrubbing) =>
+      set((s) => ({ time: withinHorizon(time, s.now), scrubbing, linkTime: null })),
     navigate: (view) => set({ view }),
     openPanel: (panel) => set({ panel, view: 'map' }),
     updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),

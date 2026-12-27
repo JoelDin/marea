@@ -44,9 +44,14 @@ describe('configuration files', () => {
     expect(s.max).toBeLessThanOrEqual(3);
   });
 
-  it('is stricter for boats than for the shore', () => {
-    const { shore, boat } = safetyConfig();
-    expect(boat.waveHeightM.danger).toBeLessThan(shore.waveHeightM.danger);
+  it('is stricter for exposed rock than for other shore, and strictest for boats', () => {
+    const { shore, shoreExposed, boat } = safetyConfig();
+    for (const k of ['waveHeightM', 'wavePowerKwM'] as const) {
+      for (const level of ['caution', 'danger'] as const) {
+        expect(shoreExposed[k][level]).toBeLessThan(shore[k][level]);
+        expect(boat[k][level]).toBeLessThan(shoreExposed[k][level]);
+      }
+    }
     expect(boat.windMs.danger).toBeLessThan(shore.windMs.danger);
   });
 

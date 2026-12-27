@@ -6,6 +6,12 @@ import {
   type AppError,
   type Bounds,
   type CatchEntry,
+  type DistanceOrigin,
+  type Gazetteer,
+  type PointAnswer,
+  type SharedView,
+  type SpeciesRecords,
+  type SpotWithGround,
   type CatchExport,
   type ConditionsSnapshot,
   type ErrorCode,
@@ -31,11 +37,9 @@ import {
   type ScoreFrame,
   type ScoreQuery,
   type Settings,
-  type Spot,
   type TideSeries,
   type UtcMs,
   type WarningsReport,
-  type WindowSearch,
 } from '@marea/shared';
 import { type ReactNode } from 'react';
 
@@ -62,12 +66,25 @@ export interface AppState {
   readonly panel: Panel;
   readonly settings: Settings;
   readonly userLocation: LatLon | null;
+  /**
+   * Map centre when the app opened. Without a user location, distances and the first answer refer to it, and
+   * the screen names it. It does not follow the map: the list would reorder while panning.
+   */
+  readonly openingPoint: LatLon;
+  /**
+   * Hour asked for by a shared link, until the user chooses any time. If it is over or not forecast yet, the map
+   * shows the nearest hour offered and `linkNotice` (app/selectors.ts) says so on screen.
+   */
+  readonly linkTime: UtcMs | null;
   /** Where the map should go; the map clears it by calling `cameraDone`. */
   readonly cameraTarget: { readonly point: LatLon; readonly zoom?: number } | null;
 }
 export interface AppActions {
+  /** Once, before the first render: saved settings and the address opened. The link wins over the settings. */
+  restore: (settings: Settings, link: SharedView) => void;
   setMeta: (meta: Meta) => void;
   setOnline: (online: boolean) => void;
+  /** Every minute, and at once when the page becomes visible again, before anything is shown as allowed. */
   tick: (now: UtcMs) => void;
   setTime: (time: UtcMs, scrubbing: boolean) => void;
   navigate: (view: View) => void;
@@ -98,23 +115,28 @@ export interface DataClient {
   ) => Promise<Result<ArrayBuffer>>;
   /** Port table in Galicia, model series elsewhere. */
   tides: (point: LatLon, signal?: AbortSignal) => Promise<Result<Loaded<TideSeries>>>;
+  /** When the service cannot be read, `unavailable` with the last good list in `lastKnown`. */
   warnings: (signal?: AbortSignal) => Promise<Result<Loaded<WarningsReport>>>;
   satellite: (id: ForecastTileId, signal?: AbortSignal) => Promise<Result<Loaded<SatelliteTile>>>;
+  /** Joined from its three files. Empty groups never happen: a missing file is an error. */
+  spots: () => Promise<Result<readonly SpotWithGround[]>>;
+  gazetteer: () => Promise<Result<Gazetteer>>;
+  speciesRecords: () => Promise<Result<SpeciesRecords>>;
   geocode: (q: string, near: LatLon, signal: AbortSignal) => Promise<Result<GeocodeAnswer>>;
 }
 
 // ---- worker/: scoring client (scoring builder) ------------------------------------------------------------
 
-export interface PointForecast {
-  /** The scored sea point: a tap on land moves to the nearest sea cell. */
-  readonly point: LatLon;
-  readonly movedKm: number;
-  readonly hours: readonly PointHour[];
-  readonly windows: WindowSearch;
+export interface PointForecast extends PointAnswer {
   readonly tides: TideSeries | null;
 }
+/** Built from an hour already loaded: the sheet and "guardar captura" use the same values the user saw. */
+export type SnapshotOf = (hour: PointHour, forecast: PointForecast) => ConditionsSnapshot;
 export interface ScoreClient {
-  /** Loads what the view needs, then calls back with frames, nearest hour first. Returns the stop function. */
+  /**
+   * Loads what the view needs, then calls back with frames, nearest hour first. Sends new frames by itself when
+   * data arrives or `validUntil` passes. Returns the stop function.
+   */
   watchGrid: (
     request: {
       readonly view: Bounds;
@@ -127,19 +149,27 @@ export interface ScoreClient {
     onError: (error: AppError) => void,
   ) => () => void;
   recycle: (frame: ScoreFrame) => void;
+  /** The 168 hours offered. */
   point: (point: LatLon, query: ScoreQuery, signal?: AbortSignal) => Promise<Result<Loaded<PointForecast>>>;
+  /** For a catch written later: any hour still in the saved forecast (72 h back). null when it is not there. */
+  snapshotAt: (point: LatLon, query: ScoreQuery, t: UtcMs) => Promise<Result<ConditionsSnapshot | null>>;
   rank: (
     request: {
       readonly query: ScoreQuery;
       readonly outlookAt: LatLon;
-      readonly from: LatLon | null;
+      readonly from: DistanceOrigin;
       readonly maxDistanceKm: number | null;
-      readonly methods: Settings['methods'];
       readonly period: 'now' | 'week';
     },
     signal?: AbortSignal,
   ) => Promise<Result<Loaded<Ranking>>>;
 }
+
+// ---- home/: first answer and ranking ------------------------------------------------------------------------
+
+/** Every kind of HomeAnswer, the question for a species on first use, and the no-safe-window screen. */
+export type HomePanelComponent = () => ReactNode;
+export type RankingPanelComponent = (props: { readonly period: 'now' | 'week' }) => ReactNode;
 
 // ---- map/, sheet/, log/: feature components ---------------------------------------------------------------
 
@@ -152,9 +182,13 @@ export interface MapViewProps {
  * scrubber moves inside an hour only the blend factor changes. See docs/ARCHITECTURE.md, section 2.5.
  */
 export interface ScoreLayer {
-  /** Uploads a frame as a texture. Never called per animation frame. */
+  /** Uploads a frame as two textures with that frame's own bounds. Never called per animation frame. */
   upload: (frame: ScoreFrame) => void;
-  /** Chooses the two uploaded hours to blend and how far between them, 0 to 1. Uniforms only. */
+  /**
+   * Chooses the two uploaded hours to blend and how far between them, 0 to 1. Uniforms only. One may be a draft
+   * and the other a full frame, so each is placed by its own bounds. Scores blend; flags never do: the shader
+   * reads both hours and shows the worse one.
+   */
   show: (from: UtcMs, to: UtcMs, mix: number) => void;
   /** Replaces the 256-colour table: theme or red-night mode. */
   setPalette: (rgba: Uint8Array) => void;
@@ -206,8 +240,13 @@ export interface SavedArea {
   readonly bytes: number;
   readonly basemapTiles: number;
 }
+/**
+ * Saving an area stores its basemap, its ground tiles, the forecast tiles of that moment and 60 days of tides.
+ * Basemap and ground stay until removed. The forecast ages as any other and is refreshed only by using the app
+ * online: the list says "previsión de hace 2 días".
+ */
 export interface OfflineAreas {
-  /** Counts basemap tiles first; refuses more than 3000 tiles or 50 MB. */
+  /** Counts basemap tiles first; refuses more than 3000 tiles or 50 MB. `bytes` includes everything. */
   estimate: (bounds: Bounds) => Promise<Result<{ readonly tiles: number; readonly bytes: number }>>;
   save: (
     name: string,
@@ -218,6 +257,8 @@ export interface OfflineAreas {
   list: () => Promise<readonly SavedArea[]>;
   remove: (id: string) => Promise<void>;
 }
+/** Mounted once by the shell. Checks favourites when the app opens or comes back, and shows what it finds. */
+export type AlertsHostComponent = () => ReactNode;
 /** Opens the entry form with the conditions of that place and hour already attached. */
 export type OpenCatchForm = (draft: {
   readonly point: LatLon | null;
@@ -239,10 +280,13 @@ export interface I18n {
 // ---- ui/: shared controls (shell and translations builder) ------------------------------------------------
 
 export type IconName =
-  | 'back' | 'boat' | 'calendar' | 'camera' | 'check' | 'chevronDown' | 'chevronUp' | 'close' | 'compare'
-  | 'current' | 'danger' | 'depth' | 'download' | 'export' | 'favourite' | 'favouriteOn' | 'fish' | 'import'
-  | 'info' | 'layers' | 'light' | 'list' | 'locate' | 'log' | 'map' | 'moon' | 'offline' | 'pause' | 'play'
-  | 'plus' | 'search' | 'seabed' | 'settings' | 'share' | 'shore' | 'sun' | 'temperature' | 'tide' | 'trash'
+  | 'arrow' | 'back' | 'bell' | 'boat' | 'calendar' | 'camera' | 'check' | 'chevronDown'
+  | 'chevronLeft' | 'chevronRight' | 'chevronUp' | 'clock' | 'close' | 'compare'
+  | 'current' | 'danger' | 'depth' | 'download' | 'edit' | 'export' | 'external' | 'favourite' | 'favouriteOn' | 'fish' | 'import'
+  | 'info' | 'layers' | 'light' | 'list' | 'locate' | 'log' | 'map' | 'minus' | 'moon' | 'more'
+  | 'offline' | 'pause' | 'play'
+  | 'plus' | 'search' | 'seabed' | 'settings' | 'share' | 'shelter' | 'shore' | 'sun' | 'temperature'
+  | 'themeNight' | 'tide' | 'tideFalling' | 'tideRising' | 'trash' | 'unknown'
   | 'warning' | 'wave' | 'wind' | 'zone'; // prettier-ignore
 export interface ButtonProps {
   readonly children: ReactNode;
@@ -265,10 +309,15 @@ export interface SegmentedProps<T extends string> {
   readonly options: readonly { readonly value: T; readonly label: string; readonly icon?: IconName }[];
   readonly onChange: (value: T) => void;
 }
+/** Resting heights on a phone. On wide screens the sheet is a side panel and ignores them. */
+export type SheetPosition = 'low' | 'half' | 'full';
 export interface SheetProps {
   readonly title: string;
   readonly children: ReactNode;
   readonly onClose?: () => void;
+  readonly position: SheetPosition;
+  /** After a drag, a key or a tap on the handle. The caller keeps the value. */
+  readonly onPosition: (position: SheetPosition) => void;
   /** Reports the covered height in pixels while dragged and when it settles. */
   readonly onHeight?: (px: number) => void;
 }
@@ -296,6 +345,5 @@ export interface Services {
   readonly score: ScoreClient;
   readonly device: DeviceStore;
   readonly areas: OfflineAreas;
-  readonly spots: () => Promise<Result<readonly Spot[]>>;
 }
 export type LayerToggle = { readonly layer: MapLayer; readonly on: boolean };

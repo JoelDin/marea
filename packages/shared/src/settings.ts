@@ -11,11 +11,15 @@ export type MapLayer = (typeof MAP_LAYERS)[number];
 export const THEMES = ['system', 'light', 'dark', 'night'] as const;
 
 export const SETTINGS_VERSION = 1;
+/** Key in localStorage. `apps/web/public/theme.js` reads it before the first paint. */
+export const SETTINGS_KEY = 'marea.settings';
 export const zSettings = z.object({
   version: z.literal(SETTINGS_VERSION),
   locale: z.enum(LOCALES),
   theme: z.enum(THEMES),
   species: zSpeciesChoice,
+  /** False until the first choice, 'any' included. While false the first screen asks for a species. */
+  speciesChosen: z.boolean(),
   /** null until the user chooses; the app then behaves as "shore". */
   mode: z.nullable(zFishingMode),
   methods: z.array(z.enum(METHOD_IDS)),
@@ -26,6 +30,10 @@ export const zSettings = z.object({
   windUnit: z.enum(['kmh', 'knots', 'ms']),
   reducedMotion: z.enum(['system', 'on']),
   alertsEnabled: z.boolean(),
+  /** Newest first, shown before typing in the search box. */
+  recentSearches: z
+    .array(z.object({ name: z.string().check(z.minLength(1), z.maxLength(120)), ...zLatLon.shape }))
+    .check(z.maxLength(5)),
   /** Text version of the safety and data notice that was accepted. */
   noticeAccepted: z.nullable(z.int()),
 });
@@ -35,15 +43,17 @@ export const DEFAULT_SETTINGS: Settings = {
   locale: DEFAULT_LOCALE,
   theme: 'system',
   species: 'any',
+  speciesChosen: false,
   mode: null,
   methods: [],
   maxDistanceKm: 30,
-  layers: ['score', 'zones'],
+  layers: ['score', 'depth', 'zones'],
   lastPoint: DEFAULT_POINT,
   lastZoom: 9.5,
   windUnit: 'kmh',
   reducedMotion: 'system',
   alertsEnabled: false,
+  recentSearches: [],
   noticeAccepted: null,
 };
 /** Keeps every field that is still valid and replaces only the broken ones. */

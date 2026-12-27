@@ -22,8 +22,13 @@ export const API = {
   /** Binary, ground.ts. Committed files for Galicia, built on demand elsewhere. */
   seafloor: (id: GroundTileId) => `/tiles/v1/seafloor/${id}.bin`,
   coast: (id: GroundTileId) => `/tiles/v1/coast/${id}.bin`,
-  /** Committed JSON: zSpotsConfig, zGazetteer and zSpeciesRecords. */
+  /**
+   * Committed JSON: zSpotsConfig, zSpotsSeafloor, zSpotsCoast, zGazetteer and zSpeciesRecords. The ground facts
+   * of the spots come in two files because EMODnet and OpenStreetMap data have different licences.
+   */
   spots: () => '/data/v1/spots.json',
+  spotsSeafloor: () => '/data/v1/spots-seafloor.json',
+  spotsCoast: () => '/data/v1/spots-coast.json',
   gazetteer: () => '/data/v1/gazetteer.json',
   speciesRecords: () => '/data/v1/species-records.json',
 } as const;
@@ -39,6 +44,11 @@ export const zMeta = z.object({
   now: zUtcMs,
   /** Set in demo and mock modes: the client uses this as its clock, because the samples are from that day. */
   fixedNow: z.nullable(zUtcMs),
+  /**
+   * TileJSON of the base map: OpenFreeMap, or `/basemap/tiles.json` in mock mode so that tests stay offline. The
+   * style, letters and symbols are our own files under `/map/` and are the same in both.
+   */
+  basemapTiles: z.string().check(z.regex(/^(https:\/\/|\/)[^\s]+$/)),
   /** True while the daily Open-Meteo ceiling is reached. */
   budgetExhausted: z.boolean(),
 });

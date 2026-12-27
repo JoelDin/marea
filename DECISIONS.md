@@ -34,3 +34,9 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · A missing input that could rule a spot out blocks the recommendation. Reason: in tests, hiding an unsuitable seabed raised the index from 3 to 79.
 - 2026-12-27 · An official warning applies until its own end time, however old the download is. Reason: losing signal must not clear a warning.
 - 2026-12-27 · The app asks for a species on first use, with "any" as one option. Reason: in "any" mode most shore spots tie, so the ranking says little.
+- 2026-12-27 · Contracts are frozen after the architecture review; only the orchestrator changes them. Reason: parallel builders depend on them.
+- 2026-12-27 · Caution limits: exposed shore 1.2 m and 9 kW/m, boat 0.9 m and 5 kW/m; missing safety data blocks a recommendation. Reason: hiding a thunderstorm code must never turn danger into allowed.
+- 2026-12-27 · A model cell across more than 1 km of land lowers confidence (x0.6). Reason: inner Vigo can receive the waves of the Pontevedra ría.
+- 2026-12-27 · Saving an area includes ground, the current forecast and 60 days of tides. Reason: tides stay useful offline long after the forecast expires.
+- 2026-12-27 · Days without a catch are log entries, and personal insights need at least 10 entries. Reason: insights from successes alone would mislead.
+- 2026-12-27 · Each builder's module lands through its own branch and pull request. Reason: reviewable units, and the owner's request.
