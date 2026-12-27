@@ -89,24 +89,13 @@
 .app-float > * {
   pointer-events: auto;
 }
-.app-offline {
-  position: absolute;
-  top: var(--s-2);
-  right: var(--s-2);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: var(--s-1) var(--s-2);
-  border: 2px solid var(--c-rule);
-  background: var(--c-face);
-  font: var(--t-small);
-}
 .app-controls {
   position: absolute;
   left: calc(var(--staff-w) + var(--s-2));
   right: var(--s-2);
   bottom: calc(var(--covered) + var(--s-2));
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-2);
@@ -115,6 +104,47 @@
 .app-controls > .ui-chip,
 .app-controls-round > * {
   pointer-events: auto;
+}
+/* The first question of a trip, in sight: its own row over the species, beside the location button. */
+.app-where {
+  flex: 1 0 100%;
+  display: flex;
+}
+.app-where > .ui-segmented {
+  background: var(--c-face);
+  pointer-events: auto;
+}
+/* Without its drawings it leaves room for the button beside it. With large text the panel of species has it. */
+.app[data-layout='landscape'] .app-where .ui-icon {
+  display: none;
+}
+@container (max-width: 22rem) {
+  .app-where .ui-icon {
+    display: none;
+  }
+}
+@container (max-width: 17rem) {
+  .app-where {
+    display: none;
+  }
+}
+.app[data-tight] .app-where {
+  display: none;
+}
+.app[data-layout='desktop'] .app-where,
+.app[data-layout='landscape'] .app-where {
+  flex: none;
+}
+.app[data-layout='desktop'] .app-controls,
+.app[data-layout='landscape'] .app-controls {
+  justify-content: flex-start;
+}
+.app:is([data-layout='desktop'], [data-layout='landscape']) .app-controls-round {
+  margin-left: auto;
+}
+/* What the map writes at its foot goes over that row. */
+.app:not([data-layout='desktop'], [data-layout='landscape']) .map-foot-start {
+  margin-bottom: calc(var(--target) + var(--s-2));
 }
 .app-controls :focus-visible {
   box-shadow: 0 0 0 2px var(--c-face);
@@ -201,6 +231,20 @@
 .app-bar[data-kind='connection'] {
   background: var(--c-caution);
   color: var(--c-on-caution);
+}
+/* Beside a danger the warning is one more line of the plate, with its end, and the sheet has the rest. */
+.app-top:has(.ui-plate[data-tone='danger']) .app-bar[data-kind='connection'] {
+  padding-block: 0 var(--s-1);
+  border-top: 0;
+  background: var(--c-danger);
+  color: var(--c-on-danger);
+}
+.app-top:has(.ui-plate[data-tone='danger']) .app-bar[data-kind='connection'] > div,
+.app-top:has(.app-bar[data-kind='connection']) .ui-plate-official {
+  display: none;
+}
+.app[data-tight] .map-locate {
+  display: none;
 }
 /* One request at a time: a new version can wait for a warning. */
 .app-top:has([data-kind='connection']) :is([data-kind='update'], [data-kind='install']) {
@@ -349,12 +393,12 @@
   margin-inline: auto;
 }
 /* On a desktop the map and its buttons move aside, as for any other panel. */
-.app[data-layout='desktop'] .app-view:not([data-wide]) {
+.app[data-layout='desktop'] .app-view {
   justify-self: end;
   width: var(--panel-w);
   border-left: 2px solid var(--c-rule);
 }
-.app[data-layout='desktop']:has(.app-view:not([data-wide])) {
+.app[data-layout='desktop']:has(.app-view) {
   --panel-w: 560px;
 }
 
@@ -435,4 +479,21 @@
 .app-table td {
   text-align: right;
   font: var(--t-row-figure);
+}
+
+/* Large text: a name is never cut. In rem, so that it follows the size of the text and not the screen. */
+.app-plate {
+  container-type: inline-size;
+}
+@container (max-width: 17rem) {
+  .app[data-plate='compact'] .ui-plate-main b,
+  .ui-plate-main b {
+    display: block;
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  .app[data-plate='compact'] .ui-plate-main > span {
+    display: block;
+  }
 }

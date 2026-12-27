@@ -413,8 +413,28 @@ export function buildStyle(
           paint: halo(t, t.label),
         },
       ]),
+      {
+        // Seen from a boat: where the harbours are, and nothing about launching from them.
+        id: 'harbour',
+        type: 'symbol',
+        source: 'places',
+        minzoom: 8.5,
+        filter: ['==', ['get', 'kind'], 'port'],
+        layout: {
+          visibility: 'none',
+          'icon-image': 'harbour',
+          'text-field': ['step', ['zoom'], '', 11, ['get', 'name']],
+          'text-font': FONT,
+          'text-size': 14,
+          'text-max-width': 8,
+          'text-variable-anchor': ['left', 'right', 'top', 'bottom'],
+          'text-radial-offset': 0.9,
+          'text-optional': true,
+        },
+        paint: halo(t, t.label),
+      },
       ...(options.tiles ? labels : []),
-      // The spots are buttons of the page. These invisible doubles keep the names of the map from under them.
+      // The spots and the panels belong to the page. These invisible squares keep the names of the map from under them.
       {
         id: 'mark',
         type: 'symbol',
@@ -422,21 +442,9 @@ export function buildStyle(
         layout: {
           'icon-image': 'blank',
           'icon-allow-overlap': true,
-          'text-field': ['get', 'label'],
-          'text-font': FONT,
-          'text-size': 17,
-          'text-anchor': ['get', 'anchor'],
-          'text-offset': [
-            'case',
-            ['==', ['get', 'anchor'], 'left'],
-            ['literal', [1.1, 0]],
-            ['literal', [-1.1, 0]],
-          ],
-          'text-justify': 'left',
-          'text-max-width': 9,
-          'text-allow-overlap': true,
+          'icon-padding': 0,
         },
-        paint: { 'text-opacity': 0, 'icon-opacity': 0 },
+        paint: { 'icon-opacity': 0 },
       },
     ],
   };

@@ -7,6 +7,7 @@ import { register } from '../i18n/translator.ts';
 import {
   Age,
   Boundary,
+  Button,
   Confidence,
   Icon,
   Plate,
@@ -20,6 +21,7 @@ import { plateMessages } from './messages-plate.ts';
 import { hourOf, openSpot } from './open.ts';
 import { plateOf } from './answer.ts';
 import { useHome } from './load.ts';
+import { useProposal } from '../score/proposal.ts';
 
 register(plateMessages);
 const Details = lazy(async () => (await Promise.all([import('./Details.tsx'), loadMessages()]))[0]);
@@ -51,6 +53,18 @@ export default function Answer() {
     if (explain && useShell.getState().sheet === 'low') useShell.getState().setSheet('half');
   }, [explain]);
 
+  // The map marks and names the spot that the plate proposes.
+  useEffect(() => {
+    useProposal.setState({
+      proposal:
+        answer?.kind === 'go'
+          ? { spot: answer.spot, window: answer.window }
+          : answer?.kind === 'flat'
+            ? { spot: answer.spot, window: null }
+            : null,
+    });
+  }, [answer]);
+
   if (state.status === 'loading')
     return (
       <>
@@ -67,9 +81,7 @@ export default function Answer() {
         <Plate
           spoken={`${safety}. ${t('home.noZone')}. ${title}. ${body}`}
           safety={<SafetyLine level="unknown">{safety}</SafetyLine>}
-          {...(state.error.retryable
-            ? { open: { label: `${title}. ${t('ui.retry')}`, onClick: retry } }
-            : {})}
+          {...(state.error.retryable ? { action: <Button onClick={retry}>{t('ui.retry')}</Button> } : {})}
         >
           <PlateAnswer when={title} line={body} />
         </Plate>
@@ -114,7 +126,12 @@ export default function Answer() {
           }
           open={{ label: `${view.headline}. ${t('home.see.sea')}`, onClick: see }}
         >
-          <PlateDanger headline={view.headline} cause={view.cause} after={view.after} />
+          <PlateDanger
+            headline={view.headline}
+            cause={view.cause}
+            official={view.official}
+            after={view.after}
+          />
         </Plate>
         {sheet}
       </>

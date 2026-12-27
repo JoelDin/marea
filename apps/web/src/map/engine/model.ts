@@ -16,7 +16,7 @@ import {
 import { type DataClient } from '../../contracts.ts';
 import { type Format } from '../../i18n/format.ts';
 import { contourLines, soften } from '../ground/contours.ts';
-import { type FieldLayer } from '../gl/FieldLayer.ts';
+import { type FieldLayer, temperatureRange } from '../gl/FieldLayer.ts';
 import { type FlowLayer } from '../gl/FlowLayer.ts';
 import {
   type ModelCell,
@@ -29,7 +29,7 @@ import {
 } from '../model/cells.ts';
 import { type Feature, type SetData } from '../model/features.ts';
 import { RETRY_MS } from './ground.ts';
-import { patchMap } from './state.ts';
+import { patchMap, useMap } from './state.ts';
 
 export type ModelLayer = Extract<MapLayer, 'temperature' | 'currents' | 'waves' | 'wind'>;
 const isModelLayer = (l: MapLayer): l is ModelLayer =>
@@ -223,6 +223,8 @@ export class ModelController {
     const on = (l: ModelLayer) => this.layers.includes(l) && tiles.length > 0;
     const heat = on('temperature') ? nodeField(tiles, this.hour, 1, readTemperature) : null;
     this.field.set(heat);
+    const range = heat && temperatureRange(heat.values[0]!);
+    if (range?.some((v, i) => v !== useMap.getState().temperature[i])) patchMap({ temperature: range });
     this.setData(
       'cells-temperature',
       on('temperature') ? cellFeatures('temperature', tiles, this.hour, this.format, this.sea) : [],

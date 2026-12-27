@@ -1,10 +1,11 @@
 import { useI18n } from '../i18n/index.ts';
-import { Chip, IconButton } from '../ui/index.tsx';
+import { FISHING_MODES } from '@marea/shared';
+import { Chip, IconButton, Segmented } from '../ui/index.tsx';
 import { speciesName } from './names.ts';
 import { useShell } from './shell.ts';
 import { useApp } from './store.ts';
 
-/** Species, search, layers and more, over the map and above the sheet. */
+/** From land or from a boat, species, search, layers and more, over the map and above the sheet. */
 export function Controls() {
   const i18n = useI18n();
   const { t } = i18n;
@@ -13,11 +14,19 @@ export function Controls() {
   const filters = useApp((s) => s.settings.methods.length);
   const { openDialog } = useShell.getState();
   const name = species === 'any' ? t('app.pill.any') : speciesName(i18n, species);
-  const pill = t(`app.pill.${mode}`, { species: name });
   return (
     <div className="app-controls" role="group" aria-label={t('app.region.controls')}>
+      <div className="app-where">
+        <Segmented
+          label={t('app.where')}
+          hideLabel
+          value={mode}
+          onChange={(m) => useApp.getState().updateSettings({ mode: m })}
+          options={FISHING_MODES.map((m) => ({ value: m, label: t(`app.where.${m}`), icon: m }))}
+        />
+      </div>
       <Chip opens="dialog" onClick={() => openDialog('species')}>
-        {filters > 0 ? t('app.pill.filters', { pill, count: filters }) : pill}
+        {filters > 0 ? t('app.pill.filters', { pill: name, count: filters }) : name}
       </Chip>
       <span className="app-controls-round">
         <IconButton

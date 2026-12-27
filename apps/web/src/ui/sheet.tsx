@@ -22,6 +22,7 @@ const step = (from: SheetPosition, by: 1 | -1): SheetPosition => ORDER[ORDER.ind
 
 /** Faster than this, in px per ms, a release goes to the next position instead of the nearest. */
 const FLICK = 0.5;
+const MAP_LEFT_PX = 160;
 /** Where a drag ends: the nearest height, or the next one in the direction of a fast release. */
 export function settle(
   height: number,
@@ -132,7 +133,9 @@ export function Sheet({ title, children, onClose, position, onPosition, onHeight
   }, [panel]);
 
   const heights = (): Record<SheetPosition, number> => {
-    const half = Math.max(box.head, Math.min(box.stage, Math.round(window.innerHeight * 0.41)));
+    // Half way it leaves a strip of map with its controls, except where not even two lines of text would fit.
+    const wanted = Math.min(Math.round(window.innerHeight * 0.41), box.stage - MAP_LEFT_PX);
+    const half = Math.min(box.stage, Math.max(box.head + 96, wanted));
     return { low: box.head, half, full: box.stage };
   };
   const covered = panel || box.stage === 0 ? 0 : heights()[position];
@@ -205,7 +208,11 @@ export function Sheet({ title, children, onClose, position, onPosition, onHeight
       data-position={panel ? undefined : position}
       data-dragging={dragging || undefined}
       aria-labelledby={id}
-      style={box.head ? { '--sheet-head': `${box.head}px` } : undefined}
+      style={
+        box.head
+          ? { '--sheet-head': `${box.head}px`, ...(panel ? {} : { '--sheet-half': `${heights().half}px` }) }
+          : undefined
+      }
       onKeyDown={(e) => {
         if (e.key !== 'Escape' || e.defaultPrevented) return;
         if (!panel && position !== 'low') move(-1);

@@ -28,6 +28,21 @@ const level = (h: Partial<Hour>, more: Partial<SafetyInput> = {}) =>
   assessSafety(input(around(h), more)).level;
 
 describe('assessSafety', () => {
+  it('does not judge a harbour by the open sea, and never recommends what it does not know', () => {
+    const rough = assessSafety(input(around({ waveHeightM: 3.4 }), { exposure: 0.05 }));
+    expect(rough.level).toBe('unknown');
+    expect(rough.reasons.map((r) => r.cause)).toEqual(['shelteredWaves']);
+    expect(level({ waveHeightM: 3.4 }, { exposure: 0.11 })).toBe('danger');
+    expect(level({ waveHeightM: 3.4, gustMs: 25 }, { exposure: 0.05 })).toBe('danger');
+    expect(level({ waveHeightM: 3.4 }, { exposure: 0.05, mode: 'boat' })).toBe('danger');
+  });
+  it('asks for care on exposed shore at night, and only there', () => {
+    expect(level({}, { exposure: 0.8, dark: true })).toBe('caution');
+    expect(level({}, { exposure: null, dark: true })).toBe('caution');
+    expect(level({}, { exposure: 0.2, dark: true })).toBe('ok');
+    expect(level({}, { exposure: 0.8, mode: 'boat', dark: true })).toBe('ok');
+    expect(level({ waveHeightM: 3 }, { exposure: 0.8, dark: true })).toBe('danger');
+  });
   it('uses stricter limits on exposed rock, unknown exposure and boats', () => {
     const at = (waveHeightM: number, more: Partial<SafetyInput>) =>
       level({ waveHeightM, wavePeriodS: 5 }, more);

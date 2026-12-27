@@ -32,7 +32,10 @@ export function readRuleColours(): RuleColours {
 }
 
 export interface RuleData {
+  /** Hours the hand can reach. */
   readonly span: Span;
+  /** Hours drawn: with the whole week in sight, from the first midnight. */
+  readonly axis: Span;
   readonly days: readonly DayOnRule[];
   readonly nights: readonly Night[];
   readonly series: TideSeries | null;
@@ -67,11 +70,11 @@ export function drawHand(
   height: number,
   scale: Scale,
   time: UtcMs,
-  span: Span,
+  axis: Span,
   c: RuleColours,
 ): void {
   const curve = height - STRIP - LABELS;
-  const hx = xOf(time, time, scale, span);
+  const hx = xOf(time, time, scale, axis);
   g.setLineDash([]);
   g.fillStyle = c.face;
   g.fillRect(hx - 3.5, 0, 7, curve + STRIP + 2);
@@ -97,12 +100,16 @@ export function drawRule(
 ): void {
   const w = scale.width;
   const curve = height - STRIP - LABELS;
-  const x = (t: number) => xOf(t, time, scale, d.span);
+  const x = (t: number) => xOf(t, time, scale, d.axis);
   const seen = (t: number, margin = 60) => x(t) > -margin && x(t) < w + margin;
   g.clearRect(0, 0, w, height);
   g.save();
   g.fillStyle = c.night;
-  for (const n of d.nights) g.fillRect(x(n.from), 0, x(n.to) - x(n.from), curve);
+  for (const n of d.nights) {
+    // The first night goes on to the edge of the rule, as the curve does.
+    const from = n.from <= d.axis.start ? Math.min(0, x(n.from)) : x(n.from);
+    g.fillRect(from, 0, x(n.to) - from, curve);
+  }
 
   tide(g, curve, w, x, now, d, c, f, scale);
   strip(g, curve, scale.pxPerHour, x, seen, d, c);
@@ -115,23 +122,46 @@ export function drawRule(
   g.restore();
 }
 
+/** Pixel of each height of the tide. */
+function levels(series: TideSeries, curve: number, crest: number): (height: number) => number {
+  const heights = series.turns.map((t) => t.height);
+  const low = series.datum === 'lat' ? 0 : Math.min(...heights);
+  const high = Math.max(...heights);
+  return (h) => curve - 3 - ((h - low) / Math.max(0.5, high - low)) * (curve - 3 - crest);
+}
+/** Highs inside the water, lows above it. A tide too small to hold the text gets it above. */
+const timeTop = (isHigh: boolean, level: number, curve: number): number =>
+  isHigh ? Math.min(level + 5, curve - 16) : Math.max(2, level - 16);
+
+/** Line of the change of day, open where the time of a turn stands. */
+function midnight(
+  g: CanvasRenderingContext2D,
+  at: number,
+  bottom: number,
+  curve: number,
+  x: (t: number) => number,
+  series: TideSeries | null,
+): void {
+  const near = series?.turns.find((t) => Math.abs(x(t.t) - at) < 23);
+  if (!series || !near) return stroke(g, [at, 0], [at, bottom]);
+  const top = timeTop(near.kind === 'high', levels(series, curve, 5)(near.height), curve);
+  if (top > 3) stroke(g, [at, 0], [at, top - 3]);
+  stroke(g, [at, top + 15], [at, bottom]);
+}
+
 function tide(
   g: CanvasRenderingContext2D,
   curve: number,
   w: number,
   x: (t: number) => number,
   now: UtcMs,
-  { series, span }: RuleData,
+  { series, axis: span }: RuleData,
   c: RuleColours,
   f: Format,
   scale: Scale,
 ): void {
   if (!series || series.turns.length < 2) return;
-  const heights = series.turns.map((t) => t.height);
-  const low = series.datum === 'lat' ? 0 : Math.min(...heights);
-  const high = Math.max(...heights);
-  const crest = scale.whole ? TIMES : 5;
-  const y = (h: number) => curve - 3 - ((h - low) / Math.max(0.5, high - low)) * (curve - 3 - crest);
+  const y = levels(series, curve, scale.whole ? TIMES : 5);
   const perPx = HOUR / scale.pxPerHour;
   const t0 = span.start + ((0 - x(span.start)) / scale.pxPerHour) * HOUR;
   const area = new Path2D();
@@ -176,10 +206,8 @@ function tide(
     }
     const past = turn.t < now;
     g.fillStyle = isHigh && !past ? c.onTide : c.ink;
-    // Highs inside the water, lows above it. A tide too small to hold the text gets it above.
-    const top = y(turn.height);
-    g.textBaseline = isHigh ? 'top' : 'bottom';
-    g.fillText(f.clock(turn.t), tx, isHigh ? Math.min(top + 5, curve - 16) : Math.max(16, top - 2));
+    g.textBaseline = 'top';
+    g.fillText(f.clock(turn.t), tx, timeTop(isHigh, y(turn.height), curve));
   }
 }
 
@@ -204,7 +232,7 @@ function strip(
       g.clip();
       pen(g, m.state === 'danger' ? c.danger : c.ink2, 2.5, m.state === 'danger' ? [] : [4, 3]);
       // Counted from the hour, so that the hatch travels with the rule.
-      const first = Math.floor((left - x(d.span.start)) / 7) * 7 + x(d.span.start) - 14;
+      const first = Math.floor((left - x(d.axis.start)) / 7) * 7 + x(d.axis.start) - 14;
       for (let k = first; k < right + 14; k += 7) stroke(g, [k, top + STRIP], [k + STRIP, top]);
       g.restore();
       continue;
@@ -251,21 +279,26 @@ function hours(
   g.textBaseline = 'alphabetic';
   g.textAlign = 'center';
   const base = height - 4;
-  const every = scale.pxPerHour >= 18 ? 3 : 12;
+  const every = scale.pxPerHour >= 18 ? 3 : 6;
   for (const day of d.days) {
     if (seen(day.start) && day.start > d.span.start) {
+      const at = Math.round(x(day.start)) + 0.5;
       pen(g, c.ink, 1);
-      stroke(g, [Math.round(x(day.start)) + 0.5, 0], [Math.round(x(day.start)) + 0.5, height - LABELS]);
+      // With the whole week in sight it passes under the line of times and goes on to the edge of the tab.
+      if (scale.whole) stroke(g, [at, TIMES], [at, height]);
+      else midnight(g, at, height - LABELS, height - LABELS - STRIP, x, d.series);
     }
     // By the wall clock, so days of 23 and 25 hours keep their labels right.
     for (let t: UtcMs = day.start; t < day.end; t = addHours(t, 1)) {
-      if (!seen(t) || t < d.span.start || t > d.span.end + HOUR) continue;
+      if (!seen(t) || t < d.axis.start || t > d.span.end + HOUR) continue;
       const { hour } = toCivil(t);
       if (hour % every !== 0) continue;
-      const midnight = hour === 0;
-      g.font = `${midnight ? 700 : 600} ${FONT}`;
-      g.fillStyle = midnight ? c.ink : c.ink2;
-      g.fillText(midnight ? f.dayShort(t) : String(hour), x(t), base);
+      const newDay = hour === 0;
+      // The tab below has the name of the day.
+      if (scale.whole && (newDay || x(t) > scale.width - 8)) continue;
+      g.font = `${newDay ? 700 : 600} ${FONT}`;
+      g.fillStyle = newDay ? c.ink : c.ink2;
+      g.fillText(newDay ? f.dayShort(t) : String(hour), x(t), base);
     }
   }
 }

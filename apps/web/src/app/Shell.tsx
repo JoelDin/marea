@@ -8,7 +8,6 @@ import {
   Button,
   Dialog,
   ErrorNote,
-  Icon,
   Loading,
   Notice,
   Plate,
@@ -70,7 +69,7 @@ function PlateFallback({ retry }: { readonly retry: () => void }) {
     <Plate
       spoken={`${t('app.fallback.safety')}. ${title}. ${t('app.fallback.body')}`}
       safety={<SafetyLine level="unknown">{t('app.fallback.safety')}</SafetyLine>}
-      open={{ label: `${title}. ${t('ui.retry')}`, onClick: retry }}
+      action={<Button onClick={retry}>{t('ui.retry')}</Button>}
     >
       <PlateAnswer when={title} line={t('app.fallback.body')} />
     </Plate>
@@ -191,7 +190,7 @@ function OpenDialog() {
   );
 }
 
-/** The log brings its own header and uses the whole width. Until it arrives, or if it fails, there is a way back. */
+/** The log brings its own header. Until it arrives, or if it fails, there is a way back. */
 function LogPage() {
   return (
     <Boundary
@@ -204,7 +203,6 @@ function LogPage() {
       <Suspense fallback={<View view="log">{lines}</View>}>
         <div
           className="app-view"
-          data-wide
           onKeyDown={(e) => {
             if (e.key === 'Escape' && !e.defaultPrevented) useApp.getState().navigate('map');
           }}
@@ -226,6 +224,9 @@ function useAfterFirstPaint(): boolean {
   return ready;
 }
 
+/** Less map than this has room for one row of controls, not for the location button above them. */
+const TIGHT_PX = 128;
+
 /** `answer` is replaced only by the gallery, to see the layout with made-up answers. */
 export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode }) {
   const { t } = useI18n();
@@ -245,13 +246,17 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
   const onHeight = useCallback((px: number) => {
     root.current?.style.setProperty('--covered', `${px}px`);
     clearTimeout(settled.current);
-    settled.current = setTimeout(() => useShell.setState({ covered: px }), 120);
+    settled.current = setTimeout(() => {
+      useShell.setState({ covered: px });
+      const stage = root.current?.querySelector<HTMLElement>('.app-map')?.offsetHeight ?? 0;
+      root.current?.toggleAttribute('data-tight', stage > 0 && stage - px < TIGHT_PX);
+    }, 120);
   }, []);
 
   const compact =
     layout === 'landscape' || (!side && (position === 'full' || (position === 'half' && !home)));
   // Over the whole screen on phones and tablets, the view hides the rest; on a desktop it sits beside it.
-  const hidden = view === 'log' || (view !== 'map' && layout !== 'desktop');
+  const hidden = view !== 'map' && layout !== 'desktop';
   return (
     <div
       ref={root}
@@ -287,12 +292,10 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
           </Boundary>
         </div>
         <div className="app-float">
-          {!online && (
-            <p className="app-offline" role="status">
-              <Icon name="offline" size={20} />
-              {t('app.offline')}
-            </p>
-          )}
+          {/* The plate shows it. Here it is only announced, at the moment the signal goes. */}
+          <p className="ui-hidden" role="status">
+            {!online && t('app.offline')}
+          </p>
           <Part>
             <Controls />
           </Part>

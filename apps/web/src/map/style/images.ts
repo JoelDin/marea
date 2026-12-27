@@ -1,4 +1,5 @@
 import { type Map as MapLibreMap } from 'maplibre-gl';
+import { ANCHOR } from '../controls/kinds.tsx';
 import { type MapTokens } from './tokens.ts';
 
 const RATIO = 2;
@@ -41,6 +42,18 @@ export function mapImages(t: MapTokens): Readonly<Record<string, ImageData>> {
       c.fillRect(0, 0, 8, 8);
       c.fillStyle = t.label;
       c.fillRect(2, 2, 4, 4);
+    }),
+    harbour: image(20, 20, (c) => {
+      const anchor = new Path2D(ANCHOR);
+      c.translate(2, 2);
+      for (const [colour, width] of [
+        [t.halo, 5],
+        [t.label, 1.75],
+      ] as const) {
+        c.strokeStyle = colour;
+        c.lineWidth = width;
+        c.stroke(anchor);
+      }
     }),
     // Leans opposite to the danger hatch, so that red night mode can tell them apart.
     'zone-hatch': image(12, 12, (c) => {

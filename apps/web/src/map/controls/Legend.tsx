@@ -1,12 +1,14 @@
 import { type MessageKey, SEABED_CLASSES } from '@marea/shared';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../app/store.ts';
 import { useFormat, useI18n } from '../../i18n/index.ts';
+import { Icon, useLayout } from '../../ui/index.tsx';
 import { useMap } from '../engine/state.ts';
 import { useTheme } from '../look.ts';
 import { paletteBytes } from '../style/palette.ts';
 import { SYMBOL, seabedSymbols } from '../style/seabed.ts';
-import { TEMPERATURE_RANGE, readTokens } from '../style/tokens.ts';
+import { TEMPERATURE_STRENGTH } from '../gl/FieldLayer.ts';
+import { readTokens } from '../style/tokens.ts';
 
 const [WIDTH, BAR] = [120, 14];
 
@@ -26,10 +28,17 @@ function Swatch({ kind }: { readonly kind: 'score' | 'temperature' | 'low' | 'da
     g.fillRect(0, 0, width, BAR);
     if (wide || kind === 'low') {
       const p = paletteBytes(kind === 'temperature' ? t.temperature : t.score);
+      g.globalAlpha = kind === 'temperature' ? TEMPERATURE_STRENGTH : 1;
       for (let x = 0; x < width; x++) {
         const i = (wide ? Math.round((x / (width - 1)) * 255) : 150) * 4;
         g.fillStyle = `rgb(${p[i]} ${p[i + 1]} ${p[i + 2]})`;
-        if (kind !== 'low' || x % 10 < 5) g.fillRect(x, 0, 1, BAR);
+        g.fillRect(x, 0, 1, BAR);
+      }
+      g.globalAlpha = 1;
+      if (kind === 'low') {
+        // The gaps of the map, one between every two rows of dots.
+        g.fillStyle = t.sea;
+        for (const y of [2, 9]) g.fillRect(0, y, width, 3);
       }
     }
     if (kind === 'score') {
@@ -69,7 +78,23 @@ const SEABED: Record<(typeof SEABED_CLASSES)[number], MessageKey> = {
   mud: 'map.seabed.mud',
   unknown: 'map.seabed.unknown',
 };
+/** Seven rows hide a whole ría of a phone: there they wait behind a button. */
 function SeabedKey() {
+  const { t } = useI18n();
+  const phone = useLayout() === 'phone';
+  const [open, setOpen] = useState(false);
+  if (!phone) return <SeabedList />;
+  return (
+    <div className="map-legend-fold">
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {t('map.legend.seabed')}
+        <Icon name={open ? 'chevronDown' : 'chevronUp'} size={20} />
+      </button>
+      {open && <SeabedList />}
+    </div>
+  );
+}
+function SeabedList() {
   const { t } = useI18n();
   const theme = useTheme();
   const box = useRef<HTMLUListElement>(null);
@@ -107,22 +132,23 @@ export function Legend() {
   const worst = useMap((s) => s.worst);
   const low = useMap((s) => s.anyLowConfidence);
   const drawn = useMap((s) => s.frames > 0 && !s.scoreFailed);
-  const score = layers.includes('score') && drawn;
+  const yields = useMap((s) => s.legendYields);
+  const anyIndex = useMap((s) => s.anyIndex);
+  const [coldest, warmest] = useMap((s) => s.temperature);
+  const score = layers.includes('score') && drawn && anyIndex;
   const temperature = layers.includes('temperature');
   const bad = drawn && (worst === 'danger' || worst === 'unknown') ? worst : null;
   const seabed = layers.includes('seabed');
   if (!score && !temperature && !seabed && !bad) return null;
   return (
-    <div className="map-legend">
+    <div className="map-legend" data-yields={yields || undefined}>
       {(score || temperature) && (
         <figure>
           <figcaption>{t(temperature ? 'map.legend.temperature' : 'map.legend.index')}</figcaption>
           <Swatch kind={temperature ? 'temperature' : 'score'} />
           <p className="map-legend-scale" data-kind={temperature ? 'temperature' : 'score'}>
             {temperature
-              ? [...TEMPERATURE_RANGE.slice(0, 1), 16, ...TEMPERATURE_RANGE.slice(1)].map((v) => (
-                  <span key={v}>{f.number(v)}°</span>
-                ))
+              ? [coldest, (coldest + warmest) / 2, warmest].map((v) => <span key={v}>{f.number(v)}°</span>)
               : [0, 60, 75, 100].map((v) => (
                   <span key={v} style={{ left: `${v}%` }}>
                     {v}

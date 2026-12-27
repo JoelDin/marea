@@ -31,7 +31,7 @@ export const limitsFor = (config: SafetyConfig, mode: SafetyInput['mode'], expos
 
 /** With its unit, so that the text follows the settings. Wave power and storm energy are plain numbers. */
 const shown = (cause: SafetyCause, value: number): Quantity =>
-  cause === 'waveHeight'
+  cause === 'waveHeight' || cause === 'shelteredWaves'
     ? { kind: 'height', value }
     : cause === 'wind' || cause === 'gust'
       ? { kind: 'speed', value }
@@ -65,7 +65,17 @@ function judgeHour(h: Hour, input: SafetyInput, config: SafetyConfig): SafetyRea
   };
 
   const { waveHeightM, wavePeriodS, windMs, gustMs, visibilityM, weatherCode, capeJkg, precipitationMm } = h;
+  // Behind a breakwater the wave of the open sea is no measure of the water: over the limit it means "unknown",
+  // which blocks the recommendation as danger does, without claiming what nobody knows.
+  const sheltered =
+    input.mode === 'shore' && input.exposure !== null && input.exposure <= config.shelteredUpTo;
   if (waveHeightM === null) missing('missingWaves');
+  else if (
+    sheltered &&
+    (waveHeightM >= limits.waveHeightM.danger ||
+      (wavePeriodS !== null && 0.49 * waveHeightM ** 2 * wavePeriodS >= limits.wavePowerKwM.danger))
+  )
+    number('shelteredWaves', 'unknown', waveHeightM, limits.waveHeightM.danger);
   else {
     above('waveHeight', waveHeightM, limits.waveHeightM);
     if (wavePeriodS === null) missing('missingPeriod');
@@ -128,6 +138,17 @@ export const assessSafety: SafetyApi['assessSafety'] = (input) => {
       decidedBy: null,
     });
   }
+  if (
+    input.dark &&
+    input.mode === 'shore' &&
+    (input.exposure === null || input.exposure > config.exposedAbove)
+  )
+    reasons.push({
+      cause: 'darkness',
+      level: 'caution',
+      message: msg('safety.cause.darkness'),
+      decidedBy: null,
+    });
   for (let d = -config.neighbourHours; d <= config.neighbourHours; d++) {
     const hour = input.hours.find((h) => h.t === input.t + d * HOUR);
     if (hour) reasons.push(...judgeHour(hour, input, config));

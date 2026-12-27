@@ -42,9 +42,9 @@ import {
   usable,
 } from './formState.ts';
 import { type Open, closeForm, useFormHost } from './host.ts';
-import { sizeAdvice } from './legal.ts';
+import { declareRule, sizeAdvice } from './legal.ts';
 import { methodName, speciesName } from './names.ts';
-import { SizeAdviceBox } from './SizeAdvice.tsx';
+import { DeclareNote, SizeAdviceBox } from './SizeAdvice.tsx';
 import { useConditions } from './useConditions.ts';
 import { removeWithUndo, usePhoto } from './useLog.ts';
 import './log.css';
@@ -175,6 +175,11 @@ function CatchForm({ open }: { readonly open: Open }) {
       ),
     [v, caughtAt, now],
   );
+  const declare = declareRule(
+    { ...v, species: v.species === 'other' ? null : v.species },
+    caughtAt ?? now,
+    regulationsFor,
+  );
   const needsWeight = advice.kind === 'rules' && advice.checks.some((c) => c.rule.rule.unit === 'kg');
   const byMantle = advice.kind === 'rules' && advice.checks.some((c) => c.rule.rule.unit === 'cmMantle');
   const message = (name: FieldName) => (errors[name] ? t(errors[name]) : null);
@@ -231,6 +236,7 @@ function CatchForm({ open }: { readonly open: Open }) {
           )}
           {fish && needsWeight && weightField}
           {fish && <SizeAdviceBox advice={advice} released={v.released} />}
+          {declare && <DeclareNote rule={declare} />}
           {fish && (
             <Switch
               label={t('log.form.released')}

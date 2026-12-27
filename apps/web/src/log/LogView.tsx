@@ -3,7 +3,6 @@ import { type CatchEntry, type SpeciesId, SPECIES_IDS, toCivilDate } from '@mare
 import { useMemo, useState } from 'react';
 import { useApp } from '../app/store.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
-import { ConnectionLine } from '../offline/ConnectionLine.tsx';
 import {
   Button,
   Chip,
@@ -58,10 +57,9 @@ export function LogView() {
     <section className="log" aria-labelledby="log-title">
       <header className="log-head">
         <IconButton icon="back" look="bare" label={t('log.back')} onClick={() => navigate('map')} />
-        <h1 id="log-title">{t('log.title')}</h1>
+        <h2 id="log-title">{t('log.title')}</h2>
       </header>
       <div className="log-body">
-        <ConnectionLine />
         {state.status === 'loading' && (
           <Loading>
             <Skeleton height="56px" />
@@ -72,7 +70,7 @@ export function LogView() {
         {state.status === 'error' && <ErrorNote code={state.error.code} onRetry={retry} />}
         {/* One tree with and without catches: the first import must not lose its own result. */}
         {state.status === 'ready' && (
-          <div className={all.length > 0 ? 'log-columns' : undefined}>
+          <div className="log-columns">
             <div>
               {all.length === 0 && <EmptyNote reason="noCatches" />}
               {present.length > 1 && (

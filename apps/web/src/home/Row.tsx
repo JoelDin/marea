@@ -1,4 +1,4 @@
-import { type RankedSpot } from '@marea/shared';
+import { type RankedSpot, type UtcMs } from '@marea/shared';
 import { type ReactNode } from 'react';
 import { accessNotes, spotName } from '../app/spotName.ts';
 import { useApp } from '../app/store.ts';
@@ -9,8 +9,8 @@ import { hourOf, openSpot } from './open.ts';
 import { type Period } from './load.ts';
 
 /** What makes this spot different on the way there. That no access was checked is said once for the whole list. */
-export const ownAccess = (r: Pick<RankedSpot, 'spot'>) =>
-  accessNotes({ access: r.spot.access.filter((a) => a !== 'unverified' && a !== 'boatOnly') });
+export const ownAccess = (r: Pick<RankedSpot, 'spot'>, t: UtcMs) =>
+  accessNotes({ access: r.spot.access.filter((a) => a !== 'unverified' && a !== 'boatOnly') }, t);
 
 /** One spot of a list: name, how far, hours in the week view, care needed and index. */
 export function SpotRow({
@@ -35,7 +35,7 @@ export function SpotRow({
     any && t(`species.${species}.name`),
     f.distance(r.distanceKm),
     r.spot.near,
-    ...ownAccess(r).map(i18n.ref),
+    ...ownAccess(r, now).map(i18n.ref),
   ];
   return (
     <ListRow

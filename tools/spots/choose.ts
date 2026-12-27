@@ -9,6 +9,7 @@ import {
 } from '@marea/shared';
 import { structureStrength } from '@marea/scoring';
 import { type Facts, type FactsAt } from './ground.ts';
+import { type Footing } from './footing.ts';
 
 export interface Candidate extends LatLon {
   readonly mode: FishingMode;
@@ -81,19 +82,29 @@ const SHORE = {
   fromNameKm: 0.5,
   /** Always under water, and no deeper than a cast can use. */
   depthM: [0.5, 40],
+  /** Inner rías are left out, but not harbours: that is where people fish in winter. */
   leastExposure: 0.1,
+  /** With an islet nearer than the mainland, only a cast from the mainland this short makes it a shore spot. */
+  besideIsletM: 120,
+  /** Names are placed by hand on the map, some metres off. */
+  nameOnFootM: 40,
   apartKm: 1,
   /** Places of one kind are spread wider, so that one name after another does not repeat the same coast. */
   sameKindApartKm: 2.5,
 } as const;
 /** Quays of commercial harbours, marinas and the like: named like ports, but nobody may fish there. */
 const NOT_FOR_FISHING =
-  /tran?satl[aá]ntic|comercial|ferroviari|d[aá]rsena|deportiv|club|pasaxeir|pesquer|aduana|frontera|fronteira/i;
+  /tran?satl[aá]ntic|transversal|calvo sotelo|ladreda|corvaceiras|comercial|ferroviari|d[aá]rsena|deportiv|club|pasaxeir|pesquer|aduana|frontera|fronteira/i;
 /** The gazetteer files a few quays as beaches. */
 const QUAY = /^(muelle|peirao)\b/i;
 const KIND_ORDER = ['cape', 'beach', 'port', 'inlet', 'island'] as const;
 
-export function shoreCandidates(places: readonly Place[], coast: Coast, at: FactsAt): Candidate[] {
+export function shoreCandidates(
+  places: readonly Place[],
+  coast: Coast,
+  at: FactsAt,
+  footing: (p: LatLon) => Footing,
+): Candidate[] {
   const found: (Candidate & { readonly interest: number })[] = [];
   for (const place of places) {
     if (!KIND_ORDER.some((k) => k === place.kind) || NOT_FOR_FISHING.test(place.name)) continue;
@@ -101,6 +112,9 @@ export function shoreCandidates(places: readonly Place[], coast: Coast, at: Fact
     // An islet beside the coast is not a place to stand. Only islands joined to land, or with a town, count.
     const own = cellIndex(coast.window, place);
     if (own < 0 || (place.kind === 'island' && coast.onFootM[own]! > 0)) continue;
+    // Nor is any other name that belongs to an islet: it would send people across the channel.
+    const there = footing(place);
+    if (there.isletM < there.onFootM && there.onFootM > SHORE.nameOnFootM) continue;
     const within = SHORE.fromNameKm;
     let best: (Candidate & { readonly interest: number }) | null = null;
     let bestValue = -1;
@@ -108,7 +122,10 @@ export function shoreCandidates(places: readonly Place[], coast: Coast, at: Fact
       if (coast.onFootM[cellIndex(coast.window, p)]! > SHORE.reachM) continue;
       const facts = at(p);
       if (!facts || facts.coast.state !== 'sea' || facts.coast.zone !== 'none') continue;
-      if (facts.coast.shoreDistanceM > SHORE.reachM || facts.coast.exposure < SHORE.leastExposure) continue;
+      if (facts.coast.shoreDistanceM > SHORE.reachM) continue;
+      if (place.kind !== 'port' && facts.coast.exposure < SHORE.leastExposure) continue;
+      const { onFootM, isletM } = footing(p);
+      if (onFootM > SHORE.reachM || (isletM < onFootM && onFootM > SHORE.besideIsletM)) continue;
       const { depth } = facts.seafloor;
       if (depth === null || depth < SHORE.depthM[0] || depth > SHORE.depthM[1]) continue;
       // The relief decides; between similar cells, the one nearer the name.

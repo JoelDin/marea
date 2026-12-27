@@ -51,6 +51,21 @@ describe('findWindows', () => {
     );
     expect(windowsOf(found)).toEqual([[6, 10, 80], [18, 20, 80], [0, 4, 50]]); // prettier-ignore
   });
+  it('does not call flat a day whose good hours are only those of the night', () => {
+    const night = findWindows(
+      day((i) => (i < 7 || i >= 19 ? 92 : 31)),
+      outlook,
+      2,
+    );
+    expect(windowsOf(night)).toEqual([[0, 4, 92], [19, 23, 92]]); // prettier-ignore
+    expect(
+      findWindows(
+        day(() => 72),
+        outlook,
+        2,
+      ),
+    ).toEqual({ kind: 'flat', level: 72 });
+  });
   it('puts the sooner day first when a later one is no better in practice', () => {
     const at = (later: number) =>
       windowsOf(findWindows(day((i) => (i >= 6 && i < 8 ? 80 : i >= 126 && i < 128 ? later : 50), undefined, 168), outlook, 2)); // prettier-ignore

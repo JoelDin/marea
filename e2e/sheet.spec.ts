@@ -1,12 +1,11 @@
-import { type Page } from '@playwright/test';
 import {
+  firstMark,
   at,
   choose,
   DETAIL,
   dialog,
   expect,
   hand,
-  markNames,
   marks,
   minutes,
   open,
@@ -16,13 +15,6 @@ import {
   SPOT,
   test,
 } from './support/app.ts';
-
-/** Name of the first mark, once the map has settled on them. */
-async function firstMark(page: Page): Promise<string> {
-  await expect(marks(page).first()).toBeVisible();
-  await page.waitForLoadState('networkidle');
-  return /º, (.+), índice/.exec((await markNames(page))[0]!)![1]!;
-}
 
 test('tapping a spot opens its detail with every must-have @layout', async ({ page }) => {
   await open(page);
@@ -55,7 +47,8 @@ test('tapping a spot opens its detail with every must-have @layout', async ({ pa
 test('tapping the sea opens that point', async ({ page }) => {
   await open(page, '/?s=lubina&m=boat');
   await expect(marks(page).first()).toBeVisible();
-  await page.touchscreen.tap(200, 330);
+  // Open water, away from the pennant of the proposed spot.
+  await page.touchscreen.tap(330, 200);
   await expect(panel(page, 'Punto en el mar')).toContainText('Condiciones del domingo 27');
   await expect(page).toHaveURL(/p=43\.\d+,-7\.\d+/);
 });
@@ -68,10 +61,13 @@ test('the sheet follows the hour, and its good hours move the hand', async ({ pa
   await page.keyboard.press('Shift+ArrowRight');
   await expect(sheet).toContainText('Condiciones del domingo 27, a las 12:00');
   const good = sheet.getByRole('button', { name: /^\d+–\d+\sh \S+ \d+/ }).first();
-  const [, from, day] = /^(\d+)–\d+ h (\S+ \d+)/.exec((await good.innerText()).replace(/\s+/g, ' '))!;
+  const [, from, to, day] = /^(\d+)–(\d+) h (\S+ \d+)/.exec((await good.innerText()).replace(/\s+/g, ' '))!;
   await good.click();
-  const hour = `${from!.padStart(2, '0')}:00`;
-  await expect.poll(() => spoken(page)).toContain(`${day}, ${hour}`);
+  // The best hour of the window, which is not always its first.
+  const hourShown = async () => Number(new RegExp(`${day}, (\\d\\d):00`).exec(await spoken(page))?.[1]);
+  await expect.poll(hourShown).toBeGreaterThanOrEqual(Number(from));
+  expect(await hourShown()).toBeLessThan(Number(to));
+  const hour = `${String(await hourShown()).padStart(2, '0')}:00`;
   await expect(sheet).toContainText(`Condiciones del ${day}, a las ${hour}`);
 });
 

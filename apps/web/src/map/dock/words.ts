@@ -13,8 +13,10 @@ import { type Format } from '../../i18n/format.ts';
 export interface TideWords {
   /** "Marea subiendo, 2,7 m" */
   readonly state: string;
-  /** "Pleamar a las 18:59, en 2 h 29 min" */
+  /** "pleamar 18:59, en 2 h 29 min" */
   readonly next: string;
+  /** The same without the wait, which is counted from the hour asked for and means little away from the present. */
+  readonly turn: string;
 }
 /** Model tides are approximate, and without a known zero their height would mean nothing to anyone. */
 export function tideWords(
@@ -28,12 +30,13 @@ export function tideWords(
   const approx = series.source.kind === 'model';
   const phase = tr(`map.tide.${m.phase === 'slackHigh' || m.phase === 'slackLow' ? 'slack' : m.phase}`);
   const height = m.level.datum === 'lat' ? `, ${approx ? '≈ ' : ''}${f.height(m.level.height)}` : '';
+  const turn = tr(m.next.kind === 'high' ? 'map.tide.high' : 'map.tide.low', {
+    time: `${approx ? '≈ ' : ''}${f.clock(m.next.t)}`,
+  });
   return {
     state: phase + height,
-    next: tr(m.next.kind === 'high' ? 'map.tide.nextHigh' : 'map.tide.nextLow', {
-      time: `${approx ? '≈ ' : ''}${f.clock(m.next.t)}`,
-      wait: f.duration(m.next.t - t),
-    }),
+    turn,
+    next: turn + tr('map.tide.wait', { wait: f.duration(m.next.t - t) }),
   };
 }
 const SAFETY: Record<SafetyLevel, MessageKey> = {

@@ -23,6 +23,12 @@ export interface MapState {
   /** Worst safety seen in the hour on screen, for the legend. */
   readonly worst: SafetyLevel;
   readonly anyLowConfidence: boolean;
+  /** Some water on screen carries an index: without any, the legend does not explain one. */
+  readonly anyIndex: boolean;
+  /** The legend is over the chosen spot or that of the plate, and hides. */
+  readonly legendYields: boolean;
+  /** Degrees at the ends of the temperature scale, fitted to the water in view. */
+  readonly temperature: readonly [low: number, high: number];
   /** Raised when frames arrive: the spot marks read their index again. */
   readonly frames: number;
 }
@@ -39,6 +45,9 @@ export const useMap = create<MapState>()(() => ({
   enclosed: false,
   worst: 'ok',
   anyLowConfidence: false,
+  anyIndex: false,
+  legendYields: false,
+  temperature: [12, 16],
   frames: 0,
 }));
 /** Writes only what changed, so that a panel is not drawn again for nothing. */

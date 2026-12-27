@@ -2,7 +2,7 @@ import { regulationsFor } from '@marea/config';
 import { parseInstant } from '@marea/shared';
 import { describe, expect, it } from 'vitest';
 import { NOW, entry } from '../offline/testing.ts';
-import { sizeAdvice } from './legal.ts';
+import { declareRule, sizeAdvice } from './legal.ts';
 
 const advice = (patch: Parameters<typeof entry>[0], at = NOW) => sizeAdvice(entry(patch), at, regulationsFor);
 const under = (patch: Parameters<typeof entry>[0], at = NOW) => {
@@ -36,5 +36,15 @@ describe('minimum sizes', () => {
     expect(under({ species: 'lubina', point: { lat: 48.4, lon: -4.8 } })).toBe('unknown');
     expect(under({ species: null })).toBe('none');
     expect(under({ outcome: 'blank', species: 'lubina', lengthCm: null })).toBe('none');
+  });
+});
+
+describe('reporting a catch', () => {
+  const rule = (patch: Parameters<typeof entry>[0]) => declareRule(entry(patch), NOW, regulationsFor)?.id;
+  it('is recalled for sea bass and pollack that were kept', () => {
+    expect(rule({ species: 'lubina' })).toBe('lubina-declare');
+    expect(rule({ species: 'abadejo' })).toBe('abadejo-declare');
+    expect(rule({ species: 'lubina', released: true })).toBeUndefined();
+    expect(rule({ species: 'sargo' })).toBeUndefined();
   });
 });

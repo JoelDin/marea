@@ -331,6 +331,25 @@
       "validTo": null
     },
     {
+      "id": "boat-weight",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "boat",
+      "rule": {
+        "kind": "dailyLimit",
+        "value": 16,
+        "unit": "kg",
+        "per": "boat"
+      },
+      "messageKey": "legal.rule.boatWeight",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2009/20090924/Anuncio2E716_es.html",
+      "sourceName": "Orden 17/09/2009 (DOG), art. 12.4",
+      "dateChecked": "2026-12-27",
+      "validFrom": 1253829600000,
+      "validTo": null
+    },
+    {
       "id": "boat-daylight",
       "speciesId": null,
       "jurisdiction": "galicia",
@@ -392,6 +411,38 @@
       "sourceName": "Ley 6/2017, art. 131; Resolución 25/05/2022",
       "dateChecked": "2026-12-27",
       "validFrom": 1655503200000,
+      "validTo": null
+    },
+    {
+      "id": "no-lights",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "text"
+      },
+      "messageKey": "legal.rule.noLights",
+      "sourceUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2009-805",
+      "sourceName": "Ley 11/2008, art. 23 quater",
+      "dateChecked": "2026-12-27",
+      "validFrom": 935186400000,
+      "validTo": null
+    },
+    {
+      "id": "gear",
+      "speciesId": null,
+      "jurisdiction": "galicia",
+      "waters": "all",
+      "mode": "both",
+      "rule": {
+        "kind": "text"
+      },
+      "messageKey": "legal.rule.gear",
+      "sourceUrl": "https://www.xunta.gal/dog/Publicados/2009/20090924/Anuncio2E716_es.html",
+      "sourceName": "Orden 17/09/2009 (DOG), art. 14",
+      "dateChecked": "2026-12-27",
+      "validFrom": 935186400000,
       "validTo": null
     },
     {

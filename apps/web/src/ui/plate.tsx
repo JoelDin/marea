@@ -11,6 +11,7 @@ export function Plate({
   safety,
   children,
   open,
+  action,
 }: {
   // prettier-ignore
   readonly tone?: 'plain' | 'danger';
@@ -21,6 +22,8 @@ export function Plate({
   readonly children?: ReactNode;
   /** Makes the whole plate a button. The label starts with the text that is seen. */
   readonly open?: { readonly label: string; readonly onClick: () => void };
+  /** A button of its own, for an answer that could not be given. */
+  readonly action?: ReactNode;
 }) {
   return (
     <div className="ui-plate" data-tone={tone}>
@@ -29,6 +32,7 @@ export function Plate({
       <div className="ui-plate-answer" aria-hidden="true">
         {children}
       </div>
+      {action && <div className="ui-plate-action">{action}</div>}
       {open && (
         <button type="button" className="ui-plate-open" aria-label={open.label} onClick={open.onClick} />
       )}
@@ -67,10 +71,13 @@ export function PlateAnswer({
 export function PlateDanger({
   headline,
   cause,
+  official,
   after,
 }: {
   readonly headline: string;
   readonly cause?: ReactNode;
+  /** Hidden while the line under the plate names the warning and its end. */
+  readonly official?: ReactNode;
   readonly after?: ReactNode;
 }) {
   return (
@@ -79,9 +86,10 @@ export function PlateDanger({
         <Icon name="danger" size={44} />
         <strong>{headline}</strong>
       </div>
-      {(cause ?? after) && (
+      {(cause || official || after) && (
         <div className="ui-plate-cause">
           {cause && <span>{cause}</span>}
+          {official && <span className="ui-plate-official">{official}</span>}
           {after && <b>{after}</b>}
         </div>
       )}

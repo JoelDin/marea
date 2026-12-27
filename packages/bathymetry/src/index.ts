@@ -12,7 +12,7 @@ export {
   seafloorFields,
   seafloorTile,
 } from './fields.ts';
-export { landFromCoastline, landFromDepth, parseCoastline } from './landMask.ts';
+export { type Coastline, landFromCoastline, landFromDepth, parseCoastline } from './landMask.ts';
 export { parseSeabed, rasterSeabed } from './seabed.ts';
 export { longestLandKm } from './shore.ts';
 export {

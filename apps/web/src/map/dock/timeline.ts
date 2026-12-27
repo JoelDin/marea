@@ -30,21 +30,29 @@ export const spanFrom = (now: UtcMs): Span => ({
 });
 export const withinSpan = (t: number, { start, end }: Span): UtcMs => utcMs(Math.round(clamp(t, start, end)));
 
+/**
+ * What the rule draws when the whole week fits: from the first midnight, so that the days have the same width as
+ * their tabs below, also late in the evening. The hand still starts at the present.
+ */
+export const wholeSpan = (span: Span): Span => ({
+  start: civilDayBounds(toCivilDate(span.start)).start,
+  end: span.end,
+});
 /** Over this width the whole week fits: then the hand moves and the rule stays. */
 const WHOLE_WEEK_PX = 1000;
-const SIDE_PX = 20;
+export const SIDE_PX = 20;
 export interface Scale {
   readonly whole: boolean;
   readonly pxPerHour: number;
   readonly width: number;
   readonly handX: number;
 }
-export function scaleFor(width: number, phone: boolean): Scale {
+export function scaleFor(width: number, phone: boolean, hours = HORIZON_HOURS - 1): Scale {
   const whole = width > WHOLE_WEEK_PX;
   return {
     whole,
     width,
-    pxPerHour: whole ? (width - 2 * SIDE_PX) / (HORIZON_HOURS - 1) : phone ? 20 : 24,
+    pxPerHour: whole ? (width - 2 * SIDE_PX) / hours : phone ? 20 : 24,
     // More future than past in sight.
     handX: Math.round(width * 0.38),
   };

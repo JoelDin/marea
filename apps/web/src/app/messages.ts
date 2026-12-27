@@ -55,11 +55,14 @@ export const es: Messages = {
   'app.pill.filters': '{pill} · {count}',
   'app.pill.any': 'Cualquiera',
   'app.species.any': 'Cualquier especie',
+  'app.where': 'Desde dónde pescas',
+  'app.where.shore': 'Desde tierra',
+  'app.where.boat': 'En barco',
   'app.mode.shore': 'Costa',
   'app.mode.boat': 'Barco',
 
-  'app.spot.reef': 'Relieve a {distance} al {bearing} de {name}',
-  'app.spot.dropOff': 'Escalón a {distance} al {bearing} de {name}',
+  'app.spot.reef': 'Bajo a {distance} al {bearing} de {name}',
+  'app.spot.dropOff': 'Veril a {distance} al {bearing} de {name}',
   'app.spot.channel': 'Canal a {distance} al {bearing} de {name}',
 
   'ui.close': 'Cerrar',

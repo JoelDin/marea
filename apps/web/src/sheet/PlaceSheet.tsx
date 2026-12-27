@@ -1,3 +1,4 @@
+import { safetyConfig } from '@marea/config';
 import { type LatLon, bearing } from '@marea/shared';
 import { useEffect, useRef } from 'react';
 import { accessNotes, spotName } from '../app/spotName.ts';
@@ -5,7 +6,16 @@ import { useApp } from '../app/store.ts';
 import { type I18n, type PlaceSheetComponent } from '../contracts.ts';
 import { compassKey, useFormat, useI18n } from '../i18n/index.ts';
 import { bandKey } from '../score/text.ts';
-import { ErrorNote, Icon, Loading, ScoreBadge, SheetHead, Skeleton, announce } from '../ui/index.tsx';
+import {
+  ErrorNote,
+  Icon,
+  Loading,
+  ScoreBadge,
+  Section,
+  SheetHead,
+  Skeleton,
+  announce,
+} from '../ui/index.tsx';
 import { Actions, StarButton } from './Actions.tsx';
 import { Factors, Readings, Records, RulesPart, Sky, Sources, Tide, Windows, useHour } from './Parts.tsx';
 import { IndexBlock, Notices } from './Top.tsx';
@@ -13,6 +23,22 @@ import { useOpenPlace } from '../score/openPlace.ts';
 import { type Verdict, hourAt, namedNear, onlyVetoed, shownResult, spotAt, verdictOf } from './model.ts';
 import { usePlace, useRecords, useSpots, useTideAlone } from './usePlace.ts';
 import './sheet.css';
+
+/** Above this the strict limits apply: the same shore where a wave can reach whoever is fishing. */
+const ROCK_ADVICE_ABOVE = safetyConfig().exposedAbove;
+/** What no figure says. Always there, also when the sea is within the limit. */
+function RockAdvice() {
+  const { t } = useI18n();
+  return (
+    <Section title={t('sheet.rock.title')}>
+      <ul className="app-points">
+        {(['watch', 'company', 'gear', 'exit', 'night', 'help'] as const).map((k) => (
+          <li key={k}>{t(`sheet.rock.${k}`)}</li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
 
 /** One line for the header: it is all that is read when the sheet is low. */
 function stateLine(verdict: Verdict | null, { t, ref }: I18n): string {
@@ -90,6 +116,7 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
     before.current = danger;
   }, [danger, t]);
 
+  const mode = useApp((s) => s.settings.mode ?? 'shore');
   return (
     <div className="sheet">
       <SheetHead
@@ -157,6 +184,7 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
               <Sky point={place} />
             </div>
             <div>
+              {mode === 'shore' && forecast && forecast.ground.exposure > ROCK_ADVICE_ABOVE && <RockAdvice />}
               <RulesPart point={place} species={ruleSpecies} />
               <Records point={place} records={records} />
               {forecast && (
@@ -175,7 +203,7 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
                     })}
                   </p>
                 )}
-                {spot && accessNotes(spot.spot).map((m) => <p key={m.key}>{i18n.ref(m)}</p>)}
+                {spot && accessNotes(spot.spot, time).map((m) => <p key={m.key}>{i18n.ref(m)}</p>)}
                 <p>
                   {t('sheet.place.coordinates', { lat: f.number(place.lat, 4), lon: f.number(place.lon, 4) })}
                 </p>

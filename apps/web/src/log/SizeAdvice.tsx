@@ -1,7 +1,7 @@
 import { type Regulation, type UtcMs } from '@marea/shared';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import { ExternalLink, Notice } from '../ui/index.tsx';
-import { type SizeAdvice, type SizeCheck } from './legal.ts';
+import { type DeclareRule, type SizeAdvice, type SizeCheck } from './legal.ts';
 
 function Source({ rule }: { readonly rule: Regulation }) {
   const { t } = useI18n();
@@ -15,6 +15,16 @@ function Source({ rule }: { readonly rule: Regulation }) {
       </ExternalLink>
       <span>{t('log.size.checked', { date: checked })}</span>
     </span>
+  );
+}
+
+/** Sea bass and pollack must be reported within a day: the moment to say so is when the catch is written down. */
+export function DeclareNote({ rule }: { readonly rule: DeclareRule }) {
+  const { t } = useI18n();
+  return (
+    <Notice title={t('log.declare.title', { hours: rule.rule.withinHours })}>
+      <Source rule={rule} />
+    </Notice>
   );
 }
 

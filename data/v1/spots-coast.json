@@ -56,15 +56,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "a-fontina-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 196.5,
-      "exposure": 1,
-      "headland": 0.435,
-      "maskFromDepth": false
-    },
     "a-mesadoira-laxe": {
       "state": "sea",
       "zone": "none",
@@ -74,20 +65,20 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "a-zambela-a-coruna": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 142.5,
-      "exposure": 1,
-      "headland": 0.149,
-      "maskFromDepth": false
-    },
     "aposta-mansa-ribadeo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 187.5,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "area-da-prata-ponteceso": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 87,
       "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
@@ -101,21 +92,21 @@
       "headland": 0.737,
       "maskFromDepth": false
     },
-    "area-de-cabanas-catoira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 34.5,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "area-do-bon-bueu": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 36,
       "exposure": 0.251,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "area-pequena-cee": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 60,
+      "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -137,15 +128,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "as-salseiras-xove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 270,
-      "exposure": 1,
-      "headland": 0.824,
-      "maskFromDepth": false
-    },
     "bajo-candieira-valdovino": {
       "state": "sea",
       "zone": "none",
@@ -162,6 +144,15 @@
       "toShore": 118.5,
       "exposure": 0.125,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "cabo-corrubedo-ribeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 124.5,
+      "exposure": 1,
+      "headland": 0.596,
       "maskFromDepth": false
     },
     "cabo-de-cee-corcubion": {
@@ -194,10 +185,19 @@
     "cabo-silleiro-baiona": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 99,
+      "shoreDistanceM": 200,
+      "toShore": 102,
       "exposure": 1,
       "headland": 0.518,
+      "maskFromDepth": false
+    },
+    "cabo-vilan-camarinas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 102,
+      "exposure": 1,
+      "headland": 1,
       "maskFromDepth": false
     },
     "cal-de-laxes-fisterra": {
@@ -225,6 +225,15 @@
       "toShore": 243,
       "exposure": 1,
       "headland": 0.212,
+      "maskFromDepth": false
+    },
+    "cala-de-bens-a-coruna": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 177,
+      "exposure": 1,
+      "headland": 0,
       "maskFromDepth": false
     },
     "calexon-de-miguel-manon": {
@@ -479,15 +488,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "coidal-do-rio-cabalar-ribadeo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 175.5,
-      "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "coido-da-facha-cabana-de-bergantinos": {
       "state": "sea",
       "zone": "none",
@@ -506,15 +506,6 @@
       "headland": 1,
       "maskFromDepth": false
     },
-    "coido-da-senora-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 225,
-      "exposure": 0.875,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "coido-das-negras-muxia": {
       "state": "sea",
       "zone": "none",
@@ -531,24 +522,6 @@
       "toShore": 282,
       "exposure": 0.749,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "coido-de-cal-boa-cee": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 102,
-      "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "coido-de-portocelo-camarinas": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 4.5,
-      "exposure": 0.251,
-      "headland": 0.388,
       "maskFromDepth": false
     },
     "coido-de-tourinan-muxia": {
@@ -593,7 +566,7 @@
       "shoreDistanceM": 200,
       "toShore": 45,
       "exposure": 0.251,
-      "headland": 0.698,
+      "headland": 0.694,
       "maskFromDepth": false
     },
     "covasa-ribeira": {
@@ -603,15 +576,6 @@
       "toShore": 28.5,
       "exposure": 1,
       "headland": 0.114,
-      "maskFromDepth": false
-    },
-    "dique-de-abrigo-barrie-de-la-maza-a-coruna": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 295.5,
-      "exposure": 0.251,
-      "headland": 0.376,
       "maskFromDepth": false
     },
     "dropoff-baixos-das-abruillas-23-wnw": {
@@ -1010,15 +974,6 @@
       "headland": 0.286,
       "maskFromDepth": false
     },
-    "enseada-da-grixoa-ponteceso": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 226.5,
-      "exposure": 1,
-      "headland": 0.086,
-      "maskFromDepth": false
-    },
     "enseada-da-langosteira-fisterra": {
       "state": "sea",
       "zone": "none",
@@ -1127,13 +1082,13 @@
       "headland": 0.157,
       "maskFromDepth": false
     },
-    "enseada-de-covas-ferrol": {
+    "enseada-de-eiras-ponteceso": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 153,
+      "shoreDistanceM": 100,
+      "toShore": 168,
       "exposure": 1,
-      "headland": 0.196,
+      "headland": 0.125,
       "maskFromDepth": false
     },
     "enseada-de-esteiro-malpica-de-bergantinos": {
@@ -1161,15 +1116,6 @@
       "toShore": 144,
       "exposure": 0.875,
       "headland": 0.812,
-      "maskFromDepth": false
-    },
-    "enseada-de-lourido-sada": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 243,
-      "exposure": 0.125,
-      "headland": 0.055,
       "maskFromDepth": false
     },
     "enseada-de-lucin-camarinas": {
@@ -1223,6 +1169,15 @@
       "shoreDistanceM": 300,
       "toShore": 331.5,
       "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "enseada-de-sabadelle-laxe": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 225,
+      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1280,6 +1235,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "enseada-do-cadramon-barreiros": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 177,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "enseada-do-campelo-arteixo": {
       "state": "sea",
       "zone": "none",
@@ -1314,15 +1278,6 @@
       "toShore": 79.5,
       "exposure": 1,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "enseada-do-umia-cambados": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 76.5,
-      "exposure": 0.125,
-      "headland": 0.094,
       "maskFromDepth": false
     },
     "enseada-do-xunco-a-laracha": {
@@ -1415,22 +1370,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "illa-de-xangal-barreiros": {
+    "illa-redonda-a-coruna": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 144,
+      "shoreDistanceM": 200,
+      "toShore": 109.5,
       "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "illa-vilan-de-fora-camarinas": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 211.5,
-      "exposure": 1,
-      "headland": 1,
+      "headland": 0.247,
       "maskFromDepth": false
     },
     "illote-de-areas-sanxenxo": {
@@ -1442,21 +1388,21 @@
       "headland": 0.176,
       "maskFromDepth": false
     },
-    "insua-da-cal-xove": {
+    "laneiras-camarinas": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 252,
-      "exposure": 1,
-      "headland": 0.063,
+      "toShore": 183,
+      "exposure": 0.376,
+      "headland": 0.051,
       "maskFromDepth": false
     },
-    "insuas-do-lago-ponteceso": {
+    "laxe-da-marosa-ponteceso": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 67.5,
-      "exposure": 1,
+      "toShore": 216,
+      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1469,13 +1415,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "mogotes-cedeira": {
+    "muelle-concepcion-arenal-ferrol": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 99,
-      "exposure": 1,
-      "headland": 0.318,
+      "shoreDistanceM": 100,
+      "toShore": 40.5,
+      "exposure": 0,
+      "headland": 0.122,
       "maskFromDepth": false
     },
     "muelle-da-insuela-ribeira": {
@@ -1487,13 +1433,22 @@
       "headland": 0.169,
       "maskFromDepth": false
     },
-    "muelle-das-pereiras-redondela": {
+    "muelle-da-ribeira-rianxo": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 55.5,
-      "exposure": 0.125,
-      "headland": 0.141,
+      "shoreDistanceM": 100,
+      "toShore": 285,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-da-rua-poio": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 292.5,
+      "exposure": 0,
+      "headland": 0,
       "maskFromDepth": false
     },
     "muelle-de-ameixida-ribeira": {
@@ -1505,12 +1460,30 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "muelle-de-campelo-poio": {
+    "muelle-de-area-basta-rianxo": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 72,
-      "exposure": 0.125,
+      "shoreDistanceM": 300,
+      "toShore": 292.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-de-besada-pontevedra": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 13.5,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-de-cesantes-redondela": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 94.5,
+      "exposure": 0,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1530,6 +1503,51 @@
       "toShore": 133.5,
       "exposure": 0.125,
       "headland": 0.424,
+      "maskFromDepth": false
+    },
+    "muelle-de-raxo-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 333,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-de-san-diego-a-coruna": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 42,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-de-santa-cristina-vilaboa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 306,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-dos-caralletes-vilaboa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 297,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "muelle-parrado-noia": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 271.5,
+      "exposure": 0,
+      "headland": 0,
       "maskFromDepth": false
     },
     "o-brolo-muxia": {
@@ -1595,6 +1613,24 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "o-pedrouzo-ferrol": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 228,
+      "exposure": 1,
+      "headland": 0.176,
+      "maskFromDepth": false
+    },
+    "o-peirao-cedeira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 147,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "o-porto-de-meda-malpica-de-bergantinos": {
       "state": "sea",
       "zone": "none",
@@ -1622,13 +1658,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "os-cornos-camarinas": {
+    "os-fornos-sanxenxo": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 33,
-      "exposure": 1,
-      "headland": 0.039,
+      "toShore": 109.5,
+      "exposure": 0.875,
+      "headland": 0.208,
       "maskFromDepth": false
     },
     "os-guilleiros-ferrol": {
@@ -1640,21 +1676,30 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "pedra-do-outon-a-pobra-do-caraminal": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 349.5,
-      "exposure": 0.251,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "pedra-do-sal-a-laracha": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 150,
       "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "peirao-de-ferrazo-vilagarcia-de-arousa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 177,
+      "exposure": 0,
+      "headland": 0.796,
+      "maskFromDepth": false
+    },
+    "peirao-do-chufre-a-illa-de-arousa": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 234,
+      "exposure": 0,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1721,6 +1766,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "porto-de-ares-ares": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 292.5,
+      "exposure": 0,
+      "headland": 0.753,
+      "maskFromDepth": false
+    },
     "porto-de-barizo-malpica-de-bergantinos": {
       "state": "sea",
       "zone": "none",
@@ -1748,6 +1802,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "porto-de-camarinas-camarinas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 279,
+      "exposure": 0,
+      "headland": 0.251,
+      "maskFromDepth": false
+    },
     "porto-de-cedeira-cedeira": {
       "state": "sea",
       "zone": "none",
@@ -1770,8 +1833,8 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 316.5,
-      "exposure": 0.125,
+      "toShore": 310.5,
+      "exposure": 0,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -1809,6 +1872,24 @@
       "toShore": 43.5,
       "exposure": 1,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-portocelo-xove": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 219,
+      "exposure": 0.875,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "porto-de-rianxo-rianxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 91.5,
+      "exposure": 0,
+      "headland": 0.557,
       "maskFromDepth": false
     },
     "porto-de-rinlo-ribadeo": {
@@ -1883,6 +1964,15 @@
       "headland": 0.071,
       "maskFromDepth": false
     },
+    "porto-do-covelo-marin": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 330,
+      "exposure": 0,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "porto-do-curro-carnota": {
       "state": "sea",
       "zone": "none",
@@ -1890,6 +1980,15 @@
       "toShore": 48,
       "exposure": 1,
       "headland": 0.718,
+      "maskFromDepth": false
+    },
+    "porto-do-grove-o-grove": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 223.5,
+      "exposure": 0,
+      "headland": 0.129,
       "maskFromDepth": false
     },
     "porto-do-pindo-corcubion": {
@@ -1991,6 +2090,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "praia-cabeceira-poio": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 22.5,
+      "exposure": 0.125,
+      "headland": 0.251,
+      "maskFromDepth": false
+    },
     "praia-da-alameda-mino": {
       "state": "sea",
       "zone": "none",
@@ -2006,6 +2114,15 @@
       "shoreDistanceM": 100,
       "toShore": 127.5,
       "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-da-barca-a-pobra-do-caraminal": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 3,
+      "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2085,9 +2202,9 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 24,
+      "toShore": 40.5,
       "exposure": 0.125,
-      "headland": 0.42,
+      "headland": 0.314,
       "maskFromDepth": false
     },
     "praia-da-lagoa-foz": {
@@ -2108,13 +2225,22 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-da-nosa-senora-sanxenxo": {
+    "praia-da-lapa-sanxenxo": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 97.5,
-      "exposure": 0.875,
+      "shoreDistanceM": 100,
+      "toShore": 132,
+      "exposure": 0.624,
       "headland": 0,
+      "maskFromDepth": false
+    },
+    "praia-da-mouta-cambados": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 87,
+      "exposure": 0.125,
+      "headland": 0.047,
       "maskFromDepth": false
     },
     "praia-da-pedrosa-camarinas": {
@@ -2261,15 +2387,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-de-cabio-a-pobra-do-caraminal": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 315,
-      "exposure": 0.376,
-      "headland": 0.557,
-      "maskFromDepth": false
-    },
     "praia-de-campelo-valdovino": {
       "state": "sea",
       "zone": "none",
@@ -2315,11 +2432,11 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "praia-de-castanal-redondela": {
+    "praia-de-cesantes-redondela": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 91.5,
+      "toShore": 45,
       "exposure": 0.125,
       "headland": 0,
       "maskFromDepth": false
@@ -2450,15 +2567,6 @@
       "headland": 0.251,
       "maskFromDepth": false
     },
-    "praia-de-pampaido-sanxenxo": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 310.5,
-      "exposure": 0.125,
-      "headland": 0.059,
-      "maskFromDepth": false
-    },
     "praia-de-panxon-nigran": {
       "state": "sea",
       "zone": "none",
@@ -2564,15 +2672,6 @@
       "shoreDistanceM": 100,
       "toShore": 117,
       "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-de-sucastro-xove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 126,
-      "exposure": 0.875,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -2720,6 +2819,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "praia-do-lago-camarinas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 93,
+      "exposure": 0.376,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "praia-do-matadeiro-vigo": {
       "state": "sea",
       "zone": "none",
@@ -2736,24 +2844,6 @@
       "toShore": 103.5,
       "exposure": 0.502,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-do-morro-ponteceso": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 117,
-      "exposure": 0.624,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "praia-do-polvorin-pontevedra": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 7.5,
-      "exposure": 0.125,
-      "headland": 0.137,
       "maskFromDepth": false
     },
     "praia-do-portino-nigran": {
@@ -2795,8 +2885,8 @@
     "praia-do-santo-bueu": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 132,
+      "shoreDistanceM": 100,
+      "toShore": 124.5,
       "exposure": 0.251,
       "headland": 0,
       "maskFromDepth": false
@@ -2855,6 +2945,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "praia-dos-xuncos-ribadeo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 177,
+      "exposure": 1,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "praia-gaiosa-cervo": {
       "state": "sea",
       "zone": "none",
@@ -2889,6 +2988,15 @@
       "toShore": 15,
       "exposure": 0.125,
       "headland": 0.765,
+      "maskFromDepth": false
+    },
+    "praia-porqueira-cambados": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 88.5,
+      "exposure": 0.125,
+      "headland": 0,
       "maskFromDepth": false
     },
     "praia-portocelo-baiona": {
@@ -2939,10 +3047,19 @@
     "puerto-de-testal-noia": {
       "state": "sea",
       "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 198,
+      "exposure": 0,
+      "headland": 0.251,
+      "maskFromDepth": false
+    },
+    "punta-aburrida-cedeira": {
+      "state": "sea",
+      "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 187.5,
-      "exposure": 0.125,
-      "headland": 0.247,
+      "toShore": 105,
+      "exposure": 1,
+      "headland": 0.886,
       "maskFromDepth": false
     },
     "punta-arlina-muxia": {
@@ -2978,15 +3095,6 @@
       "shoreDistanceM": 100,
       "toShore": 150,
       "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-branca-ferrol": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 33,
-      "exposure": 0.624,
       "headland": 0,
       "maskFromDepth": false
     },
@@ -3026,15 +3134,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-chirlateira-cedeira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 159,
-      "exposure": 1,
-      "headland": 1,
-      "maskFromDepth": false
-    },
     "punta-coitelada-mugardos": {
       "state": "sea",
       "zone": "none",
@@ -3042,15 +3141,6 @@
       "toShore": 36,
       "exposure": 0.749,
       "headland": 0.8,
-      "maskFromDepth": false
-    },
-    "punta-colmado-o-grove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 84,
-      "exposure": 0.624,
-      "headland": 0,
       "maskFromDepth": false
     },
     "punta-corgo-escuro-o-vicedo": {
@@ -3080,15 +3170,6 @@
       "headland": 0.404,
       "maskFromDepth": false
     },
-    "punta-corveiro-laxe": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 147,
-      "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "punta-creixina-cangas-de-morrazo": {
       "state": "sea",
       "zone": "none",
@@ -3116,6 +3197,15 @@
       "headland": 0.404,
       "maskFromDepth": false
     },
+    "punta-da-cancelada-o-porto-do-son": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 340.5,
+      "exposure": 0.376,
+      "headland": 0.506,
+      "maskFromDepth": false
+    },
     "punta-da-concheira-redondela": {
       "state": "sea",
       "zone": "none",
@@ -3125,13 +3215,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-da-cruz-ares": {
+    "punta-da-cruz-de-rosa-laxe": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 315,
-      "exposure": 0.125,
-      "headland": 0.718,
+      "shoreDistanceM": 100,
+      "toShore": 180,
+      "exposure": 1,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-da-estaca-de-bares-manon": {
@@ -3206,15 +3296,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-das-tres-cruces-catoira": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 340.5,
-      "exposure": 0.125,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "punta-de-caldebarcos-carnota": {
       "state": "sea",
       "zone": "none",
@@ -3224,22 +3305,13 @@
       "headland": 0.349,
       "maskFromDepth": false
     },
-    "punta-de-cantodorxo-o-grove": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 190.5,
-      "exposure": 0.125,
-      "headland": 0.063,
-      "maskFromDepth": false
-    },
-    "punta-de-carreiro-noia": {
+    "punta-de-cela-ferrol": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 200,
-      "toShore": 67.5,
-      "exposure": 0.376,
-      "headland": 0.475,
+      "toShore": 357,
+      "exposure": 0.624,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-de-fazouro-foz": {
@@ -3251,13 +3323,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-de-langano-o-porto-do-son": {
+    "punta-de-lourido-sada": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 200,
-      "toShore": 138,
+      "shoreDistanceM": 100,
+      "toShore": 229.5,
       "exposure": 0.125,
-      "headland": 0,
+      "headland": 0.055,
       "maskFromDepth": false
     },
     "punta-de-moras-xove": {
@@ -3287,13 +3359,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-de-raias-sanxenxo": {
+    "punta-de-roncadoira-xove": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 13.5,
+      "shoreDistanceM": 300,
+      "toShore": 150,
       "exposure": 1,
-      "headland": 0.478,
+      "headland": 0.494,
       "maskFromDepth": false
     },
     "punta-do-boi-ares": {
@@ -3386,15 +3458,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-do-lago-camarinas": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 93,
-      "exposure": 0.376,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "punta-do-limo-carino": {
       "state": "sea",
       "zone": "none",
@@ -3402,15 +3465,6 @@
       "toShore": 238.5,
       "exposure": 1,
       "headland": 0.694,
-      "maskFromDepth": false
-    },
-    "punta-do-marco-cambados": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 88.5,
-      "exposure": 0.125,
-      "headland": 0,
       "maskFromDepth": false
     },
     "punta-do-pombal-o-porto-do-son": {
@@ -3426,7 +3480,7 @@
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 180,
+      "toShore": 114,
       "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
@@ -3449,6 +3503,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "punta-dos-bois-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 325.5,
+      "exposure": 0.125,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "punta-dos-castros-burela": {
       "state": "sea",
       "zone": "none",
@@ -3467,20 +3530,20 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "punta-estofallas-sanxenxo": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 21,
+      "exposure": 0.502,
+      "headland": 0,
+      "maskFromDepth": false
+    },
     "punta-felpiura-valdovino": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
       "toShore": 108,
-      "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-ferruxeda-naron": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 300,
-      "toShore": 141,
       "exposure": 1,
       "headland": 0,
       "maskFromDepth": false
@@ -3548,6 +3611,15 @@
       "headland": 0.086,
       "maskFromDepth": false
     },
+    "punta-ladina-a-pobra-do-caraminal": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 200,
+      "toShore": 255,
+      "exposure": 0.125,
+      "headland": 0.494,
+      "maskFromDepth": false
+    },
     "punta-langosteiro-oia": {
       "state": "sea",
       "zone": "none",
@@ -3584,13 +3656,13 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "punta-mexillosa-a-coruna": {
+    "punta-nariga-malpica-de-bergantinos": {
       "state": "sea",
       "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 186,
-      "exposure": 0.875,
-      "headland": 0,
+      "shoreDistanceM": 200,
+      "toShore": 169.5,
+      "exposure": 1,
+      "headland": 0.4,
       "maskFromDepth": false
     },
     "punta-nino-do-corvo-cangas-de-morrazo": {
@@ -3611,6 +3683,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "punta-palleiro-catoira": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 342,
+      "exposure": 0.125,
+      "headland": 0.094,
+      "maskFromDepth": false
+    },
     "punta-pedra-de-areas-malpica-de-bergantinos": {
       "state": "sea",
       "zone": "none",
@@ -3620,13 +3701,13 @@
       "headland": 0.357,
       "maskFromDepth": false
     },
-    "punta-pelouro-a-coruna": {
+    "punta-percebeira-laxe": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 67.5,
+      "toShore": 168,
       "exposure": 1,
-      "headland": 0.247,
+      "headland": 0.42,
       "maskFromDepth": false
     },
     "punta-pescante-marin": {
@@ -3647,13 +3728,22 @@
       "headland": 0.212,
       "maskFromDepth": false
     },
+    "punta-pixin-a-coruna": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 142.5,
+      "exposure": 1,
+      "headland": 0.149,
+      "maskFromDepth": false
+    },
     "punta-quilma-a-illa-de-arousa": {
       "state": "sea",
       "zone": "none",
       "shoreDistanceM": 100,
-      "toShore": 60,
-      "exposure": 0.125,
-      "headland": 0.298,
+      "toShore": 70.5,
+      "exposure": 0.251,
+      "headland": 0.345,
       "maskFromDepth": false
     },
     "punta-rabela-corcubion": {
@@ -3672,6 +3762,15 @@
       "toShore": 252,
       "exposure": 0.251,
       "headland": 0.141,
+      "maskFromDepth": false
+    },
+    "punta-refis-do-con-o-porto-do-son": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 300,
+      "toShore": 111,
+      "exposure": 0.251,
+      "headland": 0,
       "maskFromDepth": false
     },
     "punta-rio-de-sieira-o-porto-do-son": {
@@ -3699,15 +3798,6 @@
       "toShore": 157.5,
       "exposure": 0.125,
       "headland": 0,
-      "maskFromDepth": false
-    },
-    "punta-santa-marina-ponteceso": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 117,
-      "exposure": 1,
-      "headland": 0.02,
       "maskFromDepth": false
     },
     "punta-subrido-cangas-de-morrazo": {
@@ -3764,6 +3854,15 @@
       "headland": 0,
       "maskFromDepth": false
     },
+    "punta-villoeira-camarinas": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 57,
+      "exposure": 0.749,
+      "headland": 0.267,
+      "maskFromDepth": false
+    },
     "punta-vixia-cangas-de-morrazo": {
       "state": "sea",
       "zone": "none",
@@ -3780,6 +3879,15 @@
       "toShore": 151.5,
       "exposure": 1,
       "headland": 0.02,
+      "maskFromDepth": false
+    },
+    "rampla-do-seixo-mugardos": {
+      "state": "sea",
+      "zone": "none",
+      "shoreDistanceM": 100,
+      "toShore": 142.5,
+      "exposure": 0,
+      "headland": 0,
       "maskFromDepth": false
     },
     "reef-a-insua-18-wsw": {
@@ -4601,15 +4709,6 @@
       "headland": 0,
       "maskFromDepth": false
     },
-    "rego-do-barco-ponteceso": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 103.5,
-      "exposure": 1,
-      "headland": 0,
-      "maskFromDepth": false
-    },
     "ria-de-baiona-baiona": {
       "state": "sea",
       "zone": "none",
@@ -4680,15 +4779,6 @@
       "toShore": 21,
       "exposure": 1,
       "headland": 0.894,
-      "maskFromDepth": false
-    },
-    "xunquinos-gordos-malpica-de-bergantinos": {
-      "state": "sea",
-      "zone": "none",
-      "shoreDistanceM": 100,
-      "toShore": 168,
-      "exposure": 1,
-      "headland": 0.4,
       "maskFromDepth": false
     }
   }

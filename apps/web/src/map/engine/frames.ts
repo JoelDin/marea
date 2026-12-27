@@ -41,7 +41,7 @@ export class FrameController {
   private quality: 'draft' | 'full' | null = null;
   private question = '';
   private rest: ReturnType<typeof setTimeout> | undefined;
-  private readonly summaries = new Map<UtcMs, { worst: number; low: boolean }>();
+  private readonly summaries = new Map<UtcMs, { worst: number; low: boolean; index: boolean }>();
   private readonly unsubscribe: (() => void)[] = [];
   private lowConfidence: number;
   private changed = false;
@@ -156,14 +156,18 @@ export class FrameController {
     let worst = 0;
     let low = 0;
     let sea = 0;
+    let index = false;
     for (let i = 0; i < f.flags.length; i++) {
       const flag = f.flags[i]!;
-      if ((flag & 15) !== 0 || (flag & 64) !== 0) continue;
+      if ((flag & 15) !== 0) continue;
+      // Unknown and danger, the two upper levels, are hatched instead.
+      index ||= (flag & 32) === 0;
+      if ((flag & 64) !== 0) continue;
       sea++;
       worst = Math.max(worst, (flag >> 4) & 3);
       if (f.confidence[i]! < this.lowConfidence) low++;
     }
-    this.summaries.set(f.t, { worst, low: low > sea * 0.02 });
+    this.summaries.set(f.t, { worst, low: low > sea * 0.02, index });
   }
   /** Marks and legend follow frames at most once per animation frame. */
   private announce(): void {
@@ -190,6 +194,7 @@ export class FrameController {
         scoreFailed: false,
         worst: SAFETY_LEVELS[Math.max(a?.worst ?? 0, b?.worst ?? 0)] ?? 'ok',
         anyLowConfidence: (a?.low ?? false) || (b?.low ?? false),
+        anyIndex: (a?.index ?? false) || (b?.index ?? false),
       });
       return;
     }

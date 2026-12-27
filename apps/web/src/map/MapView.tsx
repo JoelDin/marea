@@ -18,6 +18,11 @@ import { MapEngine, hasWebGl2 } from './engine/engine.ts';
 import { patchMap, useMap } from './engine/state.ts';
 import { useReducedMotion, useTheme } from './look.ts';
 
+/** Buttons of the shell in more than one row, as with very large text, take the lower part of the map for themselves. */
+const rowsOfControls = (): number => {
+  const h = document.querySelector<HTMLElement>('.app-controls')?.offsetHeight ?? 0;
+  return h > 64 ? h : 0;
+};
 /** Space the plate and the staff take from the map, so that places are centred in what is left. */
 const EDGE = 24;
 
@@ -66,7 +71,12 @@ export const MapView: MapViewComponent = ({ bottomInset }) => {
   useEffect(() => engine?.setTheme(), [engine, theme]);
   useEffect(() => engine?.setMotion(reduced), [engine, reduced]);
   const insets = useMemo(
-    () => ({ top: EDGE, right: EDGE, left: layout === 'phone' ? 22 + EDGE : 60, bottom: bottomInset + EDGE }),
+    () => ({
+      top: EDGE,
+      right: EDGE,
+      left: layout === 'phone' ? 22 + EDGE : 60,
+      bottom: bottomInset + EDGE + rowsOfControls(),
+    }),
     [bottomInset, layout],
   );
   useEffect(() => {

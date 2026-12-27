@@ -410,7 +410,11 @@ describe('over the real week', () => {
       const candidates = candidatesOf(storm, mode, 15);
       const r = await answerRank(new Sea(storm, NOW), query('any', mode), candidates, 'week', XOVE, go);
       expect(r.ranked).toEqual([]);
-      expect(r.excluded).toEqual({ danger: 15 });
+      // In harbours nobody knows the wave, which blocks as danger does.
+      const { danger = 0, safetyUnknown = 0 } = r.excluded;
+      expect(danger + safetyUnknown).toBe(15);
+      expect(danger).toBeGreaterThan(0);
+      if (mode === 'boat') expect(safetyUnknown).toBe(0);
       expect(r.answer!.kind).toBe('noSafeWindow');
     }
   });

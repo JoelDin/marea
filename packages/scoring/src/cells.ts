@@ -64,6 +64,7 @@ export interface Cells {
   /** Unit vector to land, 0 0 where the direction of the wind does not matter. */
   readonly shoreU: Float64Array;
   readonly shoreV: Float64Array;
+  /** 0 sheltered, 1 shore, 2 exposed: the position in the safety classes of the kernel. */
   readonly exposed: Uint8Array;
   /** 1 where the tide comes from the table of a port, so an hour without it is a gap. */
   readonly portTide: Uint8Array;
@@ -89,7 +90,7 @@ function prepare(
   groundMissing: () => boolean,
 ): Cells {
   const config = scoringConfig();
-  const { exposedAbove } = safetyConfig();
+  const { exposedAbove, shelteredUpTo } = safetyConfig();
   const nodes: SeaNode[] = [];
   const known = new Map<SeaNode, number>();
   const f64 = (n = count) => new Float64Array(n);
@@ -136,7 +137,7 @@ function prepare(
       c.shoreU[i] = Math.sin(g.toShore * RAD);
       c.shoreV[i] = Math.cos(g.toShore * RAD);
     }
-    c.exposed[i] = g.exposure > exposedAbove ? 1 : 0;
+    c.exposed[i] = g.exposure > exposedAbove ? 2 : g.exposure > shelteredUpTo ? 1 : 0;
     c.outOfReach[i] = isOutOfReach(g, mode, config) ? 1 : 0;
     let confidence = 1;
     const quality = qualityOf(uses, lat, lon);

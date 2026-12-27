@@ -142,6 +142,7 @@ export const CompareSheet: CompareSheetComponent = ({ points: [p, q] }) => {
       key: 'window',
       label: t('sheet.compare.window'),
       cell: ({ value, current }) => {
+        if (current && value.windows.kind === 'flat') return t('sheet.compare.flat');
         const w =
           current && value.windows.kind === 'windows'
             ? value.windows.windows.find((one) => one.end > now)

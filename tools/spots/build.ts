@@ -1,5 +1,5 @@
-import { CREDITS } from '@marea/bathymetry';
-import { tidePorts } from '@marea/config';
+import { CREDITS, parseCoastline } from '@marea/bathymetry';
+import { safetyConfig, tidePorts } from '@marea/config';
 import {
   GROUND_STATE,
   type Gazetteer,
@@ -11,8 +11,11 @@ import {
   groundState,
 } from '@marea/shared';
 import { committedGround } from '../ground/committed.ts';
+import { type Options, json } from '../ground/raw.ts';
+import { coastlineFile } from '../ground/sources.ts';
 import { writeData } from '../ground/write.ts';
 import { type Candidate, boatCandidates, reachableCoast, shoreCandidates } from './choose.ts';
+import { footingOf } from './footing.ts';
 import { type Facts, factsOf } from './ground.ts';
 
 /** What kind of place it is. Not part of zSpot, which drops it: shown in the file for whoever reads it. */
@@ -35,11 +38,9 @@ const slug = (text: string) =>
 const nearest = <T extends LatLon>(p: LatLon, all: readonly T[]): T =>
   all.reduce((a, b) => (distanceKm(b, p) < distanceKm(a, p) ? b : a));
 
-/** Over this the coast is open enough for waves to reach the rock. Same limit as the safety rules. */
-const EXPOSED = 0.6;
 const RESERVE_KM = 1;
 
-export async function buildSpots(gazetteer: Gazetteer): Promise<void> {
+export async function buildSpots(gazetteer: Gazetteer, options: Options): Promise<void> {
   console.log('Spots');
   const ground = committedGround();
   const at = (p: LatLon) => factsOf(ground(p, 0));
@@ -50,7 +51,11 @@ export async function buildSpots(gazetteer: Gazetteer): Promise<void> {
     const g = ground(p, 0);
     return !g || groundState(g.coast.state[g.index]!) === GROUND_STATE.land;
   }, towns);
-  const candidates = [...shoreCandidates(places, coast, at), ...boatCandidates(places, coast.window, at)];
+  const footing = footingOf(parseCoastline(json((await coastlineFile(options)).bytes)), towns);
+  const candidates = [
+    ...shoreCandidates(places, coast, at, footing),
+    ...boatCandidates(places, coast.window, at),
+  ];
 
   const closedNear = (p: LatLon): boolean => {
     for (let a = 0; a < 360; a += 15) {
@@ -68,7 +73,7 @@ export async function buildSpots(gazetteer: Gazetteer): Promise<void> {
     ...(c.mode === 'shore' && c.place.kind === 'port' ? (['portRules'] as const) : []),
     ...(closedNear(c) ? (['reserveNearby'] as const) : []),
     ...(c.mode === 'shore' && c.place.kind === 'beach' ? (['beachBathers'] as const) : []),
-    ...(c.mode === 'shore' && c.place.kind === 'cape' && c.facts.coast.exposure > EXPOSED
+    ...(c.mode === 'shore' && c.place.kind === 'cape' && c.facts.coast.exposure > safetyConfig().exposedAbove
       ? (['exposedRock'] as const)
       : []),
   ];

@@ -13,7 +13,7 @@
   padding: calc(var(--s-1) + var(--safe-t)) var(--gutter) var(--s-1) var(--s-1);
   border-bottom: 2px solid var(--c-rule);
 }
-.log-head h1 {
+.log-head h2 {
   font: var(--t-title);
 }
 .log-body {
@@ -38,20 +38,6 @@
 }
 .log-columns > div > .ui-section:last-child {
   padding-bottom: 0;
-}
-@media (min-width: 1100px) {
-  .log-columns {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) var(--panel-w);
-    gap: var(--s-7);
-    max-width: 1200px;
-  }
-  .log-foot {
-    justify-content: flex-start;
-  }
-  .log-foot > .ui-button {
-    flex: none;
-  }
 }
 
 .log-quiet {

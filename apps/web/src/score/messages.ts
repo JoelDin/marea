@@ -231,6 +231,16 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'safety.care.stormEnergy': ['Aire inestable, posible tormenta: {value} J/kg (precaución desde {limit})', 'Aire inestable, posible treboada: {value} J/kg (precaución desde {limit})', 'Unstable air, storms possible: {value} J/kg (caution from {limit})'], // prettier-ignore
   'safety.cause.thunder': ['Tormenta prevista', 'Treboada prevista', 'Thunderstorm forecast'],
   'safety.cause.stormEnergy': ['Aire inestable, posible tormenta: {value} J/kg (límite: {limit})', 'Aire inestable, posible treboada: {value} J/kg (límite: {limit})', 'Unstable air, storms possible: {value} J/kg (limit: {limit})'], // prettier-ignore
+  'safety.cause.darkness': [
+    'De noche no verás venir la ola',
+    'De noite non verás vir a onda',
+    'At night you will not see the wave coming',
+  ],
+  'safety.cause.shelteredWaves': [
+    'No sabemos qué ola hay aquí dentro. Fuera hay {value}',
+    'Non sabemos que onda hai aquí dentro. Fóra hai {value}',
+    'We do not know the waves in here. Outside there are {value}',
+  ],
   'safety.cause.officialWarning': [
     'Aviso oficial en vigor',
     'Aviso oficial en vigor',

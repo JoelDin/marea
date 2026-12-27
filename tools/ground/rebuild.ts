@@ -14,4 +14,4 @@ import { buildTiles } from './tiles.ts';
 const options = readOptions();
 await buildTiles(options);
 await buildNodes(options);
-await buildSpots(await buildGazetteer(options));
+await buildSpots(await buildGazetteer(options), options);

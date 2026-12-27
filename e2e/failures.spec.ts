@@ -92,14 +92,11 @@ test.describe('an official warning in force', () => {
   test.use({ scenario: 'orangeWarning' });
   test('is seen first, in the plate, with its end', async ({ page }) => {
     await open(page);
-    await expect(
-      plate(page)
-        .getByText(/[Aa]viso (oficial|naranja)/)
-        .last(),
-    ).toBeInViewport();
-    await expect(
-      page.getByText(/: aviso oficial en vigor hasta el .*28\/12\/2026, 17:00/).first(),
-    ).toBeVisible();
+    const warning = page.getByText(/: aviso oficial en vigor hasta el .*28\/12\/2026, 17:00/).first();
+    await expect(warning).toBeInViewport({ ratio: 1 });
+    // Part of the danger, right under the plate and over the map.
+    const [danger, line] = [await plate(page).boundingBox(), await warning.boundingBox()];
+    expect(line!.y - (danger!.y + danger!.height)).toBeLessThan(24);
     await expect(answer(page)).not.toHaveText(/^Mar dentro/);
   });
 });

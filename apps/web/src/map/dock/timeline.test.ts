@@ -23,6 +23,7 @@ import {
   stepTime,
   summarise,
   timeAtX,
+  wholeSpan,
   withinSpan,
   xOf,
 } from './timeline.ts';
@@ -71,6 +72,14 @@ describe('the rule', () => {
     expect(xOf(span.end, now, wide, span)).toBeCloseTo(1004);
     for (const s of [phone, wide])
       expect(timeAtX(xOf(now + HOUR, now, s, span), now, s, span)).toBeCloseTo(now + HOUR, 3);
+  });
+  it('starts a whole week at midnight, so that every day is as wide as its tab', () => {
+    const all = wholeSpan(span);
+    expect(all).toEqual({ start: parseInstant('2026-12-26T23:00:00Z'), end: span.end });
+    const s = scaleFor(1024, false, (all.end - all.start) / HOUR);
+    const edges = daysIn(span, DEFAULT_POINT).map((d) => xOf(d.start, now, s, all));
+    expect(edges[2]! - edges[1]!).toBeCloseTo(edges[1]! - edges[0]!);
+    expect(xOf(all.end, now, s, all)).toBeCloseTo(1004);
   });
   it('stops at a turn of the tide within 12 minutes, never farther', () => {
     const turn = parseInstant('2026-12-27T17:59:00Z');
@@ -156,6 +165,7 @@ describe('the reading in words', () => {
   it('tells the state of the tide and the next turn', () => {
     const w = tideWords(series, parseInstant('2026-12-27T15:30:00Z'), i18n, f)!;
     expect(w.state).toMatch(/^Marea subiendo, \d,\d\sm$/);
+    expect(w.turn).toBe('pleamar 18:59');
     expect(w.next).toBe('pleamar 18:59, en 2\u00a0h\u00a029\u00a0min');
   });
   it('gives no height when the zero is unknown, and marks a model tide', () => {
