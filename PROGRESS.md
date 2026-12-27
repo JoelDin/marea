@@ -25,7 +25,7 @@ If a report below is missing from disk, relaunch only that agent.
 | Marine, weather and tide APIs | `docs/research/marine-apis.md`, `fixtures/{open-meteo,meteogalicia,erddap}/` | done |
 | Bathymetry and seabed | `docs/research/bathymetry.md`, `fixtures/{emodnet,gebco}/` | running |
 | Species biology and records | `docs/research/species.md`, `fixtures/{obis,gbif}/` | running |
-| Regulations, zones, basemap | `docs/research/regulations.md`, `fixtures/{zones,basemap}/` | running |
+| Regulations, zones, basemap | `docs/research/{regulations,basemap-geocoding}.md`, `fixtures/{zones,basemap}/` | done |
 | Competing apps | `docs/research/competitors.md` | done |
 
 ## Pull requests
@@ -39,6 +39,12 @@ None yet.
 ## Known bugs
 
 None yet.
+
+## Must recheck before release
+
+- EU recreational pollack rule for areas 8 and 9 from 2027-01-01 (the 2026 rule expires on 2026-12-31).
+- Cedeira and Miñarzos reserve plans for 2027 (current ones expire on 2026-12-31).
+- Tide coefficient constants over a full year, not only December and January.
 
 ## Environment
 

@@ -8,3 +8,5 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Only the orchestrator runs git commands; subagents just write the files they own. Reason: parallel agents would collide on the git index.
 - 2026-12-27 · Research agents write to separate files in `docs/research/`; the orchestrator merges the source findings into `docs/DATA_SOURCES.md`. Reason: two agents must never edit the same file.
 - 2026-12-27 · The owner is the only author of commits and pull requests, using the GitHub noreply address. Reason: the owner's rule, and it keeps the email private.
+- 2026-12-27 · Closed-zone edges get a warning margin around the polygon, not a hard line. Reason: some polygons come out smaller than the official area, so a spot just outside may really be closed.
+- 2026-12-27 · Every regulation has a start and end date; past its end date the app shows "not confirmed" with the official link. Reason: several rules expire on 2026-12-31.
