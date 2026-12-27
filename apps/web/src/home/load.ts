@@ -1,4 +1,5 @@
 /** Questions of the first screen and of the lists: asked again when the question, the hour or the signal changes. */
+import { useAskAgain } from '../score/again.ts';
 import { retryNow } from '../score/store.ts';
 import {
   HOUR,
@@ -96,7 +97,7 @@ async function askHome(
   const [week, now] = await Promise.all([rank(score, s, 'week', signal), rank(score, s, 'now', signal)]);
   if (signal.aborted) return;
   if (!week.ok) return show(week);
-  const { value: ranking, freshness, incomplete = false } = week.value;
+  const { value: ranking, freshness, incomplete = false, later } = week.value;
   const someNow = now.ok ? now.value.value.ranked.length > 0 : null;
   const a = ranking.answer;
   const spot = a?.kind === 'go' || a?.kind === 'flat' ? a.spot : null;
@@ -105,7 +106,12 @@ async function askHome(
     const forecast = here ?? proposed;
     const seaOf = here || !proposed ? null : spot;
     show(
-      ok({ value: { ranking: sure, freshness, someNow, forecast, seaOf, proposed }, freshness, incomplete }),
+      ok({
+        value: { ranking: sure, freshness, someNow, forecast, seaOf, proposed },
+        freshness,
+        incomplete,
+        ...(later ? { later } : {}),
+      }),
     );
   };
   if (a?.kind === 'noSpots') return put(null, null);
@@ -174,13 +180,7 @@ function useAsked<T>(
     return () => clearTimeout(timer);
   }, [failed, online, pause, retry]);
 
-  // Part of the coast could not be read: the answer is honest about what it saw, and looks again soon.
-  const incomplete = kept?.moment === moment && kept.result.ok && kept.result.value.incomplete === true;
-  useEffect(() => {
-    if (!incomplete || !online) return;
-    const timer = setTimeout(retry, MINUTE + 5 * SECOND);
-    return () => clearTimeout(timer);
-  }, [incomplete, online, retry]);
+  useAskAgain(kept?.moment === moment && kept.result.ok ? kept.result.value : null, setAttempt);
 
   const state = (): Asked<T> => {
     // An answer to another question is not an old answer to this one.

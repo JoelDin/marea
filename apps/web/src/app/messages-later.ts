@@ -135,7 +135,8 @@ export const appLaterMessages: MessagesByLocale = {
     'app.about.sources.title': 'Fuentes y licencias',
     'app.about.sources.note':
       'Hemos adaptado los datos: los recortamos, los combinamos y calculamos el índice. Ninguna de estas entidades respalda Marea.',
-    'app.about.source.openMeteo': 'Oleaje, corrientes, temperatura del mar y tiempo',
+    'app.about.source.openMeteo':
+      'Oleaje, corrientes, temperatura del mar y tiempo, este con los modelos de varios servicios meteorológicos nacionales y europeos',
     'app.about.source.copernicus': 'Modelos marinos que usa Open-Meteo',
     'app.about.source.meteogalicia': 'Tablas de mareas de Galicia',
     'app.about.source.emodnet': 'Profundidad, relieve y tipo de fondo',
@@ -155,6 +156,13 @@ export const appLaterMessages: MessagesByLocale = {
     'app.about.licence.free': 'Uso libre citando la fuente',
     'app.about.licence.perRecord': 'Según el registro; algunos, solo sin fines comerciales',
     'app.about.licence.nonCommercial': 'CC BY 4.0; servicio gratuito sin fines comerciales',
+    'app.about.privacy.title': 'Privacidad',
+    'app.about.privacy.device':
+      'No hay cuentas, anuncios ni seguimiento. Las capturas, las fotos y su posición exacta se quedan en este dispositivo.',
+    'app.about.privacy.map':
+      'El mapa de fondo se pide a OpenFreeMap y la foto aérea al Instituto Geográfico Nacional. Reciben tu dirección IP y la zona que miras, también si centras el mapa en tu posición.',
+    'app.about.privacy.search':
+      'Lo que escribes en el buscador pasa por el servidor de la app a Photon, o a Open-Meteo si falla, junto con la zona aproximada del mapa (un cuadro de unos 100 km). El servidor guarda la respuesta hasta 30 días.',
     'app.about.software.title': 'Programas y letra',
     'app.about.software.body': 'Marea usa software libre. Gracias a quienes lo mantienen.',
     'app.about.software.font': 'Tipo de letra Sofia Sans',
@@ -293,7 +301,8 @@ export const appLaterMessages: MessagesByLocale = {
     'app.about.sources.title': 'Fontes e licenzas',
     'app.about.sources.note':
       'Adaptamos os datos: recortámolos, combinámolos e calculamos o índice. Ningunha destas entidades avala Marea.',
-    'app.about.source.openMeteo': 'Ondada, correntes, temperatura do mar e tempo',
+    'app.about.source.openMeteo':
+      'Ondada, correntes, temperatura do mar e tempo, este cos modelos de varios servizos meteorolóxicos nacionais e europeos',
     'app.about.source.copernicus': 'Modelos mariños que usa Open-Meteo',
     'app.about.source.meteogalicia': 'Táboas de mareas de Galicia',
     'app.about.source.emodnet': 'Profundidade, relevo e tipo de fondo',
@@ -313,6 +322,13 @@ export const appLaterMessages: MessagesByLocale = {
     'app.about.licence.free': 'Uso libre citando a fonte',
     'app.about.licence.perRecord': 'Segundo o rexistro; algúns, só sen fins comerciais',
     'app.about.licence.nonCommercial': 'CC BY 4.0; servizo gratuíto sen fins comerciais',
+    'app.about.privacy.title': 'Privacidade',
+    'app.about.privacy.device':
+      'Non hai contas, anuncios nin seguimento. As capturas, as fotos e a súa posición exacta quedan neste dispositivo.',
+    'app.about.privacy.map':
+      'O mapa de fondo pídese a OpenFreeMap e a foto aérea ao Instituto Geográfico Nacional. Reciben o teu enderezo IP e a zona que miras, tamén se centras o mapa na túa posición.',
+    'app.about.privacy.search':
+      'O que escribes no buscador pasa polo servidor da app a Photon, ou a Open-Meteo se falla, xunto coa zona aproximada do mapa (un cadro duns 100 km). O servidor garda a resposta ata 30 días.',
     'app.about.software.title': 'Programas e letra',
     'app.about.software.body': 'Marea usa software libre. Grazas a quen o mantén.',
     'app.about.software.font': 'Tipo de letra Sofia Sans',
@@ -450,7 +466,8 @@ export const appLaterMessages: MessagesByLocale = {
     'app.about.sources.title': 'Sources and licences',
     'app.about.sources.note':
       'We have adapted the data: we crop it, combine it and calculate the index. None of these organisations endorses Marea.',
-    'app.about.source.openMeteo': 'Waves, currents, sea temperature and weather',
+    'app.about.source.openMeteo':
+      'Waves, currents, sea temperature and weather, the last from models of several national and European weather services',
     'app.about.source.copernicus': 'Marine models used by Open-Meteo',
     'app.about.source.meteogalicia': 'Tide tables for Galicia',
     'app.about.source.emodnet': 'Depth, relief and type of seabed',
@@ -470,6 +487,13 @@ export const appLaterMessages: MessagesByLocale = {
     'app.about.licence.free': 'Free use with credit to the source',
     'app.about.licence.perRecord': 'Depends on the record; some are non-commercial only',
     'app.about.licence.nonCommercial': 'CC BY 4.0; free service for non-commercial use',
+    'app.about.privacy.title': 'Privacy',
+    'app.about.privacy.device':
+      'There are no accounts, ads or tracking. Your catches, photos and their exact position stay on this device.',
+    'app.about.privacy.map':
+      'The background map comes from OpenFreeMap and the aerial photo from the Instituto Geográfico Nacional. They receive your IP address and the area you look at, also when you centre the map on your position.',
+    'app.about.privacy.search':
+      'What you type in the search goes through the app server to Photon, or to Open-Meteo if that fails, with the approximate area of the map (a square of about 100 km). The server keeps the answer for up to 30 days.',
     'app.about.software.title': 'Software and typeface',
     'app.about.software.body': 'Marea uses free software. Thanks to the people who maintain it.',
     'app.about.software.font': 'Sofia Sans typeface',

@@ -72,6 +72,8 @@ No hay cuentas, anuncios ni seguimiento. Las capturas, las fotos y su posición 
 
 El mapa de fondo se pide a OpenFreeMap, y la foto aérea al Instituto Geográfico Nacional. Al mirar una zona, esos servicios reciben tu dirección IP y saben qué zona ves, también si centras el mapa en tu posición.
 
+Lo que escribes en el buscador pasa por el servidor de la app a Photon, o a Open-Meteo si falla, junto con el cuadro de un grado en el que está el mapa. El servidor guarda la respuesta hasta 30 días.
+
 ## Datos
 
 Open-Meteo, Copernicus Marine Service, MeteoGalicia, AEMET, MeteoAlarm, EMODnet, OpenStreetMap, OpenFreeMap, OpenMapTiles, Instituto Geográfico Nacional, NOAA CoastWatch, NASA JPL, OBIS y GBIF. La pantalla «Acerca de» muestra los créditos y las licencias, y [data/README.md](data/README.md) explica las de los datos incluidos.

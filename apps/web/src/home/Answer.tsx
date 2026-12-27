@@ -180,7 +180,7 @@ export default function Answer() {
             <>
               {band && <Confidence band={band} />}
               {careful && (
-                <span style={{ display: 'inline-flex', gap: 4 }}>
+                <span className="ui-plate-careful">
                   <Icon name="warning" size={20} />
                   {t('home.careful')}
                 </span>

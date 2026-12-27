@@ -103,6 +103,8 @@ export interface Loaded<T> {
   readonly freshness: Freshness;
   /** Part of what it needed failed and may come later: worth asking again. */
   readonly incomplete?: boolean;
+  /** Some of it was still on its way when this was answered. Resolves when asking again would tell more. */
+  readonly later?: Promise<unknown>;
 }
 /** One request at a time per key; retries with backoff; never throws. Falls back to the saved copy offline. */
 export interface DataClient {
@@ -284,12 +286,13 @@ export interface I18n {
 // ---- ui/: shared controls (shell and translations builder) ------------------------------------------------
 
 export type IconName =
+  | 'cloud'
   | 'arrow' | 'back' | 'bell' | 'boat' | 'calendar' | 'camera' | 'check' | 'chevronDown'
   | 'chevronLeft' | 'chevronRight' | 'chevronUp' | 'clock' | 'close' | 'compare'
   | 'current' | 'danger' | 'depth' | 'download' | 'edit' | 'export' | 'external' | 'favourite' | 'favouriteOn' | 'fish' | 'import'
   | 'info' | 'layers' | 'light' | 'list' | 'locate' | 'log' | 'map' | 'minus' | 'moon' | 'more'
   | 'offline' | 'pause' | 'play'
-  | 'plus' | 'search' | 'seabed' | 'settings' | 'share' | 'shelter' | 'shore' | 'sun' | 'temperature'
+  | 'plus' | 'pressure' | 'search' | 'seabed' | 'settings' | 'share' | 'shelter' | 'shore' | 'sun' | 'temperature'
   | 'themeNight' | 'tide' | 'tideFalling' | 'tideRising' | 'trash' | 'unknown'
   | 'warning' | 'wave' | 'wind' | 'zone'; // prettier-ignore
 export interface ButtonProps {

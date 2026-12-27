@@ -112,6 +112,15 @@ const DRAWINGS: Readonly<Record<IconName, ReactNode>> = {
   share: p('M9.5 10.7l5.3-3M9.5 13.3l5.3 3M4 9.5h5v5H4zM15 4h5v5h-5zM15 15h5v5h-5z'),
   shelter: p('M3.5 19.5C3.5 9.5 7 4.5 12 4.5s8.5 5 8.5 15M8 19.5c0-1.5 2-1.5 2-3s2-1.5 4 0 2 1.5 2 3'),
   shore: p('M3 7.5c2.5 0 2.5-2 5-2s2.5 2 5 2M3 12.5c2.5 0 2.5-2 5-2M9.5 20.5L13 12l8-3.5v12z'),
+  cloud: p('M7 18.5a4.2 4.2 0 0 1-.4-8.4 5.6 5.6 0 0 1 10.7 1.3 3.6 3.6 0 0 1-.3 7.1z'),
+  // A barometer: its dial and its hand.
+  pressure: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      {p('M6.5 14a6 6 0 0 1 11 0M12 15l3-5')}
+      {solid('M10.5 13.5h3v3h-3z')}
+    </>
+  ),
   sun: (
     <>
       <circle cx="12" cy="12" r="4" />

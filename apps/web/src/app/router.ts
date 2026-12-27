@@ -1,5 +1,6 @@
 import { type LatLon, type SharedView, decodeView, encodeView, floorHour } from '@marea/shared';
 import { type AppState, type Panel, type View } from '../contracts.ts';
+import { backWasForDialog, forgetDialogs, inDialogEntry } from '../ui/back.ts';
 import { useApp } from './store.ts';
 
 /**
@@ -84,12 +85,13 @@ const samePanel = (a: Panel, b: Panel): boolean => {
 
 /** Keeps the address and the store equal, both ways. Returns the stop function. */
 export function startRouter(): () => void {
+  forgetDialogs();
   let fromHistory = false;
   const write = (push: boolean) => {
     const next = addressOf(useApp.getState());
     if (next === location.pathname + location.search) return;
-    if (push) history.pushState(null, '', next);
-    else history.replaceState(null, '', next);
+    if (push && !inDialogEntry()) history.pushState(null, '', next);
+    else history.replaceState(push ? null : history.state, '', next);
   };
   const stops = [
     // Opening something is a step that Back undoes.
@@ -110,6 +112,7 @@ export function startRouter(): () => void {
     ),
   ];
   const onPop = () => {
+    if (backWasForDialog()) return;
     const route = parseRoute(location.pathname, location.search);
     const s = useApp.getState();
     fromHistory = true;

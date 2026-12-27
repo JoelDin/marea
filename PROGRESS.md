@@ -71,17 +71,19 @@ If a report below is missing from disk, repeat only that task.
 - #17 Reports of the visual and angler reviews, documents tidied: merged
 - #18 From land or by boat, harbours on the map, and the fixes of the visual and angler reviews: merged
 - #19 Village harbours from OpenStreetMap: merged
-- #20 Zoom on phones, spoken changes, high contrast and a lighter map: landing
+- #20 Fixes of the accessibility, performance and QA reviews: merged
+- #21 Fixes of the round 2 security and QA reviews: merged
 
 ## Review scores
 
 | Round | Visual | Angler | Data | Scoring | QA | Accessibility and performance | Security and code |
 |---|---|---|---|---|---|---|---|
-| 1 | 7 | 5 | 6 | 4 | | | 7 |
+| 1 | 7 | 5 | 6 | 4 | 7 | 6 | 7 |
+| 2 | | | | | 7 | | 7 |
 
-**Next step:** QA, and accessibility with performance, are reviewing (reports in `docs/reviews/round-1/`). Fix what they find, then start round 2 with fresh reviewers.
+**Next step:** land #21, then the other five reviewers of round 2: angler, scoring, data, visual, and accessibility with performance (two at once).
 
-Left from round 1: scoring m3, m4, m5 (caution at night on exposed rock), m6; data m3 (which weather models to credit), m6 and m8; data m4, m5 and m7 are fixed in the working tree and go with the next pull request.
+Left from round 1: scoring m3, m4 and m6; data m6 and m8; angler m7 and m9; visual minors 2, 4, 8, 9, 10, 12 and 14.
 
 ## Integration to-do
 

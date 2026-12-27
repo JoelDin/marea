@@ -36,6 +36,7 @@ import {
 } from '@marea/tides';
 import { type Cached, type Priority, type RevalidatingCache } from '../cache/revalidate.ts';
 import { bytesJson, jsonBytes } from '../cache/store.ts';
+import { chargeOnce } from '../http/rateLimit.ts';
 import { ServiceError } from '../upstream/errors.ts';
 import { type Upstream } from '../upstream/http.ts';
 import { type Month, fetchTideMonth, monthOf, nextMonth } from '../upstream/meteogalicia.ts';
@@ -125,7 +126,9 @@ export class TideService {
   /** Series of one ocean node, always approximate. */
   async model(node: ModelNode, beforeLoad?: () => void): Promise<TideAnswer> {
     const centre = nodeCentre(node);
-    const mslAboveLat = nearestTidePort(centre)?.mslAboveLat ?? (await this.#o.mslAboveLat(centre));
+    // The app shows a port's table there. Serving the model too would let anybody spend Galicia's budget on it.
+    if (nearestTidePort(centre)) throw new ServiceError('notFound', 'this node has a tide port');
+    const mslAboveLat = await this.#o.mslAboveLat(centre);
     return this.#model(node, centre, mslAboveLat, beforeLoad);
   }
 
@@ -136,11 +139,7 @@ export class TideService {
     const months: Month[] = [month];
     while (month !== last) months.push((month = nextMonth(month)));
 
-    let charged = false;
-    const once = () => {
-      if (!charged) beforeLoad?.();
-      charged = true;
-    };
+    const once = chargeOnce(beforeLoad);
     const pages = await Promise.allSettled(months.map((m) => this.#month(port.id, m, once)));
     const wanted = pages[months.indexOf(main)]!;
     if (wanted.status === 'rejected') throw wanted.reason;

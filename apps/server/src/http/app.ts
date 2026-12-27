@@ -53,6 +53,9 @@ function numberIn(text: string, pattern: RegExp, min: number, max: number): numb
   return v;
 }
 
+/** A month of hourly sea level is paid as almost three calls. */
+const MODEL_TIDE_COST = 3;
+
 export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResponse) => void {
   const { mode, log, deadlineMs = 25_000 } = o;
   const web = new StaticFiles(o.webDir, (name, bytes) =>
@@ -65,7 +68,7 @@ export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResp
 
   async function api(req: IncomingMessage, res: ServerResponse, url: URL, address: string): Promise<void> {
     const backend = await o.backend(req);
-    const count = (kind: RateClass) => () => o.rateLimiter?.take(kind, address);
+    const count = (kind: RateClass, cost?: number) => () => o.rateLimiter?.take(kind, address, cost);
     const fresh = count('upstream');
     const headers = (fetchedAt: number, outcome: CacheOutcome) =>
       dataHeaders(backend.now() - fetchedAt, label(outcome));
@@ -128,7 +131,10 @@ export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResp
       const at = { row: Number(node[1]), col: Number(node[2]) };
       if (`${at.row}_${at.col}` !== `${node[1]}_${node[2]}`) throw bad('node');
       if (!inBounds(nodeCentre(at), EUROPE_BOUNDS)) throw new ServiceError('outsideCoverage', 'node');
-      const { series, outcome } = await withDeadline(backend.tides.model(at, fresh), deadlineMs);
+      const { series, outcome } = await withDeadline(
+        backend.tides.model(at, count('upstream', MODEL_TIDE_COST)),
+        deadlineMs,
+      );
       return sendJson(req, res, series, headers(series.fetchedAt, outcome));
     }
 
@@ -136,7 +142,15 @@ export function createApp(o: AppOptions): (req: IncomingMessage, res: ServerResp
     if (satellite !== undefined) {
       query(url, []);
       if (!isForecastTileId(satellite)) throw bad('tile id');
-      const { tile, outcome } = await withDeadline(backend.satellite.tile(satellite, fresh), deadlineMs);
+      const got = await withDeadline(backend.satellite.tile(satellite, fresh), deadlineMs).catch(
+        (e: unknown) => {
+          log(`satellite/${satellite}: ${String(e)}`);
+          return null;
+        },
+      );
+      // An extra that the index does without. Not an error status: browsers write those to the console.
+      if (!got) return void res.writeHead(204, { ...SECURITY_HEADERS, 'cache-control': 'no-store' }).end();
+      const { tile, outcome } = got;
       return sendJson(req, res, tile, headers(tile.fetchedAt, outcome));
     }
 

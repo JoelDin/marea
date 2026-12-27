@@ -1,8 +1,27 @@
-import { type Gazetteer, type GeocodeAnswer, type LatLon, type Place, distanceKm } from '@marea/shared';
+import {
+  type Gazetteer,
+  type GeocodeAnswer,
+  type LatLon,
+  type Place,
+  GALICIA_BOUNDS,
+  distanceKm,
+  inBounds,
+} from '@marea/shared';
 
 const COMBINING = /[\u0300-\u036f]/g;
 const LINKS = new Set(['de', 'do', 'da', 'dos', 'das', 'del', 'des', 'd']);
 const ARTICLES = new Set(['a', 'o', 'as', 'os', 'el', 'la', 'los', 'las', 'the']);
+
+/** Spanish names that the official Galician list does not hold, and words that mean the same. */
+const SAME: Readonly<Record<string, string>> = {
+  praia: 'playa', beach: 'playa', cape: 'cabo', porto: 'puerto', port: 'puerto',
+  illa: 'isla', illas: 'isla', islas: 'isla', island: 'isla', islands: 'isla',
+  arosa: 'arousa', barquero: 'barqueiro', bayona: 'baiona', catedrales: 'catedrais', cillero: 'celeiro',
+  ciprian: 'cibrao', finisterre: 'fisterra', guardia: 'guarda', jove: 'xove', lage: 'laxe', mugia: 'muxia',
+  noya: 'noia', ortiguera: 'ortigueira', puebla: 'pobra', puentedeume: 'pontedeume', rianjo: 'rianxo',
+  riveira: 'ribeira', sangenjo: 'sanxenxo', toja: 'toxa', villagarcia: 'vilagarcia', villanueva: 'vilanova',
+  vivero: 'viveiro',
+}; // prettier-ignore
 
 /**
  * Letters as people type them on a cold beach: no accents, no hyphens, and "Praia do Rostro" is the same as
@@ -15,12 +34,7 @@ export function words(text: string): string[] {
     .toLowerCase()
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
-    .map(
-      (w) =>
-        ({ praia: 'playa', beach: 'playa', cape: 'cabo', porto: 'puerto', port: 'puerto', illa: 'isla' })[
-          w
-        ] ?? w,
-    );
+    .map((w) => SAME[w] ?? w);
   const kept = all.filter((w) => !LINKS.has(w) && !ARTICLES.has(w));
   return kept.length > 0 ? kept : all;
 }
@@ -79,11 +93,24 @@ const WEIGHT: Record<Place['kind'], number> = {
   port: 12, beach: 12, cape: 11, town: 14, island: 10, inlet: 9, village: 2, other: 0,
 }; // prettier-ignore
 
+const toHit = (index: PlaceIndex, place: Place, km: number): Hit => ({
+  key: place.id,
+  name: place.name,
+  kind: place.kind,
+  near: place.kind === 'town' ? null : nearestTown(index.towns, place),
+  point: { lat: place.lat, lon: place.lon },
+  km,
+});
+
 export function searchPlaces(index: PlaceIndex, text: string, near: LatLon, limit = 8): Hit[] {
-  const query = words(text);
+  const typed = words(text);
+  // "finist" is on its way to "finisterre", which is Fisterra.
+  const last = typed.at(-1) ?? '';
+  const guess = last.length > 3 ? Object.keys(SAME).filter((k) => k.startsWith(last)) : [];
+  const queries = [typed, ...guess.map((k) => [...typed.slice(0, -1), SAME[k]!])];
   const found: { place: Place; value: number; km: number }[] = [];
   for (const { place, names } of index.entries) {
-    const f = Math.max(0, ...names.map((n) => fit(query, n)));
+    const f = Math.max(0, ...names.flatMap((n) => queries.map((q) => fit(q, n))));
     if (f === 0) continue;
     const km = distanceKm(near, place);
     // Closeness decides between names that fit alike: there are eleven beaches called Area Grande.
@@ -92,19 +119,23 @@ export function searchPlaces(index: PlaceIndex, text: string, near: LatLon, limi
   return found
     .sort((a, b) => b.value - a.value)
     .slice(0, limit)
-    .map(({ place, km }) => ({
-      key: place.id,
-      name: place.name,
-      kind: place.kind,
-      near: place.kind === 'town' ? null : nearestTown(index.towns, place),
-      point: { lat: place.lat, lon: place.lon },
-      km,
-    }));
+    .map(({ place, km }) => toHit(index, place, km));
+}
+/** Something to choose before typing anything: the places people fish at or start from, nearest first. */
+export function nearbyPlaces(index: PlaceIndex, near: LatLon, limit = 6): Hit[] {
+  return index.entries
+    .filter(({ place }) => ['port', 'beach', 'cape', 'town'].includes(place.kind))
+    .map(({ place }) => ({ place, km: distanceKm(near, place) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, limit)
+    .map(({ place, km }) => toHit(index, place, km));
 }
 /** Online places not already listed: same name within 2 km is the same place. */
 export function onlineHits(answer: GeocodeAnswer, own: readonly Hit[], near: LatLon): Hit[] {
   const out: Hit[] = [];
-  for (const r of answer.results) {
+  // Galicia first: a street in Madrid is never looked for before a village on this coast.
+  const away = (r: LatLon) => (inBounds(r, GALICIA_BOUNDS) ? 0 : 1);
+  for (const r of [...answer.results].sort((a, b) => away(a) - away(b))) {
     const point = { lat: r.lat, lon: r.lon };
     const name = words(r.name).join(' ');
     if ([...own, ...out].some((h) => distanceKm(h.point, point) < 2 && words(h.name).join(' ') === name))

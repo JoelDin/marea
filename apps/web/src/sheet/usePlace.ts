@@ -1,6 +1,6 @@
 import {
+  SECOND,
   type AppError,
-  type Freshness,
   type LatLon,
   type Loadable,
   type SpeciesRecords,
@@ -13,10 +13,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { scoreQuery } from '../app/selectors.ts';
 import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
+import { useAskAgain } from '../score/again.ts';
 import { retryNow } from '../score/store.ts';
-import { type PointForecast } from '../contracts.ts';
+import { type Loaded, type PointForecast } from '../contracts.ts';
 
-type Ready = { readonly value: PointForecast; readonly freshness: Freshness };
+type Ready = Loaded<PointForecast>;
 interface Held {
   /** Question the answer belongs to: place, species, mode and methods. */
   readonly id: string;
@@ -68,12 +69,24 @@ export function usePlace(point: LatLon): {
     return () => stop.abort();
   }, [id, asking, score, point.lat, point.lon]);
 
+  useAskAgain(!busy && !mine.error ? mine.ready : null, setAsked);
+
+  // The error says that it will be tried again, so it is.
+  const failed = !busy && mine.error?.retryable === true && online;
+  const pause = Math.max(65, mine?.error?.retryAfter ?? 0) * SECOND;
+  useEffect(() => {
+    if (!failed) return;
+    const timer = setTimeout(() => setAsked((n) => n + 1), pause);
+    return () => clearTimeout(timer);
+  }, [failed, pause, asking]);
+
   const state = useMemo<Loadable<PointForecast>>(() => {
     if (!mine) return { status: 'loading' };
     if (mine.ready)
       return {
         status: 'ready',
-        ...mine.ready,
+        value: mine.ready.value,
+        freshness: mine.ready.freshness,
         refreshing: busy,
         ...(mine.error ? { refreshError: mine.error } : {}),
       };
@@ -92,19 +105,27 @@ export function usePlace(point: LatLon): {
 }
 
 /** The tide does not need the forecast: it is shown also when the forecast failed. */
-export function useTideAlone(point: LatLon, wanted: boolean): TideSeries | null {
+export function useTideAlone(
+  point: LatLon,
+  wanted: boolean,
+): { readonly series: TideSeries | null; readonly failed: boolean } {
   const { data } = useServices();
-  const [found, setFound] = useState<{ readonly id: string; readonly series: TideSeries } | null>(null);
+  const [found, setFound] = useState<{ readonly id: string; readonly series: TideSeries | null } | null>(
+    null,
+  );
   const id = `${point.lat},${point.lon}`;
   useEffect(() => {
     if (!wanted) return;
     const stop = new AbortController();
     void data.tides({ lat: point.lat, lon: point.lon }, stop.signal).then((r) => {
-      if (r.ok && !stop.signal.aborted) setFound({ id, series: r.value.value });
+      if (stop.signal.aborted) return;
+      if (r.ok) setFound({ id, series: r.value.value });
+      else if (r.error.retryable) setFound({ id, series: null });
     });
     return () => stop.abort();
   }, [data, id, wanted, point.lat, point.lon]);
-  return wanted && found?.id === id ? found.series : null;
+  const mine = wanted && found?.id === id ? found : null;
+  return { series: mine?.series ?? null, failed: mine !== null && mine.series === null };
 }
 
 /** Files that come with the app. null while they load and when they fail: the sheet then leaves the part out. */

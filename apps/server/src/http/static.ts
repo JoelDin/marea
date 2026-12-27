@@ -32,6 +32,7 @@ interface Packed {
 export class StaticFiles {
   readonly #root: string;
   readonly #packed = new Map<string, Packed>();
+  readonly #packing = new Map<string, Promise<Uint8Array>>();
   #kept = 0;
   readonly #edit: ((name: string, bytes: Buffer) => Buffer) | undefined;
   /** `edit` changes a file before it is sent, always in the same way: the result is kept. */
@@ -86,9 +87,26 @@ export class StaticFiles {
     const id = `${encoding ?? '-'} ${file}`;
     const kept = this.#packed.get(id);
     if (kept?.mtime === mtime) return kept.body;
+    // Requests that arrive together share the work, and the file is counted once.
+    const job = `${mtime} ${id}`;
+    let work = this.#packing.get(job);
+    if (!work) {
+      work = this.#pack(file, name, mtime, encoding, id).finally(() => this.#packing.delete(job));
+      this.#packing.set(job, work);
+    }
+    return work;
+  }
+
+  async #pack(
+    file: string,
+    name: string,
+    mtime: number,
+    encoding: Encoding,
+    id: string,
+  ): Promise<Uint8Array> {
     const bytes = await readFile(file);
     const body = await compress(this.#edit?.(name, bytes) ?? bytes, encoding, 9);
-    if (kept) this.#kept -= kept.body.length;
+    this.#kept -= this.#packed.get(id)?.body.length ?? 0;
     this.#packed.delete(id);
     this.#packed.set(id, { mtime, body });
     this.#kept += body.length;

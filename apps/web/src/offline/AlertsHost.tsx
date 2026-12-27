@@ -1,5 +1,6 @@
 import { type Favourite, type FishingWindow, type UtcMs, floorHour } from '@marea/shared';
 import { useEffect, useMemo, useState } from 'react';
+import { speciesName } from '../app/names.ts';
 import { scoreQuery } from '../app/selectors.ts';
 import { useServices } from '../app/services.ts';
 import { useApp } from '../app/store.ts';
@@ -110,6 +111,7 @@ export function AlertsHost() {
           <p className="offline-alert-title">
             {t('offline.alert.title', { place: next.favourite.name, n: f.number(next.window.score) })}
           </p>
+          <p>{t(`app.pill.${mode ?? 'shore'}`, { species: speciesName(i18n, next.window.species) })}</p>
           <p>
             {next.window.start <= now
               ? t('offline.alert.now', { hours })

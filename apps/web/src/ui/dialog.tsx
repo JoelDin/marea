@@ -1,5 +1,6 @@
 import { type ReactNode, useId, useLayoutEffect, useRef } from 'react';
 import { useI18n } from '../i18n/index.ts';
+import { openWithBack } from './back.ts';
 import { Button, IconButton } from './buttons.tsx';
 import { ToastHost } from './toast.tsx';
 
@@ -29,6 +30,11 @@ export function Dialog({
   const id = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const pressedOutside = useRef(false);
+  const closeRef = useRef(onClose);
+  useLayoutEffect(() => {
+    closeRef.current = onClose;
+  });
+  useLayoutEffect(() => openWithBack(() => closeRef.current()), []);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;

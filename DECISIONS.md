@@ -75,5 +75,13 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · Scripts loaded later weigh 483 KB against our own limit of 420. MapLibre is most of it. The limit stays and the check keeps failing until it is met: it is not raised to pass.
 - 2026-12-27 · The first screen describes the sea of the user's own coast, also when it proposes a spot 30 km away: a calmer sea elsewhere must not hide the danger here. Inland, where there is no sea, it gives that of the proposed spot and names it.
 - 2026-12-27 · Only moving the map by hand changes the coast one starts from. A link or a search shows a place without moving in.
-- 2026-12-27 · One visitor may cause 60 new calls to the providers in a minute instead of 20, so that a second and a third area load at once on an empty server. The limit of 400 a day stays, and it is the one that protects the free services.
+- 2026-12-27 · One visitor may cause 60 new calls to the providers in a minute instead of 20, so that a second and a third area load at once on an empty server. The limit of 400 a day stays.
 - 2026-12-27 · An answer made while part of the coast could not be read is asked again after a minute. Before, it stayed until the next hour.
+- 2026-12-27 · The limits per visitor use sliding windows, and what they refuse counts nowhere: before, a minute of refusals closed the server to that visitor for a day.
+- 2026-12-27 · The server has no model tide for places with a tide port. The app never asks for it, and it let one visitor spend the budget of Galicia.
+- 2026-12-27 · An answer is asked again when warnings, tides or satellite data arrive after it, one minute after a failure, and every eleven minutes in any case, so that a warning issued with the app open is seen. Before, it waited for the next full hour.
+- 2026-12-27 · The figure of a window is that of its best hour everywhere, also for alerts. The sheet and the alerts used the mean, so one window had two figures.
+- 2026-12-27 · Back closes the open dialog. Each one takes an entry in the history, and a place chosen in the search takes that entry over.
+- 2026-12-27 · A satellite service that does not answer gives an empty answer, not an error status: the index does without it, and browsers write error statuses to the console.
+- 2026-12-27 · Spanish names of the coast are a short table in the search, not data: the official list only has the Galician ones.
+- 2026-12-27 · `npm run lint` goes in three parts, because in one it needs over 3 GB of memory.

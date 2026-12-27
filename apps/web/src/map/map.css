@@ -611,6 +611,8 @@
 }
 .map-problem {
   position: absolute;
+  /* Over the legend, the zoom buttons and the credits. */
+  z-index: 2;
   left: calc(var(--staff-w) + var(--s-2));
   right: var(--s-2);
   bottom: calc(var(--covered) + var(--target) * 2 + var(--s-5));

@@ -66,6 +66,7 @@ const SOFTWARE = [
   ['idb', 'ISC', 'https://github.com/jakearchibald/idb'],
 ] as const;
 const DUTIES = ['licence', 'seasons', 'sizes', 'quotas'] as const;
+const PRIVACY = ['device', 'map', 'search'] as const;
 const LIMITS = ['waves', 'depth', 'tide', 'access', 'zones'] as const;
 
 export function AboutView() {
@@ -140,6 +141,13 @@ export function AboutView() {
             />
           ))}
         </List>
+      </Section>
+      <Section title={t('app.about.privacy.title')}>
+        <ul className="app-points">
+          {PRIVACY.map((p) => (
+            <li key={p}>{t(`app.about.privacy.${p}`)}</li>
+          ))}
+        </ul>
       </Section>
       <Section title={t('app.about.software.title')}>
         <p>{t('app.about.software.body')}</p>

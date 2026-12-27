@@ -415,13 +415,13 @@ export function Readings({ hour, forecast }: { readonly hour: PointHour; readonl
           figure={s.seaTemperatureC === null ? none : f.temperature(s.seaTemperatureC)}
         />
         <ListRow
-          lead={<span className="sheet-no-icon" />}
+          icon="pressure"
           title={t('sheet.readings.pressure')}
           detail={trend(input.pressureTrendHpa, 1, 'pressure', (n) => f.number(n))}
           figure={s.pressureHpa === null ? none : `${f.number(s.pressureHpa)}${THIN}hPa`}
         />
         <ListRow
-          icon="sun"
+          icon={s.cloudCover !== null && s.cloudCover > 50 ? 'cloud' : 'sun'}
           title={t('sheet.readings.air')}
           detail={
             cloud === null

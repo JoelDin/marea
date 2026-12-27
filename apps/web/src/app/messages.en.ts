@@ -7,7 +7,7 @@ export const en: Messages = {
   'app.demo': 'Sample data, {date}.',
   'app.demo.detail': 'Not valid for today.',
   'app.offline': 'Offline: showing the last saved data',
-  'app.place.unnamed': 'Point at sea',
+  'app.place.unnamed': 'Point on the map',
   'app.sheet.home': 'Your coast now',
   'app.sheet.ranking': 'Best areas',
   'app.sheet.compare': 'Compare two areas',

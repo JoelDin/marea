@@ -2,6 +2,7 @@ import { type Locator } from '@playwright/test';
 import {
   choose,
   DETAIL,
+  answer,
   dialog,
   expect,
   marks,
@@ -207,4 +208,27 @@ test('the place of a link does not become the place one starts from', async ({ p
   // The map saves where it was left a moment after it stops.
   await page.waitForTimeout(1500);
   expect(await mine()).toBe(before);
+});
+
+test('Back closes the search and stays on the same screen, and a place chosen in it is one step', async ({
+  page,
+}) => {
+  await open(page);
+  const address = page.url();
+  const search = dialog(page, 'Buscar un lugar de la costa');
+  const button = page.getByRole('button', { name: 'Buscar un lugar de la costa' });
+  await button.click();
+  await expect(search).toBeVisible();
+  await page.goBack();
+  await expect(search).toHaveCount(0);
+  expect(page.url()).toBe(address);
+
+  await button.click();
+  await page.getByRole('combobox').fill('Finisterre');
+  await page.getByRole('option').first().click();
+  await expect(panel(page, 'Fisterra')).toBeVisible();
+  await page.goBack();
+  await expect(panel(page, 'Fisterra')).toHaveCount(0);
+  await expect(search).toHaveCount(0);
+  await expect(answer(page)).toBeAttached();
 });

@@ -1,6 +1,6 @@
 import { type CacheOutcome, type Schema, type UtcMs, DAY, MINUTE, SECOND, parseWith } from '@marea/shared';
 import { ServiceError, toServiceError } from '../upstream/errors.ts';
-import { type CacheKind, type CacheStore, type Entry, bytesJson } from './store.ts';
+import { type CacheKind, type CacheStore, type Entry, bytesJson, logName } from './store.ts';
 
 export interface CachedRequest {
   readonly kind: CacheKind;
@@ -75,7 +75,7 @@ export class RevalidatingCache {
     } catch {
       // Not even JSON.
     }
-    this.#log(`${kind}/${key}: saved in another format, ignored`);
+    this.#log(`${logName(kind, key)}: saved in another format, ignored`);
     return null;
   }
 
@@ -99,8 +99,7 @@ export class RevalidatingCache {
         return entry;
       } catch (e) {
         const error = toServiceError(e);
-        // What somebody typed in the search does not belong in a log.
-        this.#log(`${request.kind === 'geocode' ? 'geocode' : id}: ${error.code}: ${error.message}`);
+        this.#log(`${logName(request.kind, request.key)}: ${error.code}: ${error.message}`);
         this.#rest(id, error);
         throw error;
       } finally {

@@ -49,7 +49,7 @@ test('tapping the sea opens that point', async ({ page }) => {
   await expect(marks(page).first()).toBeVisible();
   // Open water, away from the pennant of the proposed spot.
   await page.touchscreen.tap(330, 200);
-  await expect(panel(page, 'Punto en el mar')).toContainText('Condiciones del domingo 27');
+  await expect(panel(page, 'Punto del mapa')).toContainText('Condiciones del domingo 27');
   await expect(page).toHaveURL(/p=43\.\d+,-7\.\d+/);
 });
 

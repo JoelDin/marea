@@ -16,6 +16,18 @@ function join(parts: readonly Uint8Array[]): Uint8Array<ArrayBuffer> {
   return out;
 }
 
+/** A few bytes can announce a picture of gigabytes. */
+const MAX_PIXELS = 50_000_000;
+
+/** The JFIF header without the small copy of the picture it may carry. null = another use of the same mark. */
+function jfif(segment: Uint8Array): Uint8Array | null {
+  if (segment.length < 18 || ascii(segment, 4, 5) !== 'JFIF\0') return null;
+  const out = segment.slice(0, 18);
+  out.set([0, 16], 2);
+  out.set([0, 0], 16);
+  return out;
+}
+
 function jpeg(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
   if (b[0] !== 0xff || b[1] !== 0xd8) return null;
   const parts = [b.subarray(0, 2)];
@@ -31,7 +43,11 @@ function jpeg(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
     const end = at + 2 + ((b[at + 2]! << 8) | b[at + 3]!);
     if (end > b.length || end < at + 4) return null;
     // Start of frame. Without one there is no picture.
-    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) frame = true;
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      const side = (i: number) => ((b[at + i] ?? 0) << 8) | (b[at + i + 1] ?? 0);
+      if (side(5) * side(7) > MAX_PIXELS) return null;
+      frame = true;
+    }
     if (marker === 0xda) {
       // The picture itself, up to the end mark. Phones append previews with their own position after it.
       const stop = endOfPicture(b, end);
@@ -41,7 +57,8 @@ function jpeg(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
     }
     // Keep the tables, JFIF (APP0) and Adobe colour (APP14); drop the other APPn segments and comments.
     const metadata = (marker >= 0xe1 && marker <= 0xef && marker !== 0xee) || marker === 0xfe;
-    if (!metadata) parts.push(b.subarray(at, end));
+    const kept = marker === 0xe0 ? jfif(b.subarray(at, end)) : metadata ? null : b.subarray(at, end);
+    if (kept) parts.push(kept);
     at = end;
   }
   return null;
@@ -77,7 +94,6 @@ const PNG_KEEP = new Set([
   'bKGD',
   'pHYs',
 ]);
-const MAX_PIXELS = 50_000_000;
 function png(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
   const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   if (!signature.every((v, i) => b[i] === v)) return null;
@@ -88,7 +104,6 @@ function png(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
     if (end > b.length) return null;
     const type = ascii(b, at + 4, 4);
     if (at === 8 && type !== 'IHDR') return null;
-    // A few bytes can announce a picture of gigabytes.
     if (type === 'IHDR' && view.getUint32(at + 8) * view.getUint32(at + 12) > MAX_PIXELS) return null;
     if (PNG_KEEP.has(type)) parts.push(b.subarray(at, end));
     if (type === 'IEND') return join(parts);
@@ -97,6 +112,20 @@ function png(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
   return null;
 }
 
+/** Pixels a chunk announces, at the start of its content. 0 = it does not say. */
+function webpPixels(type: string, c: Uint8Array): number {
+  const n = (i: number) => c[i] ?? 0;
+  switch (type) {
+    case 'VP8X':
+      return (1 + n(4) + n(5) * 256 + n(6) * 65536) * (1 + n(7) + n(8) * 256 + n(9) * 65536);
+    case 'VP8 ':
+      return (n(6) + (n(7) & 0x3f) * 256) * (n(8) + (n(9) & 0x3f) * 256);
+    case 'VP8L':
+      return (1 + n(1) + (n(2) & 0x3f) * 256) * (1 + (n(2) >> 6) + n(3) * 4 + (n(4) & 0x0f) * 1024);
+    default:
+      return 0;
+  }
+}
 const WEBP_KEEP = new Set(['VP8 ', 'VP8L', 'VP8X', 'ALPH']);
 function webp(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
   if (b.length < 20 || ascii(b, 0, 4) !== 'RIFF' || ascii(b, 8, 4) !== 'WEBP') return null;
@@ -109,6 +138,7 @@ function webp(b: Uint8Array): Uint8Array<ArrayBuffer> | null {
     if (at + 8 + size > b.length) return null;
     const type = ascii(b, at, 4);
     const end = Math.min(b.length, at + 8 + size + (size & 1));
+    if (webpPixels(type, b.subarray(at + 8, end)) > MAX_PIXELS) return null;
     if (WEBP_KEEP.has(type)) {
       const chunk = b.slice(at, end);
       // The header announces what follows: only transparency is still there.

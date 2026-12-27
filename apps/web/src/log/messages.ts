@@ -166,7 +166,7 @@ export const logMessages: MessagesByLocale = {
     'log.data.erase': 'Borrar todo',
     'log.data.eraseTitle': '¿Borrar todo tu diario?',
     'log.data.eraseBody':
-      'Se borran las anotaciones, las fotos y los favoritos. No se puede deshacer. Exporta antes una copia.',
+      'Se borran las anotaciones, las fotos, los favoritos y las búsquedas recientes. No se puede deshacer. Exporta antes una copia.',
     'log.data.eraseConfirm': 'Borrar todo',
     'log.data.erasing': 'Borrando…',
     'log.data.erased': 'Diario borrado',
@@ -335,7 +335,7 @@ export const logMessages: MessagesByLocale = {
     'log.data.erase': 'Borrar todo',
     'log.data.eraseTitle': 'Borrar todo o teu diario?',
     'log.data.eraseBody':
-      'Bórranse as anotacións, as fotos e os favoritos. Non se pode desfacer. Exporta antes unha copia.',
+      'Bórranse as anotacións, as fotos, os favoritos e as buscas recentes. Non se pode desfacer. Exporta antes unha copia.',
     'log.data.eraseConfirm': 'Borrar todo',
     'log.data.erasing': 'Borrando…',
     'log.data.erased': 'Diario borrado',
@@ -503,7 +503,7 @@ export const logMessages: MessagesByLocale = {
     'log.data.erase': 'Delete everything',
     'log.data.eraseTitle': 'Delete your whole log?',
     'log.data.eraseBody':
-      'This deletes your entries, photos and favourites. It cannot be undone. Export a copy first.',
+      'This deletes your entries, photos, favourites and recent searches. It cannot be undone. Export a copy first.',
     'log.data.eraseConfirm': 'Delete everything',
     'log.data.erasing': 'Deleting…',
     'log.data.erased': 'Log deleted',
