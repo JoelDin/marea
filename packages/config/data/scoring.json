@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "factorFloor": 0.02,
   "limiter": {
     "threshold": 0.3,

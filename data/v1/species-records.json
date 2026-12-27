@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "retrieved": "2026-12-27",
+  "attribution": [
+    "iNaturalist Research-grade Observations Marine Subset, OBIS, https://obis.org/dataset/eaea291a-1e1d-4382-b86f-ac3cc15b8d5a (CC BY-NC 4.0)",
+    "iNaturalist Research-grade Observations, GBIF.org, https://doi.org/10.15468/ab3s5x (CC BY-NC 4.0)",
+    "Observation.org, Nature data from around the World Marine Subset, OBIS, https://obis.org/dataset/ae3aa69a-bbb1-4951-8d4d-dd8938f0a8be (CC BY-NC 4.0)",
+    "Observation.org, Nature data from around the World, GBIF.org, https://doi.org/10.15468/5nilie (CC BY-NC 4.0)"
+  ],
+  "cells": [
+    { "south": 41.75, "west": -9.5, "counts": {}, "allSpecies": 12 },
+    { "south": 41.75, "west": -9, "counts": { "congrio": 3, "pulpo": 5 }, "allSpecies": 27 },
+    { "south": 41.75, "west": -8.75, "counts": {}, "allSpecies": 4 },
+    { "south": 41.75, "west": -8.5, "counts": {}, "allSpecies": 6 },
+    { "south": 41.75, "west": -8.25, "counts": {}, "allSpecies": 5 },
+    { "south": 41.75, "west": -8, "counts": {}, "allSpecies": 1 },
+    { "south": 41.75, "west": -7, "counts": {}, "allSpecies": 1 },
+    { "south": 42, "west": -9.5, "counts": {}, "allSpecies": 3 },
+    { "south": 42, "west": -9.25, "counts": {}, "allSpecies": 4 },
+    {
+      "south": 42,
+      "west": -9,
+      "counts": {
+        "abadejo": 4,
+        "caballa": 1,
+        "calamar": 6,
+        "congrio": 47,
+        "dorada": 3,
+        "lubina": 2,
+        "maragota": 56,
+        "pulpo": 76,
+        "sargo": 2
+      },
+      "allSpecies": 809
+    },
+    {
+      "south": 42,
+      "west": -8.75,
+      "counts": { "abadejo": 4, "calamar": 1, "congrio": 7, "maragota": 2, "pulpo": 5 },
+      "allSpecies": 112
+    },
+    { "south": 42, "west": -8.5, "counts": {}, "allSpecies": 2 },
+    { "south": 42, "west": -8.25, "counts": {}, "allSpecies": 2 },
+    { "south": 42, "west": -8, "counts": {}, "allSpecies": 3 },
+    { "south": 42, "west": -7.75, "counts": {}, "allSpecies": 3 },
+    { "south": 42, "west": -6.75, "counts": {}, "allSpecies": 1 },
+    { "south": 42.25, "west": -9.5, "counts": {}, "allSpecies": 6 },
+    { "south": 42.25, "west": -9.25, "counts": { "maragota": 1, "pulpo": 4, "sargo": 1 }, "allSpecies": 22 },
+    {
+      "south": 42.25,
+      "west": -9,
+      "counts": {
+        "abadejo": 5,
+        "caballa": 4,
+        "calamar": 8,
+        "congrio": 23,
+        "dorada": 1,
+        "maragota": 30,
+        "pulpo": 34,
+        "sargo": 4
+      },
+      "allSpecies": 442
+    },
+    {
+      "south": 42.25,
+      "west": -8.75,
+      "counts": { "caballa": 2, "calamar": 6, "congrio": 12, "dorada": 2, "maragota": 3, "pulpo": 4 },
+      "allSpecies": 152
+    },
+    { "south": 42.25, "west": -8.25, "counts": {}, "allSpecies": 2 },
+    { "south": 42.25, "west": -8, "counts": {}, "allSpecies": 4 },
+    { "south": 42.25, "west": -7.75, "counts": {}, "allSpecies": 1 },
+    { "south": 42.25, "west": -7, "counts": {}, "allSpecies": 1 },
+    { "south": 42.5, "west": -9.5, "counts": { "calamar": 1, "pulpo": 1 }, "allSpecies": 8 },
+    {
+      "south": 42.5,
+      "west": -9.25,
+      "counts": { "congrio": 2, "dorada": 1, "lubina": 1, "maragota": 1, "pulpo": 7, "sargo": 1 },
+      "allSpecies": 43
+    },
+    {
+      "south": 42.5,
+      "west": -9,
+      "counts": { "calamar": 1, "congrio": 4, "lubina": 1, "maragota": 4, "pulpo": 5 },
+      "allSpecies": 85
+    },
+    { "south": 42.5, "west": -8.75, "counts": {}, "allSpecies": 3 },
+    { "south": 42.5, "west": -8.5, "counts": {}, "allSpecies": 4 },
+    { "south": 42.5, "west": -8, "counts": {}, "allSpecies": 1 },
+    { "south": 42.5, "west": -7.75, "counts": {}, "allSpecies": 2 },
+    { "south": 42.5, "west": -7.5, "counts": {}, "allSpecies": 3 },
+    { "south": 42.5, "west": -7, "counts": {}, "allSpecies": 1 },
+    { "south": 42.75, "west": -9.5, "counts": { "maragota": 2, "pulpo": 1 }, "allSpecies": 20 },
+    {
+      "south": 42.75,
+      "west": -9.25,
+      "counts": { "abadejo": 2, "congrio": 2, "maragota": 6, "pulpo": 7 },
+      "allSpecies": 68
+    },
+    { "south": 42.75, "west": -9, "counts": {}, "allSpecies": 4 },
+    { "south": 42.75, "west": -8.75, "counts": {}, "allSpecies": 11 },
+    { "south": 42.75, "west": -8.5, "counts": {}, "allSpecies": 3 },
+    { "south": 42.75, "west": -8, "counts": {}, "allSpecies": 1 },
+    { "south": 42.75, "west": -7.75, "counts": {}, "allSpecies": 3 },
+    { "south": 42.75, "west": -7.5, "counts": {}, "allSpecies": 4 },
+    { "south": 42.75, "west": -7, "counts": {}, "allSpecies": 2 },
+    { "south": 43, "west": -9.5, "counts": {}, "allSpecies": 1 },
+    { "south": 43, "west": -9.25, "counts": { "calamar": 1, "lubina": 1 }, "allSpecies": 12 },
+    { "south": 43, "west": -9, "counts": { "congrio": 1 }, "allSpecies": 2 },
+    { "south": 43, "west": -8.75, "counts": {}, "allSpecies": 2 },
+    { "south": 43, "west": -8.5, "counts": {}, "allSpecies": 5 },
+    { "south": 43, "west": -8, "counts": {}, "allSpecies": 2 },
+    { "south": 43, "west": -7.75, "counts": {}, "allSpecies": 7 },
+    { "south": 43, "west": -7.5, "counts": {}, "allSpecies": 3 },
+    { "south": 43, "west": -7.25, "counts": {}, "allSpecies": 2 },
+    { "south": 43.25, "west": -9, "counts": { "congrio": 1, "pulpo": 1 }, "allSpecies": 20 },
+    { "south": 43.25, "west": -8.75, "counts": { "maragota": 1 }, "allSpecies": 16 },
+    {
+      "south": 43.25,
+      "west": -8.5,
+      "counts": { "caballa": 2, "congrio": 1, "maragota": 8, "pulpo": 10, "sargo": 12 },
+      "allSpecies": 210
+    },
+    { "south": 43.25, "west": -8.25, "counts": { "congrio": 1 }, "allSpecies": 27 },
+    { "south": 43.25, "west": -8, "counts": {}, "allSpecies": 7 },
+    { "south": 43.25, "west": -7.75, "counts": {}, "allSpecies": 5 },
+    { "south": 43.25, "west": -7.25, "counts": {}, "allSpecies": 6 },
+    { "south": 43.25, "west": -7, "counts": {}, "allSpecies": 2 },
+    { "south": 43.5, "west": -8.75, "counts": {}, "allSpecies": 5 },
+    { "south": 43.5, "west": -8.5, "counts": { "congrio": 1, "maragota": 4, "pulpo": 2 }, "allSpecies": 17 },
+    { "south": 43.5, "west": -8.25, "counts": { "congrio": 2 }, "allSpecies": 22 },
+    { "south": 43.5, "west": -8, "counts": { "abadejo": 1, "calamar": 1, "pulpo": 2 }, "allSpecies": 12 },
+    {
+      "south": 43.5,
+      "west": -7.75,
+      "counts": { "caballa": 6, "calamar": 2, "dorada": 4, "maragota": 2, "pulpo": 2 },
+      "allSpecies": 38
+    },
+    { "south": 43.5, "west": -7.5, "counts": { "congrio": 2, "dorada": 4, "maragota": 1 }, "allSpecies": 30 },
+    { "south": 43.5, "west": -7.25, "counts": { "calamar": 1, "congrio": 2, "pulpo": 3 }, "allSpecies": 25 },
+    { "south": 43.5, "west": -7, "counts": { "pulpo": 4 }, "allSpecies": 23 },
+    { "south": 43.75, "west": -8, "counts": { "caballa": 1 }, "allSpecies": 14 },
+    { "south": 43.75, "west": -7.75, "counts": {}, "allSpecies": 1 },
+    { "south": 43.75, "west": -7.5, "counts": {}, "allSpecies": 1 },
+    { "south": 44, "west": -8.5, "counts": { "calamar": 1 }, "allSpecies": 11 },
+    { "south": 44, "west": -8.25, "counts": {}, "allSpecies": 6 }
+  ]
+}
