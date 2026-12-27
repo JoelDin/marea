@@ -40,10 +40,10 @@ If a report below is missing from disk, relaunch only that agent.
 | B3 Scoring | same | done, merged in #6 and #7 |
 | B4 Map | same | done, merged in #9 |
 | B5 Detail sheet | same | done, merged in #11 |
-| End-to-end tests | `e2e/**`, `playwright.config.ts` | done, landing with #16 |
+| End-to-end tests | `e2e/**`, `playwright.config.ts` | done, merged in #16 |
 | Review 1, scoring | `docs/reviews/round-1/scoring.md` | done, 4/10; fixed in #13 |
 | Review 1, data | `docs/reviews/round-1/data.md` | done, 6/10; fixed in #14 |
-| Review 1, security and code | `docs/reviews/round-1/security.md` | done, 7/10; fixes landing as #16 |
+| Review 1, security and code | `docs/reviews/round-1/security.md` | done, 7/10; fixed in #16 |
 | Review 1, visual | `docs/reviews/round-1/visual.md` | running |
 | Review 1, angler | `docs/reviews/round-1/angler.md` | running |
 | Review 1, QA; accessibility and performance | `docs/reviews/round-1/` | to launch when the two above end |
@@ -68,7 +68,7 @@ If a report below is missing from disk, relaunch only that agent.
 - #13 Strict limits on exposed coast, and the scoring review: merged
 - #14 Data review: merged
 - #15 Octopus closed inside the rías: merged
-- #16 Browser tests and the fixes of the security review: landing
+- #16 Browser tests and the fixes of the security review: merged
 
 ## Review scores
 
