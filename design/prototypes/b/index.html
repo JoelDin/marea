@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marea · Prototipo B, instrumento de puente</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M3 9.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 15.500c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></symbol>
+  <symbol id="i-peligro" viewBox="0 0 24 24"><path d="M8 2.500h8L21.500 8v8L16 21.500H8L2.500 16V8z"/><path d="M12 7v6.500M12 16.200v.8"/></symbol>
+  <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.700"/><circle cx="8" cy="17" r="2.700"/></symbol>
+  <symbol id="i-claro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></symbol>
+  <symbol id="i-oscuro" viewBox="0 0 24 24"><path d="M19.500 14.500A8.200 8.200 0 0 1 9.500 4.500a8.200 8.200 0 1 0 10 10z"/></symbol>
+  <symbol id="i-rojo" viewBox="0 0 24 24"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3" class="fill"/></symbol>
+  <symbol id="i-centrar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V8M12 16v5.500M2.500 12H8M16 12h5.500"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-arriba" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+  <symbol id="i-sinred" viewBox="0 0 24 24"><path d="M3 3l18 18M6 13.500a9 9 0 0 1 3.500-2.300M2.800 9.800a14 14 0 0 1 4-2.600M11.500 6.100A14 14 0 0 1 21.200 9.800M15.200 11.700A9 9 0 0 1 18 13.500"/><circle cx="12" cy="18" r="1.300" class="fill"/></symbol>
+  <symbol id="i-rumbo" viewBox="0 0 24 24"><path d="M12 3l5.500 17L12 16.200 6.500 20z" class="fill"/></symbol>
+</defs></svg>
+
+<a class="salto" href="#regla">Ir a la regla de tiempo</a>
+
+<main id="app">
+  <canvas id="mapa" tabindex="0" role="application" aria-label="Mapa de la costa de A Mariña. Flechas para mover, más y menos para acercar o alejar."></canvas>
+  <div id="marcas" aria-label="Zonas ordenadas por índice"></div>
+
+  <canvas id="mira" aria-hidden="true"></canvas>
+
+  <button id="placa" type="button"></button>
+
+  <div id="leyenda" aria-label="Escala del índice de condiciones, de 0 a 100"><canvas id="ley" aria-hidden="true"></canvas></div>
+
+  <div id="mandos">
+    <button id="b-mas" type="button" class="mando solo-ancho" aria-label="Acercar"><svg><use href="#i-mas"/></svg></button>
+    <button id="b-menos" type="button" class="mando solo-ancho" aria-label="Alejar"><svg><use href="#i-menos"/></svg></button>
+    <button id="b-centrar" type="button" class="mando" aria-label="Centrar en la zona elegida"><svg><use href="#i-centrar"/></svg></button>
+    <button id="b-tema" type="button" class="mando"><svg><use href="#i-claro"/></svg></button>
+    <button id="b-ajustes" type="button" class="mando" aria-label="Pesca, capas y demostración"><svg><use href="#i-ajustes"/></svg></button>
+  </div>
+  <p id="demo">Datos de demostración</p>
+
+  <section id="hoja" aria-label="Detalle de la zona">
+    <div id="asa" aria-hidden="true"></div>
+    <header id="cab"></header>
+    <div id="cuerpo" tabindex="-1"></div>
+  </section>
+
+  <section id="muelle" aria-label="Marea y hora">
+    <div id="lectura">
+      <div id="hora"><b></b><span></span></div>
+      <p id="marea-txt"></p>
+      <button id="b-ahora" type="button">Ahora</button>
+    </div>
+    <canvas id="regla" tabindex="0" role="slider" aria-label="Hora de la previsión" aria-valuemin="0" aria-valuemax="10080"></canvas>
+  </section>
+  <div id="vivo" class="oculto" aria-live="polite"></div>
+</main>
+
+<dialog id="ajustes" aria-labelledby="aj-t">
+  <form method="dialog">
+    <div class="aj-cab"><h2 id="aj-t">Ajustes</h2><button class="mando" aria-label="Cerrar ajustes"><svg><use href="#i-cerrar"/></svg></button></div>
+    <fieldset><legend>Desde dónde pescas</legend><div class="seg" data-k="modo">
+      <label><input type="radio" name="modo" value="costa" checked><span>Costa</span></label>
+      <label><input type="radio" name="modo" value="barco"><span>Barco</span></label></div>
+      <p>Cambia los límites de seguridad y el orden de las zonas.</p></fieldset>
+    <label class="campo">Especie<select id="especie"></select></label>
+    <fieldset><legend>Capa del mapa</legend><div class="seg" data-k="capa">
+      <label><input type="radio" name="capa" value="indice" checked><span>Índice</span></label>
+      <label><input type="radio" name="capa" value="prof"><span>Profundidad</span></label></div></fieldset>
+    <fieldset><legend>Pantalla</legend><div class="seg" data-k="tema">
+      <label><input type="radio" name="tema" value="claro" checked><span>Clara</span></label>
+      <label><input type="radio" name="tema" value="oscuro"><span>Oscura</span></label>
+      <label><input type="radio" name="tema" value="rojo"><span>Roja, de noche</span></label></div></fieldset>
+    <fieldset><legend>Estado de demostración</legend><div class="seg col2" data-k="estado">
+      <label><input type="radio" name="estado" value="normal" checked><span>Normal</span></label>
+      <label><input type="radio" name="estado" value="peligro"><span>Mar peligrosa</span></label>
+      <label><input type="radio" name="estado" value="baja"><span>Confianza baja</span></label>
+      <label><input type="radio" name="estado" value="offline"><span>Sin conexión</span></label></div>
+      <p>Solo existe en este prototipo.</p></fieldset>
+  </form>
+</dialog>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
