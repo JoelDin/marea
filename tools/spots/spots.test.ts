@@ -96,12 +96,23 @@ describe('committed spots', () => {
         ? `${s.label.name}, ${s.near}`
         : `${s.label.feature} ${s.label.distanceKm} ${compassPoint(directionTowards(s.label.bearing))} ${s.label.nearName}`;
     expect(new Set(spots.map(label)).size).toBe(spots.length);
+    // Village harbours are added to the coast already chosen, so they may be nearer.
+    const harbour = (s: (typeof spots)[number]) =>
+      s.label.kind === 'place' && s.label.placeId.startsWith('osm-');
     for (const a of spots) {
       for (const b of spots) {
         if (a.id < b.id && a.mode === b.mode)
-          expect(distanceKm(a, b), `${a.id} ${b.id}`).toBeGreaterThan(0.99);
+          expect(distanceKm(a, b), `${a.id} ${b.id}`).toBeGreaterThan(harbour(a) || harbour(b) ? 0.59 : 0.99);
       }
     }
+  });
+  it('has the main village harbours of A Mariña, as spots or at least by name', () => {
+    const names = gazetteer.places.filter((p) => p.kind === 'port').map((p) => p.name);
+    for (const name of ['Celeiro', 'Burela', 'San Cibrao', 'Morás'])
+      expect(names).toContain(`Porto de ${name}`);
+    expect(names).toContain('Porto Pesqueiro de Foz');
+    for (const id of ['porto-de-celeiro-viveiro', 'porto-de-burela-burela'])
+      expect(spots.find((s) => s.id === id)?.access).toContain('portRules');
   });
   it('takes its names from the gazetteer, near the place', () => {
     const places = new Map(gazetteer.places.map((p) => [p.id, p]));

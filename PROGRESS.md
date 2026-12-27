@@ -69,7 +69,8 @@ If a report below is missing from disk, repeat only that task.
 - #15 Octopus closed inside the rías: merged
 - #16 Browser tests and the fixes of the security review: merged
 - #17 Reports of the visual and angler reviews, documents tidied: merged
-- #18 From land or by boat, harbours on the map, and the fixes of the visual and angler reviews: landing
+- #18 From land or by boat, harbours on the map, and the fixes of the visual and angler reviews: merged
+- #19 Village harbours from OpenStreetMap: landing
 
 ## Review scores
 

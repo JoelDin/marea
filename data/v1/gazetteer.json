@@ -1,6 +1,6 @@
 {
-  "source": "NGBE, Instituto Geográfico Nacional",
-  "licence": "CC BY 4.0 ign.es",
+  "source": "NGBE, Instituto Geográfico Nacional; harbours with an id \"osm-\": OpenStreetMap contributors",
+  "licence": "CC BY 4.0 ign.es; harbours of OpenStreetMap: ODbL 1.0",
   "retrieved": "2026-12-27",
   "places": [
     { "id": "2827966", "name": "A Acea", "alt": [], "kind": "village", "lat": 42.78681, "lon": -9.06437 },
@@ -12691,6 +12691,22 @@
     },
     { "id": "1878117", "name": "Porto Canela", "alt": [], "kind": "port", "lat": 42.02429, "lon": -8.88599 },
     { "id": "831", "name": "Porto Carrizo", "alt": [], "kind": "cape", "lat": 43.6427, "lon": -8.11029 },
+    {
+      "id": "osm-n13383874940",
+      "name": "Porto Chico",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.47961,
+      "lon": -8.23891
+    },
+    {
+      "id": "osm-w172233626",
+      "name": "Porto Comercial de Ribadeo",
+      "alt": ["Puerto Comercial de Ribadeo"],
+      "kind": "port",
+      "lat": 43.53222,
+      "lon": -7.03928
+    },
     { "id": "77001", "name": "Porto da Barca", "alt": [], "kind": "inlet", "lat": 42.8031, "lon": -9.14477 },
     { "id": "1643138", "name": "Porto da Barca", "alt": [], "kind": "port", "lat": 43.55811, "lon": -7.0644 },
     {
@@ -12718,12 +12734,52 @@
       "lon": -8.8855
     },
     {
+      "id": "osm-w499132981",
+      "name": "Porto da Guarda",
+      "alt": ["Puerto de A Guarda"],
+      "kind": "port",
+      "lat": 41.90008,
+      "lon": -8.87817
+    },
+    {
+      "id": "osm-w368735392",
+      "name": "Porto da Lagoa",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.18744,
+      "lon": -9.10086
+    },
+    {
+      "id": "osm-n11542894730",
+      "name": "Porto da Praia de Beluso",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.33374,
+      "lon": -8.79923
+    },
+    {
+      "id": "osm-n7883698890",
+      "name": "Porto da Tella",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.28726,
+      "lon": -8.67749
+    },
+    {
       "id": "76997",
       "name": "Porto das Cabras",
       "alt": [],
       "kind": "inlet",
       "lat": 42.7915,
       "lon": -9.13928
+    },
+    {
+      "id": "osm-n13198653815",
+      "name": "Porto das Figueiras",
+      "alt": ["Puerto de Figueras"],
+      "kind": "port",
+      "lat": 43.53722,
+      "lon": -7.02369
     },
     {
       "id": "102838",
@@ -12748,6 +12804,30 @@
       "kind": "village",
       "lat": 43.4738,
       "lon": -7.05848
+    },
+    {
+      "id": "osm-w444310999",
+      "name": "Porto de Agañán",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.64295,
+      "lon": -8.8586
+    },
+    {
+      "id": "osm-w1089075799",
+      "name": "Porto de Aguete",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.37582,
+      "lon": -8.73592
+    },
+    {
+      "id": "osm-w984865988",
+      "name": "Porto de Aguiño",
+      "alt": ["Puerto de Aguiño"],
+      "kind": "port",
+      "lat": 42.51965,
+      "lon": -9.01813
     },
     {
       "id": "207078",
@@ -12775,12 +12855,44 @@
       "lon": -7.06126
     },
     {
+      "id": "osm-w431909947",
+      "name": "Porto de Baiona",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.12278,
+      "lon": -8.84618
+    },
+    {
       "id": "1674596",
       "name": "Porto de Barizo",
       "alt": [],
       "kind": "port",
       "lat": 43.31531,
       "lon": -8.8797
+    },
+    {
+      "id": "osm-n4420380049",
+      "name": "Porto de Boa",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.77834,
+      "lon": -8.93533
+    },
+    {
+      "id": "osm-w351875133",
+      "name": "Porto de Burela",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.65742,
+      "lon": -7.3505
+    },
+    {
+      "id": "osm-n6551233045",
+      "name": "Porto de Cabanas",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.78099,
+      "lon": -9.00143
     },
     {
       "id": "1790313",
@@ -12800,6 +12912,46 @@
       "lon": -9.18292
     },
     {
+      "id": "osm-n14352774816",
+      "name": "Porto de Cambados",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.5111,
+      "lon": -8.81884
+    },
+    {
+      "id": "osm-w240449312",
+      "name": "Porto de Camelle",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.18488,
+      "lon": -9.09019
+    },
+    {
+      "id": "osm-n14300923002",
+      "name": "Porto de Cariño",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.73692,
+      "lon": -7.86835
+    },
+    {
+      "id": "osm-n4420372569",
+      "name": "Porto de Castiñeiras",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.53014,
+      "lon": -8.99647
+    },
+    {
+      "id": "osm-n13198375658",
+      "name": "Porto de Castropol",
+      "alt": ["Puerto de Castropol"],
+      "kind": "port",
+      "lat": 43.52723,
+      "lon": -7.0322
+    },
+    {
       "id": "1638032",
       "name": "Porto de Cedeira",
       "alt": [],
@@ -12809,12 +12961,28 @@
     },
     { "id": "1742749", "name": "Porto de Cee", "alt": [], "kind": "port", "lat": 42.94409, "lon": -9.1803 },
     {
+      "id": "osm-r10844220",
+      "name": "Porto de Celeiro",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.67543,
+      "lon": -7.59836
+    },
+    {
       "id": "2833060",
       "name": "Porto de Cereixo",
       "alt": [],
       "kind": "village",
       "lat": 43.13179,
       "lon": -9.12555
+    },
+    {
+      "id": "osm-n11513689717",
+      "name": "Porto de Cesantes",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.29613,
+      "lon": -8.61603
     },
     {
       "id": "1847643",
@@ -12825,6 +12993,38 @@
       "lon": -8.67401
     },
     {
+      "id": "osm-n7387087530",
+      "name": "Porto de Cíes",
+      "alt": ["Puerto de Cíes"],
+      "kind": "port",
+      "lat": 42.22627,
+      "lon": -8.89951
+    },
+    {
+      "id": "osm-n11559679952",
+      "name": "Porto de Cobres",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.30171,
+      "lon": -8.65472
+    },
+    {
+      "id": "osm-n4418873996",
+      "name": "Porto de Corcubión",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.94541,
+      "lon": -9.19056
+    },
+    {
+      "id": "osm-w93542359",
+      "name": "Porto de Corme",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.26211,
+      "lon": -8.96475
+    },
+    {
       "id": "1847640",
       "name": "Porto de Domaio",
       "alt": [],
@@ -12832,9 +13032,57 @@
       "lat": 42.2843,
       "lon": -8.68323
     },
+    {
+      "id": "osm-n11584258734",
+      "name": "Porto de Escarabote",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.63643,
+      "lon": -8.90161
+    },
+    {
+      "id": "osm-n4420328124",
+      "name": "Porto de Esteiro",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.78826,
+      "lon": -8.97776
+    },
+    {
+      "id": "osm-n4420388561",
+      "name": "Porto de Fisterra",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.90787,
+      "lon": -9.26047
+    },
+    {
+      "id": "osm-n4420391534",
+      "name": "Porto de Insuela",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.57206,
+      "lon": -8.96252
+    },
     { "id": "1637319", "name": "Porto de Lago", "alt": [], "kind": "port", "lat": 43.7077, "lon": -7.4624 },
+    {
+      "id": "osm-r13161230",
+      "name": "Porto de Laxe",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.2232,
+      "lon": -9.00199
+    },
     { "id": "15868", "name": "Porto de Leira", "alt": [], "kind": "inlet", "lat": 43.3103, "lon": -8.63312 },
     { "id": "77000", "name": "Porto de Lira", "alt": [], "kind": "inlet", "lat": 42.80609, "lon": -9.1394 },
+    {
+      "id": "osm-w235060415",
+      "name": "Porto de Malpica de Bergantiños",
+      "alt": ["Porto de Malpica"],
+      "kind": "port",
+      "lat": 43.3226,
+      "lon": -8.80598
+    },
     {
       "id": "1817546",
       "name": "Porto de Meloxo",
@@ -12844,6 +13092,14 @@
       "lon": -8.88831
     },
     { "id": "1649414", "name": "Porto de Miño", "alt": [], "kind": "port", "lat": 43.3515, "lon": -8.21631 },
+    {
+      "id": "osm-w1413861446",
+      "name": "Porto de Morás",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.71894,
+      "lon": -7.47162
+    },
     {
       "id": "1878115",
       "name": "Porto de Mougás",
@@ -12861,12 +13117,60 @@
       "lon": -8.25641
     },
     {
+      "id": "osm-w738618775",
+      "name": "Porto de Muros",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.77637,
+      "lon": -9.05646
+    },
+    {
+      "id": "osm-n6182279374",
+      "name": "Porto de Muxía",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.10485,
+      "lon": -9.21465
+    },
+    {
+      "id": "osm-w1245685188",
+      "name": "Porto de Nois",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.61421,
+      "lon": -7.30937
+    },
+    {
       "id": "1790735",
       "name": "Porto de Palmeira",
       "alt": [],
       "kind": "port",
       "lat": 42.57953,
       "lon": -8.95612
+    },
+    {
+      "id": "osm-w804623467",
+      "name": "Porto de Panxón",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.14211,
+      "lon": -8.82473
+    },
+    {
+      "id": "osm-w52063766",
+      "name": "Porto de Pedras Negras",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.45784,
+      "lon": -8.91906
+    },
+    {
+      "id": "osm-n1706555215",
+      "name": "Porto de Pontedeume",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.40972,
+      "lon": -8.17349
     },
     {
       "id": "1637320",
@@ -12877,6 +13181,14 @@
       "lon": -7.51489
     },
     {
+      "id": "osm-w203218428",
+      "name": "Porto de Portocubelo",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.80541,
+      "lon": -9.13628
+    },
+    {
       "id": "1819086",
       "name": "Porto de Portonovo",
       "alt": [],
@@ -12885,12 +13197,52 @@
       "lon": -8.8222
     },
     {
+      "id": "osm-n4420374618",
+      "name": "Porto de Portosín",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.76253,
+      "lon": -8.94786
+    },
+    {
+      "id": "osm-w971150666",
+      "name": "Porto de Raxó",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.40247,
+      "lon": -8.75478
+    },
+    {
+      "id": "osm-n6375600992",
+      "name": "Porto de Razo",
+      "alt": ["Puerto de Razo"],
+      "kind": "port",
+      "lat": 43.29214,
+      "lon": -8.72233
+    },
+    {
+      "id": "osm-n1706555091",
+      "name": "Porto de Redes",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.42408,
+      "lon": -8.20286
+    },
+    {
       "id": "1791075",
       "name": "Porto de Rianxo",
       "alt": [],
       "kind": "port",
       "lat": 42.64728,
       "lon": -8.82239
+    },
+    {
+      "id": "osm-n4420390472",
+      "name": "Porto de Ribeira",
+      "alt": ["Puerto de Ribeira"],
+      "kind": "port",
+      "lat": 42.55897,
+      "lon": -8.98837
     },
     {
       "id": "1643157",
@@ -12910,6 +13262,22 @@
     },
     { "id": "1649413", "name": "Porto de Sada", "alt": [], "kind": "port", "lat": 43.35773, "lon": -8.24952 },
     {
+      "id": "osm-r2113185",
+      "name": "Porto de Sada-Fontán",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.36277,
+      "lon": -8.24631
+    },
+    {
+      "id": "osm-w1413856701",
+      "name": "Porto de San Cibrao",
+      "alt": ["Puerto de San Cibrao"],
+      "kind": "port",
+      "lat": 43.69907,
+      "lon": -7.43938
+    },
+    {
       "id": "1648809",
       "name": "Porto de San Pedro",
       "alt": [],
@@ -12919,12 +13287,36 @@
     },
     { "id": "1878116", "name": "Porto de Sanín", "alt": [], "kind": "port", "lat": 42.0401, "lon": -8.88232 },
     {
+      "id": "osm-n11560012786",
+      "name": "Porto de Santa Cristina de Cobres",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.31886,
+      "lon": -8.64872
+    },
+    {
       "id": "1878168",
       "name": "Porto de Santa María de Oia",
       "alt": [],
       "kind": "port",
       "lat": 42.00171,
       "lon": -8.87811
+    },
+    {
+      "id": "osm-w370875168",
+      "name": "Porto de Santa Mariña",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.29432,
+      "lon": -8.91763
+    },
+    {
+      "id": "osm-w1094067208",
+      "name": "Porto de Santa Mariña",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.19333,
+      "lon": -9.13468
     },
     {
       "id": "1819125",
@@ -12943,12 +13335,36 @@
       "lon": -8.48889
     },
     {
+      "id": "osm-n2540117813",
+      "name": "Porto de Taragoña",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.67028,
+      "lon": -8.83195
+    },
+    {
       "id": "1792092",
       "name": "Porto de Tragove",
       "alt": [],
       "kind": "port",
       "lat": 42.52008,
       "lon": -8.82239
+    },
+    {
+      "id": "osm-w1041619027",
+      "name": "Porto de Vilanova de Arousa",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.56488,
+      "lon": -8.8331
+    },
+    {
+      "id": "osm-w976262302",
+      "name": "Porto de Vilariño",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.27619,
+      "lon": -8.82427
     },
     {
       "id": "1791072",
@@ -12983,6 +13399,22 @@
       "lon": -9.1156
     },
     {
+      "id": "osm-n6310610893",
+      "name": "Porto do Barqueiro",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.73721,
+      "lon": -7.70032
+    },
+    {
+      "id": "osm-w330251350",
+      "name": "Porto do Cabo da Cruz",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.61576,
+      "lon": -8.88945
+    },
+    {
       "id": "1791077",
       "name": "Porto do Carril",
       "alt": [],
@@ -13000,6 +13432,22 @@
     },
     { "id": "1818784", "name": "Porto do Covelo", "alt": [], "kind": "port", "lat": 42.4165, "lon": -8.7312 },
     { "id": "76999", "name": "Porto do Curro", "alt": [], "kind": "inlet", "lat": 42.79773, "lon": -9.14801 },
+    {
+      "id": "osm-n4420386685",
+      "name": "Porto do Ézaro",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.9106,
+      "lon": -9.13569
+    },
+    {
+      "id": "osm-w200053572",
+      "name": "Porto do Freixo",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.79514,
+      "lon": -8.94498
+    },
     { "id": "76998", "name": "Porto do Grego", "alt": [], "kind": "inlet", "lat": 42.79608, "lon": -9.1477 },
     {
       "id": "1817561",
@@ -13010,12 +13458,44 @@
       "lon": -8.86249
     },
     {
+      "id": "osm-n14258691991",
+      "name": "Porto do Meloxo",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.49008,
+      "lon": -8.88875
+    },
+    {
+      "id": "osm-w633483803",
+      "name": "Porto do Nabal",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.56515,
+      "lon": -8.87221
+    },
+    {
       "id": "1743138",
       "name": "Porto do Pindo",
       "alt": [],
       "kind": "port",
       "lat": 42.89972,
       "lon": -9.13129
+    },
+    {
+      "id": "osm-w235326287",
+      "name": "Porto do Portiño",
+      "alt": ["Puerto de O Portiño"],
+      "kind": "port",
+      "lat": 43.37253,
+      "lon": -8.44713
+    },
+    {
+      "id": "osm-n12992376427",
+      "name": "Porto do Porto do Son",
+      "alt": [],
+      "kind": "port",
+      "lat": 42.72678,
+      "lon": -9.00304
     },
     { "id": "1680", "name": "Porto do Río", "alt": [], "kind": "cape", "lat": 43.58588, "lon": -7.27118 },
     { "id": "536", "name": "Porto do Val", "alt": [], "kind": "inlet", "lat": 43.70532, "lon": -7.61371 },
@@ -13051,6 +13531,14 @@
       "kind": "village",
       "lat": 43.42458,
       "lon": -8.18175
+    },
+    {
+      "id": "osm-w544524885",
+      "name": "Porto Pesqueiro de Foz",
+      "alt": [],
+      "kind": "port",
+      "lat": 43.56619,
+      "lon": -7.25557
     },
     {
       "id": "1848283",
