@@ -5,6 +5,8 @@
 Work on branch `research`; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
+**Resuming:** an hourly in-session check restarts interrupted work. It disappears if the session is closed; then reopen the session in this folder and ask to continue.
+
 ## Checklist
 
 - [x] State files, spec, git repository
