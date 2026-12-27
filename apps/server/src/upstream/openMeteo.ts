@@ -38,6 +38,11 @@ export const PAST_DAYS = 3;
 export const FORECAST_DAYS = 9;
 const COORDINATES_PER_REQUEST = 50;
 const JOIN_MS = 50;
+/**
+ * Without a model the marine service reports the cell of the waves, also for currents and temperature, which come
+ * from another grid. Naming it gives the same values with their true cell.
+ */
+const OCEAN_MODEL = 'meteofrance_currents';
 
 export interface CallContext {
   readonly elsewhere: boolean;
@@ -262,6 +267,7 @@ export class OpenMeteo {
       Object.keys(units),
       { past: PAST_DAYS, ahead: FORECAST_DAYS },
       context,
+      group === 'ocean' ? OCEAN_MODEL : undefined,
     );
     return readHourly(json, part.length, units).map(({ cell, start, columns }) => {
       const hours = columns[Object.keys(units)[0]!]!.length;
@@ -282,7 +288,14 @@ export class OpenMeteo {
     }[]
   > {
     const name = 'sea_level_height_msl';
-    const json = await this.#hourly('marine', points, [name], { past: 31, ahead: FORECAST_DAYS }, context);
+    const json = await this.#hourly(
+      'marine',
+      points,
+      [name],
+      { past: 31, ahead: FORECAST_DAYS },
+      context,
+      OCEAN_MODEL,
+    );
     return readHourly(json, points.length, { [name]: 'm' }).map(({ cell, start, columns }) => ({
       cell,
       levels: columns[name]!.map((v, i) => ({
@@ -298,6 +311,7 @@ export class OpenMeteo {
     variables: readonly string[],
     days: { readonly past: number; readonly ahead: number },
     { elsewhere, priority }: CallContext,
+    model?: string,
   ): Promise<unknown> {
     const cost = callCost(points.length, variables.length, days.past + days.ahead);
     this.#gate.charge(cost, elsewhere);
@@ -314,6 +328,7 @@ export class OpenMeteo {
         timezone: 'GMT',
         wind_speed_unit: 'ms',
         cell_selection: 'sea',
+        ...(model ? { models: model } : {}),
       }),
       onAttempt: (attempt) => {
         if (attempt > 0) this.#gate.charge(cost, elsewhere);
