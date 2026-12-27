@@ -1,7 +1,7 @@
 # Progress
 
 **Current phase:** 4 · Build, end of wave 1 and wave 2
-**Exact next step:** land B5 (`sheet`) when it finishes, land the end-to-end tests, go through the integration list below, then start review round 1.
+**Exact next step:** every module is on `main`. Finish review round 1 (one report per reviewer in `docs/reviews/round-1/`), land the end-to-end tests, fix critical and major defects, then start round 2.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, relaunch only that agent.
 
@@ -39,8 +39,9 @@ If a report below is missing from disk, relaunch only that agent.
 | B2 Bathymetry | same | done, merged in #4 |
 | B3 Scoring | same | done, merged in #6 and #7 |
 | B4 Map | same | done, merged in #9 |
-| B5 Detail sheet | same | running |
+| B5 Detail sheet | same | done, merged in #11 |
 | End-to-end tests | `e2e/**`, `playwright.config.ts` | running |
+| Review 1, scoring | `docs/reviews/round-1/scoring.md` | running |
 | B6 Catch log and offline | same | done, merged in #7 |
 | B7 Shell and translations | same | done, merged in #7 with the data client, B6 and the map worker |
 | B8 First answer and ranking | same | done, merged in #10 |
@@ -57,6 +58,8 @@ If a report below is missing from disk, relaunch only that agent.
 - #8 Galician dates, retry, caution wording and wave trend: merged
 - #9 Map, layers and time scrubber: merged
 - #10 First answer, no-safe-window screen and ranking: merged
+- #11 Detail sheet and spot comparison: merged
+- #12 True model cell of currents and temperature: merged
 
 ## Review scores
 
@@ -66,7 +69,6 @@ None yet.
 
 - Check that the first answer, the sheet and the map never contradict each other (the shell's sample plate said "Mejor hoy" over a map full of danger).
 - Review the texts of B5 and B8 in Galician and English.
-- Make the map style files available offline from the first visit (`PRECACHE` in `apps/web/vite-plugins/service-worker.ts` omits json and pbf).
 - End-to-end: log export, erase and import; offline map in a saved area; expired forecast with tides; warning kept offline; no alert in danger; update with a form open; privacy with the real client.
 - Landing helper: `.git/marea-land.sh <branch> <title> <body-file> <paths>` (local, untracked).
 
