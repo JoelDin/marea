@@ -14,7 +14,9 @@ import {
 import { ServiceError, toServiceError, withDeadline } from '../../server/src/upstream/errors.ts';
 import { type FetchLike } from '../../server/src/upstream/http.ts';
 import serverPackage from '../../server/package.json' with { type: 'json' };
+import { OWN_QUOTA, OwnGate } from './gate.ts';
 import { OPEN_HOSTS } from './hosts.ts';
+import { lanes } from './lanes.ts';
 import { PublishedStore } from './published.ts';
 import { type Services, createServices } from './services.ts';
 
@@ -23,14 +25,14 @@ const BASE = import.meta.env.BASE_URL;
 const GROUND_CACHE = 'ground-v1';
 const SIZE_HEADER = 'x-marea-size';
 const DEADLINE_MS = 25_000;
-/** Each visitor spends their own free quota of Open-Meteo, 10,000 calls a day for each address. */
-const DAILY_BUDGET = 5000;
 
 const now = (): UtcMs => utcMs(Date.now());
 const log = (message: string): void => {
   if (import.meta.env.DEV) console.warn(message);
 };
 
+/** Open-Meteo refuses the sixth request at the same time from one address. */
+const inLane = lanes(4);
 /** Only the sources that allow it. For the others the published copy is all there is. */
 const openFetch: FetchLike = (address, init) => {
   const { host } = new URL(address);
@@ -38,7 +40,9 @@ const openFetch: FetchLike = (address, init) => {
     return Promise.reject(new ServiceError('upstreamDown', `${host}: only through the published copies`));
   }
   // The headers of the server would start a cross-origin check that some of them refuse.
-  return fetch(address, { ...init, headers: {}, credentials: 'omit', referrerPolicy: 'no-referrer' });
+  return inLane(host, () =>
+    fetch(address, { ...init, headers: {}, credentials: 'omit', referrerPolicy: 'no-referrer' }),
+  );
 };
 
 let services: Promise<Services> | null = null;
@@ -46,7 +50,7 @@ const ready = (): Promise<Services> =>
   (services ??= createServices({
     store: new PublishedStore({ base: `${BASE}live/`, fetch: (url, init) => fetch(url, init), now }),
     dataDir: 'data',
-    dailyBudget: DAILY_BUDGET,
+    gate: (parts) => new OwnGate({ ...parts, ...OWN_QUOTA }),
     fetch: openFetch,
     now,
     log,

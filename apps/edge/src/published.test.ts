@@ -1,6 +1,7 @@
 import { type UtcMs, HOUR, MINUTE, utcMs } from '@marea/shared';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { ServiceError } from '../../server/src/upstream/errors.ts';
+import { OWN_QUOTA, OwnGate } from './gate.ts';
 import { PublishedStore } from './published.ts';
 import { createServices } from './services.ts';
 
@@ -37,7 +38,7 @@ const services = () =>
   createServices({
     store: store(),
     dataDir: 'data',
-    dailyBudget: 100,
+    gate: (parts) => new OwnGate({ ...parts, ...OWN_QUOTA }),
     fetch: () => Promise.reject(new ServiceError('upstreamDown', 'closed to browsers')),
     now,
     log: () => undefined,
@@ -74,6 +75,27 @@ describe('warnings without a server', () => {
     site.clear();
     clock += 3 * HOUR;
     expect((await warnings.report()).report.status).toBe('unavailable');
+  });
+});
+
+describe('the quota of one visitor', () => {
+  it('is used whole outside Galicia, and never more than that in a minute', async () => {
+    let waited = 0;
+    const s = await services();
+    const gate = new OwnGate({
+      ...OWN_QUOTA,
+      ledger: s.ledger,
+      now,
+      sleep: (ms) => {
+        waited += ms;
+        clock += ms;
+        return Promise.resolve();
+      },
+    });
+    for (let i = 0; i < 11; i++) await gate.turn(50, 'visible');
+    expect(waited).toBe(0);
+    await gate.turn(50, 'visible');
+    expect(waited).toBe(MINUTE);
   });
 });
 
