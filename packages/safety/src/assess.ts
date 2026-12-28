@@ -31,7 +31,7 @@ export const limitsFor = (config: SafetyConfig, mode: SafetyInput['mode'], expos
 
 /** With its unit, so that the text follows the settings. Wave power and storm energy are plain numbers. */
 const shown = (cause: SafetyCause, value: number): Quantity =>
-  cause === 'waveHeight' || cause === 'shelteredWaves'
+  cause === 'waveHeight' || cause === 'shelteredWaves' || cause === 'wavesTooFarAhead'
     ? { kind: 'height', value }
     : cause === 'wind' || cause === 'gust'
       ? { kind: 'speed', value }
@@ -77,6 +77,17 @@ function judgeHour(h: Hour, input: SafetyInput, config: SafetyConfig): SafetyRea
   )
     number('shelteredWaves', 'unknown', waveHeightM, limits.waveHeightM.danger);
   else {
+    const share = Math.min(
+      1,
+      ...config.farAhead.filter((x) => input.leadHours >= x.afterHours).map((x) => x.share),
+    );
+    const power = wavePeriodS === null ? 0 : 0.49 * waveHeightM ** 2 * wavePeriodS;
+    const under = waveHeightM < limits.waveHeightM.danger && power < limits.wavePowerKwM.danger;
+    if (
+      under &&
+      (waveHeightM >= share * limits.waveHeightM.danger || power >= share * limits.wavePowerKwM.danger)
+    )
+      number('wavesTooFarAhead', 'unknown', waveHeightM, limits.waveHeightM.danger);
     above('waveHeight', waveHeightM, limits.waveHeightM);
     if (wavePeriodS === null) missing('missingPeriod');
     else above('wavePower', 0.49 * waveHeightM ** 2 * wavePeriodS, limits.wavePowerKwM);
@@ -170,7 +181,10 @@ export const assessSafety: SafetyApi['assessSafety'] = (input) => {
 export const worstOfNodes: SafetyApi['worstOfNodes'] = (results) => {
   const first = results[0];
   if (!first) throw new Error('worstOfNodes needs at least one node');
-  const reasons = tidy(results.flatMap((r) => r.reasons));
+  const all = results.flatMap((r) => r.reasons);
+  // One model point without waves says nothing next to another that has them.
+  const outside = all.some((r) => r.cause === 'shelteredWaves');
+  const reasons = tidy(outside ? all.filter((r) => r.cause !== 'missingWaves') : all);
   return {
     ...first,
     level: worstSafety(results.map((r) => r.level)),

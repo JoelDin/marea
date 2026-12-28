@@ -75,6 +75,7 @@ export function pointCaller(l: Loaded, query: ScoreQuery, species: readonly Spec
       warnings: warningsAt(l.warnings, l.at, t),
       warningsChecked: l.warnings.status === 'available',
       forecastExpired: false,
+      leadHours: 0,
     }));
     const safety: SafetyResult = worstOfNodes(inputs.map(assessSafety));
     const verdicts = species.map((id): HourVerdict => {

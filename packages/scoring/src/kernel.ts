@@ -24,7 +24,7 @@ import { couldLimit } from './combine.ts';
 import { horizonMultiplier } from './confidence.ts';
 import { depthFactor, windDirectionPart, windSpeedPart, worstCase } from './factors.ts';
 import { seasonAt } from './place.ts';
-import { HIGHEST_TIDE_M, MAYBE_DRY_M, nodeFactors } from './scorePlace.ts';
+import { HIGHEST_TIDE_M, MAYBE_DRY_M, nodeFactors, withoutSwell } from './scorePlace.ts';
 import { type SafetyClass, hoursFrom } from './sea.ts';
 
 export interface HourArrays {
@@ -84,7 +84,7 @@ function depthTable(id: SpeciesId): DepthTable {
 }
 
 /** Sums over the node factors, per node, and one bit per factor that is missing and could be a bad one. */
-function nodeSums(cells: Cells, id: SpeciesId, t: UtcMs) {
+function nodeSums(cells: Cells, id: SpeciesId, t: UtcMs, sheltered: boolean) {
   const config = scoringConfig();
   const profile = speciesProfile(id);
   const { threshold, factors: limiting } = config.limiter;
@@ -98,7 +98,8 @@ function nodeSums(cells: Cells, id: SpeciesId, t: UtcMs) {
     unknown: new Uint16Array(n),
   };
   cells.nodes.forEach((node, k) => {
-    const factors = nodeFactors(profile, node.hour(t));
+    const all = nodeFactors(profile, node.hour(t));
+    const factors = sheltered ? withoutSwell(all) : all;
     let limit = 0;
     for (const [f, raw] of Object.entries(factors) as [FactorId, number | null][]) {
       if (raw === null) {
@@ -168,6 +169,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
     .map((w) => ({ level: level(warningLevel(w)), mask: warnedCells(cells, w) }));
 
   // ---- per species
+  const anySheltered = !boat && cells.exposed.some((c, i) => c === 0 && cells.firstVeto[i] !== LAND);
   const horizon = hoursFrom(t, sea.now);
   const judged = list.map((id) => {
     const profile = speciesProfile(id);
@@ -176,7 +178,8 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
     return {
       index: SPECIES_IDS.indexOf(id),
       ground: speciesCells(cells, id),
-      sums: nodeSums(cells, id, t),
+      sums: nodeSums(cells, id, t, false),
+      shelteredSums: anySheltered ? nodeSums(cells, id, t, true) : null,
       depth: depthTable(id),
       depthWeight: profile.weights.value.depth,
       windWeight: profile.weights.value.wind,
@@ -207,6 +210,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
     }
     const at = i * 4;
     const byNode = danger[cells.exposed[i]!]!;
+    const sheltered = !boat && cells.exposed[i] === 0;
     let u = 0;
     let v = 0;
     let windShare = 0;
@@ -279,7 +283,7 @@ export function computeHour(cells: Cells, t: UtcMs, list: readonly SpeciesId[], 
       let confidence = 0;
       let unknown = 0;
       if (veto === 0) {
-        const { log, weight, total: weighed, limit, unknown: gaps } = s.sums;
+        const { log, weight, total: weighed, limit, unknown: gaps } = (sheltered ? s.shelteredSums : null) ?? s.sums;
         let sum = g.log[i]!;
         let present = g.weight[i]!;
         let total = g.total[i]!;

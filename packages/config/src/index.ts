@@ -1,4 +1,5 @@
 /** One module per file, so that a bundle carries only the files it uses. */
+export * from './closed-ports.ts';
 export * from './regulations.ts';
 export * from './safety.ts';
 export * from './scoring.ts';

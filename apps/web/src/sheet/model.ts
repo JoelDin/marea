@@ -139,6 +139,7 @@ export function rulesAt(
   mode: 'shore' | 'boat',
   t: UtcMs,
   all: readonly Regulation[],
+  inPort = false,
 ): Rules {
   if (!inBounds(point, GALICIA_BOUNDS)) return { kind: 'unknownArea' };
   const rules = all
@@ -151,10 +152,14 @@ export function rulesAt(
         endsSoon: status === 'inForce' && rule.validTo !== null && rule.validTo - t < RULE_EXPIRY_NOTICE_MS,
       };
     });
+  // Rules for everybody that matter right here are not folded away: lights for squid, harbour rules in a harbour.
+  const isHere = ({ rule }: Rule) =>
+    species !== null &&
+    ((rule.id === 'no-lights' && species === 'calamar') || (rule.id === 'ports' && inPort));
   return {
     kind: 'known',
-    species: rules.filter((r) => r.rule.speciesId !== null && r.rule.speciesId === species),
-    general: rules.filter((r) => r.rule.speciesId === null),
+    species: rules.filter((r) => (r.rule.speciesId !== null && r.rule.speciesId === species) || isHere(r)),
+    general: rules.filter((r) => r.rule.speciesId === null && !isHere(r)),
   };
 }
 

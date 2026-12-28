@@ -1,7 +1,7 @@
 # Progress
 
-**Current phase:** 4 · Build, end of wave 1 and wave 2
-**Exact next step:** every module is on `main`. Finish review round 1 (one report per reviewer in `docs/reviews/round-1/`), land the end-to-end tests, fix critical and major defects, then start round 2.
+**Current phase:** 6 · Review rounds
+**Exact next step:** see "Next step" under the review scores.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, repeat only that task.
 
@@ -14,8 +14,8 @@ If a report below is missing from disk, repeat only that task.
 - [x] 1 Research, merged into `docs/DATA_SOURCES.md`
 - [x] 2 Architecture: plan and shared types, adversarial review, interface freeze
 - [x] 3 Design: three prototypes, comparison, `DESIGN.md`
-- [ ] 4 Build: adapters and cache, bathymetry, scoring, map, detail sheet, catch log and offline, translations
-- [ ] 5 Integrate
+- [x] 4 Build: adapters and cache, bathymetry, scoring, map, detail sheet, catch log and offline, translations
+- [x] 5 Integrate
 - [ ] 6 Review rounds (minimum 3)
 - [ ] 7 Definition of done verified, final report
 
@@ -73,17 +73,20 @@ If a report below is missing from disk, repeat only that task.
 - #19 Village harbours from OpenStreetMap: merged
 - #20 Fixes of the accessibility, performance and QA reviews: merged
 - #21 Fixes of the round 2 security and QA reviews: merged
+- #22 Fixes of the round 2 angler and scoring reviews: merged
 
 ## Review scores
 
 | Round | Visual | Angler | Data | Scoring | QA | Accessibility and performance | Security and code |
 |---|---|---|---|---|---|---|---|
 | 1 | 7 | 5 | 6 | 4 | 7 | 6 | 7 |
-| 2 | | | | | 7 | | 7 |
+| 2 | | 6 | | 7 | 7 | | 7 |
 
-**Next step:** land #21, then the other five reviewers of round 2: angler, scoring, data, visual, and accessibility with performance (two at once).
+**Next step:** round 2 data, visual, and accessibility with performance, two at once, on `main` after #22. Fix what they find, then round 3.
 
 Left from round 1: scoring m3, m4 and m6; data m6 and m8; angler m7 and m9; visual minors 2, 4, 8, 9, 10, 12 and 14.
+
+Left from round 2: scoring m2 (order of the windows), m3, m4, m5, m7 and m8, and the boat index at far zoom; angler m9 and the rules of the State ports (A Coruña, Ferrol, Vigo, Marín, Vilagarcía).
 
 ## Integration to-do
 

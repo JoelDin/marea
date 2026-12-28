@@ -254,7 +254,8 @@ export function plateOf(
       const waves = o.mainCause === 'waveHeight' && o.worst && o.worst.waveHeightM > o.waveLimitM;
       const main = home.forecast?.hours
         .flatMap((h) => h.verdicts[0]?.recommendation.safety.reasons ?? [])
-        .find((r) => r.cause === o.mainCause);
+        // A caution closes no week, so it is never its reason.
+        .find((r) => r.cause === o.mainCause && r.level !== 'caution');
       const own = waves
         ? t('home.cause.week', { height: f.height(o.worst.waveHeightM), limit: f.height(o.waveLimitM) })
         : main

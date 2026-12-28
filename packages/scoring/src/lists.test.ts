@@ -105,11 +105,21 @@ describe('findWindows', () => {
     const one = day(() => 60, (i) => (i === 9 ? { level: 'caution' } : { blocked: ['danger'] })); // prettier-ignore
     expect(windowsOf(findWindows(one, outlook, 3))).toEqual([[9, 10, 60]]);
   });
+  it('never says that any time of the week is as good when most of it is dangerous', () => {
+    // One calm morning, and the rest over the limit: the week of the review.
+    const calm = (i: number) => i >= 30 && i < 42;
+    const week = day(() => 83, (i) => (calm(i) ? {} : { blocked: ['danger'] }), 168); // prettier-ignore
+    const found = findWindows(week, outlook, 3);
+    expect(found.kind).toBe('windows');
+    for (const [start, end] of windowsOf(found)) expect(calm(start!) && calm(end! - 1)).toBe(true);
+    const mostlyOpen = day(() => 83, (i) => (i < 40 ? { blocked: ['danger'] } : {}), 168); // prettier-ignore
+    expect(findWindows(mostlyOpen, outlook, 3).kind).toBe('windows');
+  });
   it('gives the reasons and the outlook when no hour may be recommended', () => {
     const none = day(() => 90, (i) => ({ blocked: i < 20 ? ['danger'] : ['safetyUnknown', 'lowConfidence'] })); // prettier-ignore
     expect(findWindows(none, outlook, 3)).toEqual({ kind: 'none', blocked: ['danger', 'safetyUnknown', 'lowConfidence'], outlook }); // prettier-ignore
     expect(findWindows([], outlook, 3).kind).toBe('none');
-    expect(findWindows(day(() => scoringConfig().windows.minimumScore - 1), outlook, 3)).toMatchObject({ kind: 'none', blocked: [] }); // prettier-ignore
+    expect(findWindows(day(() => scoringConfig().windows.minimumScore - 1), outlook, 3)).toMatchObject({ kind: 'none', blocked: ['poorConditions'] }); // prettier-ignore
   });
 });
 
@@ -120,6 +130,16 @@ describe('rankSpots', () => {
     );
     expect(r.groupSizes).toEqual([3, 3, 1]);
     expect(r.spots.map((s) => [s.id, s.tieGroup])).toEqual([['s2', 1], ['s1', 1], ['s0', 1], ['s5', 2], ['s4', 2], ['s3', 2], ['s6', 3]]); // prettier-ignore
+  });
+  it('puts the spots that need no care first among equals, and only among equals', () => {
+    const at = (id: string, score: number, distanceKm: number, care: number) => ({
+      id,
+      score,
+      distanceKm,
+      care,
+    });
+    const r = rankSpots([at('rock', 80, 1, 1), at('quay', 79, 9, 0), at('beach', 60, 2, 0)]);
+    expect(r.spots.map((s) => s.id)).toEqual(['quay', 'rock', 'beach']);
   });
   it('orders equals by distance, then confidence, then id', () => {
     const at = (id: string, distanceKm: number, confidence: number) => ({
@@ -186,6 +206,11 @@ describe('homeAnswer', () => {
   });
   it('says flat when nothing stands out', () => {
     expect(homeAnswer({ ...base, ranked: [ranked('a', 1, { kind: 'flat', level: 72 })], groupSizes: [3] })).toMatchObject({ kind: 'flat', level: 72, equivalentSpots: 3 }); // prettier-ignore
+  });
+  it('proposes nothing when the hours allowed are all poor, and says why', () => {
+    const poor: WindowSearch = { kind: 'none', blocked: ['poorConditions'], outlook };
+    expect(homeAnswer({ ...base, ranked: [ranked('a', 1, poor)], groupSizes: [1] })).toMatchObject({ kind: 'nothingSuitable', blocked: ['poorConditions'] }); // prettier-ignore
+    expect(homeAnswer({ ...base, excluded: { danger: 9, poorConditions: 1 } })).toMatchObject({ kind: 'nothingSuitable', blocked: ['poorConditions'] }); // prettier-ignore
   });
   it('never proposes a blocked spot, even if one gets into the list', () => {
     const bad = ranked('a', 1, windows, ['danger']);

@@ -29,6 +29,8 @@ export const recommend: SafetyApi['recommend'] = (input) => {
     closedSeason: season.state === 'closed',
     maybeClosedSeason: season.state === 'maybeClosed',
     nightFromBoat: mode === 'boat' && !input.sunUp,
+    // Decided over a week, never for one hour.
+    poorConditions: false,
     outOfReach: result.kind === 'scored' && result.outOfReach,
     missingKeyInput: result.kind === 'scored' && result.unknownLimits.length > 0,
     lowConfidence: result.kind === 'scored' && result.confidence.value < neededConfidence(safety.level),

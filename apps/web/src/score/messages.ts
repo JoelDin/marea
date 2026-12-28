@@ -64,6 +64,7 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'factor.seabed.value.mud': ['Fango', 'Lama', 'Mud'],
   'factor.seabed.value.unknown': ['Sin dato', 'Sen dato', 'No data'],
   'factor.swell.name': ['Oleaje', 'Ondada', 'Waves'],
+  'factor.swell.value.inside': ['No se sabe aquí dentro: no cuenta', 'Non se sabe aquí dentro: non conta', 'Not known in here: it does not count'], // prettier-ignore
   'factor.swell.value.height': ['{height}', '{height}', '{height}'],
   'factor.swell.value.full': ['{height}, periodo medio {period} s', '{height}, período medio {period} s', '{height}, mean period {period} s'], // prettier-ignore
   'factor.wind.name': ['Viento', 'Vento', 'Wind'],
@@ -236,6 +237,7 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
     'De noite non verás vir a onda',
     'At night you will not see the wave coming',
   ],
+  'safety.cause.wavesTooFarAhead': ['Olas de {value}, cerca de nuestro límite de {limit}: a tantos días vista la previsión puede cambiar', 'Ondas de {value}, preto do noso límite de {limit}: a tantos días vista a previsión pode cambiar', 'Waves of {value}, close to our limit of {limit}: this many days ahead the forecast may change'], // prettier-ignore
   'safety.cause.shelteredWaves': [
     'No sabemos qué ola hay aquí dentro. Fuera hay {value}',
     'Non sabemos que onda hai aquí dentro. Fóra hai {value}',
@@ -269,6 +271,7 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'safety.blocked.vetoed': ['Aquí no se puede calcular o no se puede pescar', 'Aquí non se pode calcular ou non se pode pescar', 'It cannot be calculated or fished here'], // prettier-ignore
   'safety.blocked.closedSeason': ['La especie está en veda', 'A especie está en veda', 'Closed season for this species'], // prettier-ignore
   'safety.blocked.maybeClosedSeason': ['La especie puede estar en veda', 'A especie pode estar en veda', 'This species may be in a closed season'], // prettier-ignore
+  'safety.blocked.poorConditions': ['Se puede ir, pero ninguna hora es buena para lo que buscas', 'Pódese ir, pero ningunha hora é boa para o que buscas', 'You could go, but no hour is good for what you are after'], // prettier-ignore
   'safety.blocked.nightFromBoat': ['De noche no se recomienda salir en barco', 'De noite non se recomenda saír en barco', 'Going out by boat at night is not recommended'], // prettier-ignore
   'safety.blocked.outOfReach': ['No se alcanza desde la orilla', 'Non se alcanza desde a beira', 'Out of reach from the shore'], // prettier-ignore
   'safety.blocked.missingKeyInput': ['Falta un dato decisivo', 'Falta un dato decisivo', 'A decisive value is missing'], // prettier-ignore

@@ -22,7 +22,7 @@ const calm: Hour = {
 const around = (h: Partial<Hour>): Hour[] => [-1, 0, 1].map((d) => ({ ...calm, ...h, t: addHours(t0, d) }));
 const input = (hours: readonly Hour[], more: Partial<SafetyInput> = {}): SafetyInput => ({
   t: t0, mode: 'shore', exposure: 0.2, cell: { lat: 43.875, lon: -7.458 }, hours, warnings: [],
-  warningsChecked: true, forecastExpired: false, ...more,
+  warningsChecked: true, forecastExpired: false, leadHours: 0, ...more,
 }); // prettier-ignore
 const level = (h: Partial<Hour>, more: Partial<SafetyInput> = {}) =>
   assessSafety(input(around(h), more)).level;
@@ -52,6 +52,15 @@ describe('assessSafety', () => {
     expect([at(1.4, { mode: 'boat' }), at(1.5, { mode: 'boat' })]).toEqual(['caution', 'danger']);
   });
 
+  it('does not trust a wave just under the limit days ahead', () => {
+    const at = (waveHeightM: number, leadHours: number) =>
+      level({ waveHeightM, wavePeriodS: 5 }, { exposure: 0.8, leadHours });
+    expect([at(1.97, 10), at(1.97, 48), at(1.97, 142)]).toEqual(['caution', 'unknown', 'unknown']);
+    expect([at(1.7, 100), at(1.7, 120)]).toEqual(['caution', 'unknown']);
+    expect([at(1.5, 160), at(2.1, 160)]).toEqual(['caution', 'danger']);
+    const swell = assessSafety(input(around({ waveHeightM: 1.6, wavePeriodS: 15 }), { exposure: 0.8, leadHours: 60 })); // prettier-ignore
+    expect(swell.reasons[0]?.cause).toBe('wavesTooFarAhead');
+  });
   it('catches long swell of moderate height and says which number decided', () => {
     const r = assessSafety(input(around({ waveHeightM: 2.4, wavePeriodS: 12 })));
     expect(r.level).toBe('danger');

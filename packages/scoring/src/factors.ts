@@ -235,7 +235,7 @@ export function lightFactor(
   const lifted = day + cloudy * Math.max(0, Math.max(dawn, dusk) - day);
   // Cloud never turns a species of the night into one of midday: the day keeps limiting it.
   const { threshold } = scoringConfig().limiter;
-  const daylight = day < threshold ? Math.min(lifted, (day + threshold) / 2) : lifted;
+  const daylight = day < threshold ? Math.min(lifted, day + (threshold - day) / 4) : lifted;
   const twilight = rising ? dawn : dusk;
   const half = blendDeg / 2;
   return sunAltitudeDeg < 0

@@ -71,5 +71,9 @@
   "shelteredUpTo": 0.1,
   "thunderCodes": [95, 96, 97, 99],
   "capeCautionJkg": 800,
+  "farAhead": [
+    { "afterHours": 48, "share": 0.9 },
+    { "afterHours": 120, "share": 0.8 }
+  ],
   "neighbourHours": 1
 }

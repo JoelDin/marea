@@ -7,6 +7,7 @@ import {
   type StructureKind,
   distanceKm,
 } from '@marea/shared';
+import { closedPortAt } from '@marea/config';
 import { structureStrength } from '@marea/scoring';
 import { type Facts, type FactsAt } from './ground.ts';
 import { type Footing } from './footing.ts';
@@ -70,7 +71,14 @@ export function reachableCoast(isLand: (p: LatLon) => boolean, towns: readonly L
  * The banks of the Eo are told apart by their nearest town.
  */
 const GALICIAN_SEA = { south: 41.862, east: -7.03 } as const;
-const inGalicia = (p: LatLon) => p.lat >= GALICIAN_SEA.south && p.lon <= GALICIAN_SEA.east;
+const inGalicia = (p: LatLon, towns: readonly Place[]) =>
+  p.lat >= GALICIAN_SEA.south &&
+  p.lon <= GALICIAN_SEA.east &&
+  !ASTURIAN.includes(nearestOf(p, towns)?.name ?? '');
+const STATE_PORTS = ['A Coruña', 'Ferrol', 'Vigo', 'Marín', 'Vilagarcía de Arousa'];
+const ASTURIAN = ['Castropol', 'Vegadeo', 'Tapia de Casariego'];
+const nearestOf = (p: LatLon, towns: readonly Place[]): Place | undefined =>
+  towns.reduce<Place | undefined>((a, b) => (!a || distanceKm(b, p) < distanceKm(a, p) ? b : a), undefined);
 
 const SHORE = {
   /** Casting distance: beyond it the app does not rank shore spots. */
@@ -91,12 +99,17 @@ const SHORE = {
   apartKm: 1,
   /** Places of one kind are spread wider, so that one name after another does not repeat the same coast. */
   sameKindApartKm: 2.5,
-  /** Village harbours are added to the coast already chosen, and take nobody's place. */
-  harbourApartKm: 0.6,
+  /**
+   * Village harbours are added to the coast already chosen, and take nobody's place. A quay and the cape beside it
+   * are two places: one is where people go when the sea is up at the other.
+   */
+  harbourApartKm: { port: 0.6, other: 0.25 },
 } as const;
-/** Quays of commercial harbours, marinas and the like: named like ports, but nobody may fish there. */
+/**
+ * Quays of commercial harbours, marinas and the like: named like ports, but nobody may fish there.
+ */
 const NOT_FOR_FISHING =
-  /tran?satl[aá]ntic|transversal|calvo sotelo|ladreda|corvaceiras|comercial|ferroviari|d[aá]rsena|deportiv|club|pasaxeir|pesquer|aduana|frontera|fronteira/i;
+  /tran?satl[aá]ntic|transversal|calvo sotelo|ladreda|corvaceiras|comercial|ferroviari|d[aá]rsena|deportiv|club|pasaxeir|pesquer|aduana|frontera|fronteira|besada/i;
 /** The gazetteer files a few quays as beaches. */
 const QUAY = /^(muelle|peirao)\b/i;
 const KIND_ORDER = ['cape', 'beach', 'port', 'inlet', 'island'] as const;
@@ -107,10 +120,14 @@ export function shoreCandidates(
   at: FactsAt,
   footing: (p: LatLon) => Footing,
 ): Candidate[] {
+  const towns = places.filter((p) => p.kind === 'town');
   const found: (Candidate & { readonly interest: number })[] = [];
   for (const place of places) {
     if (!KIND_ORDER.some((k) => k === place.kind) || NOT_FOR_FISHING.test(place.name)) continue;
     if (place.kind !== 'port' && QUAY.test(place.name)) continue;
+    if (place.kind === 'port' && closedPortAt(place)) continue;
+    // Quays of the State ports, whose rules we have not found.
+    if (QUAY.test(place.name) && STATE_PORTS.includes(nearestOf(place, towns)?.name ?? '')) continue;
     // An islet beside the coast is not a place to stand. Only islands joined to land, or with a town, count.
     const own = cellIndex(coast.window, place);
     if (own < 0 || (place.kind === 'island' && coast.onFootM[own]! > 0)) continue;
@@ -138,7 +155,7 @@ export function shoreCandidates(
         bestValue = value;
       }
     }
-    if (best && inGalicia(best)) found.push(best);
+    if (best && inGalicia(best, towns)) found.push(best);
   }
   // Turns by kind: the best cape, the best beach, the best port... so that no kind crowds out the others.
   const queues = KIND_ORDER.map((kind) =>
@@ -159,7 +176,10 @@ export function shoreCandidates(
     }
   }
   for (const c of found.filter((c) => isVillageHarbour(c.place)).sort((a, b) => rank(b) - rank(a)))
-    if (kept.every((k) => distanceKm(k, c) >= SHORE.harbourApartKm)) kept.push(c);
+    if (
+      kept.every((k) => distanceKm(k, c) >= SHORE.harbourApartKm[k.place.kind === 'port' ? 'port' : 'other'])
+    )
+      kept.push(c);
   return kept;
 }
 /** From OpenStreetMap, because the national gazetteer lacks them. */
@@ -199,6 +219,7 @@ export function boatCandidates(places: readonly Place[], window: Window, at: Fac
   const landmarks = places.filter(
     (p) => p.kind === 'cape' || p.kind === 'island' || (p.kind === 'port' && !isVillageHarbour(p)),
   );
+  const towns = places.filter((p) => p.kind === 'town');
   const found: (Omit<Candidate, 'place'> & { readonly interest: number })[] = [];
   const marked = (p: LatLon) => {
     const facts = at(p);
@@ -210,7 +231,7 @@ export function boatCandidates(places: readonly Place[], window: Window, at: Fac
   for (let k = 0; k < window.rows * window.cols; k++) {
     const p = cellCentre(window, k);
     if (p.lat > SEAM.south && p.lat < SEAM.north && p.lon < SEAM.east) continue;
-    if (!inGalicia(p)) continue;
+    if (!inGalicia(p, towns)) continue;
     const here = marked(p);
     if (!here || here.strength < BOAT.leastStrength || here.facts.coast.zone !== 'none') continue;
     const { depth } = here.facts.seafloor;

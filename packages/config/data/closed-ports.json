@@ -1,0 +1,27 @@
+{
+  "source": "Portos de Galicia, Anexo III: clasificación dos portos aos efectos de autorizar a pesca marítima de recreo en superficie",
+  "url": "https://www.portosdegalicia.gal/pesca-recreativa-portos",
+  "published": "2021-08",
+  "retrieved": "2026-12-28",
+  "note": "The 18 ports marked NON PERMITIDO. Positions are ours, from the gazetteer. A Pasaxe (A Guarda) has none there and is left out.",
+  "radiusM": 350,
+  "ports": [
+    { "name": "Aldán", "lat": 42.2791, "lon": -8.8167 },
+    { "name": "As Corvaceiras", "lat": 42.4283, "lon": -8.6524 },
+    { "name": "Beluso", "lat": 42.3337, "lon": -8.7992 },
+    { "name": "Carril", "lat": 42.6147, "lon": -8.7776 },
+    { "name": "O Grove", "lat": 42.4971, "lon": -8.8625 },
+    { "name": "O Xufre", "lat": 42.5647, "lon": -8.8678 },
+    { "name": "Panxón", "lat": 42.1421, "lon": -8.8247 },
+    { "name": "Pontevedra", "lat": 42.4245, "lon": -8.6675 },
+    { "name": "Raxó", "lat": 42.4019, "lon": -8.7545 },
+    { "name": "Santa Cristina de Cobres", "lat": 42.3189, "lon": -8.6487 },
+    { "name": "Sanxenxo", "lat": 42.3963, "lon": -8.8061 },
+    { "name": "Cabo de Cruz", "lat": 42.6147, "lon": -8.888 },
+    { "name": "Camariñas", "lat": 43.1271, "lon": -9.1829 },
+    { "name": "Quenxe", "lat": 42.9339, "lon": -9.1959 },
+    { "name": "San Pedro de Visma", "lat": 43.3729, "lon": -8.4466 },
+    { "name": "Testal", "lat": 42.7917, "lon": -8.9098 },
+    { "name": "Redes", "lat": 43.4241, "lon": -8.2029 }
+  ]
+}
