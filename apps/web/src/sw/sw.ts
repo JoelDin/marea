@@ -13,6 +13,8 @@ declare const self: ServiceWorkerGlobalScope;
 declare const __PRECACHE__: readonly { readonly url: string; readonly revision: string }[];
 declare const __BUILD_ID__: string;
 
+/** Folder of the site where the app lives: "/" with the server. */
+const BASE = import.meta.env.BASE_URL;
 const APP = APP_CACHE + __BUILD_ID__;
 const PRECACHED = new Set(__PRECACHE__.map((f) => f.url));
 /** An answer is the same whoever asks: `Vary` must not hide it. */
@@ -33,7 +35,7 @@ self.addEventListener('install', (event) => {
         // Hashed files may come from the browser's own cache; the others must be the ones of this build.
         await cache.addAll(
           __PRECACHE__.map(
-            (f) => new Request(f.url, { cache: f.url.startsWith('/assets/') ? 'default' : 'reload' }),
+            (f) => new Request(f.url, { cache: f.url.startsWith(`${BASE}assets/`) ? 'default' : 'reload' }),
           ),
         );
       } catch (e) {
@@ -52,7 +54,7 @@ async function carryOver(cache: Cache): Promise<void> {
   for (const name of names) {
     for (const request of await (await caches.open(name)).keys()) {
       const { pathname } = new URL(request.url);
-      if (!pathname.startsWith('/map/') || PRECACHED.has(pathname)) continue;
+      if (!pathname.startsWith(`${BASE}map/`) || PRECACHED.has(pathname)) continue;
       try {
         const answer = await fetch(pathname, { cache: 'no-cache' });
         if (storable(answer.status, answer.headers.get('content-type'))) await cache.put(pathname, answer);
@@ -93,7 +95,7 @@ self.addEventListener('message', (event) => {
 async function warm(urls: readonly string[]): Promise<void> {
   for (const text of urls.slice(0, 200)) {
     const url = new URL(text, self.location.origin);
-    const route = routeFor(url, 'GET', false, self.location.origin);
+    const route = routeFor(url, 'GET', false, self.location.origin, BASE);
     if (route.kind !== 'ground' && route.kind !== 'app') continue;
     await cacheFirst(new Request(url), route.kind).catch(() => undefined);
   }
@@ -108,6 +110,7 @@ self.addEventListener('fetch', (event) => {
     request.method,
     request.mode === 'navigate',
     self.location.origin,
+    BASE,
   );
   const answer = respond(request, route);
   if (answer) event.respondWith(answer);
@@ -130,7 +133,7 @@ function respond(request: Request, route: Route): Promise<Response> | null {
 }
 
 async function page(request: Request): Promise<Response> {
-  const saved = await (await caches.open(APP)).match('/index.html', MATCH);
+  const saved = await (await caches.open(APP)).match(`${BASE}index.html`, MATCH);
   return saved ?? fetch(request);
 }
 
@@ -192,7 +195,7 @@ async function fromAreas(key: string): Promise<Response | undefined> {
 }
 /** A window opened before an update asks for a file that only its own version has. */
 async function fromOldBuild(kind: 'app' | 'ground', pathname: string): Promise<Response | undefined> {
-  if (kind !== 'app' || !pathname.startsWith('/assets/')) return undefined;
+  if (kind !== 'app' || !pathname.startsWith(`${BASE}assets/`)) return undefined;
   for (const name of await caches.keys()) {
     if (!name.startsWith(APP_CACHE)) continue;
     const saved = await (await caches.open(name)).match(pathname, MATCH);

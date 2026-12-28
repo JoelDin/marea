@@ -16,6 +16,7 @@ import {
   clamp,
   floorHour,
 } from '@marea/shared';
+import { sitePath } from '../../app/site.ts';
 import { useApp } from '../../app/store.ts';
 import { type I18n, type Services } from '../../contracts.ts';
 import { type Format } from '../../i18n/format.ts';
@@ -182,7 +183,7 @@ export class MapEngine {
   private style() {
     return buildStyle(this.tokens, {
       tiles: this.baseUrl && this.absolute(this.baseUrl),
-      origin: location.origin,
+      origin: location.origin + sitePath('/').slice(0, -1),
     });
   }
   /** MapLibre loads from a worker, which has no page to complete a short address. */

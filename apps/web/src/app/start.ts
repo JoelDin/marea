@@ -15,6 +15,7 @@ import { createScoreClient } from '../score/index.ts';
 import { startInstall } from './install.ts';
 import { persistSettings } from './persist.ts';
 import { parseRoute, startRouter } from './router.ts';
+import { appPath } from './site.ts';
 import { useApp } from './store.ts';
 import { applyLook, onSystemTheme } from './theme.ts';
 
@@ -77,7 +78,7 @@ export function start(events: ShellEvents): Services {
   };
 
   const saved = services.device.readSettings();
-  const { view, panel, ...link } = parseRoute(location.pathname, location.search);
+  const { view, panel, ...link } = parseRoute(appPath(location.pathname), location.search);
   const app = useApp.getState();
   app.restore(saved, link);
   if (panel.kind !== 'home') useApp.getState().openPanel(panel);

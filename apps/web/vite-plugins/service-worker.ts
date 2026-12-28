@@ -27,7 +27,7 @@ export function serviceWorker(options: { readonly entry: string }): Plugin {
         .sort();
       const precache = await Promise.all(
         files.map(async (file) => ({
-          url: `/${relative(out, file).split(sep).join('/')}`,
+          url: `${config.base}${relative(out, file).split(sep).join('/')}`,
           revision: createHash('sha256')
             .update(await readFile(file))
             .digest('hex')
@@ -37,6 +37,7 @@ export function serviceWorker(options: { readonly entry: string }): Plugin {
       const id = createHash('sha256').update(JSON.stringify(precache)).digest('hex').slice(0, 12);
       await build({
         configFile: false,
+        base: config.base,
         root: config.root,
         logLevel: 'warn',
         publicDir: false,

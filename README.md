@@ -29,7 +29,20 @@ Para ver la app con datos de ejemplo y sin pedir la previsión a los servicios, 
 
 ## Publicarla y usarla en el móvil
 
-Una web solo se puede instalar y usar sin conexión si llega por HTTPS. Marea necesita además su propio servidor de Node, así que no sirve un alojamiento de páginas estáticas como GitHub Pages. Hace falta un servidor Linux siempre encendido, con Node.js 22.19 o posterior, y un dominio que apunte a él.
+Una web solo se puede instalar y usar sin conexión si llega por HTTPS. Hay dos ediciones, con el mismo código, las mismas pantallas y los mismos cálculos:
+
+| | Con servidor | Sin servidor |
+|---|---|---|
+| Dónde | En tu máquina, siempre encendida | [joeldin.github.io/marea](https://joeldin.github.io/marea/) |
+| Avisos oficiales | Se consultan al abrir la app, como mucho cada 10 minutos | Copia que GitHub renueva varias veces por hora, a veces con retraso |
+| Mareas y satélite | Se piden cuando hacen falta | Copia publicada con la app |
+| Previsión | La pide el servidor y la comparten todos | La pide cada navegador |
+
+La edición con servidor es la más completa. En la otra, si la copia de los avisos tiene más de 2 horas, la app dice que no se han podido comprobar, y nunca que no hay avisos.
+
+### Con servidor
+
+Hace falta un servidor Linux siempre encendido, con Node.js 22.19 o posterior, y un dominio que apunte a él.
 
 1. En el servidor, descarga y prepara la app:
 
@@ -71,6 +84,16 @@ Una web solo se puede instalar y usar sin conexión si llega por HTTPS. Marea ne
 
 Para actualizarla: `git pull`, `npm install`, `npm run build` y `sudo systemctl restart marea`.
 
+### Sin servidor
+
+`.github/workflows/pages.yml` construye la app y la publica en GitHub Pages con cada cambio de `main`, y renueva los avisos, las mareas y el satélite tres veces por hora. En una copia del repositorio, activa Pages en *Settings → Pages → Source: GitHub Actions*. La carpeta del sitio sale del nombre del repositorio.
+
+GitHub para las tareas programadas de un repositorio público tras 60 días sin cambios. Entonces la app sigue dando la previsión, pero avisa de que los avisos oficiales no están comprobados. Se reactiva en la pestaña *Actions*.
+
+Para probarla en tu ordenador: `npm run start:static`, y abre http://localhost:8788/marea/.
+
+### En las dos
+
 La app debe seguir siendo **no comercial**: lo exigen el plan gratuito de Open-Meteo y parte de los registros de especies. Antes de publicarla, revisa las licencias marcadas como no verificadas en [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
 ## Ajustes opcionales
@@ -92,6 +115,7 @@ Todos están en `.env.example` y pueden quedarse vacíos.
 | `npm run dev` | Servidor y web, que se recargan al cambiar el código |
 | `npm run typecheck`, `npm run lint`, `npm test` | Tipos, estilo y pruebas |
 | `npx playwright install chromium`, una vez, y después `npm run test:e2e` | Pruebas en el navegador, con datos de ejemplo |
+| `npm run test:e2e:static` | Pruebas en el navegador de la edición sin servidor |
 | `npm run check:size` | Tamaño de lo que se descarga, después de `npm run build` |
 | `npm run check:lighthouse` | Rendimiento y accesibilidad en móvil; usa el navegador de Playwright. Si no encuentra la tarjeta gráfica, indícala con `VK_DRIVER_FILES` |
 | `node tools/ground/rebuild.ts` | Rehace los datos del fondo y los sitios de pesca |
@@ -115,6 +139,8 @@ Todos están en `.env.example` y pueden quedarse vacíos.
 ## Privacidad
 
 No hay cuentas, anuncios ni seguimiento. Las capturas, las fotos y su posición exacta se quedan en el dispositivo. Para guardar las condiciones de una captura, la app pide la previsión de la zona, no del punto exacto. Fuera de Galicia, la petición de marea usa la celda del modelo más cercana.
+
+En la edición sin servidor, el navegador pide además la previsión a Open-Meteo, las búsquedas a Photon y, fuera de Galicia, el fondo a EMODnet, CEDA y OpenStreetMap. Esos servicios y GitHub, que aloja la web, reciben tu dirección IP.
 
 El mapa de fondo se pide a OpenFreeMap, y la foto aérea al Instituto Geográfico Nacional. Al mirar una zona, esos servicios reciben tu dirección IP y saben qué zona ves, también si centras el mapa en tu posición.
 

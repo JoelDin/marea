@@ -42,6 +42,7 @@ import {
   nodeCentre,
 } from '@marea/shared';
 import { nearestTidePort } from '@marea/tides';
+import { siteFetch } from '../app/site.ts';
 import { useApp } from '../app/store.ts';
 import { type DataClient, type Loaded } from '../contracts.ts';
 import { pruneCopies } from '../offline/copies.ts';
@@ -116,7 +117,7 @@ export function createDataClient(options: DataClientOptions = {}): DataClient {
   const online = options.online ?? (() => useApp.getState().online);
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
   const mode = options.mode ?? (() => (useApp.getState().meta ?? readSavedMeta())?.mode ?? null);
-  const net: RequestOptions = { fetch: options.fetch ?? ((url, init) => fetch(url, init)), online, sleep };
+  const net: RequestOptions = { fetch: options.fetch ?? siteFetch, online, sleep };
   const aged = new AgedLoader({ now, online, sleep });
   const shared = new Shared();
   let pruned = false;

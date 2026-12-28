@@ -1,6 +1,7 @@
 import { type LatLon, type SharedView, decodeView, encodeView, floorHour } from '@marea/shared';
 import { type AppState, type Panel, type View } from '../contracts.ts';
 import { backWasForDialog, forgetDialogs, inDialogEntry } from '../ui/back.ts';
+import { appPath, sitePath } from './site.ts';
 import { useApp } from './store.ts';
 
 /**
@@ -88,7 +89,7 @@ export function startRouter(): () => void {
   forgetDialogs();
   let fromHistory = false;
   const write = (push: boolean) => {
-    const next = addressOf(useApp.getState());
+    const next = sitePath(addressOf(useApp.getState()));
     if (next === location.pathname + location.search) return;
     if (push && !inDialogEntry()) history.pushState(null, '', next);
     else history.replaceState(push ? null : history.state, '', next);
@@ -113,7 +114,7 @@ export function startRouter(): () => void {
   ];
   const onPop = () => {
     if (backWasForDialog()) return;
-    const route = parseRoute(location.pathname, location.search);
+    const route = parseRoute(appPath(location.pathname), location.search);
     const s = useApp.getState();
     fromHistory = true;
     if (!samePanel(route.panel, s.panel)) s.openPanel(route.panel);

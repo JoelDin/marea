@@ -1,4 +1,5 @@
 import { HOUR } from '@marea/shared';
+import { sitePath } from '../app/site.ts';
 import { whenIdle } from './busy.ts';
 
 /** Same-origin files loaded before the worker took over, so that the first visit already works offline. */
@@ -16,7 +17,7 @@ export async function registerServiceWorker(onUpdate: (apply: () => void) => voi
   if (import.meta.env.DEV || !('serviceWorker' in navigator)) return;
   let registration: ServiceWorkerRegistration;
   try {
-    registration = await navigator.serviceWorker.register('/sw.js');
+    registration = await navigator.serviceWorker.register(sitePath('/sw.js'));
   } catch {
     // Blocked by the browser or by the user: the app works, only not without a connection.
     return;

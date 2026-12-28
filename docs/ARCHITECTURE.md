@@ -342,6 +342,16 @@ AEMET details come in a `tar.gz` of CAP files. Read it with `zlib` and a small t
 
 ---
 
+### The edition without a server
+
+`apps/edge` runs the services of `apps/server/src/services` inside the page. `npm run build:static` builds it with Vite's mode `static`; the usual build contains none of it.
+
+- `answer.ts` answers the addresses of the API in place of `http/app.ts`. A new address goes in both.
+- `services.ts` wires the same services as `createBackend`. A new service goes in both.
+- `published.ts` is a `CacheStore` backed by the copies in `live/`, which `tools/publish-live.ts` makes with those same services. `hosts.ts` lists the sources that a browser may ask.
+- `browser/node.ts` stands in for the few `node:` functions they use.
+- `apps/web/src/app/site.ts` holds the folder of the site. Any address written from `/` goes through `sitePath`.
+
 ## 4. Domain rules
 
 Pure functions, each with its own tests. Those marked * exist already in `shared`.

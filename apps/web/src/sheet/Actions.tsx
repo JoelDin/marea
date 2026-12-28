@@ -2,6 +2,7 @@ import { type LatLon, type SpotWithGround, type UtcMs, distanceKm, encodeView } 
 import { useState } from 'react';
 import { useFavourites } from '../app/Favourites.tsx';
 import { useServices } from '../app/services.ts';
+import { sitePath } from '../app/site.ts';
 import { useApp } from '../app/store.ts';
 import { type PointForecast } from '../contracts.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
@@ -79,7 +80,7 @@ export function Actions({
   };
   const share = async () => {
     const { settings } = useApp.getState();
-    const url = `${location.origin}/${encodeView({
+    const url = `${location.origin}${sitePath('/')}${encodeView({
       point,
       time,
       species: settings.species,
