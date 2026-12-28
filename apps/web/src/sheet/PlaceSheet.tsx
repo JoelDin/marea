@@ -58,14 +58,12 @@ function BoatAdvice() {
 }
 
 /** Not a veto: we have a point for the harbour and not its limits, and the rock outside may be allowed. */
-function ClosedPort({ point }: { readonly point: LatLon }) {
+function ClosedPort({ name }: { readonly name: string }) {
   const { t } = useI18n();
-  const port = closedPortAt(point);
-  if (!port) return null;
   return (
     <Notice
       tone="caution"
-      title={t('sheet.closedPort.title', { name: port.name })}
+      title={t('sheet.closedPort.title', { name })}
       actions={
         <ExternalLink href={PORT_RULES} newTab={t('ui.newTab')}>
           {t('sheet.closedPort.link')}
@@ -136,7 +134,15 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
   const place: LatLon = forecast?.point ?? point;
   const spot = spots && spotAt(spots, point);
   const near = spots && !spot ? namedNear(spots, place, 1, 25)[0] : undefined;
-  const title = name ?? (spot ? spotName(spot.spot, i18n) : t('app.place.unnamed'));
+  const mode = useApp((s) => s.settings.mode ?? 'shore');
+  const closed = mode === 'shore' ? closedPortAt(place) : null;
+  const title =
+    name ??
+    (spot
+      ? spotName(spot.spot, i18n)
+      : closed
+        ? t('sheet.closedPort.place', { name: closed.name })
+        : t('app.place.unnamed'));
   const ruleSpecies = species !== 'any' ? species : (hour?.verdicts[0]?.result.species ?? null);
 
   // Only what the sheet itself shows as today's.
@@ -153,7 +159,6 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
     before.current = danger;
   }, [danger, t]);
 
-  const mode = useApp((s) => s.settings.mode ?? 'shore');
   return (
     <div className="sheet">
       <SheetHead
@@ -169,7 +174,13 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
           )
         }
         title={title}
-        detail={state.status === 'error' ? t(`error.${state.error.code}.title`) : stateLine(verdict, i18n)}
+        detail={
+          state.status === 'error'
+            ? t(`error.${state.error.code}.title`)
+            : closed && !danger
+              ? t('sheet.closedPort.short')
+              : stateLine(verdict, i18n)
+        }
         actions={<StarButton point={place} name={title} />}
       />
       <div className="sheet-intro">
@@ -195,7 +206,7 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
       ) : (
         verdict && (
           <div className="sheet-top">
-            {mode === 'shore' && <ClosedPort point={place} />}
+            {closed && <ClosedPort name={closed.name} />}
             <Notices verdict={verdict} point={place} shoreDistanceM={forecast?.ground.shoreDistanceM ?? 0} />
             <IndexBlock verdict={verdict} hour={hour} />
           </div>

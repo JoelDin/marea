@@ -89,6 +89,8 @@ const cellOf = (node: ModelNode, hours: NodeHours): { lat: number; lon: number; 
   return empty || km > MAX_BORROW_KM ? null : { ...hours.cell, km };
 };
 
+/** Half a cell of the sea model is about 5 km. */
+const FAR_CELL_KM = 5;
 /** Builds the copy of a group. Exported for its tests: it decides what "no data" means. */
 export function buildGroup(
   group: ForecastGroup,
@@ -191,6 +193,7 @@ export interface ForecastAnswer {
 }
 
 export interface ForecastOptions {
+  readonly log?: (message: string) => void;
   readonly cache: RevalidatingCache;
   readonly openMeteo: OpenMeteo;
   readonly nodes: Nodes;
@@ -222,7 +225,7 @@ export class ForecastService {
         this.#o.cache.get({
           kind: elsewhere ? 'forecastElsewhere' : 'forecastGalicia',
           // The first number changes with the format of the copies.
-          key: `1:${group}:${id}:${list.slice(0, 12)}`,
+          key: `2:${group}:${id}:${list.slice(0, 12)}`,
           ...AGE_LIMITS[group],
           beforeLoad: once,
           load: (old, priority) => this.#load(group, nodes, beyond, old, elsewhere, priority),
@@ -275,7 +278,17 @@ export class ForecastService {
         ([n, hours]) => (hours ? [[`${n.row} ${n.col}`, hours] as const] : []),
       ),
     );
-    return encodeGroup(group, buildGroup(group, nodes, answers, before, now));
+    const built = buildGroup(group, nodes, answers, before, now);
+    if (group !== 'weather') {
+      // The provider moved its cells by half a cell once, without a word.
+      const km = built.header.cells.flatMap((c) => (c ? [c.km] : []));
+      const far = km.filter((d) => d > FAR_CELL_KM).length;
+      if (km.length >= 6 && far > km.length / 2)
+        this.#o.log?.(
+          `forecast ${group}, node ${nodes[0]!.row}_${nodes[0]!.col} on: ${far} of ${km.length} cells over ${FAR_CELL_KM} km from their node`,
+        );
+    }
+    return encodeGroup(group, built);
   }
 
   #join(

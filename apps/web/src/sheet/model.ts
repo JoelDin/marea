@@ -54,6 +54,7 @@ export type Verdict =
     }
   | { readonly kind: 'open'; readonly safety: SafetyResult; readonly scored: Scored };
 
+/** With the safety unknown there is no index either: "65, good conditions" is read before any warning. */
 const HIDE_INDEX: readonly BlockReason[] = ['forecastExpired', 'beyondHorizon', 'past', 'missingKeyInput'];
 
 export function verdictOf(hour: PointHour | null, current: boolean): Verdict {
@@ -74,7 +75,7 @@ export function verdictOf(hour: PointHour | null, current: boolean): Verdict {
       safety,
       scored,
       blocked,
-      hideIndex: blocked.some((b) => HIDE_INDEX.includes(b)),
+      hideIndex: safety.level === 'unknown' || blocked.some((b) => HIDE_INDEX.includes(b)),
     };
   return { kind: 'open', safety, scored };
 }

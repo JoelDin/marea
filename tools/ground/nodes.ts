@@ -70,8 +70,8 @@ function shareBehindLand(
   let behind = 0;
   for (let k = 0; k < perNode ** 2; k++) {
     const p = {
-      lat: (node.row + (Math.floor(k / perNode) + 0.5) / perNode) / NODES_PER_DEGREE,
-      lon: (node.col + ((k % perNode) + 0.5) / perNode) / NODES_PER_DEGREE,
+      lat: (node.row + (Math.floor(k / perNode) + 0.5) / perNode - 0.5) / NODES_PER_DEGREE,
+      lon: (node.col + ((k % perNode) + 0.5) / perNode - 0.5) / NODES_PER_DEGREE,
     };
     if (isLand(p.lat, p.lon)) continue;
     wet++;
@@ -131,8 +131,8 @@ export async function buildNodes(options: Options): Promise<void> {
     });
     checked = Math.max(checked, file.at);
     for (const [k, a] of answers(file.bytes).entries()) {
-      // Cell centres are on n + 0.5 twelfths; the service adds the noise of 32-bit numbers.
-      const tidy = (v: number) => (Math.floor(v * NODES_PER_DEGREE) + 0.5) / NODES_PER_DEGREE;
+      // Cell centres are on whole twelfths; the service adds the noise of 32-bit numbers.
+      const tidy = (v: number) => Math.round(v * NODES_PER_DEGREE) / NODES_PER_DEGREE;
       const cell = { lat: tidy(a.latitude), lon: tidy(a.longitude) };
       const km = distanceKm(part[k]!, cell);
       const empty = a.hourly.wave_height.every((v) => v === null);

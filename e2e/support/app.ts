@@ -146,7 +146,7 @@ export const markNames = (page: Page): Promise<string[]> =>
   marks(page).evaluateAll((all) => all.map((m) => m.querySelector('.ui-hidden')?.textContent ?? ''));
 /** Name of the first mark, once its index is in. The proposed spot may have no rank at the present hour. */
 export async function firstMark(page: Page): Promise<string> {
-  const read = async () => /(?:^|º, |\. )([^,]+), índice/.exec((await markNames(page))[0] ?? '')?.[1];
+  const read = async () => /(?:^|º, |\. )([^,.]+), índice/.exec((await markNames(page))[0] ?? '')?.[1];
   await expect.poll(read).toBeTruthy();
   return (await read())!;
 }

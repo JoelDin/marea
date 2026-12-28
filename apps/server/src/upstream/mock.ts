@@ -195,7 +195,9 @@ export class MockProviders {
         return adapt(this.#scenario, name, speed ? toMs(v) : v);
       });
     }
-    const real = { lat: source.latitude, lon: source.longitude };
+    // The sample was taken while the provider placed its marine cells half a cell to the north-east.
+    const cell = (v: number) => (marine ? Math.floor(v * NODES_PER_DEGREE) / NODES_PER_DEGREE : v);
+    const real = { lat: cell(source.latitude), lon: cell(source.longitude) };
     const places = this.#coordinates(q).map((at) => {
       const cell = marine ? this.#marineCell(at, real) : at;
       return { latitude: cell.lat, longitude: cell.lon, hourly_units, hourly };

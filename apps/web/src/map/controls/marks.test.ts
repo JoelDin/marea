@@ -110,7 +110,7 @@ describe('the spot of the plate', () => {
       ranking: null,
       chosen,
       lowConfidence: 45,
-      proposal: { id, start, end: start && addHours(start, 2), hours: 'mejor hoy' },
+      proposal: { id, start, end: start && addHours(start, 2), hours: 'mejor hoy', score: 87 },
     });
   it('has the only pennant, and says so when it is for another hour', () => {
     const now = mark('b', t);
@@ -118,6 +118,8 @@ describe('the spot of the plate', () => {
     expect(now[0]!.id).toBe('b');
     const later = mark('b', addHours(t, 5));
     expect(later.filter((m) => m.best).map((m) => [m.id, m.later])).toEqual([['b', 'mejor hoy']]);
+    // The figure beside the date is that of the date, not that of the hour on the hand.
+    expect([now[0]!.score, later[0]!.score]).toEqual([40, 87]);
   });
   it('keeps its danger at the hour on the hand', () => {
     const c = mark('c', addHours(t, 5)).find((m) => m.id === 'c')!;

@@ -95,3 +95,8 @@ One line each: decision, then reason. Newest last.
 - 2026-12-28 · From the shore, a tap on land, on ground that dries or beyond the cast moves to water one can fish within 350 m, and says so.
 - 2026-12-28 · Village harbours may be 250 m from another spot instead of 600: a quay and the cape beside it are two places.
 - 2026-12-28 · By boat, a fixed note warns of wind against current and of river bars, which the model cannot see.
+- 2026-12-28 · The nodes of the sea model are on n / 12 degrees, where Open-Meteo puts its cells since it corrected them on 27 December 2026. The server logs when most cells of a tile answer from over 5 km, in case they move again.
+- 2026-12-28 · The measured shift of the model tides is accepted from -15 to 60 minutes, and without a measurement it is 0. Before it was 0 to 60 and 29, right until the provider corrected its times.
+- 2026-12-28 · With the safety unknown the index is withdrawn, as in danger. A large "65, good conditions" under "we do not recommend this hour" was what people read.
+- 2026-12-28 · The figure beside the date of the proposal on the map is that of those hours, and not that of the hour on the hand.
+- 2026-12-28 · A symbol of the wave, current or wind layers moves to free water inside its own model cell when its centre is on land or under a panel.

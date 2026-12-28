@@ -3,7 +3,7 @@ import { createEngine } from '@marea/scoring';
 import {
   type ErrorCode, type Freshness, type GroundTileId, type Meta, type Result, type SpotWithGround, type UtcMs,
   type WorkerRequest, type WorkerResponse, appError, encodeCoastTile, encodeForecastTile, encodeSeafloorTile, err,
-  forecastTileBounds, gzipBytes, joinSpots, ok, zSpotsCoast, zSpotsConfig, zSpotsSeafloor,
+  gzipBytes, joinSpots, ok, zSpotsCoast, zSpotsConfig, zSpotsSeafloor,
 } from '@marea/shared'; // prettier-ignore
 import { nearestTidePort } from '@marea/tides';
 import { readFileSync } from 'node:fs';
@@ -51,8 +51,8 @@ export async function fakeData(sea: SeaOptions = {}, fixedNow: UtcMs | null = NO
     answer(key, async () => ({ value: await make(), freshness }));
   const unused = () => Promise.reject(new Error('not used here'));
   const yx = (id: string) => {
-    const b = forecastTileBounds(id)!;
-    return [b.south * 2, b.west * 2] as const;
+    const [y, x] = id.slice(2).split('_').map(Number);
+    return [y!, x!] as const;
   };
   const ground = (kind: 'seafloor' | 'coast', id: GroundTileId) =>
     answer(`${kind} ${id}`, async () => {

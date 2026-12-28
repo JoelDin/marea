@@ -6,6 +6,8 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   // ---- place ----
   'sheet.place.hour': ['Condiciones del {day}, a las {time}', 'Condicións do {day}, ás {time}', 'Conditions on {day} at {time}'],
   'sheet.place.moved': ['Justo donde has tocado no se puede pescar. Mostramos el agua más cercana, a {distance}.', 'Xusto onde tocaches non se pode pescar. Amosamos a auga máis próxima, a {distance}.', 'You cannot fish exactly where you tapped. This is the nearest water, {distance} away.'],
+  'sheet.closedPort.short': ['Puerto cerrado a la pesca', 'Porto pechado á pesca', 'Harbour closed to fishing'],
+  'sheet.closedPort.place': ['Junto al puerto de {name}', 'Xunto ao porto de {name}', 'By the harbour of {name}'],
   'sheet.closedPort.title': ['En el puerto de {name} no se puede pescar', 'No porto de {name} non se pode pescar', 'Fishing is not allowed in the harbour of {name}'],
   'sheet.closedPort.body': ['Portos de Galicia no lo permite dentro del puerto (lista de agosto de 2021). No conocemos sus límites exactos: mira los carteles.', 'Portos de Galicia non o permite dentro do porto (lista de agosto de 2021). Non coñecemos os seus límites exactos: mira os carteis.', 'Portos de Galicia does not allow it inside the harbour (list of August 2021). We do not know its exact limits: look at the signs.'],
   'sheet.closedPort.link': ['Ver la norma de los puertos', 'Ver a norma dos portos', 'See the harbour rules'],
@@ -57,6 +59,7 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'sheet.index.conditions': ['Condiciones {word}', 'Condicións {word}', '{word} conditions'],
   'sheet.index.withdrawn': ['Índice retirado por el mar', 'Índice retirado polo mar', 'Index withdrawn because of the sea'],
   'sheet.index.withdrawnWeather': ['Índice retirado por seguridad', 'Índice retirado por seguridade', 'Index withdrawn for safety'],
+  'sheet.index.withdrawnUnknown': ['Índice retirado: no conocemos la seguridad', 'Índice retirado: non coñecemos a seguridade', 'Index withdrawn: safety is not known'],
   'sheet.index.none': ['Sin índice', 'Sen índice', 'No index'],
   'sheet.index.noMethod': ['Ninguna especie encaja con los métodos elegidos', 'Ningunha especie encaixa cos métodos escollidos', 'No species fits the chosen methods'],
   'sheet.index.changeSpecies': ['Cambiar especie o método', 'Cambiar especie ou método', 'Change species or method'],
@@ -77,8 +80,8 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   'sheet.windows.calmest': ['Menos olas: {when}, {height}', 'Menos ondas: {when}, {height}', 'Smallest waves: {when}, {height}'],
   'sheet.windows.firstUsable': ['Primera hora por debajo del límite de peligro: {when}. No es una recomendación.', 'Primeira hora por debaixo do límite de perigo: {when}. Non é unha recomendación.', 'First hour under the danger limit: {when}. This is not a recommendation.'],
   'sheet.windows.neverUsable': ['Ninguna hora baja del límite de peligro en esta previsión.', 'Ningunha hora baixa do límite de perigo nesta previsión.', 'No hour drops below the danger limit in this forecast.'],
-  'sheet.windows.trend.rising': ['Viene un mar más alto en las próximas 48 horas', 'Vén un mar máis alto nas próximas 48 horas', 'A higher sea is coming within the next 48 hours'],
-  'sheet.windows.trend.falling': ['Las olas bajan en las próximas 48 horas', 'As ondas baixan nas próximas 48 horas', 'Waves are easing over the next 48 hours'],
+  'sheet.windows.trend.rising': ['Desde ahora, el mar sube en 48 horas', 'Desde agora, o mar sobe en 48 horas', 'From now, the sea builds within 48 hours'],
+  'sheet.windows.trend.falling': ['Desde ahora, las olas bajan en 48 horas', 'Desde agora, as ondas baixan en 48 horas', 'From now, waves ease within 48 hours'],
   'sheet.windows.when': ['{day} a las {time}', '{day} ás {time}', '{day} at {time}'],
 
   // ---- factors ----

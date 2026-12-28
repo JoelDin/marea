@@ -42,7 +42,7 @@ import { type FetchLike } from './upstream/http.ts';
 import { MockProviders, SCENARIOS, type Scenario } from './upstream/mock.ts';
 
 const TILE = 'f_87_-15';
-const XOVE = { row: 524, col: -90 };
+const XOVE = { row: 525, col: -90 };
 
 async function start(o: Partial<ServerOptions> & { env?: Record<string, string> } = {}) {
   const { env, ...rest } = o;
@@ -352,7 +352,7 @@ describe('live mode', () => {
         marineCells: {
           checked: '2026-12-27',
           fields: ['lat', 'lon', 'km', 'acrossLand', 'waterBehindLand'],
-          sources: [[43.875, -7.45833, 18.5, true, behind]],
+          sources: [[43.83333, -7.5, 9.3, true, behind]],
         },
       });
     for (const [behind, expected] of [

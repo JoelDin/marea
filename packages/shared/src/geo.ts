@@ -41,28 +41,30 @@ export function bearing(a: LatLon, b: LatLon): DirectionTowards {
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// Model nodes. Observed Open-Meteo marine cells are centred on (n + 0.5) / 12 degrees, about 9.3 x 6.7 km.
+// Model nodes. Open-Meteo marine cells are centred on n / 12 degrees, about 9.3 x 6.7 km. Until 27 December 2026 the
+// service placed them half a cell away by mistake, and the server
+// logs when most cells answer from far away, in case they move again.
 
 export const NODES_PER_DEGREE = 12;
 export interface ModelNode {
-  /** floor(lat * 12) */
+  /** The nearest to lat * 12 */
   readonly row: number;
-  /** floor(lon * 12) */
+  /** The nearest to lon * 12 */
   readonly col: number;
 }
 export const nodeAt = (p: LatLon): ModelNode => ({
-  row: Math.floor(p.lat * NODES_PER_DEGREE),
-  col: Math.floor(p.lon * NODES_PER_DEGREE),
+  row: Math.floor(p.lat * NODES_PER_DEGREE + 0.5),
+  col: Math.floor(p.lon * NODES_PER_DEGREE + 0.5),
 });
 export const nodeCentre = (n: ModelNode): LatLon => ({
-  lat: (n.row + 0.5) / NODES_PER_DEGREE,
-  lon: (n.col + 0.5) / NODES_PER_DEGREE,
+  lat: n.row / NODES_PER_DEGREE,
+  lon: n.col / NODES_PER_DEGREE,
 });
 
 /** The four nodes around a point and their bilinear weights, which sum to 1. */
 export function surroundingNodes(p: LatLon): readonly { node: ModelNode; weight: number }[] {
-  const y = p.lat * NODES_PER_DEGREE - 0.5;
-  const x = p.lon * NODES_PER_DEGREE - 0.5;
+  const y = p.lat * NODES_PER_DEGREE;
+  const x = p.lon * NODES_PER_DEGREE;
   const row = Math.floor(y);
   const col = Math.floor(x);
   const fy = y - row;
@@ -76,7 +78,8 @@ export function surroundingNodes(p: LatLon): readonly { node: ModelNode; weight:
 }
 
 // ---------------------------------------------------------------------------------------------------------
-// Forecast tiles: 0.5 x 0.5 degrees, 6 x 6 nodes. Id "f_<floor(lat*2)>_<floor(lon*2)>".
+// Forecast tiles: 0.5 x 0.5 degrees, 6 x 6 nodes. Id "f_<floor(row/6)>_<floor(col/6)>". The edges are half a node
+// outside the first and last nodes, so a tile starts 1/24 of a degree south and west of a half degree.
 
 export const FORECAST_TILE_NODES = 6;
 export type ForecastTileId = `f_${number}_${number}`;
@@ -92,21 +95,24 @@ export function forecastTileBounds(id: string): Bounds | null {
   const p = parseIds(id, /^f_(-?\d{1,3})_(-?\d{1,3})$/);
   if (!p) return null;
   const [y, x] = p as [number, number];
-  return { south: y / 2, north: (y + 1) / 2, west: x / 2, east: (x + 1) / 2 };
+  const edge = (tile: number) => (tile * FORECAST_TILE_NODES - 0.5) / NODES_PER_DEGREE;
+  return { south: edge(y), north: edge(y + 1), west: edge(x), east: edge(x + 1) };
 }
 const overlaps = (a: Bounds, b: Bounds) =>
   a.west < b.east && a.east > b.west && a.south < b.north && a.north > b.south;
 export function isForecastTileId(id: string): id is ForecastTileId {
   const b = forecastTileBounds(id);
-  return b !== null && id === `f_${b.south * 2}_${b.west * 2}` && overlaps(b, EUROPE_BOUNDS);
+  const canonical = id.replace(/_(-?\d+)/g, (_all, n: string) => `_${Number(n)}`);
+  return b !== null && id === canonical && overlaps(b, EUROPE_BOUNDS);
 }
 /** Tiles needed to interpolate anywhere in the box: one node of padding on each side. */
 export function forecastTilesFor(b: Bounds): ForecastTileId[] {
-  const pad = 0.5 / NODES_PER_DEGREE;
+  const tile = (node: number) => Math.floor(node / FORECAST_TILE_NODES);
+  const [south, north] = [Math.floor(b.south * NODES_PER_DEGREE), Math.ceil(b.north * NODES_PER_DEGREE)];
+  const [west, east] = [Math.floor(b.west * NODES_PER_DEGREE), Math.ceil(b.east * NODES_PER_DEGREE)];
   const out: ForecastTileId[] = [];
-  for (let y = Math.floor((b.south - pad) * 2); y <= Math.floor((b.north + pad) * 2); y++)
-    for (let x = Math.floor((b.west - pad) * 2); x <= Math.floor((b.east + pad) * 2); x++)
-      out.push(`f_${y}_${x}`);
+  for (let y = tile(south); y <= tile(north); y++)
+    for (let x = tile(west); x <= tile(east); x++) out.push(`f_${y}_${x}`);
   return out;
 }
 

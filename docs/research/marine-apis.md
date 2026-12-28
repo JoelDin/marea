@@ -1,5 +1,8 @@
 # Marine, weather, tide and chlorophyll APIs
 
+> **Update, 28 December 2026.** Open-Meteo corrected two faults described below the day after this research. Hourly sea levels are no longer about 29 minutes early (measured now: -1 to -2 minutes at A Coruña and Vigo), and marine cells are centred on n / 12 degrees instead of (n + 0.5) / 12. The app follows the new behaviour and still measures the shift every day.
+
+
 Retrieved and tested 2026-12-27 (about 00:10-00:25 UTC). "Observed" = measured from live responses that day.
 UNVERIFIED = not confirmed. Fixtures: `fixtures/open-meteo`, `fixtures/meteogalicia`, `fixtures/erddap`
 (each has a README with exact URLs).

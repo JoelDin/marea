@@ -114,7 +114,8 @@ export class SatelliteService {
     const partial = saved !== null && read(saved).incomplete;
     const { body, fetchedAt, outcome } = await this.#o.cache.get({
       kind: 'satellite',
-      key: id,
+      // The first number changes when the nodes of a tile do.
+      key: `2:${id}`,
       schema: zSaved,
       soft: partial ? PARTIAL_SOFT : AGE_LIMITS.satellite.soft,
       hard: AGE_LIMITS.satellite.hard,

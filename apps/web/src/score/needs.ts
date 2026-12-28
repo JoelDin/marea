@@ -64,8 +64,8 @@ function nodesOfTiles(ids: readonly ForecastTileId[], within: Bounds): ModelNode
     const b = forecastTileBounds(id)!;
     for (let i = 0; i < FORECAST_TILE_NODES ** 2; i++) {
       const node = {
-        row: Math.round(b.south * NODES_PER_DEGREE) + Math.floor(i / FORECAST_TILE_NODES),
-        col: Math.round(b.west * NODES_PER_DEGREE) + (i % FORECAST_TILE_NODES),
+        row: Math.round(b.south * NODES_PER_DEGREE + 0.5) + Math.floor(i / FORECAST_TILE_NODES),
+        col: Math.round(b.west * NODES_PER_DEGREE + 0.5) + (i % FORECAST_TILE_NODES),
       };
       const c = nodeCentre(node);
       const near =

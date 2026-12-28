@@ -44,6 +44,28 @@ const point = (p: LatLon, properties: Feature['properties']): Feature => ({
   properties,
 });
 
+/** Points tried on each side of the centre of a cell. */
+const TRIES = 4;
+/**
+ * The nearest point of the same cell that is in the free part of the map and on water. On a phone most centres fall
+ * on land, under the plate or outside, and the layer would show nothing.
+ */
+function nearestInCell(centre: LatLon, free: Bounds, good: (p: LatLon) => boolean): LatLon | null {
+  // A little less than half a cell, so that two neighbours do not meet on their common edge.
+  const step = 0.4 / NODES_PER_DEGREE / TRIES;
+  const reach = step * TRIES;
+  if (centre.lat - reach > free.north || centre.lat + reach < free.south) return null;
+  if (centre.lon - reach > free.east || centre.lon + reach < free.west) return null;
+  let best: { readonly p: LatLon; readonly d: number } | null = null;
+  for (let y = -TRIES; y <= TRIES; y++)
+    for (let x = -TRIES; x <= TRIES; x++) {
+      const p = { lat: centre.lat + y * step, lon: centre.lon + x * step };
+      const d = x * x + y * y;
+      if ((!best || d < best.d) && inBounds(p, free) && good(p)) best = { p, d };
+    }
+  return best?.p ?? null;
+}
+
 /** Features of one hour, one per real cell. */
 export function cellFeatures(
   layer: ModelLayer,
@@ -51,6 +73,7 @@ export function cellFeatures(
   t: UtcMs,
   f: Format,
   sea: (p: LatLon) => boolean = () => true,
+  free: Bounds | null = null,
 ): Feature[] {
   const group = layer === 'waves' ? 'waves' : layer === 'wind' ? 'weather' : 'ocean';
   const make = (c: ModelCell): Feature[] => {
@@ -96,9 +119,13 @@ export function cellFeatures(
     }
   };
   // The centre of a cell of the sea models may fall on land, where its number would say nothing.
-  return realCells(tiles, group)
-    .filter((c) => layer === 'wind' || sea(c.point))
-    .flatMap(make);
+  const good = (p: LatLon) => layer === 'wind' || sea(p);
+  return realCells(tiles, group).flatMap((c) => {
+    const seen =
+      free && !(good(c.point) && inBounds(c.point, free)) ? nearestInCell(c.point, free, good) : null;
+    if (seen) return make({ ...c, point: seen });
+    return good(c.point) ? make(c) : [];
+  });
 }
 
 /** Temperature, currents, waves and wind, straight from the forecast tiles the index uses. */
@@ -110,7 +137,7 @@ export class ModelController {
   private readonly tiles = new Map<ForecastTileId, ForecastTile>();
   private readonly failed = new Set<ForecastTileId>();
   private layers: readonly ModelLayer[] = [];
-  private view: { bounds: Bounds; zoom: number } | null = null;
+  private view: { bounds: Bounds; zoom: number; free: Bounds } | null = null;
   private abort: AbortController | null = null;
   private hour: UtcMs;
   private format: Format;
@@ -158,8 +185,9 @@ export class ModelController {
     this.animate = on;
     this.draw(true);
   }
-  setView(bounds: Bounds, zoom: number): void {
-    this.view = { bounds, zoom };
+  /** `free` is the part that no panel covers. */
+  setView(bounds: Bounds, zoom: number, free: Bounds): void {
+    this.view = { bounds, zoom, free };
     this.flow.scatter();
     void this.load();
   }
@@ -227,14 +255,16 @@ export class ModelController {
     if (range?.some((v, i) => v !== useMap.getState().temperature[i])) patchMap({ temperature: range });
     this.setData(
       'cells-temperature',
-      on('temperature') ? cellFeatures('temperature', tiles, this.hour, this.format, this.sea) : [],
+      on('temperature')
+        ? cellFeatures('temperature', tiles, this.hour, this.format, this.sea, this.view?.free)
+        : [],
     );
     const lines = heat
       ? Array.from({ length: 25 }, (_, i) => i + 5).flatMap((level) =>
           contourLines(
             {
               rows: heat.rows, cols: heat.cols, values: heat.values[0]!, step: 1 / NODES_PER_DEGREE,
-              west: (heat.leftCol + 0.5) / NODES_PER_DEGREE, north: (heat.topRow + 0.5) / NODES_PER_DEGREE,
+              west: heat.leftCol / NODES_PER_DEGREE, north: heat.topRow / NODES_PER_DEGREE,
             }, // prettier-ignore
             level,
           ).map((line): Feature => ({
@@ -251,15 +281,17 @@ export class ModelController {
     this.flow.run(strokes);
     this.setData(
       'cells-currents',
-      on('currents') && !strokes ? cellFeatures('currents', tiles, this.hour, this.format, this.sea) : [],
+      on('currents') && !strokes
+        ? cellFeatures('currents', tiles, this.hour, this.format, this.sea, this.view?.free)
+        : [],
     );
     this.setData(
       'cells-waves',
-      on('waves') ? cellFeatures('waves', tiles, this.hour, this.format, this.sea) : [],
+      on('waves') ? cellFeatures('waves', tiles, this.hour, this.format, this.sea, this.view?.free) : [],
     );
     this.setData(
       'cells-wind',
-      on('wind') ? cellFeatures('wind', tiles, this.hour, this.format, this.sea) : [],
+      on('wind') ? cellFeatures('wind', tiles, this.hour, this.format, this.sea, this.view?.free) : [],
     );
     if (this.layers.length === 0) patchMap({ model: 'off' });
     else {

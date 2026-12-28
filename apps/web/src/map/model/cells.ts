@@ -101,8 +101,8 @@ export function nodeField(
 }
 /** Bilinear between the nodes that have data; null when the nearest node has none. */
 export function sampleField(f: NodeField, p: LatLon, out: number[]): boolean {
-  const y = f.topRow + 0.5 - p.lat * NODES_PER_DEGREE;
-  const x = p.lon * NODES_PER_DEGREE - 0.5 - f.leftCol;
+  const y = f.topRow - p.lat * NODES_PER_DEGREE;
+  const x = p.lon * NODES_PER_DEGREE - f.leftCol;
   const [r0, c0] = [Math.floor(y), Math.floor(x)];
   const [fy, fx] = [y - r0, x - c0];
   let total = 0;
@@ -122,10 +122,10 @@ export function sampleField(f: NodeField, p: LatLon, out: number[]): boolean {
 }
 /** Outer edges of the field in degrees: half a node beyond the first and last centres. */
 export const fieldBounds = (f: NodeField): Bounds => ({
-  north: (f.topRow + 1) / NODES_PER_DEGREE,
-  south: (f.topRow + 1 - f.rows) / NODES_PER_DEGREE,
-  west: f.leftCol / NODES_PER_DEGREE,
-  east: (f.leftCol + f.cols) / NODES_PER_DEGREE,
+  north: (f.topRow + 0.5) / NODES_PER_DEGREE,
+  south: (f.topRow + 0.5 - f.rows) / NODES_PER_DEGREE,
+  west: (f.leftCol - 0.5) / NODES_PER_DEGREE,
+  east: (f.leftCol + f.cols - 0.5) / NODES_PER_DEGREE,
 });
 /** Gives each empty node beside the sea the mean of its neighbours, so the tint reaches the drawn coast. */
 export function spread(values: Float32Array, cols: number): Float32Array {

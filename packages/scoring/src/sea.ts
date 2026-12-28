@@ -77,7 +77,10 @@ export class ScoreData {
     const port = nearestTidePort(centre);
     const table = port && this.tides.get(`port ${port.id}`);
     if (table) return table;
-    const half = (v: number) => (Math.floor(v / FORECAST_TILE_NODES) + 0.5) / 2;
+    // Halfway between the first and the last node of the tile.
+    const half = (v: number) =>
+      (Math.floor(v / FORECAST_TILE_NODES) * FORECAST_TILE_NODES + (FORECAST_TILE_NODES - 1) / 2) /
+      NODES_PER_DEGREE;
     const middle = { lat: half(node.row), lon: half(node.col) };
     let best: { readonly s: TideSeries; readonly km: number } | null = null;
     for (const s of this.tides.values()) {
@@ -328,8 +331,8 @@ export class Sea {
     return new SeaNode(this.data, row, col, null, -1, this.now);
   }
   nodesAt(p: LatLon): readonly NodeUse[] {
-    const y = p.lat * NODES_PER_DEGREE - 0.5;
-    const x = p.lon * NODES_PER_DEGREE - 0.5;
+    const y = p.lat * NODES_PER_DEGREE;
+    const x = p.lon * NODES_PER_DEGREE;
     const [row, col] = [Math.floor(y), Math.floor(x)];
     const [fy, fx] = [y - row, x - col];
     const weights = [(1 - fy) * (1 - fx), (1 - fy) * fx, fy * (1 - fx), fy * fx];

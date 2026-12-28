@@ -53,8 +53,8 @@ const nodeKey = (n: ModelNode) => `${n.row} ${n.col}`;
 
 const everyNode = (id: ForecastTileId): ModelNode[] => {
   const b = forecastTileBounds(id)!;
-  const south = Math.round(b.south * 12);
-  const west = Math.round(b.west * 12);
+  const south = Math.round(b.south * 12 + 0.5);
+  const west = Math.round(b.west * 12 + 0.5);
   const out: ModelNode[] = [];
   // North to south, then west to east, as in data/nodes.json.
   for (let r = FORECAST_TILE_NODES - 1; r >= 0; r--)

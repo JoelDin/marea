@@ -57,8 +57,8 @@ export class Land {
     let behind = 0;
     for (let k = 0; k < PER_NODE ** 2; k++) {
       const at = {
-        lat: (node.row + (Math.floor(k / PER_NODE) + 0.5) / PER_NODE) / NODES_PER_DEGREE,
-        lon: (node.col + ((k % PER_NODE) + 0.5) / PER_NODE) / NODES_PER_DEGREE,
+        lat: (node.row + (Math.floor(k / PER_NODE) + 0.5) / PER_NODE - 0.5) / NODES_PER_DEGREE,
+        lon: (node.col + ((k % PER_NODE) + 0.5) / PER_NODE - 0.5) / NODES_PER_DEGREE,
       };
       if ((await this.#isLand(at)) !== false) continue;
       wet++;

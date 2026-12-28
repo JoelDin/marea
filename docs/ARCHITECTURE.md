@@ -354,7 +354,7 @@ Pure functions, each with its own tests. Those marked * exist already in `shared
 | Tide phase | `tideAt` | Slack within 20 min of a turn, else rising or falling. `cycle` runs 0 low, 0.5 high, 1 low |
 | Coefficient | `tideCoefficient` | `R(i) = high - mean(lows beside it)`; `Rs = (R(i-1) + 2R(i) + R(i+1)) / 4`; `C = 100 * Rs / U(port)`, nearest 5, always "≈". Bands: under 45, 45-69, 70-94, 95 and over. Null for A Guarda and model series: show the range in metres |
 | Model tide | `turnsFromModel` | Hourly level minus its 30-day mean, parabola through three points at each extreme, time plus the shift |
-| Shift | `estimateShift` | Median of table minus model at A Coruña and Vigo, daily. Accepted between 0 and 60 min; otherwise +29 min, marked `default` |
+| Shift | `estimateShift` | Median of table minus model at A Coruña and Vigo, daily. Accepted between -15 and 60 min; otherwise 0, marked `default`. It was about 29 until the provider corrected its times on 27 December 2026 |
 | Datum* | `datum.ts` | `D_LAT = -elevation`. Port: `depthNow = D_LAT + table height`. Model: `D_LAT + (level - mean) + offset`. GEBCO: subtract the offset first |
 | Surge | `scoring` | `inverseBarometer` may be added to a **port** height for depth now. Never to a model series, which contains it. Not shown as tide height |
 | Directions* | `angles.ts` | Wind and waves FROM, currents and shore bearing TOWARDS, as different types |

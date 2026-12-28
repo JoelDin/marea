@@ -211,7 +211,7 @@ function Index({ verdict }: { readonly verdict: Verdict }) {
   const shown = shownResult(verdict);
   return (
     <ScoreBadge
-      blocked={verdict.kind === 'danger'}
+      blocked={verdict.kind === 'danger' || (verdict.kind === 'blocked' && shown === null)}
       score={shown?.score ?? null}
       band={shown?.confidence.band ?? null}
     />
