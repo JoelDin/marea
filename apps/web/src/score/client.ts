@@ -13,6 +13,7 @@ import {
   needsOfSpots,
   needsOfView,
   tideNeeds,
+  needKey,
 } from './needs.ts';
 import { DataStore, Holdings, RETRY_MS } from './store.ts';
 
@@ -29,6 +30,8 @@ const realWorker: MakeWorker = (name) =>
 
 /** Neither the satellite nor the warnings service may hold an answer longer than this. */
 const EXTRAS_WAIT_MS = 3_000;
+/** The satellite moves the index a little. It must not keep a danger waiting, and it corrects the answer when it comes. */
+const SATELLITE_WAIT_MS = 1_000;
 /** While data arrives the map is redrawn at most this often. */
 const REDRAW_MS = 400;
 /** With data past its limit there is nothing to wait for but a new copy. */
@@ -273,11 +276,21 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       }
     });
   };
+  /** Since when each extra is waited for. The questions of one screen come one after another and share the wait. */
+  const waitedSince = new Map<string, number>();
+  const loadExtra = async (n: Need, now: UtcMs): Promise<void> => {
+    const key = needKey(n);
+    const since = waitedSince.get(key) ?? performance.now();
+    waitedSince.set(key, since);
+    const limit = n.kind === 'satellite' ? SATELLITE_WAIT_MS : EXTRAS_WAIT_MS;
+    const come = store.load(n, now).then(() => void waitedSince.delete(key));
+    await Promise.race([come, wait(Math.max(0, since + limit - performance.now()))]);
+  };
   const loadAll = async (needs: readonly Need[], now: UtcMs, signal?: AbortSignal): Promise<void> => {
     const load = (n: Need) => store.load(n, now);
     const all = Promise.all([
       ...needs.filter((n) => !isExtra(n)).map(load),
-      Promise.race([Promise.all(needs.filter(isExtra).map(load)), wait(EXTRAS_WAIT_MS)]),
+      ...needs.filter(isExtra).map((n) => loadExtra(n, now)),
     ]);
     await (signal ? Promise.race([all, aborted(signal)]) : all);
   };

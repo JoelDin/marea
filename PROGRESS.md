@@ -1,6 +1,6 @@
 # Progress
 
-**Current phase:** 6 · Review rounds
+**Current phase:** finished on 2026-12-28; what is open is listed below
 **Exact next step:** see "Next step" under the review scores.
 Work on the branch of the current phase; open a pull request into `main` when the phase is complete, merge it, then branch again for the next phase. One pull request per finished, runnable unit of work: no empty or padded ones.
 If a report below is missing from disk, repeat only that task.
@@ -77,6 +77,7 @@ If a report below is missing from disk, repeat only that task.
 - #23 Fixes of the round 2 data and visual reviews: merged
 - #24 Fixes of the round 2 accessibility and performance review: merged
 - #25 Fixes of the last review: merged
+- #26 Close: satellite wait, README with screenshots and deployment: merged
 
 ## Review scores
 
@@ -87,7 +88,7 @@ If a report below is missing from disk, repeat only that task.
 
 Round 3 was one narrow review of #21 to #24, without scores: 0 critical, 1 major (fixed), 4 minor (m2 and m3 fixed; m1 and m4 open). Report: `docs/reviews/round-3/final.md`.
 
-**Next step:** Close (the last review is done and fixed, #25): section 9 checked by running it, README with screenshots and deployment, final report. The owner dropped the 9/10 score and the further rounds on 2026-12-28.
+**Next step:** none. Closed with #26: clean clone started from the README, live walk of 21 screens in three languages without console errors, overflow or missing texts, Lighthouse 99 (sample) and 95 to 97 (live), accessibility 100. Not met: a shared place opened for the first time gets 63 with live data; scores of 9 and two clean rounds were dropped by the owner.
 
 Left from round 1: scoring m3, m4 and m6; data m6 and m8; angler m7 and m9; visual minors 2, 4, 8, 9, 10, 12 and 14.
 
