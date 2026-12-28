@@ -1,6 +1,6 @@
 import { dateFormat } from '../i18n/dates.ts';
 import { type CatchEntry, type SpeciesId, SPECIES_IDS, toCivilDate } from '@marea/shared';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useApp } from '../app/store.ts';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import {
@@ -15,6 +15,7 @@ import {
   Loading,
   Section,
   Skeleton,
+  useScreenFocus,
 } from '../ui/index.tsx';
 import { DataControls } from './DataControls.tsx';
 import { InsightsPanel } from './InsightsPanel.tsx';
@@ -31,6 +32,8 @@ export function LogView() {
   const { state, retry } = useLog();
   const [chosen, setSpecies] = useState<SpeciesId | null>(null);
   const [shown, setShown] = useState(PAGE);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useScreenFocus(heading);
   const navigate = useApp((s) => s.navigate);
   const panel = useApp((s) => s.panel);
   const all = useMemo(() => (state.status === 'ready' ? state.entries : []), [state]);
@@ -57,7 +60,9 @@ export function LogView() {
     <section className="log" aria-labelledby="log-title">
       <header className="log-head">
         <IconButton icon="back" look="bare" label={t('log.back')} onClick={() => navigate('map')} />
-        <h2 id="log-title">{t('log.title')}</h2>
+        <h2 id="log-title" ref={heading} tabIndex={-1}>
+          {t('log.title')}
+        </h2>
       </header>
       <div className="log-body">
         {state.status === 'loading' && (

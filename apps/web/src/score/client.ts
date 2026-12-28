@@ -356,6 +356,8 @@ export function createScoreClient(data: DataClient, makeWorker: MakeWorker = rea
       return ok(known ? (await import('./snapshot.ts')).snapshotOf(hour, r.value.value) : null);
     },
     rank: async ({ query, outlookAt, from, maxDistanceKm, period }, signal) => {
+      // At once with the list of spots: with a weak signal each wait in line is a second.
+      void loadAll(needsOfPoint(outlookAt), query.now, signal);
       const all = await data.spots();
       if (!all.ok) return all;
       const spots = all.value

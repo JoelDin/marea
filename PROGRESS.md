@@ -75,19 +75,20 @@ If a report below is missing from disk, repeat only that task.
 - #21 Fixes of the round 2 security and QA reviews: merged
 - #22 Fixes of the round 2 angler and scoring reviews: merged
 - #23 Fixes of the round 2 data and visual reviews: merged
+- #24 Fixes of the round 2 accessibility and performance review: merged
 
 ## Review scores
 
 | Round | Visual | Angler | Data | Scoring | QA | Accessibility and performance | Security and code |
 |---|---|---|---|---|---|---|---|
 | 1 | 7 | 5 | 6 | 4 | 7 | 6 | 7 |
-| 2 | 8 | 6 | 7 | 7 | 7 | | 7 |
+| 2 | 8 | 6 | 7 | 7 | 7 | 7 | 7 |
 
-**Next step:** round 2 accessibility with performance, on `main` after #23. Fix what it finds, then round 3 with all seven reviewers, two at once.
+**Next step:** (1) One last narrow review of what changed since round 2, and its fixes. (2) Close: section 9 checked by running it, README with screenshots and deployment, final report. The owner dropped the 9/10 score and the further rounds on 2026-12-28.
 
 Left from round 1: scoring m3, m4 and m6; data m6 and m8; angler m7 and m9; visual minors 2, 4, 8, 9, 10, 12 and 14.
 
-Left from round 2: scoring m2 (order of the windows), m3, m4, m5, m7 and m8, and the boat index at far zoom; angler m9 and the rules of the State ports (A Coruña, Ferrol, Vigo, Marín, Vilagarcía); data m1, m3, m4, m5 and m6; visual minors 1, 3, 5 to 15.
+Left from round 2: scoring m2 (order of the windows), m3, m4, m5, m7 and m8, and the boat index at far zoom; angler m9 and the rules of the State ports (A Coruña, Ferrol, Vigo, Marín, Vilagarcía); data m1, m3, m4, m5 and m6; visual minors 1, 3, 5 to 15; accessibility m5 (lazy scripts 488 of 420 KB), m6, m7 and m8; the first answer on a slow phone (5.1 s against 2.5) and Lighthouse of a shared place (79).
 
 ## Integration to-do
 

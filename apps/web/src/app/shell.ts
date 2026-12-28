@@ -12,6 +12,8 @@ interface ShellState {
   /** Pixels of the map covered by the sheet once it is still. 0 when the detail is a side panel. */
   readonly covered: number;
   readonly dialog: 'species' | 'layers' | 'search' | 'more' | 'favourites' | null;
+  /** The plate has said something, good or bad. The map starts then: before, it only slows the answer down. */
+  readonly answered: boolean;
   /** Where `HomeSheet` draws. null while another panel is open. */
   readonly home: { readonly element: Element; readonly slots: SheetSlots | null } | null;
   setSheet: (sheet: SheetPosition) => void;
@@ -20,6 +22,7 @@ interface ShellState {
 export const useShell = create<ShellState>()((set) => ({
   sheet: 'low',
   covered: 0,
+  answered: false,
   dialog: null,
   home: null,
   setSheet: (sheet) => set({ sheet }),

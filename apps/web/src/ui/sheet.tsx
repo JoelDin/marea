@@ -15,6 +15,7 @@ import { type SheetPosition, type SheetProps } from '../contracts.ts';
 import { useI18n } from '../i18n/index.ts';
 import { IconButton } from './buttons.tsx';
 import { hasSidePanel, useLayout } from './layout.ts';
+import { giveBack } from './giveBack.ts';
 import { usingKeyboard } from './modality.ts';
 
 const ORDER: readonly SheetPosition[] = ['low', 'half', 'full'];
@@ -122,7 +123,9 @@ export function Sheet({ title, children, onClose, position, onPosition, onHeight
     // The sheet that takes the place of a closed one leaves the focus where that one put it.
     if (!returned) heading.current?.focus();
     return () => {
-      if (closing && before instanceof HTMLElement && before.isConnected) before.focus();
+      if (!closing) return;
+      if (before instanceof HTMLElement && before.isConnected) before.focus();
+      giveBack(before, '.ui-sheet-title h2');
     };
   }, []);
 

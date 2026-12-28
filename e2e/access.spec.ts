@@ -123,3 +123,35 @@ test('theme, tokens and fonts reach the page @layout', async ({ page }) => {
   expect(seen.space).toBe('16px');
   expect(seen.fonts).toEqual(expect.arrayContaining(['Sofia Sans', 'Sofia Sans Extra Condensed']));
 });
+
+test('the focus comes back when a screen or a place closes', async ({ page }) => {
+  await open(page, '/');
+  await expect(answer(page)).toBeVisible();
+  const more = page.getByRole('button', { name: 'Más opciones' });
+  for (const name of ['Ajustes', 'Mis capturas', 'Acerca de Marea']) {
+    await more.focus();
+    await page.keyboard.press('Enter');
+    await page.getByRole('dialog').getByRole('button', { name }).focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { level: 2, name })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(more).toBeFocused();
+  }
+
+  const mark = marks(page).nth(1);
+  const at = [await mark.getAttribute('data-lat'), await mark.getAttribute('data-lon')];
+  await mark.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Cerrar' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  // The mark, or the title of the home sheet if the map no longer shows it.
+  await expect
+    .poll(() =>
+      page.evaluate(([lat, lon]) => {
+        const el = document.activeElement;
+        const isMark = el instanceof HTMLElement && el.dataset['lat'] === lat && el.dataset['lon'] === lon;
+        return isMark || el?.matches('.ui-sheet-title h2') === true;
+      }, at),
+    )
+    .toBe(true);
+});

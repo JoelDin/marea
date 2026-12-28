@@ -41,6 +41,7 @@ import {
 } from './parts.tsx';
 import { useShell } from './shell.ts';
 import { useNightOffer } from './night.ts';
+import { useOpenPlace } from '../score/openPlace.ts';
 import { useApp } from './store.ts';
 import { View } from './View.tsx';
 
@@ -112,12 +113,7 @@ const panelKey = (p: Panel): string => {
 function PanelContent({ panel }: { readonly panel: Panel }) {
   switch (panel.kind) {
     case 'home':
-      return (
-        <>
-          <FirstNotice />
-          <HomeSlot />
-        </>
-      );
+      return <HomeSlot />;
     case 'ranking':
       return <RankingPanel period={panel.period} />;
     case 'place':
@@ -147,6 +143,8 @@ function PanelSheet({ onHeight }: { readonly onHeight: (px: number) => void }) {
       onHeight={onHeight}
       {...(panel.kind === 'home' ? {} : { onClose: () => useApp.getState().openPanel({ kind: 'home' }) })}
     >
+      {/* Before the warnings, which come later and would push it out of sight. */}
+      {panel.kind === 'home' && <FirstNotice />}
       <div className="app-connection">
         <Boundary fallback={() => null}>
           <Suspense fallback={null}>
@@ -224,12 +222,27 @@ function useAfterFirstPaint(): boolean {
   return ready;
 }
 
+/** Longer than this without an answer, and the map goes first: it is useful by itself. */
+const MAP_WAIT_MS = 4000;
+/** The map waits for the answer, and then stays. */
+function useMapTurn(ready: boolean): boolean {
+  const answered = useShell((s) => s.answered);
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLate(true), MAP_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, []);
+  return ready && (answered || late);
+}
+
 /** The name of the tab, of the history and of what a screen reader says on arriving. */
 function useTitle(): void {
   const { t } = useI18n();
   const view = useApp((s) => s.view);
   const panel = useApp((s) => s.panel);
-  const place = panel.kind === 'place' ? panel.name : null;
+  // A shared or reloaded place has no name of its own until its sheet finds it.
+  const found = useOpenPlace((s) => s.title);
+  const place = panel.kind === 'place' ? (panel.name ?? found) : null;
   const part =
     view === 'log'
       ? t('app.view.log')
@@ -262,6 +275,7 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
   const position = useShell((s) => s.sheet);
   const covered = useShell((s) => s.covered);
   const ready = useAfterFirstPaint();
+  const mapTurn = useMapTurn(ready);
   useNightOffer(ready);
   useTitle();
   const root = useRef<HTMLDivElement>(null);
@@ -333,8 +347,15 @@ export function Shell({ answer = <HomePanel /> }: { readonly answer?: ReactNode 
           <PanelSheet onHeight={onHeight} />
         </div>
         <section className="app-dock" id="hora" tabIndex={-1} aria-label={t('app.region.dock')} />
-        <section className="app-map" aria-label={t('app.region.map')}>
-          {ready && (
+        {/* Hidden until its turn: the plate still grows, and an empty map moving under it is a jump. */}
+        <section
+          className="app-map"
+          aria-label={t('app.region.map')}
+          data-waiting={!mapTurn || undefined}
+          // With the sheet over all of it, the focus would land where nothing is seen.
+          inert={!side && position === 'full'}
+        >
+          {mapTurn && (
             <Part>
               <MapView bottomInset={covered} />
             </Part>

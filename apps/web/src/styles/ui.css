@@ -478,6 +478,12 @@ label.ui-row:active {
 .ui-sheet {
   container-type: inline-size;
 }
+@media (max-width: 340px) {
+  .ui-sheet-title h2,
+  .ui-sheet-detail {
+    -webkit-line-clamp: 4;
+  }
+}
 @container (max-width: 17rem) {
   .ui-sheet-head {
     flex-wrap: wrap;

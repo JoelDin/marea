@@ -148,9 +148,9 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
   // Only what the sheet itself shows as today's.
   const told = current ? forecast : null;
   useEffect(() => {
-    useOpenPlace.setState({ point, forecast: told });
-    return () => useOpenPlace.setState({ point: null, forecast: null });
-  }, [point, told]);
+    useOpenPlace.setState({ point, forecast: told, title });
+    return () => useOpenPlace.setState({ point: null, forecast: null, title: null });
+  }, [point, told, title]);
 
   // Said once when the chosen hour turns dangerous: the eye sees it, the ear would not.
   const before = useRef(danger);

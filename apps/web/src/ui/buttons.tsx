@@ -76,6 +76,7 @@ export function IconButton({
       data-look={look}
       aria-label={label}
       title={label}
+      data-icon={icon}
       aria-pressed={pressed}
       aria-haspopup={opens}
       disabled={disabled}

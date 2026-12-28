@@ -73,6 +73,11 @@ export default function Answer() {
     if (explain && useShell.getState().sheet === 'low') useShell.getState().setSheet('half');
   }, [explain]);
 
+  const answered = state.status !== 'loading';
+  useEffect(() => {
+    if (answered) useShell.setState({ answered });
+  }, [answered]);
+
   // The map marks and names the spot that the plate proposes.
   useEffect(() => {
     useProposal.setState({

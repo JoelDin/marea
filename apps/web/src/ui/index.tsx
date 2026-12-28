@@ -23,3 +23,4 @@ export {
 export { Plate, PlateAnswer, PlateDanger } from './plate.tsx';
 export { type Layout, hasSidePanel, useLayout } from './layout.ts';
 export { usingKeyboard } from './modality.ts';
+export { useScreenFocus } from './giveBack.ts';
