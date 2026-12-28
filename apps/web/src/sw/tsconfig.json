@@ -2,7 +2,7 @@
   "extends": "../../../../tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2024", "WebWorker", "WebWorker.Iterable"],
-    "types": []
+    "types": ["vite/types/importMeta.d.ts"]
   },
   "include": ["."]
 }

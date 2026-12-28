@@ -163,6 +163,10 @@ export const appLaterMessages: MessagesByLocale = {
       'El mapa de fondo se pide a OpenFreeMap y la foto aérea al Instituto Geográfico Nacional. Reciben tu dirección IP y la zona que miras, también si centras el mapa en tu posición.',
     'app.about.privacy.search':
       'Lo que escribes en el buscador pasa por el servidor de la app a Photon, o a Open-Meteo si falla, junto con la zona aproximada del mapa (un cuadro de unos 100 km). El servidor guarda la respuesta hasta 30 días.',
+    'app.about.privacy.searchDirect':
+      'Lo que escribes en el buscador va de tu navegador a Photon, o a Open-Meteo si falla, junto con la zona aproximada del mapa (un cuadro de unos 100 km).',
+    'app.about.privacy.direct':
+      'Esta versión no tiene servidor propio: está alojada en GitHub. Tu navegador pide la previsión a Open-Meteo y, fuera de Galicia, el fondo a EMODnet, CEDA y OpenStreetMap. Todos reciben tu dirección IP y la zona que miras.',
     'app.about.software.title': 'Programas y letra',
     'app.about.software.body': 'Marea usa software libre. Gracias a quienes lo mantienen.',
     'app.about.software.font': 'Tipo de letra Sofia Sans',
@@ -329,6 +333,10 @@ export const appLaterMessages: MessagesByLocale = {
       'O mapa de fondo pídese a OpenFreeMap e a foto aérea ao Instituto Geográfico Nacional. Reciben o teu enderezo IP e a zona que miras, tamén se centras o mapa na túa posición.',
     'app.about.privacy.search':
       'O que escribes no buscador pasa polo servidor da app a Photon, ou a Open-Meteo se falla, xunto coa zona aproximada do mapa (un cadro duns 100 km). O servidor garda a resposta ata 30 días.',
+    'app.about.privacy.searchDirect':
+      'O que escribes no buscador vai do teu navegador a Photon, ou a Open-Meteo se falla, xunto coa zona aproximada do mapa (un cadro duns 100 km).',
+    'app.about.privacy.direct':
+      'Esta versión non ten servidor propio: está aloxada en GitHub. O teu navegador pide a previsión a Open-Meteo e, fóra de Galicia, o fondo a EMODnet, CEDA e OpenStreetMap. Todos reciben o teu enderezo IP e a zona que miras.',
     'app.about.software.title': 'Programas e letra',
     'app.about.software.body': 'Marea usa software libre. Grazas a quen o mantén.',
     'app.about.software.font': 'Tipo de letra Sofia Sans',
@@ -494,6 +502,10 @@ export const appLaterMessages: MessagesByLocale = {
       'The background map comes from OpenFreeMap and the aerial photo from the Instituto Geográfico Nacional. They receive your IP address and the area you look at, also when you centre the map on your position.',
     'app.about.privacy.search':
       'What you type in the search goes through the app server to Photon, or to Open-Meteo if that fails, with the approximate area of the map (a square of about 100 km). The server keeps the answer for up to 30 days.',
+    'app.about.privacy.searchDirect':
+      'What you type in the search goes from your browser to Photon, or to Open-Meteo if that fails, with the approximate area of the map (a square of about 100 km).',
+    'app.about.privacy.direct':
+      'This edition has no server of its own: it is hosted on GitHub. Your browser asks Open-Meteo for the forecast and, outside Galicia, EMODnet, CEDA and OpenStreetMap for the seabed. They all receive your IP address and the area you look at.',
     'app.about.software.title': 'Software and typeface',
     'app.about.software.body': 'Marea uses free software. Thanks to the people who maintain it.',
     'app.about.software.font': 'Sofia Sans typeface',

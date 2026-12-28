@@ -12,6 +12,8 @@ const allowed = {
   'packages/scoring': ['shared', 'config', 'astro', 'tides', 'safety'],
   'packages/bathymetry': ['shared', 'config'],
   'apps/server': ['shared', 'config', 'tides', 'bathymetry'],
+  // The services of the server, in the browser.
+  'apps/edge': ['shared', 'config', 'tides', 'bathymetry'],
   'apps/web': ['shared', 'config', 'tides', 'astro', 'safety', 'scoring'],
 };
 const packages = ['shared', 'config', 'astro', 'tides', 'safety', 'scoring', 'bathymetry', 'server', 'web'];

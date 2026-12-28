@@ -8,6 +8,8 @@ const baseURL = running ?? `http://127.0.0.1:${PORT}`;
 
 export default defineConfig<AppOptions>({
   testDir: 'e2e',
+  // playwright.static.config.ts runs those.
+  testIgnore: 'static/**',
   fullyParallel: true,
   // Each browser draws the map without a graphics card: more of them only wait for each other.
   workers: 2,

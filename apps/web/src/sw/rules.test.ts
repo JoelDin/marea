@@ -23,6 +23,18 @@ describe('what the service worker touches', () => {
     expect(kind('/tiles/v1/seafloor/1_46_172.bin')).toBe('ground');
     expect(kind('/data/v1/spots.json')).toBe('ground');
   });
+  it('stays inside the folder of the site where the edition without a server lives', () => {
+    const at = (path: string, navigation = false) =>
+      routeFor(new URL(path, origin), 'GET', navigation, origin, '/marea/').kind;
+    expect(at('/marea/', true)).toBe('page');
+    expect(at('/marea/zonas/semana', true)).toBe('page');
+    expect(at('/marea/tiles/v1/coast/1_46_172.bin')).toBe('ground');
+    expect(at('/marea/assets/index-abc.js')).toBe('app');
+    // Dated copies: the data client owns them.
+    expect(at('/marea/live/index.json')).toBe('none');
+    expect(at('/otro-proyecto/', true)).toBe('none');
+    expect(at('/', true)).toBe('none');
+  });
   it('finds a saved map tile whatever the date in its address', () => {
     const at = (u: string) => routeFor(new URL(u, origin), 'GET', false, origin);
     const saved = { kind: 'basemapTile', key: '/saved-basemap/14/7851/5975' };

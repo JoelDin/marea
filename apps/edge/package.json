@@ -1,0 +1,15 @@
+{
+  "name": "@marea/edge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Marea without a server: the services of apps/server, run by the browser",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@marea/shared": "*",
+    "@marea/config": "*",
+    "@marea/bathymetry": "*"
+  }
+}

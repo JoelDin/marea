@@ -1,6 +1,7 @@
 import { safetyConfig } from '@marea/config';
 import { useFormat, useI18n } from '../i18n/index.ts';
 import { ExternalLink, List, ListRow, Notice, Section } from '../ui/index.tsx';
+import { WITHOUT_SERVER, sitePath } from './site.ts';
 import { useApp } from './store.ts';
 
 const AEMET = 'https://www.aemet.es/es/eltiempo/prediccion/avisos';
@@ -66,7 +67,9 @@ const SOFTWARE = [
   ['idb', 'ISC', 'https://github.com/jakearchibald/idb'],
 ] as const;
 const DUTIES = ['licence', 'seasons', 'sizes', 'quotas'] as const;
-const PRIVACY = ['device', 'map', 'search'] as const;
+const PRIVACY = WITHOUT_SERVER
+  ? (['device', 'map', 'searchDirect', 'direct'] as const)
+  : (['device', 'map', 'search'] as const);
 const LIMITS = ['waves', 'depth', 'tide', 'access', 'zones'] as const;
 
 export function AboutView() {
@@ -155,7 +158,11 @@ export function AboutView() {
           {SOFTWARE.map(([name, licence, href]) => (
             <ListRow key={name} title={name} detail={licence} href={href} />
           ))}
-          <ListRow title={t('app.about.software.font')} detail="SIL OFL 1.1" href="/fonts/OFL.txt" />
+          <ListRow
+            title={t('app.about.software.font')}
+            detail="SIL OFL 1.1"
+            href={sitePath('/fonts/OFL.txt')}
+          />
         </List>
       </Section>
       {version && <p className="app-help">{t('app.about.version', { version })}</p>}

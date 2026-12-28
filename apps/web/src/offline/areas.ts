@@ -12,6 +12,7 @@ import {
   inBounds,
   ok,
 } from '@marea/shared';
+import { sitePath, siteFetch } from '../app/site.ts';
 import { useApp } from '../app/store.ts';
 import { type DataClient, type OfflineAreas, type SavedArea } from '../contracts.ts';
 import { createDataClient } from '../data/index.ts';
@@ -118,7 +119,7 @@ async function basemapIndex(
 ): Promise<{ readonly text: string; readonly template: string }> {
   let url = useApp.getState().meta?.basemapTiles;
   if (!url) {
-    const r = await fetch(API.meta(), { signal });
+    const r = await siteFetch(API.meta(), { signal });
     url = ((await r.json()) as { basemapTiles?: string }).basemapTiles;
   }
   if (!url) throw new Stop(appError('upstreamInvalid'));
@@ -206,14 +207,14 @@ export const createOfflineAreas = (makeData: () => DataClient = createDataClient
         step();
       });
       const ownJobs = ownFiles.map((path) => async () => {
-        const answer = await fetch(path, { signal });
+        const answer = await siteFetch(path, { signal });
         // A square with no sea has no ground file: that is an answer, not a failure.
         if (answer.ok && !(answer.headers.get('content-type') ?? '').startsWith('text/html')) {
           const body = await answer.arrayBuffer();
           ownBytes += body.byteLength;
           if (body.byteLength > 0) {
             const type = answer.headers.get('content-type') ?? 'application/octet-stream';
-            await cache.put(path, new Response(body, { headers: { 'content-type': type } }));
+            await cache.put(sitePath(path), new Response(body, { headers: { 'content-type': type } }));
           }
         } else if (answer.status !== 404 && !answer.ok) {
           throw new Stop(appError('serverUnreachable'));
