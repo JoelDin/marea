@@ -109,3 +109,4 @@ One line each: decision, then reason. Newest last.
 - 2026-12-28 · Two editions of one code, asked for by the owner: with a server, unchanged, and without one on GitHub Pages. Without a server the browser runs the services of `apps/server` (`apps/edge`), so a change in them reaches both.
 - 2026-12-28 · AEMET, MeteoGalicia and the satellite services do not answer to pages of other sites. A job of GitHub publishes their copies with the time of each one. Over 2 hours old, the warnings count as not checked, as in the server.
 - 2026-12-28 · Every later change is made and tested in both editions: `npm run test:e2e` and `npm run test:e2e:static`.
+- 2026-12-28 · Without a server, places outside Galicia use the whole quota of Open-Meteo, four requests at a time. Reason: each visitor has their own; with the shared queue of the server a point in Biarritz had no answer after 50 s, and now takes 5.

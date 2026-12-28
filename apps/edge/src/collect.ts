@@ -2,6 +2,7 @@ import { tidePorts } from '@marea/config';
 import { type UtcMs, DAY, GALICIA_BOUNDS, MINUTE, SECOND, forecastTilesFor, utcMs } from '@marea/shared';
 import { type CacheKind, type Entry, CacheStore } from '../../server/src/cache/store.ts';
 import { type FetchLike } from '../../server/src/upstream/http.ts';
+import { OpenMeteoGate } from '../../server/src/upstream/openMeteo.ts';
 import { type PublishedIndex, isPublished, publishedId } from './published.ts';
 import { createServices } from './services.ts';
 
@@ -59,7 +60,7 @@ export async function collectCopies(o: CollectOptions): Promise<Collected> {
   const services = await createServices({
     store,
     dataDir: o.dataDir,
-    dailyBudget: 1000,
+    gate: (parts) => new OpenMeteoGate({ ...parts, dailyBudget: 1000 }),
     fetch: o.fetch,
     now,
     log,

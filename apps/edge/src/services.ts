@@ -14,13 +14,13 @@ import { TideService } from '../../server/src/services/tides.ts';
 import { WarningsService } from '../../server/src/services/warnings.ts';
 import { type FetchLike, Upstream } from '../../server/src/upstream/http.ts';
 import { Ledger } from '../../server/src/upstream/ledger.ts';
-import { OpenMeteo, OpenMeteoGate } from '../../server/src/upstream/openMeteo.ts';
+import { type GateOptions, type OpenMeteoGate, OpenMeteo } from '../../server/src/upstream/openMeteo.ts';
 
 export interface ServicesOptions {
   /** Where copies are kept: the one thing that differs from the server. */
   readonly store: CacheStore;
   readonly dataDir: string;
-  readonly dailyBudget: number;
+  readonly gate: (parts: Pick<GateOptions, 'ledger' | 'now' | 'sleep'>) => OpenMeteoGate;
   readonly fetch: FetchLike;
   readonly now: () => UtcMs;
   readonly log: (message: string) => void;
@@ -38,7 +38,7 @@ export async function createServices(o: ServicesOptions): Promise<Services> {
   const cache = new RevalidatingCache(store, now, log);
   const ledger = await Ledger.open(store, now);
   const upstream = new Upstream({ fetch: o.fetch, now, ledger, log, sleep });
-  const gate = new OpenMeteoGate({ ledger, dailyBudget: o.dailyBudget, now, sleep });
+  const gate = o.gate({ ledger, now, sleep });
   const openMeteo = new OpenMeteo(upstream, gate);
   const files = new TileFiles(o.dataDir);
   const nodes = new Nodes(o.dataDir, log);
