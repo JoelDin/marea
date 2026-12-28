@@ -160,6 +160,14 @@ describe('point', () => {
     stop.abort();
     expect((await cut).ok).toBe(false);
   });
+  it('waits once, and little, for a satellite that does not come', async () => {
+    const { score, rules } = await setUp();
+    rules.set('satellite', new Promise(() => {}));
+    const start = performance.now();
+    for (let i = 0; i < 3; i++) expect((await score.point(XOVE, { ...query, now: query.now })).ok).toBe(true);
+    // Three questions one after another, as on the first screen: each used to wait three seconds.
+    expect(performance.now() - start).toBeLessThan(2500);
+  });
   it('answers without the satellite and the warnings when they do not come, and says the latter', async () => {
     const { score, rules } = await setUp();
     for (const k of ['satellite', 'warnings']) rules.set(k, new Promise(() => {}));

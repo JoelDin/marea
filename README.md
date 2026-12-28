@@ -6,6 +6,14 @@ Dónde y cuándo hay mejores condiciones para pescar en la costa gallega. Marea 
 
 > **No apto para la navegación.** Las profundidades y las previsiones son aproximadas. El índice de condiciones no es una probabilidad de captura, porque ninguna captura lo ha calibrado. Mira siempre el mar al llegar. Comprueba tú la licencia, las vedas, las tallas mínimas y los cupos.
 
+| Portada | Una zona | Modo noche |
+|---|---|---|
+| ![Portada en el móvil: hoy no se recomienda pescar y el mapa marca la costa en peligro](docs/screenshots/inicio.png) | ![Ficha de Punta de Morás con el aviso oficial y los motivos](docs/screenshots/zona.png) | ![La misma portada en rojo, para no deslumbrar de noche](docs/screenshots/noche.png) |
+
+![La app en un ordenador, con el mapa y la ficha a la vez](docs/screenshots/escritorio.png)
+
+Capturas con datos reales del 28 de diciembre de 2026, un día de temporal.
+
 ## Ponerla en marcha
 
 Hace falta [Node.js](https://nodejs.org) 22.19 o posterior. No hace falta ninguna clave.
@@ -19,14 +27,49 @@ Abre http://127.0.0.1:8787. La primera vez, el mapa tarda más, porque el servid
 
 Para ver la app con datos de ejemplo y sin pedir la previsión a los servicios, arranca con `MAREA_MODE=demo npm start`. Un aviso fijo recuerda que no son datos de hoy.
 
-## Usarla en el móvil
+## Publicarla y usarla en el móvil
 
-Una web solo se puede instalar y usar sin conexión si llega por HTTPS, así que hay que publicarla en un servidor propio:
+Una web solo se puede instalar y usar sin conexión si llega por HTTPS. Marea necesita además su propio servidor de Node, así que no sirve un alojamiento de páginas estáticas como GitHub Pages. Hace falta un servidor Linux siempre encendido, con Node.js 22.19 o posterior, y un dominio que apunte a él.
 
-1. Copia `.env.example` a `.env`.
-2. Ejecuta `npm install` y `npm start` en el servidor.
-3. Pon delante un proxy con HTTPS, como Caddy o nginx, que apunte al puerto 8787.
-4. Escribe en `.env` `TRUSTED_PROXIES=1`. Sin esto, todos los usuarios comparten el mismo límite de peticiones.
+1. En el servidor, descarga y prepara la app:
+
+   ```
+   git clone https://github.com/JoelDin/marea.git
+   cd marea
+   npm install
+   npm run build
+   cp .env.example .env
+   ```
+
+2. En `.env`, pon `TRUSTED_PROXIES=1`. Sin esto, todos los usuarios comparten el mismo límite de peticiones. Deja `HOST=127.0.0.1`, para que solo se entre por el proxy.
+3. Haz que arranque sola, por ejemplo con systemd, en `/etc/systemd/system/marea.service`. Cambia el usuario y la carpeta por los tuyos:
+
+   ```
+   [Unit]
+   After=network-online.target
+
+   [Service]
+   User=marea
+   WorkingDirectory=/home/marea/marea
+   ExecStart=/usr/bin/node apps/server/src/main.ts
+   Restart=on-failure
+
+   [Install]
+   WantedBy=multi-user.target
+   ```
+
+   Actívala con `sudo systemctl enable --now marea`.
+4. Pon delante un proxy con HTTPS. Con [Caddy](https://caddyserver.com), que consigue el certificado solo, basta este `Caddyfile`:
+
+   ```
+   tu-dominio.example {
+     reverse_proxy 127.0.0.1:8787
+   }
+   ```
+
+5. Abre el dominio en el móvil y elige «Instalar aplicación» o «Añadir a pantalla de inicio».
+
+Para actualizarla: `git pull`, `npm install`, `npm run build` y `sudo systemctl restart marea`.
 
 La app debe seguir siendo **no comercial**: lo exigen el plan gratuito de Open-Meteo y parte de los registros de especies. Antes de publicarla, revisa las licencias marcadas como no verificadas en [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
 
@@ -50,7 +93,7 @@ Todos están en `.env.example` y pueden quedarse vacíos.
 | `npm run typecheck`, `npm run lint`, `npm test` | Tipos, estilo y pruebas |
 | `npx playwright install chromium`, una vez, y después `npm run test:e2e` | Pruebas en el navegador, con datos de ejemplo |
 | `npm run check:size` | Tamaño de lo que se descarga, después de `npm run build` |
-| `npm run check:lighthouse` | Rendimiento y accesibilidad en móvil; necesita Chrome |
+| `npm run check:lighthouse` | Rendimiento y accesibilidad en móvil; usa el navegador de Playwright. Si no encuentra la tarjeta gráfica, indícala con `VK_DRIVER_FILES` |
 | `node tools/ground/rebuild.ts` | Rehace los datos del fondo y los sitios de pesca |
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): cómo está hecha
@@ -65,6 +108,9 @@ Todos están en `.env.example` y pueden quedarse vacíos.
 - En la costa norte el fondo está suavizado: no aparecen rocas sueltas ni bajos pequeños.
 - Los límites de olas y viento son propios y no oficiales.
 - Fuera de Galicia hay menos datos y la confianza es menor.
+- Con mala cobertura, la primera respuesta puede tardar unos 5 segundos.
+- Las normas propias de los puertos del Estado (A Coruña, Ferrol, Vigo, Marín y Vilagarcía) no están incluidas.
+- Las vedas y los planes de 2027 pueden cambiar: hay que revisar `packages/config/data` cuando se publiquen.
 
 ## Privacidad
 
