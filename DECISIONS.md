@@ -85,3 +85,13 @@ One line each: decision, then reason. Newest last.
 - 2026-12-27 · A satellite service that does not answer gives an empty answer, not an error status: the index does without it, and browsers write error statuses to the console.
 - 2026-12-27 · Spanish names of the coast are a short table in the search, not data: the official list only has the Galician ones.
 - 2026-12-27 · `npm run lint` goes in three parts, because in one it needs over 3 GB of memory.
+- 2026-12-28 · A week is called equally good only if at least 90 % of all its hours are allowed. Before, only the allowed hours were looked at, so a week with one calm morning was "about 83 all week".
+- 2026-12-28 · Harbours where Portos de Galicia allows no fishing (list of August 2021) are not proposed, and their sheet says so. It is a notice and not a veto: we have one point for each, not its limits. A Pasaxe is missing because we have no position for it.
+- 2026-12-28 · Quays named as such in A Coruña, Ferrol, Vigo, Marín and Vilagarcía are not proposed: they may belong to State ports, whose rules we have not found.
+- 2026-12-28 · Among equivalent spots, those that need no care go first, and then the nearest.
+- 2026-12-28 · In sheltered water the wave of the open sea is left out of the index, neither for nor against, with less confidence. It still blocks when it is over the limit.
+- 2026-12-28 · Days ahead, a wave near our limit counts as not known: over 90 % of it after 48 hours, 80 % after 120. The shares are our own judgement: we have not measured the error of the forecast.
+- 2026-12-28 · Spots whose best hour is under 40 are not proposed for the week; the answer says that conditions are poor for that species.
+- 2026-12-28 · From the shore, a tap on land, on ground that dries or beyond the cast moves to water one can fish within 350 m, and says so.
+- 2026-12-28 · Village harbours may be 250 m from another spot instead of 600: a quay and the cape beside it are two places.
+- 2026-12-28 · By boat, a fixed note warns of wind against current and of river bars, which the model cannot see.

@@ -247,6 +247,7 @@ export class SeaNode {
       warnings: [],
       warningsChecked: true,
       forecastExpired: this.expired,
+      leadHours: (t - this.#now) / HOUR,
       dark: [t, addHours(t, 1)].some((x) => sunAt(this.centre, x).altitudeDeg < CIVIL_TWILIGHT_DEG),
     };
   }

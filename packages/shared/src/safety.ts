@@ -30,6 +30,13 @@ export const zSafetyConfig = z.object({
   shelteredUpTo: z.number().check(z.minimum(0), z.maximum(1)),
   thunderCodes: z.array(z.int()),
   capeCautionJkg: z.number(),
+  /**
+   * Days ahead the wave forecast is too loose to trust a figure just under the limit: from `afterHours` on, a wave
+   * over this share of the limit is "not known yet", which is not recommended either.
+   */
+  farAhead: z.array(
+    z.object({ afterHours: z.number(), share: z.number().check(z.minimum(0), z.maximum(1)) }),
+  ),
   /** An hour is judged by the worst hour within this many hours. */
   neighbourHours: z.int(),
 });
@@ -96,6 +103,8 @@ export const SAFETY_CAUSES = [
   'officialWarning',
   /** The sea outside is over the limit, and nobody measures it inside. Never recommended. */
   'shelteredWaves',
+  /** Under the limit, but too near it for a forecast days ahead. */
+  'wavesTooFarAhead',
   'missingWaves',
   'missingPeriod',
   'missingWind',
@@ -159,6 +168,8 @@ export interface SafetyInput {
   readonly warnings: readonly OfficialWarning[];
   readonly warningsChecked: boolean;
   readonly forecastExpired: boolean;
+  /** Hours from now to `t`. */
+  readonly leadHours: number;
   /** Part of the hour is dark, past civil twilight. */
   readonly dark?: boolean;
 }

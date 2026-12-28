@@ -105,6 +105,7 @@ export function safetyAt(sea: Sea, place: Place, t: UtcMs): SafetyResult {
       warnings,
       warningsChecked: report.status === 'available',
       forecastExpired: false,
+      leadHours: 0,
     });
   }
   return worstOfNodes(inputs.map(assessSafety));

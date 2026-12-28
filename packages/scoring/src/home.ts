@@ -54,14 +54,28 @@ export const homeAnswer: ScoringApi['homeAnswer'] = (input) => {
     if (go && window) {
       return { kind: 'go', spot: go.spot, window, isNow: window.start <= now, equivalentSpots: equal(go) };
     }
-    const level = first.search.kind === 'flat' ? first.search.level : first.result.score;
-    return { kind: 'flat', spot: first.spot, level, equivalentSpots: equal(first) };
+    const flat = allowed.find((r) => r.tieGroup === first.tieGroup && r.search.kind === 'flat');
+    if (flat?.search.kind === 'flat')
+      return { kind: 'flat', spot: flat.spot, level: flat.search.level, equivalentSpots: equal(flat) };
+    // Only an odd hour in the best group. "Any time is as good" is said of a place where it is true, or not at all.
+    const later = allowed.find((r) => r.search.kind === 'windows');
+    const next = later?.search.kind === 'windows' ? later.search.windows.find((w) => w.end > now) : undefined;
+    if (later && next)
+      return {
+        kind: 'go',
+        spot: later.spot,
+        window: next,
+        isNow: next.start <= now,
+        equivalentSpots: equal(later),
+      };
+    return { kind: 'nothingSuitable', blocked: ['poorConditions'], outlook };
   }
   const reasons = BLOCK_REASONS.filter((r) => (excluded[r] ?? 0) > 0).sort(
     (a, b) => (excluded[b] ?? 0) - (excluded[a] ?? 0),
   );
   const rough = (excluded.danger ?? 0) > 0;
   const other = reasons.filter((r) => !UNSAFE.includes(r) && !(rough && DOUBTS.includes(r)));
+  if (other.includes('poorConditions')) other.unshift(...other.splice(other.indexOf('poorConditions'), 1));
   return other.length > 0
     ? { kind: 'nothingSuitable', blocked: other, outlook }
     : { kind: 'noSafeWindow', outlook, lessExposed: lessExposed(input) };

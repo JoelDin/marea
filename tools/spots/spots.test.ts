@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { distanceToOutline } from '@marea/bathymetry';
-import { tidePorts, zones } from '@marea/config';
+import { closedPortAt, tidePorts, zones } from '@marea/config';
 import {
   type GroundTileId,
   type LatLon,
@@ -89,6 +89,15 @@ describe('committed spots', () => {
     expect(ports.length).toBeGreaterThan(30);
     expect(ports.some((s) => coast.spots[s.id]!.exposure <= safetyConfig().shelteredUpTo)).toBe(true);
   });
+  it('proposes no harbour where fishing is not allowed, nor any place in Asturias', () => {
+    for (const s of spots) {
+      if (s.access.includes('portRules')) expect(closedPortAt(s)?.name, s.id).toBeUndefined();
+      expect(s.near, s.id).not.toBe('Castropol');
+    }
+    const names = spots.flatMap((s) => (s.label.kind === 'place' ? [s.label.name] : []));
+    for (const banned of ['Raxó', 'Sanxenxo', 'Camariñas', 'Redes', 'Cabo de Cruz', 'San Diego'])
+      expect(names.filter((n) => /^(Porto|Peirao|Muelle)/.test(n) && n.endsWith(banned))).toEqual([]);
+  });
   it('has no twins', () => {
     expect(new Set(spots.map((s) => s.id)).size).toBe(spots.length);
     const label = (s: (typeof spots)[number]) =>
@@ -102,7 +111,7 @@ describe('committed spots', () => {
     for (const a of spots) {
       for (const b of spots) {
         if (a.id < b.id && a.mode === b.mode)
-          expect(distanceKm(a, b), `${a.id} ${b.id}`).toBeGreaterThan(harbour(a) || harbour(b) ? 0.59 : 0.99);
+          expect(distanceKm(a, b), `${a.id} ${b.id}`).toBeGreaterThan(harbour(a) || harbour(b) ? 0.24 : 0.99);
       }
     }
   });

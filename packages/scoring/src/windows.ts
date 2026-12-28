@@ -45,9 +45,11 @@ const isUsable = (h: LightHour, w: ScoringConfig['windows']) => h.allowed && h.s
 const USABLE_SHARE_OF_FLAT_DAY = 0.9;
 /**
  * True when no day has an hour clearly better than its others. A day with so few usable hours that they fit in
- * one window is never flat: those hours are already the answer.
+ * one window is never flat: those hours are already the answer. Nor is a week with hours that may not be used, most
+ * often for the sea: "any time is as good" would send people out on the wrong day.
  */
 function isFlat(hours: readonly LightHour[], w: ScoringConfig['windows']): boolean {
+  if (hours.filter((h) => h.allowed).length < USABLE_SHARE_OF_FLAT_DAY * hours.length) return false;
   const days = new Map<CivilDate, { readonly scores: number[]; allowed: number }>();
   for (const h of hours) {
     if (!h.allowed) continue;
@@ -162,7 +164,11 @@ export function searchWindows(
   let light = hours;
   for (;;) {
     const found = searchRuns(light, limit);
-    if (found === null) return { kind: 'none', blocked: blocked(), outlook };
+    if (found === null) {
+      // Hours that may be used and are not worth it are the first thing to say: the rest never had a chance.
+      const poor = light.some((h) => h.allowed) ? (['poorConditions'] as const) : [];
+      return { kind: 'none', blocked: [...poor, ...blocked()], outlook };
+    }
     if ('flat' in found) return { kind: 'flat', level: found.flat };
     const windows: FishingWindow[] = [];
     const refused = new Set<number>();

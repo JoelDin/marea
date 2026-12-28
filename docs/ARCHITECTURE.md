@@ -489,8 +489,8 @@ Input: consecutive hours with result and recommendation. Hour `t` covers `[t, t+
 2. Try every run of 1 to 4 such hours. Reject it if its lowest hour is more than 12 points under its highest.
 3. Value = mean index + 0.75 per hour beyond the first.
 4. Take the best, drop runs that touch it or start within 2 h of it, repeat up to the limit. Ties go to the earlier one.
-5. If on every day with usable hours the best is less than 6 points over that day's median, answer `flat`: "sin una hora claramente mejor".
-6. No usable hour: `none` with the `SafetyOutlook` the caller passes in.
+5. If on every day with usable hours the best is less than 6 points over that day's median, answer `flat`: "sin una hora claramente mejor". Never when fewer than 90 % of the hours asked about are allowed.
+6. No usable hour: `none` with the `SafetyOutlook` the caller passes in. When hours are allowed but all under 40, the first reason is `poorConditions`.
 
 Boats also need the sun up (Orden 17/09/2009, art. 13).
 
@@ -515,7 +515,9 @@ Sort by index. The first starts group 1; every spot within 3 points **of the gro
 | CAPE over 800 J/kg with rain | caution | caution | caution |
 
 - Always labelled "límite propio de la app, prudente y no oficial". For boats, 2 m and force 6 are the design limits of category C in RD 98/2016, and single waves reach almost twice the significant height, so we stop at 1.5 m. For the shore no official figure exists. Caution starts at 60 % of the dangerous height in the three columns.
-- **Exposed** means `exposure` over 0.6, or unknown.
+- **Exposed** means `exposure` over 0.35 (`exposedAbove` in `safety.json`), or unknown.
+- **Days ahead**, a wave over 90 % of its limit after 48 h, or 80 % after 120 h, counts as unknown (`farAhead`). It is not recommended.
+- **Sheltered** shore, `exposure` up to 0.1: the open-sea wave blocks when over the limit, but is left out of the index.
 - An hour takes the worst of itself and one hour on each side.
 - An official coastal, wind or thunderstorm warning of any level is danger. Other types: yellow is caution, orange and red are danger. Applied from onset to expiry, **however old the copy is**: losing signal must not clear a red warning.
 - Missing waves, period, wind, gust, visibility or weather code, in the hour or in a neighbour, is `unknown`: not recommended, "no podemos comprobar la seguridad". So is a neighbour hour that is not in the forecast. Caution would not be enough: a hidden thunderstorm code would go from danger to allowed. The committed forecast has no gaps in these variables. Missing CAPE or rain is caution.

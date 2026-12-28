@@ -5,7 +5,14 @@ import { type Locale, type MessageKey, type Messages, type MessagesByLocale } fr
 const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   // ---- place ----
   'sheet.place.hour': ['Condiciones del {day}, a las {time}', 'Condicións do {day}, ás {time}', 'Conditions on {day} at {time}'],
-  'sheet.place.moved': ['Has tocado tierra. Mostramos el punto de mar más cercano, a {distance}.', 'Tocaches terra. Amosamos o punto de mar máis próximo, a {distance}.', 'You tapped land. This is the nearest point at sea, {distance} away.'],
+  'sheet.place.moved': ['Justo donde has tocado no se puede pescar. Mostramos el agua más cercana, a {distance}.', 'Xusto onde tocaches non se pode pescar. Amosamos a auga máis próxima, a {distance}.', 'You cannot fish exactly where you tapped. This is the nearest water, {distance} away.'],
+  'sheet.closedPort.title': ['En el puerto de {name} no se puede pescar', 'No porto de {name} non se pode pescar', 'Fishing is not allowed in the harbour of {name}'],
+  'sheet.closedPort.body': ['Portos de Galicia no lo permite dentro del puerto (lista de agosto de 2021). No conocemos sus límites exactos: mira los carteles.', 'Portos de Galicia non o permite dentro do porto (lista de agosto de 2021). Non coñecemos os seus límites exactos: mira os carteis.', 'Portos de Galicia does not allow it inside the harbour (list of August 2021). We do not know its exact limits: look at the signs.'],
+  'sheet.closedPort.link': ['Ver la norma de los puertos', 'Ver a norma dos portos', 'See the harbour rules'],
+  'sheet.bar.title': ['En barco, lo que el índice no ve', 'En barco, o que o índice non ve', 'By boat, what the index does not see'],
+  'sheet.bar.wind': ['Viento contra corriente levanta una ola corta y alta en poco tiempo', 'Vento contra corrente levanta unha onda curta e alta en pouco tempo', 'Wind against the current raises short, steep waves quickly'],
+  'sheet.bar.ebb': ['En la barra de una ría rompe la ola cuando baja la marea, aunque fuera haya poco mar', 'Na barra dunha ría rompe a onda cando baixa a marea, aínda que fóra haxa pouco mar', 'On the bar of a ría waves break on the ebb, even when the sea outside is slight'],
+  'sheet.bar.cross': ['Cruza la barra con la marea subiendo y de día', 'Cruza a barra coa marea subindo e de día', 'Cross the bar on the rising tide and by day'],
   'sheet.place.near': ['A {distance} al {bearing} de {name}', 'A {distance} ao {bearing} de {name}', '{distance} {bearing} of {name}'],
   'sheet.place.coordinates': ['Coordenadas {lat}, {lon}', 'Coordenadas {lat}, {lon}', 'Coordinates {lat}, {lon}'],
 

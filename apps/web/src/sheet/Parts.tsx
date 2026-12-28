@@ -527,15 +527,17 @@ export function Sky({ point }: { readonly point: LatLon }) {
 export function RulesPart({
   point,
   species,
+  inPort,
 }: {
   readonly point: LatLon;
   readonly species: SpeciesId | null;
+  readonly inPort: boolean;
 }) {
   const i18n = useI18n();
   const { t } = i18n;
   const time = useHour();
   const mode = useApp((s) => s.settings.mode ?? 'shore');
-  const rules = rulesAt(point, species, mode, time, regulations());
+  const rules = rulesAt(point, species, mode, time, regulations(), inPort);
   if (rules.kind === 'unknownArea')
     return (
       <Section title={t('sheet.rules.unknownTitle')}>

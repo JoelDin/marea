@@ -51,7 +51,7 @@ export function SpotRow({
                   {f.day(w.start)}, <b>{windowText(w, f)}</b>
                 </>
               ) : (
-                t('home.list.flat')
+                t(r.search.kind === 'flat' ? 'home.list.flat' : 'home.list.single')
               )}
             </span>
           )}

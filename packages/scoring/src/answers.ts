@@ -3,6 +3,7 @@ import { scoringConfig } from '@marea/config';
 import { safetyOutlook } from '@marea/safety';
 import {
   type BlockReason,
+  type FishingMode,
   type ForecastGroup,
   type GroundInput,
   type HourVerdict,
@@ -46,6 +47,8 @@ export class Cancelled extends Error {
 }
 /** A tap this far inland gets the nearest water; farther, there is nothing to answer. */
 const MAX_MOVE_KM = 5;
+/** Half a cell of the score at the opening zoom. */
+const BESIDE_KM = 0.35;
 const WINDOWS = 3;
 const HOURS_PER_STEP = 24;
 
@@ -72,39 +75,57 @@ export interface GroundFound {
   readonly movedKm: number;
   readonly ground: GroundInput;
 }
+const fishable = (g: GroundInput): boolean =>
+  g.zone === 'none' && g.shoreDistanceM <= scoringConfig().shoreReachM && (g.depth === null || g.depth > 0);
+/** Rings of cells outwards. A cell is narrower than tall, so the search goes one ring past the first hit. */
+function nearestCell(
+  reader: GroundReader,
+  p: LatLon,
+  level: 0 | 1,
+  reachKm: number,
+  accept: (g: GroundInput) => boolean,
+): GroundFound | null {
+  const step = 1 / GROUND_CELLS_PER_DEGREE[level];
+  const centre = (v: number) => (Math.floor(v / step) + 0.5) * step;
+  const [lat0, lon0] = [centre(p.lat), centre(p.lon)];
+  const kmPerCell = step * 111.195 * Math.cos((p.lat * Math.PI) / 180);
+  let best: GroundFound | null = null;
+  for (let r = 1; r <= Math.ceil(reachKm / kmPerCell); r++) {
+    if (best && r * kmPerCell > best.movedKm) break;
+    for (let a = -r; a <= r; a++) {
+      const ring = [[-r, a], [r, a], [a, -r], [a, r]] as const; // prettier-ignore
+      for (const [dy, dx] of ring) {
+        const point = { lat: lat0 + dy * step, lon: lon0 + dx * step };
+        const i = reader.seek(point.lat, point.lon);
+        if (i < 0 || reader.isLand(i)) continue;
+        const km = distanceKm(p, point);
+        if (km > reachKm || (best && km >= best.movedKm)) continue;
+        const ground = reader.read(i);
+        if (accept(ground)) best = { point, movedKm: km, ground };
+      }
+    }
+  }
+  return best;
+}
 /**
  * The cell under a tap, or the nearest one with water when it is land. null = no water within reach. The fine
  * ground is used when it is there, else the coarse one.
  */
-export function groundNear(sea: Sea, p: LatLon): GroundFound | null {
+export function groundNear(sea: Sea, p: LatLon, mode?: FishingMode): GroundFound | null {
   for (const level of [0, 1] as const) {
     const reader = new GroundReader(sea.data, level);
     const here = reader.seek(p.lat, p.lon);
     if (here < 0) continue;
-    if (!reader.isLand(here)) return { point: p, movedKm: 0, ground: reader.read(here) };
-    // Rings of cells outwards. A cell is narrower than tall, so the search goes one ring past the first hit.
-    const step = 1 / GROUND_CELLS_PER_DEGREE[level];
-    const centre = (v: number) => (Math.floor(v / step) + 0.5) * step;
-    const [lat0, lon0] = [centre(p.lat), centre(p.lon)];
-    const kmPerCell = step * 111.195 * Math.cos((p.lat * Math.PI) / 180);
-    const rings = Math.ceil(MAX_MOVE_KM / kmPerCell);
-    let best: { readonly point: LatLon; readonly km: number } | null = null;
-    for (let r = 1; r <= rings; r++) {
-      if (best && r * kmPerCell > best.km) break;
-      for (let a = -r; a <= r; a++) {
-        const ring = [[-r, a], [r, a], [a, -r], [a, r]] as const; // prettier-ignore
-        for (const [dy, dx] of ring) {
-          const q = { lat: lat0 + dy * step, lon: lon0 + dx * step };
-          const i = reader.seek(q.lat, q.lon);
-          if (i < 0 || reader.isLand(i)) continue;
-          const km = distanceKm(p, q);
-          if (km <= MAX_MOVE_KM && (!best || km < best.km)) best = { point: q, km };
-        }
-      }
-    }
-    if (!best) return null;
-    const i = reader.seek(best.point.lat, best.point.lon);
-    return { point: best.point, movedKm: best.km, ground: reader.read(i) };
+    const own = reader.isLand(here) ? null : reader.read(here);
+    if (own && (mode !== 'shore' || own.zone !== 'none' || fishable(own)))
+      return { point: p, movedKm: 0, ground: own };
+    // From the shore, a tap on land, beyond the cast or on ground that dries means the water just beside it. The cells
+    // of the map are wider than that when it opens, and show the part one can fish.
+    const water = mode === 'shore' ? nearestCell(reader, p, level, BESIDE_KM, fishable) : null;
+    if (water) return water;
+    return own
+      ? { point: p, movedKm: 0, ground: own }
+      : nearestCell(reader, p, level, MAX_MOVE_KM, () => true);
   }
   return { point: p, movedKm: 0, ground: UNKNOWN_GROUND };
 }
@@ -149,7 +170,7 @@ export async function answerPoint(
   hours: readonly UtcMs[],
   pause: Pause,
 ): Promise<PointAnswer | null> {
-  const found = groundNear(sea, point);
+  const found = groundNear(sea, point, query.mode);
   if (!found || hours.length === 0) return null;
   const place = placeAt(sea, found.point, found.ground, query.mode);
   const judged: { readonly hour: PointHour; readonly safety: SafetyResult }[] = [];
@@ -198,6 +219,7 @@ type Row = {
   readonly index: number;
   readonly t: UtcMs;
   readonly verdict: HourVerdict;
+  readonly care: number;
 };
 
 /**
@@ -212,7 +234,8 @@ export async function answerRank(
   outlookAt: LatLon,
   pause: Pause,
 ): Promise<Ranking> {
-  const { maxSpots, minSeparationKm } = scoringConfig().ranking;
+  const { ranking, windows } = scoringConfig();
+  const { maxSpots, minSeparationKm } = ranking;
   const first = floorHour(sea.now);
   const week = Array.from({ length: HORIZON_HOURS }, (_, i) => addHours(first, i));
   const here = groundNear(sea, outlookAt);
@@ -266,11 +289,13 @@ export async function answerRank(
       if (v.recommendation.allowed && v.result.kind === 'scored') {
         const { spot, distanceKm: km } = candidates[i]!;
         row = {
-          id: spot.id, score: v.result.score, distanceKm: km, confidence: v.result.confidence.value, index: i, t, verdict: v,
+          id: spot.id, score: v.result.score, distanceKm: km, confidence: v.result.confidence.value, index: i,
+          care: v.recommendation.safety.level === 'ok' ? 0 : 1, t, verdict: v,
         }; // prettier-ignore
       } else light = light.map((x) => (x.t === t ? { ...x, allowed: false } : x));
     }
-    if (row) rows.push(row);
+    if (row && period === 'week' && row.score < windows.minimumScore) exclude('poorConditions');
+    else if (row) rows.push(row);
     else exclude(mainReason(searched.reasons[i]!));
   }
 
@@ -278,6 +303,8 @@ export async function answerRank(
   const listed: (typeof spots)[number][] = [];
   for (const s of spots) {
     if (listed.length >= maxSpots) break;
+    // "Best places" with 20 of 100 are not. When there is nothing better, the poor ones are shown as they are.
+    if (listed.length > 0 && s.score < windows.minimumScore) break;
     const near = listed.some(
       (l) =>
         l.verdict.result.species === s.verdict.result.species &&

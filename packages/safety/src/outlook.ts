@@ -35,15 +35,18 @@ function trendOf(hours: Hours): SafetyOutlook['trend'] {
   return last - first > TREND_M ? 'rising' : first - last > TREND_M ? 'falling' : 'steady';
 }
 
-/** Cause that heads the list in most dangerous hours; without any, in most hours that could not be checked. */
+/** Cause that heads the list in most dangerous hours, or in most of those not known when they are more. */
 function mainCauseOf(hours: Hours): SafetyCause | null {
-  for (const level of ['danger', 'unknown'] as const) {
-    const count = new Map<SafetyCause, number>();
+  const count = (l: SafetyLevel) => hours.filter((h) => h.safety.level === l).length;
+  const order =
+    count('unknown') > count('danger') ? (['unknown', 'danger'] as const) : (['danger', 'unknown'] as const);
+  for (const level of order) {
+    const causes = new Map<SafetyCause, number>();
     for (const { safety } of hours) {
       const cause = safety.level === level ? safety.reasons.find((r) => r.level === level)?.cause : undefined;
-      if (cause) count.set(cause, (count.get(cause) ?? 0) + 1);
+      if (cause) causes.set(cause, (causes.get(cause) ?? 0) + 1);
     }
-    const best = [...count].sort(
+    const best = [...causes].sort(
       (a, b) => b[1] - a[1] || SAFETY_CAUSES.indexOf(a[0]) - SAFETY_CAUSES.indexOf(b[0]),
     )[0];
     if (best) return best[0];

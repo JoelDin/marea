@@ -1,4 +1,4 @@
-import { scoringConfig, speciesProfile } from '@marea/config';
+import { safetyConfig, scoringConfig, speciesProfile } from '@marea/config';
 import {
   type FactorId,
   type FactorResult,
@@ -44,6 +44,15 @@ export const nodeFactors = (p: SpeciesProfile, h: HourInput): Suitabilities => (
   chlorophyllFronts: chlorophyllFrontsFactor(h.chlorophyll, h.temperatureFront),
   season: seasonFactor(p, h.t),
 });
+
+/**
+ * Behind a breakwater the model only has the wave of the open sea, which is not the one in there. It still decides
+ * the safety. In the index it does not count, neither for nor against, and the confidence is lower for it.
+ */
+export const isSheltered = (exposure: number, mode: FishingMode): boolean =>
+  mode === 'shore' && exposure <= safetyConfig().shelteredUpTo;
+export const withoutSwell = (f: Suitabilities): Suitabilities =>
+  Object.fromEntries(Object.entries(f).filter(([id]) => id !== 'swell'));
 
 /**
  * Reasons that do not change with the hour or the species, before and after the two that do. The first of
@@ -128,7 +137,11 @@ export const scorePlace: ScoringApi['scorePlace'] = (place, species, mode): Scor
 
   const wind = blendWind(nodes);
   const onshore = wind && onshoreAt(ground, wind);
-  const judged = nodes.map(({ weight, hour }) => ({ weight, factors: nodeFactors(profile, hour) }));
+  const sheltered = isSheltered(ground.exposure, mode);
+  const judged = nodes.map(({ weight, hour }) => {
+    const all = nodeFactors(profile, hour);
+    return { weight, factors: sheltered ? withoutSwell(all) : all };
+  });
   const own: Suitabilities = {
     // Without a tide table, the worse of low and high water. The curve has one top, so the ends are the worst.
     depth: tide.missing
@@ -148,7 +161,7 @@ export const scorePlace: ScoringApi['scorePlace'] = (place, species, mode): Scor
     (f) => combined.unknownLimits.includes(f) || (f === 'depth' && maybeDry),
   );
 
-  const facts: Facts = { profile, ground, hour: blendHours(nodes), depthNowM: depthNow, onshore };
+  const facts: Facts = { profile, ground, hour: blendHours(nodes), depthNowM: depthNow, onshore, sheltered };
   const factors = FACTOR_IDS.map((id): FactorResult => {
     const { value, present } = blendedSuitability(id, judged, own, config.factorFloor);
     return {

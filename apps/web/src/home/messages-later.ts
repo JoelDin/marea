@@ -15,9 +15,9 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
   // The proposal
   'home.spot.at': ['{distance} · {near}', '{distance} · {near}', '{distance} · {near}'],
   'home.spot.ties.nearest': [
-    '{count} zonas equivalentes; esta es la más cercana',
-    '{count} zonas equivalentes; esta é a máis próxima',
-    '{count} equivalent spots; this is the nearest',
+    '{count} zonas equivalentes; esta es la más cercana de las más tranquilas',
+    '{count} zonas equivalentes; esta é a máis próxima das máis tranquilas',
+    '{count} equivalent spots; this is the nearest of the calmest',
   ],
   'home.spot.ties.other': [
     'Una de {count} zonas equivalentes',
@@ -251,6 +251,7 @@ const TEXTS: Readonly<Record<MessageKey, readonly [string, string, string]>> = {
     'These are the {count} nearest.',
   ],
   'home.list.rank': ['Puesto {rank}', 'Posto {rank}', 'Rank {rank}'],
+  'home.list.single': ['Solo alguna hora suelta', 'Só algunha hora solta', 'Only the odd hour'],
   'home.list.flat': ['Sin una hora mejor', 'Sen unha hora mellor', 'No better hour'],
   'home.list.caution': ['Con precaución: {cause}', 'Con precaución: {cause}', 'With caution: {cause}'],
   'home.list.out.one': [

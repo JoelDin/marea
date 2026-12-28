@@ -7,7 +7,7 @@ import {
 } from '@marea/shared'; // prettier-ignore
 import { insidePolygon } from '@marea/safety';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
-import { answerPoint, answerRank } from './answers.ts';
+import { answerPoint, answerRank, groundNear } from './answers.ts';
 import { gridCells } from './cells.ts';
 import { seasonFactor } from './factors.ts';
 import { NO_REASON, computeHour } from './kernel.ts';
@@ -121,6 +121,46 @@ describe('land and closed zones', () => {
     expect(
       await answerPoint(new Sea(calm, NOW), query('any'), { lat: 43.4, lon: -7.6 }, [T0], go),
     ).toBeNull();
+  });
+  it('from the shore, a tap on a coloured cell at the opening zoom finds water one can fish', () => {
+    const sea = new Sea(calm, NOW);
+    const view = { west: -7.75, south: 43.6, east: -7.2, north: 43.78 };
+    const cells = gridCells(sea, 'shore', scoreGridFor(view, 9.5, 'full'), 1);
+    const out = arrays(cells.count);
+    computeHour(cells, T0, speciesFor(query('lubina'), T0), out);
+    let tapped = 0;
+    let refused = 0;
+    for (let i = 0; i < cells.count; i++) {
+      if (out.score[i] === 255 || unpackFlags(out.flags[i]!).notRecommended) continue;
+      tapped++;
+      const found = groundNear(sea, { lat: cells.lat[i]!, lon: cells.lon[i]! }, 'shore');
+      expect(found).not.toBeNull();
+      const { result } = verdictAt(
+        sea,
+        placeAt(sea, found!.point, found!.ground, 'shore'),
+        T0,
+        'lubina',
+        safetyAt(sea, placeAt(sea, found!.point, found!.ground, 'shore'), T0),
+      );
+      if (result.kind === 'vetoed' || result.outOfReach) refused++;
+    }
+    expect(tapped).toBeGreaterThan(50);
+    expect(refused / tapped).toBeLessThan(0.05);
+  });
+  it('in a harbour the open-sea wave stays out of the index, lowers the confidence and still decides safety', () => {
+    const sea = new Sea(calm, NOW);
+    const of = (exposure: number, mode: FishingMode = 'shore') => {
+      const place = placeAt(sea, XOVE, { ...perfectGround, exposure }, mode);
+      const { result } = verdictAt(sea, place, T0, 'lubina', safetyAt(sea, place, T0));
+      if (result.kind !== 'scored') throw new Error(result.kind);
+      return { ...result, swell: result.factors.find((f) => f.id === 'swell')! };
+    };
+    const quay = of(0.05);
+    expect(quay.swell).toMatchObject({ suitability: null, value: { key: 'factor.swell.value.inside' } });
+    expect(quay.unknownLimits).toEqual([]);
+    expect(of(0.5).swell.suitability).not.toBeNull();
+    expect(of(0.05, 'boat').swell.suitability).not.toBeNull();
+    expect(quay.confidence.value).toBeLessThan(of(0.2).confidence.value);
   });
 });
 

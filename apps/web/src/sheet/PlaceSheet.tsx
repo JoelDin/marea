@@ -1,4 +1,4 @@
-import { safetyConfig } from '@marea/config';
+import { closedPortAt, safetyConfig } from '@marea/config';
 import { type LatLon, bearing } from '@marea/shared';
 import { useEffect, useRef } from 'react';
 import { accessNotes, spotName } from '../app/spotName.ts';
@@ -8,8 +8,10 @@ import { compassKey, useFormat, useI18n } from '../i18n/index.ts';
 import { bandKey } from '../score/text.ts';
 import {
   ErrorNote,
+  ExternalLink,
   Icon,
   Loading,
+  Notice,
   ScoreBadge,
   Section,
   SheetHead,
@@ -26,6 +28,7 @@ import './sheet.css';
 
 /** Above this the strict limits apply: the same shore where a wave can reach whoever is fishing. */
 const ROCK_ADVICE_ABOVE = safetyConfig().exposedAbove;
+const PORT_RULES = 'https://www.portosdegalicia.gal/pesca-recreativa-portos';
 /** What no figure says. Always there, also when the sea is within the limit. */
 function RockAdvice() {
   const { t } = useI18n();
@@ -37,6 +40,40 @@ function RockAdvice() {
         ))}
       </ul>
     </Section>
+  );
+}
+
+/** Wind against tide and river bars: the model has cells of kilometres and knows neither. */
+function BoatAdvice() {
+  const { t } = useI18n();
+  return (
+    <Section title={t('sheet.bar.title')}>
+      <ul className="app-points">
+        {(['wind', 'ebb', 'cross'] as const).map((k) => (
+          <li key={k}>{t(`sheet.bar.${k}`)}</li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** Not a veto: we have a point for the harbour and not its limits, and the rock outside may be allowed. */
+function ClosedPort({ point }: { readonly point: LatLon }) {
+  const { t } = useI18n();
+  const port = closedPortAt(point);
+  if (!port) return null;
+  return (
+    <Notice
+      tone="caution"
+      title={t('sheet.closedPort.title', { name: port.name })}
+      actions={
+        <ExternalLink href={PORT_RULES} newTab={t('ui.newTab')}>
+          {t('sheet.closedPort.link')}
+        </ExternalLink>
+      }
+    >
+      {t('sheet.closedPort.body')}
+    </Notice>
   );
 }
 
@@ -158,6 +195,7 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
       ) : (
         verdict && (
           <div className="sheet-top">
+            {mode === 'shore' && <ClosedPort point={place} />}
             <Notices verdict={verdict} point={place} shoreDistanceM={forecast?.ground.shoreDistanceM ?? 0} />
             <IndexBlock verdict={verdict} hour={hour} />
           </div>
@@ -169,6 +207,12 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
           <div className="sheet-columns">
             {forecast && (
               <div>
+                {/* Before the hours: it is what to know before choosing one. */}
+                {mode === 'boat' ? (
+                  <BoatAdvice />
+                ) : (
+                  forecast.ground.exposure > ROCK_ADVICE_ABOVE && <RockAdvice />
+                )}
                 {/* A place that never has an index has no good times either: the notice above says why. */}
                 {verdict?.kind !== 'vetoed' || !onlyVetoed(forecast.windows) ? (
                   <Windows search={forecast.windows} now={now} current={current} danger={danger} />
@@ -188,8 +232,11 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
               <Sky point={place} />
             </div>
             <div>
-              {mode === 'shore' && forecast && forecast.ground.exposure > ROCK_ADVICE_ABOVE && <RockAdvice />}
-              <RulesPart point={place} species={ruleSpecies} />
+              <RulesPart
+                point={place}
+                species={ruleSpecies}
+                inPort={spot?.spot.access.includes('portRules') ?? false}
+              />
               <Records point={place} records={records} />
               {forecast && (
                 <Sources

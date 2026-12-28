@@ -212,6 +212,8 @@ export const BLOCK_REASONS = [
   'closedSeason',
   'maybeClosedSeason',
   'nightFromBoat',
+  /** Allowed, but the index never reaches what is worth suggesting. */
+  'poorConditions',
   'outOfReach',
   /** `unknownLimits` is not empty. */
   'missingKeyInput',

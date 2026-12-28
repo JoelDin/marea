@@ -30,6 +30,8 @@ export interface Facts {
   readonly depthNowM: number;
   /** -1 to 1, null where the shore does not matter. */
   readonly onshore: number | null;
+  /** A harbour: the wave outside is not the one here. */
+  readonly sheltered?: boolean;
 }
 
 /** Currents are in m/s whatever unit the user has for wind; fronts in °C per 10 km. */
@@ -57,7 +59,7 @@ const light = (h: HourInput) => lightPhase(h.sunAltitudeDeg, h.sunRising); // pr
 export function valueMessage(id: FactorId, f: Facts, suitability: number | null): MessageRef {
   const h = f.hour;
   const missing = msg('factor.missing');
-  if (suitability === null) return missing;
+  if (suitability === null) return id === 'swell' && f.sheltered ? msg('factor.swell.value.inside') : missing;
   switch (id) {
     case 'temperature':
       return h.seaTemperatureC === null
