@@ -74,19 +74,20 @@ If a report below is missing from disk, repeat only that task.
 - #20 Fixes of the accessibility, performance and QA reviews: merged
 - #21 Fixes of the round 2 security and QA reviews: merged
 - #22 Fixes of the round 2 angler and scoring reviews: merged
+- #23 Fixes of the round 2 data and visual reviews: merged
 
 ## Review scores
 
 | Round | Visual | Angler | Data | Scoring | QA | Accessibility and performance | Security and code |
 |---|---|---|---|---|---|---|---|
 | 1 | 7 | 5 | 6 | 4 | 7 | 6 | 7 |
-| 2 | | 6 | | 7 | 7 | | 7 |
+| 2 | 8 | 6 | 7 | 7 | 7 | | 7 |
 
-**Next step:** round 2 data, visual, and accessibility with performance, two at once, on `main` after #22. Fix what they find, then round 3.
+**Next step:** round 2 accessibility with performance, on `main` after #23. Fix what it finds, then round 3 with all seven reviewers, two at once.
 
 Left from round 1: scoring m3, m4 and m6; data m6 and m8; angler m7 and m9; visual minors 2, 4, 8, 9, 10, 12 and 14.
 
-Left from round 2: scoring m2 (order of the windows), m3, m4, m5, m7 and m8, and the boat index at far zoom; angler m9 and the rules of the State ports (A Coruña, Ferrol, Vigo, Marín, Vilagarcía).
+Left from round 2: scoring m2 (order of the windows), m3, m4, m5, m7 and m8, and the boat index at far zoom; angler m9 and the rules of the State ports (A Coruña, Ferrol, Vigo, Marín, Vilagarcía); data m1, m3, m4, m5 and m6; visual minors 1, 3, 5 to 15.
 
 ## Integration to-do
 

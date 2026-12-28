@@ -8,6 +8,7 @@ import {
   distanceKm,
   forecastTileAt,
   forecastTileBounds,
+  forecastTileOfNode,
   forecastTilesFor,
   groundCellAt,
   groundTileBounds,
@@ -32,16 +33,12 @@ describe('distance and bearing', () => {
 
 describe('model nodes', () => {
   it('are centred where Open-Meteo really puts its cells', () => {
-    const file = new URL(
-      '../../../fixtures/open-meteo/marine-sealevel-aligned-coruna-vigo-foz.json',
-      import.meta.url,
-    );
+    const file = new URL('../../../fixtures/open-meteo/marine-cells-2026-12-28.json', import.meta.url);
     const cells = JSON.parse(readFileSync(file, 'utf8')) as { latitude: number; longitude: number }[];
     for (const c of cells) {
-      const p = { lat: c.latitude, lon: c.longitude };
-      const centre = nodeCentre(nodeAt(p));
-      expect(centre.lat).toBeCloseTo(p.lat, 3);
-      expect(centre.lon).toBeCloseTo(p.lon, 3);
+      const centre = nodeCentre(nodeAt({ lat: c.latitude, lon: c.longitude }));
+      expect(centre.lat).toBeCloseTo(c.latitude, 3);
+      expect(centre.lon).toBeCloseTo(c.longitude, 3);
     }
   });
   it('interpolate with weights that add up to one', () => {
@@ -87,10 +84,19 @@ describe('tile ids', () => {
       expect(isGroundTileId(id)).toBe(false);
   });
   it('cover a view, with a node of padding for the forecast', () => {
-    const view = { west: -7.75, south: 43.5, east: -7.21, north: 44.3 };
+    const view = { west: -7.75, south: 43.45, east: -7.21, north: 44.3 };
     expect(forecastTilesFor(view)).toEqual([
       'f_86_-16', 'f_86_-15', 'f_87_-16', 'f_87_-15', 'f_88_-16', 'f_88_-15',
     ]); // prettier-ignore
+    for (const p of [view, { ...view, south: 43.5 }]) {
+      const ids = forecastTilesFor(p);
+      for (const corner of [
+        { lat: p.south, lon: p.west },
+        { lat: p.north, lon: p.east },
+      ])
+        for (const { node, weight } of surroundingNodes(corner))
+          if (weight > 0) expect(ids).toContain(forecastTileOfNode(node));
+    }
     expect(groundTilesFor(view, 1)).toEqual(['1_45_172', '1_46_172']);
   });
 });

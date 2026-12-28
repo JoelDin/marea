@@ -258,9 +258,11 @@ describe('turning points from the model', () => {
   it('gives no shift from too few tides and the default from a strange one', () => {
     const few = turnsFromModel(june.slice(0, 48), options);
     expect(estimateShift(few, juneTable)).toBeNull();
-    expect(chooseShift([null, null])).toEqual({ shiftMinutes: 29, shiftSource: 'default' });
+    expect(chooseShift([null, null])).toEqual({ shiftMinutes: 0, shiftSource: 'default' });
     expect(chooseShift([28.7, 29.4])).toEqual({ shiftMinutes: 29, shiftSource: 'calibrated' });
-    expect(chooseShift([28.7, -4])).toEqual({ shiftMinutes: 29, shiftSource: 'default' });
+    // Measured the day after the provider corrected its times.
+    expect(chooseShift([-1.35, -2.14])).toEqual({ shiftMinutes: -2, shiftSource: 'calibrated' });
+    expect(chooseShift([28.7, -40])).toEqual({ shiftMinutes: 0, shiftSource: 'default' });
     expect(chooseShift([null, 31])).toEqual({ shiftMinutes: 31, shiftSource: 'calibrated' });
   });
 

@@ -78,6 +78,7 @@ export async function createBackend(o: BackendOptions): Promise<Backend> {
       nodes,
       land: new Land(files, log),
       now: loadTime,
+      log,
       origin,
     }),
     tides: new TideService({

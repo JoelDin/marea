@@ -61,11 +61,23 @@ test.describe('a week with good hours', () => {
     const best = await proposal(page);
     await openFromMenu(page, 'Mejores zonas');
     await expect(spotRows(panel(page, 'Mejores zonas ahora')).first()).toBeVisible();
-    const now = await firstName(spotRows(panel(page, 'Mejores zonas ahora')).first());
+    await panel(page, 'Mejores zonas ahora')
+      .getByRole('button', { name: /^Ver .*más/ })
+      .click();
+    const equals: string[] = [];
+    for (const row of await spotRows(panel(page, 'Mejores zonas ahora')).all()) {
+      const name = await firstName(row);
+      if (name !== 'no name') equals.push(name);
+    }
+    expect(equals.length).toBeGreaterThan(0);
     await panel(page, 'Mejores zonas ahora').getByRole('button', { name: 'Cerrar' }).click();
-    // The map marks the present hour, like the first list.
+    // The map marks the present hour, like the first list: what is first there is first here. Not all fit, and the
+    // pennant of the proposal, which is for another hour, goes before them.
     await expect(marks(page).first()).toBeVisible();
-    await expect.poll(async () => (await markNames(page)).join('\n')).toContain(`1.º, ${now},`);
+    const firstOnMap = async () =>
+      (await markNames(page)).flatMap((n) => /1\.º, (.+), índice/.exec(n)?.[1] ?? []);
+    await expect.poll(async () => (await firstOnMap()).length).toBeGreaterThan(0);
+    for (const name of await firstOnMap()) expect(equals).toContain(name);
 
     await openFromMenu(page, 'Mejores zonas');
     await choose(panel(page, 'Mejores zonas ahora'), 'Esta semana');
@@ -90,7 +102,10 @@ test.describe('a week with good hours', () => {
   for (const trust of ['suficiente', 'baja'])
     test(`a spot has the same index on the map and in its detail, confidence ${trust}`, async ({ page }) => {
       await open(page);
-      const mark = page.getByRole('button', { name: new RegExp(`índice \\d+, confianza ${trust}`) }).first();
+      // The proposal for another hour carries the index of that hour, and says which.
+      const mark = page
+        .getByRole('button', { name: new RegExp(`^(?!Propuesta).*índice \\d+, confianza ${trust}`) })
+        .first();
       await expect(marks(page).first()).toBeVisible();
       await hand(page).focus();
       // Some hour of the week has a spot of each kind in view.
@@ -98,7 +113,9 @@ test.describe('a week with good hours', () => {
         if ((await mark.count()) === 0) await page.keyboard.press('PageUp');
         await expect(mark.locator('.map-mark-label')).toHaveText(/^≈?\d+/, { timeout: 1000 });
       }).toPass();
-      const spot = /º, (.+), índice/.exec((await mark.locator('.ui-hidden').textContent())!)![1]!;
+      const spot = /(?:º, |\. |^)([^,.]+), índice/.exec(
+        (await mark.locator('.ui-hidden').textContent())!,
+      )![1]!;
       await mark.click();
       const sheet = panel(page, spot);
       const title = sheet.getByText(/^Índice ≈?\d+$/).first();

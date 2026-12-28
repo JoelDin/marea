@@ -29,7 +29,10 @@ export interface Mark extends SpotPlace {
   readonly safety: SafetyLevel;
   /** Carries the pennant: the spot of the plate, or the first one when the plate proposes none. */
   readonly best: boolean;
-  /** The plate proposes it for hours that are not on the hand: which ones, in words. */
+  /**
+   * The plate proposes it for hours that are not on the hand: which ones, in words. Its index is then that of those
+   * hours: a figure beside a date belongs to that date.
+   */
   readonly later: string | null;
   readonly chosen: boolean;
   /** The hour may be recommended there. */
@@ -66,6 +69,9 @@ export interface Choice {
     readonly start: UtcMs | null;
     readonly end: UtcMs | null;
     readonly hours: string;
+    /** Index of those hours. */
+    readonly score?: number | null;
+    readonly low?: boolean;
   } | null;
   /** What the open sheet says of the chosen spot. */
   readonly exact?: SpotReading | null;
@@ -140,7 +146,11 @@ export function chooseMarks(c: Choice): Mark[] {
   const { id, start = null, end = null, hours = '' } = c.proposal ?? {};
   const first = id === undefined ? sorted.find((m) => m.rank === 1) : sorted.find((m) => m.id === id);
   const waits = start !== null && end !== null && !(c.time >= start && c.time < end);
-  return sorted.map((m) => (m === first ? { ...m, best: true, later: waits ? hours : null } : m));
+  const dated = (m: Mark): Mark =>
+    m.score === null
+      ? { ...m, later: hours }
+      : { ...m, later: hours, rank: null, score: c.proposal?.score ?? null, low: c.proposal?.low ?? false };
+  return sorted.map((m) => (m === first ? { ...(waits ? dated(m) : m), best: true } : m));
 }
 
 export type LabelSide = 'right' | 'left' | 'below' | 'above';

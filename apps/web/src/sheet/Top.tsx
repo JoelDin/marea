@@ -290,7 +290,9 @@ export function IndexBlock({
                 ? waves
                   ? 'sheet.index.withdrawn'
                   : 'sheet.index.withdrawnWeather'
-                : 'sheet.index.none',
+                : verdict.kind === 'blocked' && verdict.safety.level === 'unknown'
+                  ? 'sheet.index.withdrawnUnknown'
+                  : 'sheet.index.none',
             )}
           </p>
         )}

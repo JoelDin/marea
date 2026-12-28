@@ -1,0 +1,89 @@
+[
+    {
+        "latitude": 43.41667,
+        "longitude": -8.5,
+        "generationtime_ms": 0.06496906280517578,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "hourly_units": {
+            "time": "iso8601",
+            "wave_height": "m"
+        },
+        "hourly": {
+            "time": [
+                "2026-12-28T01:00"
+            ],
+            "wave_height": [
+                3.36
+            ]
+        }
+    },
+    {
+        "latitude": 42.16667,
+        "longitude": -8.9166565,
+        "generationtime_ms": 0.012993812561035156,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "location_id": 1,
+        "hourly_units": {
+            "time": "iso8601",
+            "wave_height": "m"
+        },
+        "hourly": {
+            "time": [
+                "2026-12-28T01:00"
+            ],
+            "wave_height": [
+                2.68
+            ]
+        }
+    },
+    {
+        "latitude": 43.75,
+        "longitude": -7.25,
+        "generationtime_ms": 0.025987625122070312,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "location_id": 2,
+        "hourly_units": {
+            "time": "iso8601",
+            "wave_height": "m"
+        },
+        "hourly": {
+            "time": [
+                "2026-12-28T01:00"
+            ],
+            "wave_height": [
+                3.06
+            ]
+        }
+    },
+    {
+        "latitude": 43.833336,
+        "longitude": -7.5,
+        "generationtime_ms": 0.011682510375976562,
+        "utc_offset_seconds": 0,
+        "timezone": "GMT",
+        "timezone_abbreviation": "GMT",
+        "elevation": 0.0,
+        "location_id": 3,
+        "hourly_units": {
+            "time": "iso8601",
+            "wave_height": "m"
+        },
+        "hourly": {
+            "time": [
+                "2026-12-28T01:00"
+            ],
+            "wave_height": [
+                3.36
+            ]
+        }
+    }
+]

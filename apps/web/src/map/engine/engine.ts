@@ -434,6 +434,15 @@ export class MapEngine {
     const b = this.map.getBounds();
     return { west: b.getWest(), east: b.getEast(), south: b.getSouth(), north: b.getNorth() };
   }
+  /** The part no panel covers, less the room of half a symbol. */
+  private freeBounds(): Bounds {
+    const { clientWidth: w, clientHeight: h } = this.map.getContainer();
+    const { top, right, bottom, left } = this.padding();
+    const half = 22;
+    const a = this.map.unproject([left + half, top + half]);
+    const b = this.map.unproject([w - right - half, h - bottom - 2 * half]);
+    return { west: a.lng, north: a.lat, east: b.lng, south: b.lat };
+  }
   /** The user dragged or pinched the map since the app last took it somewhere. */
   private byHand = false;
   private readonly onMoved = (): void => {
@@ -445,7 +454,7 @@ export class MapEngine {
     patchMap({ zoom, centre, metresPerPixel: (78271.517 * Math.cos((c.lat * Math.PI) / 180)) / 2 ** zoom });
     this.frames.setView({ bounds, zoom });
     this.ground.setView(bounds, zoom);
-    this.model.setView(bounds, zoom);
+    this.model.setView(bounds, zoom, this.freeBounds());
     this.look();
     this.watchBase();
     clearTimeout(this.saveTimer);

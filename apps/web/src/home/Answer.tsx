@@ -78,7 +78,7 @@ export default function Answer() {
     useProposal.setState({
       proposal:
         answer?.kind === 'go'
-          ? { spot: answer.spot, window: answer.window }
+          ? { spot: answer.spot, window: { ...answer.window, low: answer.window.confidence.band === 'low' } }
           : answer?.kind === 'flat'
             ? { spot: answer.spot, window: null }
             : null,

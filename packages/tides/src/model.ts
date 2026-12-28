@@ -95,8 +95,10 @@ export function modelMean(levels: readonly Level[], now: UtcMs): ModelSeaLevel |
   return known.length < 540 ? null : modelSeaLevel(known.reduce((sum, x) => sum + x.level, 0) / known.length);
 }
 
-/** Used when the shift cannot be measured. Observed at seven Galician ports in June and December 2026. */
-export const DEFAULT_SHIFT_MINUTES = 29;
+/** Used when the shift cannot be measured. It was 29 until the provider corrected its times on 27 December 2026. */
+export const DEFAULT_SHIFT_MINUTES = 0;
+/** The table and the model differ by a few minutes either way. The old fault gave up to 47, always late. */
+const BELIEVABLE_SHIFT = { min: -15, max: 60 };
 const MIN_MATCHES = 20;
 /** Far more than any believable shift, far less than half a tide. */
 const MATCH_WINDOW = 120 * MINUTE;
@@ -118,12 +120,14 @@ export const estimateShift: TidesApi['estimateShift'] = (model, table) => {
   return differences.length % 2 ? differences[mid]! : (differences[mid - 1]! + differences[mid]!) / 2;
 };
 
-/** A measured shift outside 0 to 60 minutes means the provider changed something: use the default and say so. */
+/** A measured shift that is not believable means the provider changed something: use the default and say so. */
 export function chooseShift(measured: readonly (number | null)[]): {
   readonly shiftMinutes: number;
   readonly shiftSource: 'calibrated' | 'default';
 } {
-  const good = measured.filter((m): m is number => m !== null && m >= 0 && m <= 60);
+  const good = measured.filter(
+    (m): m is number => m !== null && m >= BELIEVABLE_SHIFT.min && m <= BELIEVABLE_SHIFT.max,
+  );
   if (good.length === 0 || good.length < measured.filter((m) => m !== null).length) {
     return { shiftMinutes: DEFAULT_SHIFT_MINUTES, shiftSource: 'default' };
   }

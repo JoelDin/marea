@@ -242,7 +242,8 @@ export function Markers({
     const { start = null, end = null } = proposed.window ?? {};
     const day = start === null || toCivilDate(start) === today ? t('map.today') : f.dayShort(start);
     const hours = start !== null && end !== null ? f.window(start, end) : '';
-    return { id: proposed.spot.id, start, end, hours: t('map.mark.later', { day, hours }) };
+    const { score = null, low = false } = proposed.window ?? {};
+    return { id: proposed.spot.id, start, end, hours: t('map.mark.later', { day, hours }), score, low };
   }, [proposed, today, t, f]);
 
   const boxes = useCovered(engine, bottomInset);
@@ -436,6 +437,7 @@ function nameOf(m: Mark, i18n: Pick<ReturnType<typeof useI18n>, 't'>): string {
 function stateOf(m: Mark, { t }: Pick<ReturnType<typeof useI18n>, 't'>): string {
   if (m.safety === 'danger') return t('map.mark.danger', { name: m.name });
   if (m.quiet && m.safety !== 'unknown') return m.allowed ? m.name : t('map.mark.notNow', { name: m.name });
+  if (m.later && m.score === null) return m.name;
   if (m.safety === 'unknown' || m.score === null) return t('map.mark.unknown', { name: m.name });
   const params = {
     name: m.name,
