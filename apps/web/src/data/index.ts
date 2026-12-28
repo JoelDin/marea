@@ -123,6 +123,8 @@ export function createDataClient(options: DataClientOptions = {}): DataClient {
 
   /** Samples and real data never share a copy: their clocks are different. */
   const sampled = () => (mode() ?? 'live') !== 'live';
+  /** Of the grid of the sea model. A new grid takes new keys, or a saved copy would be read half a cell away. */
+  const GRID = '2:';
   const keyed = (key: string) => (sampled() ? `sample:${key}` : key);
   const rightOrigin = (origin: 'live' | 'sample') => mode() === null || (origin === 'sample') === sampled();
 
@@ -153,7 +155,7 @@ export function createDataClient(options: DataClientOptions = {}): DataClient {
     aged.load<Forecast>(
       {
         store: 'forecast',
-        key: keyed(id),
+        key: keyed(GRID + id),
         load: async (stop) => {
           const r = await request(net, API.forecast(id), stop);
           if (!r.ok) return r;
@@ -328,7 +330,11 @@ export function createDataClient(options: DataClientOptions = {}): DataClient {
 
     satellite: (id, signal) =>
       aged.load<SatelliteTile>(
-        { ...dated('satellite', zSatelliteTile, API.satellite(id)), store: 'satellite', key: keyed(id) },
+        {
+          ...dated('satellite', zSatelliteTile, API.satellite(id)),
+          store: 'satellite',
+          key: keyed(GRID + id),
+        },
         signal,
       ),
 

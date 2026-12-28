@@ -76,6 +76,7 @@ If a report below is missing from disk, repeat only that task.
 - #22 Fixes of the round 2 angler and scoring reviews: merged
 - #23 Fixes of the round 2 data and visual reviews: merged
 - #24 Fixes of the round 2 accessibility and performance review: merged
+- #25 Fixes of the last review: merged
 
 ## Review scores
 
@@ -84,7 +85,9 @@ If a report below is missing from disk, repeat only that task.
 | 1 | 7 | 5 | 6 | 4 | 7 | 6 | 7 |
 | 2 | 8 | 6 | 7 | 7 | 7 | 7 | 7 |
 
-**Next step:** (1) One last narrow review of what changed since round 2, and its fixes. (2) Close: section 9 checked by running it, README with screenshots and deployment, final report. The owner dropped the 9/10 score and the further rounds on 2026-12-28.
+Round 3 was one narrow review of #21 to #24, without scores: 0 critical, 1 major (fixed), 4 minor (m2 and m3 fixed; m1 and m4 open). Report: `docs/reviews/round-3/final.md`.
+
+**Next step:** Close (the last review is done and fixed, #25): section 9 checked by running it, README with screenshots and deployment, final report. The owner dropped the 9/10 score and the further rounds on 2026-12-28.
 
 Left from round 1: scoring m3, m4 and m6; data m6 and m8; angler m7 and m9; visual minors 2, 4, 8, 9, 10, 12 and 14.
 

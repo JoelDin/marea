@@ -1,5 +1,5 @@
 /** Answers that must never be given, tried on the real coast with the real week, calmed or worsened. */
-import { speciesConfig, speciesProfile, zones } from '@marea/config';
+import { safetyConfig, speciesConfig, speciesProfile, zones } from '@marea/config';
 import {
   type FishingMode, type ForecastVariable, type GroundInput, type LatLon, type RankCandidate, type ScoreQuery,
   type HourInput, type SpeciesChoice, type SpeciesId, type UtcMs, FACTOR_IDS, HOUR, SPECIES_IDS, addHours, depthBelowLat, directionFrom, distanceKm,
@@ -146,6 +146,28 @@ describe('land and closed zones', () => {
     }
     expect(tapped).toBeGreaterThan(50);
     expect(refused / tapped).toBeLessThan(0.05);
+  });
+  it('a tap on exposed rock keeps the strict limits when it moves to calmer water', async () => {
+    const data = await world({ waves: 0.75 });
+    const sea = new Sea(data, NOW);
+    for (const [lat, lon] of [[43.71196, -7.60339], [43.4483, -8.30553]] as const) {
+      const p = { lat, lon };
+      const own = groundNear(sea, p)!;
+      const found = groundNear(sea, p, 'shore')!;
+      expect(found.movedKm).toBeGreaterThan(0);
+      expect(found.ground.exposure).toBeGreaterThanOrEqual(own.ground.exposure);
+      expect(own.ground.exposure).toBeGreaterThan(safetyConfig().exposedAbove);
+      // Never softer than the rock itself, hour by hour.
+      const [rock, moved] = [own, found].map((g) => placeAt(sea, g.point, g.ground, 'shore'));
+      for (let h = 0; h < 72; h++) {
+        const t = addHours(T0, h);
+        if (safetyAt(sea, rock!, t).level === 'danger') expect(safetyAt(sea, moved!, t).level).toBe('danger');
+      }
+    }
+  }); // prettier-ignore
+  it('a tap on the shore of a closed zone does not move out of it', () => {
+    const found = groundNear(new Sea(calm, NOW), { lat: 43.67978, lon: -8.0701 }, 'shore')!;
+    expect(found.ground.zone).not.toBe('none');
   });
   it('in a harbour the open-sea wave stays out of the index, lowers the confidence and still decides safety', () => {
     const sea = new Sea(calm, NOW);

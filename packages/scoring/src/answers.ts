@@ -121,8 +121,15 @@ export function groundNear(sea: Sea, p: LatLon, mode?: FishingMode): GroundFound
       return { point: p, movedKm: 0, ground: own };
     // From the shore, a tap on land, beyond the cast or on ground that dries means the water just beside it. The cells
     // of the map are wider than that when it opens, and show the part one can fish.
-    const water = mode === 'shore' ? nearestCell(reader, p, level, BESIDE_KM, fishable) : null;
-    if (water) return water;
+    if (mode === 'shore') {
+      // Whoever taps there stands there: the shore under the tap says how hard the sea hits, and whether it is closed.
+      const shore = own ?? nearestCell(reader, p, level, BESIDE_KM, () => true)?.ground;
+      const water = shore?.zone === 'none' ? nearestCell(reader, p, level, BESIDE_KM, fishable) : null;
+      if (shore && water) {
+        const exposure = Math.max(shore.exposure, water.ground.exposure);
+        return { ...water, ground: { ...water.ground, exposure } };
+      }
+    }
     return own
       ? { point: p, movedKm: 0, ground: own }
       : nearestCell(reader, p, level, MAX_MOVE_KM, () => true);

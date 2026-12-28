@@ -188,8 +188,15 @@ test.describe('a storm', () => {
 
       await page.getByRole('button', { name: 'Reducir el detalle' }).click();
       await expect(marks(page).first()).toBeVisible();
-      const names = await markNames(page);
-      expect(names.filter((n) => !n.endsWith('. Peligro, no recomendado'))).toEqual([]);
+      // Until the safety of its cell is worked out, a mark says that it is not known, and nothing better.
+      const early = await markNames(page);
+      expect(early.filter((n) => !/\. (Peligro, no recomendado|Seguridad sin comprobar)$/.test(n))).toEqual(
+        [],
+      );
+      await expect
+        .poll(async () => (await markNames(page)).filter((n) => !n.endsWith('. Peligro, no recomendado')))
+        .toEqual([]);
+      expect((await markNames(page)).length).toBeGreaterThan(0);
 
       await openFromMenu(page, 'Mejores zonas');
       const list = panel(page, 'Mejores zonas ahora');

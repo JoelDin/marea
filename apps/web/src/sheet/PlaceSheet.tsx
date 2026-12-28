@@ -135,7 +135,7 @@ export const PlaceSheet: PlaceSheetComponent = ({ point, name }) => {
   const spot = spots && spotAt(spots, point);
   const near = spots && !spot ? namedNear(spots, place, 1, 25)[0] : undefined;
   const mode = useApp((s) => s.settings.mode ?? 'shore');
-  const closed = mode === 'shore' ? closedPortAt(place) : null;
+  const closed = mode === 'shore' ? (closedPortAt(point) ?? closedPortAt(place)) : null;
   const title =
     name ??
     (spot

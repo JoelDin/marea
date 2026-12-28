@@ -196,13 +196,13 @@ describe('forecast', () => {
     const { freshness } = await value(make().forecast(TILE));
     expect(freshness).toMatchObject({ level: 'expired', ageMs: 40 * HOUR });
     // The saved copy keeps that age.
-    expect((await savedIn('forecast', TILE)).fetchedAt).toBe(now - 40 * HOUR);
+    expect((await savedIn('forecast', `2:${TILE}`)).fetchedAt).toBe(now - 40 * HOUR);
   });
 
   it('without a signal uses the saved copy, whatever its age, and says how old it is', async () => {
     server.mockResolvedValue(new Response(await bytesOf(tile())));
     await value(make().forecast(TILE));
-    await savedIn('forecast', TILE);
+    await savedIn('forecast', `2:${TILE}`);
     online = false;
     now = utcMs(NOW + 40 * HOUR);
     const later = await value(make().forecast(TILE));
@@ -214,7 +214,7 @@ describe('forecast', () => {
   it('with a usable copy waits four seconds for the network, no more', async () => {
     server.mockResolvedValueOnce(new Response(await bytesOf(tile())));
     await value(make().forecast(TILE));
-    await savedIn('forecast', TILE);
+    await savedIn('forecast', `2:${TILE}`);
     now = utcMs(NOW + 10 * HOUR);
     patience = 4000;
     server.mockImplementation(never);
@@ -233,7 +233,7 @@ describe('forecast', () => {
   it('replaces an old copy when the network answers', async () => {
     server.mockResolvedValueOnce(new Response(await bytesOf(tile())));
     await value(make().forecast(TILE));
-    await savedIn('forecast', TILE);
+    await savedIn('forecast', `2:${TILE}`);
     now = utcMs(NOW + 10 * HOUR);
     server.mockResolvedValueOnce(new Response(await bytesOf(tile({ ocean: now, waves: now, weather: now }))));
     expect((await value(make().forecast(TILE))).freshness).toMatchObject({ level: 'fresh', via: 'network' });
@@ -242,7 +242,7 @@ describe('forecast', () => {
   it('keeps a complete copy instead of a newer one with a group missing, until it expires', async () => {
     server.mockResolvedValueOnce(new Response(await bytesOf(tile())));
     await value(make().forecast(TILE));
-    await savedIn('forecast', TILE);
+    await savedIn('forecast', `2:${TILE}`);
     now = utcMs(NOW + 10 * HOUR);
     server.mockResolvedValueOnce(
       new Response(await bytesOf(tile({ ocean: null, waves: now, weather: now }))),
@@ -266,7 +266,7 @@ describe('forecast', () => {
   ])('rejects %s and saves nothing', async (_, answer) => {
     server.mockImplementation(answer);
     expect(await code(make().forecast(TILE))).toBe('upstreamInvalid');
-    expect(await readCopy('forecast', TILE)).toEqual({ ok: true, value: null });
+    expect(await readCopy('forecast', `2:${TILE}`)).toEqual({ ok: true, value: null });
   });
 
   it('never mixes samples with real data', async () => {
@@ -276,7 +276,7 @@ describe('forecast', () => {
       new Response(await bytesOf({ ...sample, header: { ...sample.header, origin: 'sample' } })),
     );
     await value(make().forecast(TILE));
-    await savedIn('forecast', `sample:${TILE}`);
+    await savedIn('forecast', `sample:2:${TILE}`);
     mode = 'live';
     online = false;
     expect(await code(make().forecast(TILE))).toBe('offline');
