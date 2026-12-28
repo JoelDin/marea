@@ -150,6 +150,21 @@ export async function firstMark(page: Page): Promise<string> {
   await expect.poll(read).toBeTruthy();
   return (await read())!;
 }
+/** Waits until the map has worked out every mark and stops changing them, to compare with it later. */
+export async function marksSettled(page: Page): Promise<void> {
+  let last = '';
+  await expect
+    .poll(
+      async () => {
+        const now = (await markNames(page)).join();
+        const still = now === last && now.includes('índice') && !now.includes('sin comprobar');
+        last = now;
+        return still;
+      },
+      { intervals: [500] },
+    )
+    .toBe(true);
+}
 /** Panel over the map, with the heading it has now. */
 export const panel = (page: Page, name: string | RegExp): Locator => page.getByRole('region', { name });
 export const dialog = (page: Page, name: string | RegExp): Locator => page.getByRole('dialog', { name });

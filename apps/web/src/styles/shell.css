@@ -51,7 +51,7 @@
   grid-area: stage;
   position: relative;
   z-index: var(--z-map);
-  overflow: hidden;
+  overflow: clip;
   background: var(--map-sea);
 }
 .app-map[data-waiting] {
@@ -69,11 +69,12 @@
 .app[data-dock='compact'] .app-dock {
   min-height: calc(var(--dock-h-compact) + var(--safe-b));
 }
+/* `clip` and not `hidden`: a hidden box still scrolls when the browser brings a button into view, and stays so. */
 .app-sheet {
   grid-area: stage;
   position: relative;
   z-index: var(--z-sheet);
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
 }
 .app-sheet > * {
@@ -86,7 +87,7 @@
   grid-area: stage;
   position: relative;
   z-index: var(--z-control);
-  overflow: hidden;
+  overflow: clip;
   pointer-events: none;
 }
 .app-float > * {

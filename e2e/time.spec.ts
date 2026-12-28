@@ -6,6 +6,7 @@ import {
   expect,
   hand,
   markNames,
+  marksSettled,
   marks,
   minutes,
   open,
@@ -53,6 +54,7 @@ test.describe('the hand of the hours', () => {
 
   test('map, tide and values follow the hour, and the answer stays', async ({ page }) => {
     const said = await answer(page).textContent();
+    await marksSettled(page);
     const before = await screen(page);
     await hand(page).focus();
     // Low water at 12:45, so at 15:00 the tide is rising.
