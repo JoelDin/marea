@@ -7,7 +7,9 @@ import { type SpotReading } from '../map/engine/spotIndex.ts';
 export const useOpenPlace = create<{
   readonly point: LatLon | null;
   readonly forecast: PointForecast | null;
-}>()(() => ({ point: null, forecast: null }));
+  /** The name its sheet shows, for the title of the page. */
+  readonly title: string | null;
+}>()(() => ({ point: null, forecast: null, title: null }));
 
 export function openReading(forecast: PointForecast, time: UtcMs): SpotReading | null {
   const verdict = forecast.hours.find((h) => h.t === floorHour(time))?.verdicts[0];

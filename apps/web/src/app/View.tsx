@@ -1,7 +1,7 @@
-import { type ReactNode, useLayoutEffect, useRef } from 'react';
+import { type ReactNode, useRef } from 'react';
 import { type View as ViewName } from '../contracts.ts';
 import { useI18n } from '../i18n/index.ts';
-import { IconButton, usingKeyboard } from '../ui/index.tsx';
+import { IconButton, useScreenFocus } from '../ui/index.tsx';
 import { useApp } from './store.ts';
 
 /** Frame of the screens that are not the map: a page on phones, a wide panel at the right on a desktop. */
@@ -16,9 +16,7 @@ export function View({
   const title = { log: t('app.view.log'), settings: t('settings.title'), about: t('app.view.about') }[view];
   const heading = useRef<HTMLHeadingElement>(null);
   const back = () => useApp.getState().navigate('map');
-  useLayoutEffect(() => {
-    if (usingKeyboard()) heading.current?.focus();
-  }, []);
+  useScreenFocus(heading);
   return (
     <section
       className="app-view"

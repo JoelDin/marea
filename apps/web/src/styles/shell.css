@@ -54,6 +54,9 @@
   overflow: hidden;
   background: var(--map-sea);
 }
+.app-map[data-waiting] {
+  visibility: hidden;
+}
 .app-dock {
   grid-area: dock;
   position: relative;
@@ -437,6 +440,10 @@
 }
 .app-first {
   margin-bottom: var(--s-4);
+}
+/* On the first visit what is under the notice waits for the answer: the warnings would push it down. */
+.app:has(> main > .app-map[data-waiting]) .app-first ~ * {
+  visibility: hidden;
 }
 .app-prose {
   display: grid;

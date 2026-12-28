@@ -956,7 +956,7 @@
     background: Highlight;
     color: HighlightText;
   }
-  .map-days > button[aria-pressed='true'] > * {
+  .map-days > button[aria-pressed='true'][data-kind] > :is(span, b) {
     color: HighlightText;
   }
 }

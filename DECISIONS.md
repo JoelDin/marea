@@ -100,3 +100,6 @@ One line each: decision, then reason. Newest last.
 - 2026-12-28 · With the safety unknown the index is withdrawn, as in danger. A large "65, good conditions" under "we do not recommend this hour" was what people read.
 - 2026-12-28 · The figure beside the date of the proposal on the map is that of those hours, and not that of the hour on the hand.
 - 2026-12-28 · A symbol of the wave, current or wind layers moves to free water inside its own model cell when its centre is on land or under a panel.
+- 2026-12-28 · One more review after round 2 instead of rounds until every score is 9. Reason: the owner asked to finish; what stays open is listed in the final report.
+- 2026-12-28 · The map starts when the plate has answered, or after 4 s. Reason: its script shared the line with the data of the answer. On a slow phone (1.6 Mb/s, processor 4 times slower) the answer went from 6.4 to 5.1 s at home and from 5.6 to 4.7 s in a shared place. The budget of 2.5 s is not met: the ground, the spots and the engine are needed first.
+- 2026-12-28 · The first-use notice stands above the warnings in the home sheet, and what is under it waits for the answer. Reason: a warning pushed "no sirve para navegar" out of sight, and made the page jump. Lighthouse with live data and a warning: 94, 96 and 93, from 80, 83 and 81.
